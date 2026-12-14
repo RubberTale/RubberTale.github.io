@@ -140,31 +140,23 @@ top:
         <ul style="padding-left: 0; list-style: none; margin: 0 0 8px 0;">
           <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
             <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#8b5cf6;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/11/26/Anthropic%E7%A0%B4%E5%8F%91%E4%B8%8EMistral%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B411%E6%9C%8826%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="Anthropic创下史上最大IPO纪录，募资超1000亿美元，但上市后股价波动剧烈，周二收盘跌破83美元发行价，引发市场对AI巨头债务与估值的担忧。">Anthropic IPO后股价跌破发行价</a>
+            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="Perplexity完成新一轮融资，估值达350亿美元，NVIDIA参与投资">Perplexity获NVIDIA参投估值350亿</a>
           </li>
           <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#06b6d4;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/11/26/Anthropic%E7%A0%B4%E5%8F%91%E4%B8%8EMistral%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B411%E6%9C%8826%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="Mistral Large 4（代号Le Chonk）开放权重，拥有1.05万亿总参数、520亿激活参数及100万token窗口，在Hugging Face上线，挑战闭源模型性能边界。">Mistral发布1.05万亿参数Le Chonk</a>
+            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;margin-right:6px;vertical-align:middle;"></span>
+            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="WSJ独家：OpenAI 11月多业务线营收未达预期，企业销售缺口42%">OpenAI营收未达标增长显著放缓</a>
           </li>
           <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ec4899;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/11/26/Anthropic%E7%A0%B4%E5%8F%91%E4%B8%8EMistral%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B411%E6%9C%8826%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="受出口管制与地缘政治影响，中国科技巨头如Moonshot失去NVIDIA Blackwell Ultra B300芯片租赁资格，亚洲AI芯片市场格局加速向AMD、Intel及本土芯片倾斜。">NVIDIA亚洲芯片供应链面临重构</a>
-          </li>
-          <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/11/26/Anthropic%E7%A0%B4%E5%8F%91%E4%B8%8EMistral%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B411%E6%9C%8826%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="1X宣布将于12月向开发者交付NEO人形机器人，重量仅36kg且具备“人类安全”评级，计划举办黑客松并推出实时机器人运行排行榜，加速具身智能生态建设。">1X NEO机器人12月交付开发者</a>
-          </li>
-          <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#a855f7;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/11/26/Anthropic%E7%A0%B4%E5%8F%91%E4%B8%8EMistral%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B411%E6%9C%8826%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="Cognition推出SWE-2.1 Lightning模型，专为自主编码智能体Devin优化，支持在云端环境中并行探索多种修复策略，提升AI软件工程师的交付效率。">Cognition发布SWE-2.1编码模型</a>
+            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#3b82f6;margin-right:6px;vertical-align:middle;"></span>
+            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="中芯国际联合创始人称受设备限制，先进制程落后台积电5-6年">SMIC承认与TSMC差距扩大至5-6年</a>
           </li>
           <li style="margin-bottom: 4px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#0ea5e9;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/11/26/Anthropic%E7%A0%B4%E5%8F%91%E4%B8%8EMistral%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B411%E6%9C%8826%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="前Salesforce联席CEO Bret Taylor联合创办的企业级AI客服公司Sierra完成17.5亿美元F轮融资，估值在六个月内翻倍至300亿美元，显示AI在客户体验领域的爆发力。">Sierra估值半年翻倍至300亿美元</a>
+            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-right:6px;vertical-align:middle;"></span>
+            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="AI智能体数据基础设施ClickHouse获高盛领投5亿美元E轮融资">ClickHouse融资5亿估值250亿美元</a>
           </li>
         </ul>
         <div style="text-align: right; margin-top: 4px;">
-          <a href="/2026/11/26/Anthropic%E7%A0%B4%E5%8F%91%E4%B8%8EMistral%E4%B8%87%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B411%E6%9C%8826%E6%97%A5%EF%BC%89/" style="font-size: 0.82rem; color: #8b5cf6; font-weight: 500; text-decoration: none;">完整解读与趋势 →</a>
+          <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="font-size: 0.82rem; color: #8b5cf6; font-weight: 500; text-decoration: none;">完整解读与趋势 →</a>
         </div>
       </div>
   - class_name: card-fed-rate
