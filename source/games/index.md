@@ -141,6 +141,15 @@ aside: false
         <div class="flink-item-desc">Three.js 手搓的 3D 数字门跑酷：开局一个小兵，穿过加减乘除的门把兵力滚起来，再撞碎挡路的红色军团。</div>
       </a>
     </div>
+    <div class="flink-list-item">
+      <a href="/pku-yanyuan-3d/" title="北京大学 · 今日燕园全校 3D 盛景漫步" target="_blank">
+        <div class="flink-item-icon">
+          <img src="https://api.iconify.design/lucide:landmark.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="北京大学 · 燕园 3D 盛景">
+        </div>
+        <div class="flink-item-name">北京大学 · 燕园 3D 盛景</div>
+        <div class="flink-item-desc">Three.js + OpenStreetMap 1:1 实测燕园 3D 漫游：西校门、华表办公楼、一塔湖图、燕南园与全校食堂，支持四季流转、十二时辰昼夜与冬日未名湖踏冰漫步。</div>
+      </a>
+    </div>
     <!-- 可以在此处添加更多游戏卡片 -->
   </div>
 </div>

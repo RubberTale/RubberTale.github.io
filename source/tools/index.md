@@ -647,6 +647,15 @@ html {
 <div class="flink">
   <div class="flink-list">
     <div class="flink-list-item">
+      <a href="/pku-yanyuan-3d/" title="北京大学 · 今日燕园全校 3D 盛景" target="_blank">
+        <div class="flink-item-icon">
+          <img src="https://api.iconify.design/lucide:landmark.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="北京大学 · 燕园 3D 盛景">
+        </div>
+        <div class="flink-item-name">北京大学 · 燕园 3D 盛景</div>
+        <div class="flink-item-desc">基于 OpenStreetMap 1:1 实测复刻今日燕园全校 220+ 建筑与 13 片水系：支持春夏秋冬四季流转、十二时辰昼夜光影、鸟瞰巡礼与第一人称冬日未名湖踏冰漫步。</div>
+      </a>
+    </div>
+    <div class="flink-list-item">
       <a href="/roman/" title="罗马历史演进交互地图" target="_blank">
         <div class="flink-item-icon">
           <img src="https://api.iconify.design/lucide:map-pin.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="罗马历史地图">

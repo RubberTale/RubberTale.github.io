@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>北京大学 · 今日燕园全校盛景 3D</title>
+<style>
+:root{
+  --gold:#ebd296; --gold2:#b8964e; --ink:#0c1018; --paper:#f4ecdc; --red:#9a2c22; --red2:#6c1b15;
+  --panel:rgba(13,17,26,.68); --line:rgba(235,210,150,.28);
+  --kai:"STKaiti","KaiTi","Kaiti SC","楷体","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --song:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","Microsoft YaHei",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0e14;color:var(--paper);font-family:var(--song);-webkit-font-smoothing:antialiased;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 150px rgba(0,0,0,.22)}
+
+/* ---------- 标题 ---------- */
+#title{position:fixed;left:24px;top:18px;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.68)}
+#title h1{margin:0;font-family:var(--kai);font-weight:400;font-size:42px;letter-spacing:.26em;line-height:1;
+  background:linear-gradient(180deg,#fff8e2 0%,#efd492 58%,#bd9446 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.65))}
+#title .seal{display:inline-block;vertical-align:7px;margin-left:6px;padding:0 6px;height:25px;line-height:25px;text-align:center;font-size:13px;letter-spacing:.08em;
+  color:#f9ebe2;background:var(--red);border:1px solid rgba(235,210,150,.55);border-radius:3px;font-family:var(--song);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#title p{margin:9px 0 0;font-size:12.5px;letter-spacing:.34em;color:rgba(244,236,220,.88)}
+
+/* ---------- 浮动地标牌 ---------- */
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;white-space:nowrap;will-change:transform,opacity;transition:opacity .24s;transform-origin:0 0}
+.lbl .plaque{position:absolute;left:0;bottom:0;transform:translate(-50%,-100%);
+  padding:3px 9px 4px;font-family:var(--kai);font-size:13px;letter-spacing:.12em;color:#f9ecc4;
+  background:linear-gradient(180deg,rgba(134,34,26,.90),rgba(78,18,14,.90));border:1px solid rgba(235,210,150,.72);border-radius:3px;
+  box-shadow:0 3px 12px rgba(0,0,0,.52);backdrop-filter:blur(3px)}
+.lbl.major .plaque{font-size:15px;padding:3px 11px 4px;letter-spacing:.15em;border-color:#f3dea4}
+.lbl.water .plaque{background:linear-gradient(180deg,rgba(22,74,102,.90),rgba(12,42,64,.90));color:#daf2f6;border-color:rgba(164,224,235,.72)}
+.lbl.active .plaque{background:linear-gradient(180deg,rgba(186,52,38,.98),rgba(116,24,18,.98));border-color:#ffe7a6;color:#fff9e6;
+  box-shadow:0 0 18px rgba(246,215,142,.48),0 4px 14px rgba(0,0,0,.6)}
+.lbl .stem{position:absolute;left:0;bottom:0;width:1px;height:22px;margin-left:-.5px;background:linear-gradient(180deg,rgba(235,210,150,.88),rgba(235,210,150,.12))}
+.lbl .pin{position:absolute;left:0;bottom:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#f6d78e;box-shadow:0 0 9px 2px rgba(246,215,142,.75)}
+.lbl.active .pin{width:9px;height:9px;margin-left:-4.5px;bottom:-4px;background:#fff4c8;box-shadow:0 0 13px 4px rgba(255,224,138,.92)}
+.lbl:hover .plaque{color:#fff;background:linear-gradient(180deg,rgba(176,48,36,.97),rgba(108,24,18,.97));border-color:#ffe5a0}
+
+/* ---------- 右侧控制台 ---------- */
+#panel{position:fixed;right:16px;top:16px;width:288px;max-height:calc(100% - 32px);overflow:auto;padding:12px 15px 15px;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 40px rgba(0,0,0,.48);font-size:12.5px;scrollbar-width:thin;scrollbar-color:rgba(235,210,150,.3) transparent}
+#panel.collapsed{display:none}
+#panelToggle{position:fixed;right:16px;top:16px;width:36px;height:32px;display:none;font-size:15px}
+#panel.collapsed+#panelToggle{display:block}
+.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.phead span{font-family:var(--kai);font-size:15px;letter-spacing:.26em;color:var(--gold)}
+.phead button{padding:1px 7px;font-size:12px}
+.sec{margin:0 0 13px}.sec:last-child{margin-bottom:0}
+.sec h3{margin:0 0 7px;font-family:var(--kai);font-weight:400;font-size:14.5px;letter-spacing:.28em;color:var(--gold);display:flex;align-items:center;gap:8px}
+.sec h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid.g3{grid-template-columns:1fr 1fr 1fr}
+.grid.g4{grid-template-columns:1fr 1fr 1fr 1fr}
+button{font-family:var(--song);font-size:12px;color:var(--paper);background:rgba(235,210,150,.08);border:1px solid rgba(235,210,150,.22);border-radius:3px;
+  padding:6px 4px;cursor:pointer;transition:all .16s;letter-spacing:.05em}
+button:hover{background:rgba(235,210,150,.20);border-color:rgba(235,210,150,.65);color:#fff}
+button.on{background:linear-gradient(180deg,rgba(154,44,34,.94),rgba(104,26,20,.94));border-color:rgba(235,210,150,.85);color:#fff4d8}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.row label{color:rgba(244,236,220,.78);white-space:nowrap;min-width:34px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#344268,#d2ad5e 48%,#e2723c 76%,#1b2446);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#f6d78e;border:2px solid #3a2a12;box-shadow:0 0 8px rgba(246,215,142,.8);cursor:pointer}
+#clock{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 5px}
+#clock .shichen{font-family:var(--kai);font-size:24px;color:#fff4d8;letter-spacing:.1em}
+#clock .phase{font-size:12px;color:var(--gold);letter-spacing:.2em}
+#clock .hhmm{font-size:12px;color:rgba(244,236,220,.65);font-variant-numeric:tabular-nums}
+.sub{font-size:11.5px;color:rgba(244,236,220,.62);line-height:1.55;margin:6px 0 0}
+#seasonDesc{margin:5px 0 0;font-size:11.5px;color:rgba(235,210,150,.82);letter-spacing:.12em;text-align:center}
+
+/* ---------- 景点介绍卡（固定于左上标题下方，彻底避免与微缩地图或标题碰撞） ---------- */
+#card{position:fixed;left:24px;top:92px;width:332px;padding:13px 16px;background:rgba(13,17,26,.78);border:1px solid var(--line);border-left:3px solid var(--red);
+  border-radius:5px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 38px rgba(0,0,0,.52);opacity:0;transform:translateY(-8px);
+  transition:opacity .26s,transform .26s;pointer-events:none;z-index:8}
+#card.show{opacity:1;transform:none;pointer-events:auto}
+#card h2{margin:0 0 6px;padding-right:22px;font-family:var(--kai);font-weight:400;font-size:21px;letter-spacing:.15em;color:#fff4d8}
+#card p{margin:0 0 10px;font-size:12.3px;line-height:1.68;color:rgba(244,236,220,.90);text-align:justify}
+#card .btns{display:flex;gap:8px}#card .btns button{flex:1;padding:6px 4px}
+#card .close{position:absolute;right:8px;top:6px;border:none;background:none;color:rgba(244,236,220,.55);font-size:17px;padding:2px 6px}
+#card .close:hover{color:#fff;background:none}
+
+/* ---------- 微缩地图 ---------- */
+#map{position:fixed;left:24px;bottom:24px;width:242px;background:rgba(13,17,26,.74);border:1px solid var(--line);border-radius:6px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.48);overflow:hidden;z-index:6}
+#map.hidden{display:none}
+#map .mhead{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line)}
+#map .mtitle{font-family:var(--kai);font-size:13.5px;letter-spacing:.18em;color:var(--gold);white-space:nowrap;flex-shrink:0}
+#map .mpos{margin-left:auto;color:rgba(244,236,220,.68);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:102px}
+#map .mhead button{padding:1px 6px;font-size:12px;flex-shrink:0}
+#map .mwrap{padding:5px;line-height:0}
+#mapCanvas{display:block;width:100%;background:#0e1420;border-radius:3px;cursor:crosshair}
+#map .mfoot{padding:3px 9px 5px;font-size:10.5px;color:rgba(244,236,220,.52);display:flex;justify-content:space-between}
+#mapShow{position:fixed;left:24px;bottom:24px;display:none;width:38px;height:32px;font-family:var(--kai);font-size:15px;z-index:6}
+#mapShow.on{display:block}
+
+/* ---------- 地标检索与纯净赏景 ---------- */
+.search-wrap{position:relative;margin-bottom:7px}
+#lmSearch{width:100%;padding:6px 26px 6px 9px;font-family:var(--song);font-size:12px;color:var(--paper);
+  background:rgba(8,11,18,.58);border:1px solid rgba(235,210,150,.26);border-radius:3px;outline:none;transition:border-color .18s}
+#lmSearch::placeholder{color:rgba(244,236,220,.42)}
+#lmSearch:focus{border-color:var(--gold)}
+#lmClear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none;background:none;color:rgba(244,236,220,.48);padding:2px 5px;font-size:13px;display:none}
+#lmClear.on{display:block}
+#searchRes{display:none;max-height:152px;overflow:auto;margin-bottom:7px;border:1px solid rgba(235,210,150,.28);border-radius:3px;background:rgba(10,14,22,.92)}
+#searchRes.on{display:block}
+#searchRes div{padding:5px 9px;font-size:12px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid rgba(235,210,150,.08)}
+#searchRes div:last-child{border-bottom:none}
+#searchRes div:hover{background:rgba(154,44,34,.55);color:#fff4d8}
+#searchRes i{font-style:normal;font-size:10.5px;color:rgba(235,210,150,.62)}
+#pureExit{position:fixed;right:18px;bottom:18px;display:none;z-index:15;padding:6px 13px;font-size:12px;background:rgba(13,17,26,.72);border-color:rgba(235,210,150,.55)}
+body.noui #pureExit{display:block!important}
+
+/* ---------- 提示、帧率与加载 ---------- */
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 16px;font-size:12px;letter-spacing:.1em;color:rgba(244,236,220,.84);
+  background:rgba(12,16,26,.52);border:1px solid rgba(235,210,150,.18);border-radius:20px;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+#hint b{color:var(--gold);font-weight:400}
+#perf{position:fixed;left:24px;bottom:6px;font-size:10.5px;color:rgba(244,236,220,.45);pointer-events:none;font-variant-numeric:tabular-nums}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;
+  background:radial-gradient(ellipse at 50% 40%,#24161a 0%,#0b0e14 70%);transition:opacity .8s}
+#loading.done{opacity:0;pointer-events:none}
+#loading h1{margin:0;font-family:var(--kai);font-weight:400;font-size:58px;letter-spacing:.36em;padding-left:.36em;
+  background:linear-gradient(180deg,#fff8e2,#efd492 55%,#b88e42);-webkit-background-clip:text;background-clip:text;color:transparent}
+#loading p{margin:16px 0 24px;letter-spacing:.45em;font-size:13px;color:rgba(244,236,220,.75)}
+#bar{width:260px;height:2px;background:rgba(235,210,150,.16);border-radius:2px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9a2c22,#f6d78e);transition:width .22s}
+#step{margin-top:12px;font-size:12px;letter-spacing:.2em;color:rgba(235,210,150,.8);height:16px}
+#err{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:72%;padding:16px 20px;background:rgba(60,10,10,.92);border:1px solid #c66;color:#fff;
+  font:13px/1.6 monospace;white-space:pre-wrap;z-index:30;display:none;border-radius:4px}
+body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #perf,body.noui #panelToggle,body.noui #map,body.noui #mapShow{display:none!important}
+@media (max-width:760px){#panel{width:238px}#title h1{font-size:30px}#card{width:calc(100% - 28px);left:14px}#hint{display:none}#map{left:12px;bottom:12px;width:208px}}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0"></canvas>
+<div id="labels"></div>
+<div id="vignette"></div>
+
+<div id="title">
+  <h1>北京大学<span class="seal">燕园</span></h1>
+  <p>一塔湖图 · 今日燕园全校 3D 盛景</p>
+</div>
+
+<div id="panel">
+  <div class="phead"><span>燕园游览</span><button id="panelCollapse" title="收起面板">✕</button></div>
+  <div class="sec">
+    <h3>四季</h3>
+    <div class="grid g4">
+      <button data-season="0">春</button>
+      <button data-season="1">夏</button>
+      <button data-season="2" class="on">秋</button>
+      <button data-season="3">冬</button>
+    </div>
+    <p id="seasonDesc">燕园金秋 · 银杏霜叶</p>
+  </div>
+  <div class="sec">
+    <h3>时辰</h3>
+    <div id="clock"><span class="shichen" id="shichen">申时</span><span class="phase" id="phase">午后</span><span class="hhmm" id="hhmm">16:24</span></div>
+    <div class="row"><input type="range" id="timeSlider" min="0" max="24" step="0.02" value="16.4"></div>
+    <div class="grid g3">
+      <button id="btnPlay" class="on">昼夜流转</button>
+      <button id="btnSlow">慢</button>
+      <button id="btnFast">快</button>
+    </div>
+    <div class="grid g3" style="margin-top:6px">
+      <button data-t="6.1">日出</button><button data-t="12.5">正午</button><button data-t="17.8">夕照</button>
+      <button data-t="8.2">晨光</button><button data-t="18.6">落日</button><button data-t="22.5">月夜</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>游园</h3>
+    <div class="grid">
+      <button id="btnOrbit" class="on">鸟瞰环视</button>
+      <button id="btnWalk">步入燕园</button>
+      <button id="btnTour">自动巡礼</button>
+      <button id="btnHome">全校鸟瞰</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>燕园胜景</h3>
+    <div class="search-wrap">
+      <input type="text" id="lmSearch" placeholder="搜索全校 35+ 地标 / 院系 / 食堂…" autocomplete="off">
+      <button id="lmClear" title="清空">✕</button>
+    </div>
+    <div id="searchRes"></div>
+    <div class="grid" id="viewGrid"></div>
+  </div>
+  <div class="sec">
+    <h3>景致与声音</h3>
+    <div class="grid">
+      <button id="btnLabels" class="on">地标名称</button>
+      <button id="btnQuality">画质：高</button>
+      <button id="btnPure" title="快捷键 H">纯净赏景 (H)</button>
+      <button id="btnFull" title="快捷键 F">全屏沉浸 (F)</button>
+    </div>
+    <div class="row" style="margin-top:6px"><button id="btnAudio" style="width:100%">燕园声景：关</button></div>
+    <div class="row"><label>风力</label><input type="range" id="windSlider" min="0" max="1" step="0.01" value="0.42"></div>
+    <p class="sub">左键旋转 · 右键/Shift 平移 · 滚轮缩放 · 双击飞临<br>步入模式：W A S D 漫步 · 空格暂停昼夜 · 冬日可踏冰</p>
+  </div>
+</div>
+<button id="panelToggle" title="展开控制面板">☰</button>
+<button id="pureExit" title="退出纯净模式 (H / Esc)">退出纯净赏景 (H)</button>
+
+<div id="card">
+  <button class="close" id="cardClose">×</button>
+  <h2 id="cardName"></h2>
+  <p id="cardDesc"></p>
+  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button></div>
+</div>
+
+<div id="map" class="hidden">
+  <div class="mhead">
+    <span class="mtitle">燕园全图</span>
+    <span class="mpos" id="mapPos"></span>
+    <button id="mapSize" title="展开/收起全图">⤢</button>
+    <button id="mapHide" title="隐藏地图">✕</button>
+  </div>
+  <div class="mwrap"><canvas id="mapCanvas"></canvas></div>
+  <div class="mfoot">单击地标前往 · 双击任意处移步</div>
+</div>
+<button id="mapShow" title="显示燕园地图">图</button>
+
+<div id="hint"></div>
+<div id="perf"></div>
+<div id="loading">
+  <h1>北京大学</h1>
+  <p>今日燕园 · 全校 3D 盛景营造中</p>
+  <div id="bar"><i id="barFill"></i></div>
+  <div id="step">初始化引擎…</div>
+</div>
+<div id="err"></div>
+
+<script>/*__THREE_JS__*/</script>
+<script>
+(() => {
+'use strict';
+/*__APP_JS__*/
+})();
+</script>
+</body>
+</html>
