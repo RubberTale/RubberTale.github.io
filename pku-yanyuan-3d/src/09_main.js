@@ -769,8 +769,15 @@ async function main() {
         cands.push({ n, sx, sy, dist, isAct, maxD, prio });
       }
       cands.sort((a, b) => a.prio - b.prio);
+      const actCand = activeLM ? cands.find((k) => k.isAct) : null;
       const placedBoxes = [];
       for (const c of cands) {
+        // 平视聚焦某栋核心建筑时，屏蔽其正后方穿墙透出、遮挡立面牌匾的远景标签
+        if (actCand && !c.isAct && lowCam && c.dist > actCand.dist + 60 && Math.abs(c.sx - actCand.sx) < 250) {
+          c.n.el.style.opacity = '0';
+          c.n.el.style.pointerEvents = 'none';
+          continue;
+        }
         const sc = c.isAct ? 1.04 : clamp(lerp(1.0, 0.78, (c.dist - 120) / 720), 0.78, 1.0);
         const estW = (c.n.l.name.length * (c.n.l.major ? 16 : 13.5) + 26) * sc;
         const estH = (c.n.l.major ? 30 : 26) * sc;

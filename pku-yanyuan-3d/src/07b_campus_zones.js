@@ -121,8 +121,8 @@ function buildCampusDetails() {
   for (const b of [A, R, S, GW]) b.pop();
   addPlaque('三角地', tx, ty + 3.02, tz + 0.92, 0, 2.4, 0.76, { bg: '#6e1612', fg: '#f8df8c', border: '#e0bc62' });
 
-  // 7. 图书馆东门礼仪广场汉白玉旗台与迎风五星红旗（实测 96, 306）
-  const fx = 96, fz = 306, fy = terrainH(fx, fz);
+  // 7. 五四体育场北侧礼仪广场汉白玉旗台与迎风五星红旗（腾出图书馆东门正对石狮的实景广场中轴！）
+  const fx = 266, fz = 682, fy = terrainH(fx, fz);
   const cMarble = C('#f1ede3'), cFlagRed = C('#cf221c');
   S.push().translate(fx, fy, fz);
   S.prism(0, 0.0, 0, 3.2, 0.42, 8, cMarble);

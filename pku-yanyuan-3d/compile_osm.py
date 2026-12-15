@@ -98,7 +98,7 @@ def classify_building(name, tags, cx, cz, area):
     # S-class bespoke hero landmarks handled manually in 06b_landmarks / 07_build_modern
     hero_skip = [
         '北大西门', '北京大学西门', '博雅塔', '办公楼（贝公楼）', '办公楼',
-        '百周年纪念讲堂', '邱德拔体育馆', '慈济寺山门', '石舫',
+        '北京大学图书馆', '百周年纪念讲堂', '邱德拔体育馆', '慈济寺山门', '石舫',
     ]
     if any(name == h for h in hero_skip):
         return None

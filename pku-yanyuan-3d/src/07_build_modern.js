@@ -61,51 +61,297 @@ function modernBlock(o) {
   if (o.collide !== false) WALK.walls.push({ cx: x, cz: z, hw: w / 2 + 0.8, hd: d / 2 + 0.8, rot });
 }
 
-// ---- 1. 北京大学图书馆（实测中心 26, 306；西馆古典大屋顶 + 东馆现代玻璃中庭）----
+// ---- 1. 北京大学图书馆（参照 1998 关肇邺院士设计实景照片 1:1 精雕：
+//         东楼中央宏伟浅灰筒瓦歇山大屋顶 + 正脊内卷大吻兽 + 现代几何穿插梁架斗拱 + 邓小平黑底金字匾额 +
+//         弧拱形东门雨棚 + 十级花岗岩大台阶 + 门口一对百年校庆青石石狮与修剪松柏球 +
+//         南北两侧通过架空透空连廊衔接、四角攒尖顶相对独立的「北阁（北配楼）」与「南阁（南配楼）」+
+//         西侧 1975 三翼“E”字形采光天井西楼旧馆）----
 function buildLibrary() {
-  const x = 26, z = 306, y0 = terrainH(x, z);
-  const M = G.modern, R = G.roof, S = G.stone, GL = G.glass, GW = G.glow;
-  const cCream = C('#dfd7c4'), cTrim = C('#b7ae9a'), cGlass = C('#4c7b96');
+  const z0 = 306.8, y0 = terrainH(46, z0);
+  const M = G.modern, A = G.arch, R = G.roof, S = G.stone, GL = G.glass, GW = G.glow;
+  const cGranite = C('#d6d2c9');       // 东楼标志性浅灰白花岗岩立面
+  const cGraniteLite = C('#e6e3dc');   // 立柱与线脚亮灰白石材
+  const cDarkSpandrel = C('#555a60');  // 实景中央三开间深灰花岗岩窗间横梁
+  const cRoofLib = C('#777e86');       // 实景浅银灰筒瓦屋面
+  const cRoofDark = C('#545a62');      // 屋脊与大吻兽深灰瓦色
+  const cGlass = C('#456f8a');         // 蓝灰阅览大窗
+  const cLion = C('#9c9a92');          // 青石雄狮与须弥高座
+  const cShrub = C('#2e5230');         // 门前两侧修剪浑圆松柏球
 
-  for (const b of [M, R, S, GL, GW]) b.push().translate(x, y0, z);
-  S.box(0, 0.3, 0, 102, 2.2, 72, _stone);
-  for (let s = 0; s < 4; s++) S.box(-51 - s * 0.8, 1.15 - s * 0.28, 0, 0.85, 0.32, 28, _stone);
+  for (const b of [M, A, R, S, GL, GW]) b.push().translate(0, y0, z0);
 
-  // 西馆（1975 经典大屋顶）
-  M.box(-26, 9.2, 0, 36, 16, 60, cCream);
-  for (let i = -5; i <= 5; i++) M.box(-44.2, 9.2, i * 5.2, 0.9, 15.8, 0.9, cTrim);
-  for (let f = 0; f < 4; f++) {
-    const wy = 3.2 + f * 3.6;
-    for (let i = -5; i <= 4; i++) {
-      const wz = (i + 0.5) * 5.2;
-      const lit = hash2(i * 13 + 7, f * 19 + 3) < 0.78;
-      (lit ? GW : GL).box(-44.05, wy, wz, 0.14, 2.1, 3.8, lit ? _coolGlow : cGlass);
+  // =========================================================================
+  // A. 东楼中央主殿（x ∈ [22, 73.5], z_rel ∈ [-24, +24]，高耸五层歇山大屋顶主区）
+  // =========================================================================
+  S.box(47.5, 0.7, 0, 53.5, 2.6, 77.6, _stone); // 贯穿东楼基座台基（z_rel ∈ [-38.8, +38.8]）
+  // 中央五开间高耸核心体（y = 2.0 .. 20.4m）
+  M.box(47.5, 11.2, 0, 50.0, 18.4, 46.8, cGranite);
+  // 东立面（x = 72.6）中央五开间巨型浅灰白花岗岩通天方柱（6 根主柱分隔 5 开间，间距 8.8m）
+  const bayW = 8.8;
+  for (let i = -2.5; i <= 2.5; i += 1) {
+    const bz = i * bayW;
+    M.box(72.75, 11.2, bz, 1.35, 18.4, 1.45, cGraniteLite);
+    M.box(22.35, 11.2, bz, 1.15, 18.4, 1.35, cGraniteLite);
+  }
+  // 实景精髓：中央三开间深灰花岗岩窗间梁 + 细密方格蓝灰大窗 + 三层上方灰瓦小披檐！
+  for (let bi = -2; bi <= 2; bi++) {
+    const bz = bi * bayW;
+    const isMid3 = Math.abs(bi) <= 1;
+    for (let f = 0; f < 4; f++) {
+      const fy = 4.6 + f * 3.8;
+      // 窗间横梁（中三间深灰石材，外两间浅灰石材，与实景照片完全一致）
+      M.box(72.55, fy - 1.75, bz, 0.75, 1.25, bayW - 1.3, isMid3 ? cDarkSpandrel : cGraniteLite);
+      const lit = hash2(bi * 17 + 9, f * 23 + 5) < 0.76;
+      (lit ? GW : GL).box(72.42, fy, bz, 0.22, 2.35, bayW - 1.55, lit ? _coolGlow : cGlass);
+      // 传统中式十字白色细窗棂
+      M.box(72.56, fy, bz, 0.14, 2.38, 0.16, cGraniteLite);
+      M.box(72.56, fy, bz - 2.1, 0.14, 2.38, 0.14, cGraniteLite);
+      M.box(72.56, fy, bz + 2.1, 0.14, 2.38, 0.14, cGraniteLite);
+      M.box(72.56, fy + 0.45, bz, 0.14, 0.14, bayW - 1.5, cGraniteLite);
+    }
+    // 实景标志：中央三开间第 3 层窗顶一排精致灰瓦小披檐！
+    if (isMid3) {
+      R.box(73.25, 14.35, bz, 1.25, 0.34, bayW - 1.35, cRoofLib);
     }
   }
-  roofGeo(R, { w: 37, d: 61, ov: 2.0, h: 6.4, y: 17.2, c: 'greyRoof', type: 'x', up: 0.75 });
+  // 实景标志：大屋顶檐下现代几何穿插梁架斗拱（人字形浅灰石材斜撑与挑梁，展现现代结构力度！）
+  M.box(72.9, 19.85, 0, 1.4, 0.65, 47.4, cGraniteLite);
+  for (let k = -5; k <= 5; k++) {
+    const kz = k * 4.4;
+    M.box(73.6, 20.3, kz, 2.2, 0.42, 0.42, cGraniteLite);
+    // 左右对称三角形穿插斜撑
+    M.push().translate(73.3, 19.6, kz);
+    M.box(0, 0.35, -0.85, 1.3, 0.24, 1.7, cGranite);
+    M.box(0, 0.35, 0.85, 1.3, 0.24, 1.7, cGranite);
+    M.pop();
+  }
+  // 中央宏伟浅灰筒瓦歇山大屋顶（南北宽 48.5m，东西深 44m，飞檐高挑）
+  R.push().translate(47.5, 0, 0).rotY(Math.PI / 2);
+  roofGeo(R, { w: 48.6, d: 44.0, ov: 3.3, h: 8.2, y: 20.55, c: cRoofLib, type: 'x', up: 1.42 });
+  // 实景照片标志：正脊两端严丝合缝锚定高耸内卷的大吻兽剪影（Rm = 13.62）！
+  for (const s of [-1, 1]) {
+    R.box(s * 13.55, 29.25, 0, 1.15, 1.75, 0.88, cRoofDark);
+    R.box(s * 12.85, 30.15, 0, 1.35, 0.68, 0.80, cRoofDark); // 向内卷曲的吻尾
+  }
+  R.pop();
+  // 中央主屋顶西侧阳光大厅玻璃采光金字塔顶
+  GL.prism(33.5, 21.0, 0, 11.5, 4.2, 4, C(COL.glassLite), { rot: Math.PI / 4, r2: 0.25 });
+  GW.box(33.5, 19.8, 0, 14.0, 1.2, 14.0, _warmGlow);
 
-  // 东馆（1998 现代玻璃中庭）
-  M.box(22, 10.6, 0, 46, 19, 64, cCream);
-  GL.box(45.2, 10.4, 0, 0.4, 16.5, 38, cGlass);
-  GW.box(44.9, 10.4, 0, 0.2, 15.2, 36, _warmGlow);
-  for (let f = 0; f < 5; f++) {
-    const wy = 3.1 + f * 3.5;
-    for (let i = -4; i <= 4; i++) {
-      const wx = 22 + i * 4.8;
-      for (const sz of [-1, 1]) {
-        const lit = hash2(i * 11 + sz, f * 23) < 0.82;
-        (lit ? GW : GL).box(wx, wy, sz * 32.1, 3.5, 2.0, 0.14, lit ? _coolGlow : cGlass);
+  // =========================================================================
+  // B. 东楼主馆南北退台四层翼肩 + 转角多面阳台柱（对应实景照片主屋顶左右两侧退台体块！）
+  // =========================================================================
+  for (const s of [-1, 1]) {
+    const wz = s * 30.8; // z_rel ∈ [±23.4 .. ±38.2]，宽 14.8m，高 4 层（y = 2.0 .. 16.2m）
+    M.box(48.2, 9.1, wz, 50.6, 14.2, 14.8, cGranite);
+    M.box(48.2, 16.35, wz, 51.2, 0.55, 15.3, cGraniteLite); // 平顶女儿墙压顶
+    R.box(48.2, 16.12, wz, 49.8, 0.25, 14.2, C('#aca79c'));
+    // 东立面竖向花岗岩网格柱与三开间大窗
+    for (let j = -1; j <= 1; j++) {
+      const jz = wz + j * 4.6;
+      M.box(73.6, 9.1, jz - 2.25, 0.75, 14.2, 0.65, cGraniteLite);
+      for (let f = 0; f < 3; f++) {
+        const fy = 5.4 + f * 3.6;
+        M.box(73.55, fy - 1.65, jz, 0.65, 0.85, 4.1, cGraniteLite);
+        const lit = hash2(j * 13 + s * 5, f * 19 + 3) < 0.72;
+        (lit ? GW : GL).box(73.45, fy, jz, 0.18, 2.25, 3.7, lit ? _coolGlow : cGlass);
+      }
+    }
+    M.box(73.6, 9.1, wz + 6.9, 0.75, 14.2, 0.75, cGraniteLite);
+    // 实景照片细节：主殿与退台两翼交界处的三层转角白色半露阳台（z_rel = ±23.2）
+    const czBal = s * 23.0;
+    for (let f = 0; f < 3; f++) {
+      const by = 4.2 + f * 3.8;
+      M.box(73.9, by, czBal, 1.9, 0.35, 3.2, cGraniteLite);
+      M.box(74.75, by + 0.58, czBal, 0.16, 0.82, 3.1, cGraniteLite);
+    }
+    M.cyl(74.65, 2.0, czBal - s * 1.4, 0.22, 0.22, 14.2, 6, cGraniteLite);
+    M.cyl(74.65, 2.0, czBal + s * 1.4, 0.22, 0.22, 14.2, 6, cGraniteLite);
+  }
+
+  // =========================================================================
+  // C. 东门弧拱雨棚、十级宽阔花岗岩大台阶、门口一对百年校庆青石石狮与修剪松柏球
+  // =========================================================================
+  // 门前高台前坪（x = 73 .. 82.5，宽 42m）+ 10 级宽阔花岗岩礼仪大台阶（x = 82.5 .. 91.5）
+  S.box(78.2, 0.95, 0, 9.8, 1.95, 42.0, cGraniteLite);
+  for (let st = 0; st < 9; st++) {
+    const sx = 83.4 + st * 0.88;
+    const sh = 1.92 * (1 - (st + 0.5) / 9);
+    S.box(sx, sh * 0.5, 0, 0.92, sh, 40.5, st % 2 === 0 ? cGraniteLite : cGranite);
+  }
+  // 东门标志性弧拱形现代中式雨棚（x = 75.8，灰瓦曲拱顶 + 洁白弧形挑檐 + 深色门厅立柱）
+  M.cyl(76.8, 1.95, -5.2, 0.42, 0.42, 3.6, 8, cDarkSpandrel);
+  M.cyl(76.8, 1.95, 5.2, 0.42, 0.42, 3.6, 8, cDarkSpandrel);
+  GL.box(72.8, 3.8, 0, 0.35, 3.7, 11.5, cGlass);
+  GW.box(72.55, 3.7, 0, 0.2, 3.3, 9.8, _warmGlow);
+  // 弧拱雨棚曲面（中间拱起 y = 5.4 -> 6.8m，两侧平展挑翼）
+  M.grid(6, 12, (u, v, out) => {
+    const px = lerp(72.6, 78.4, u);
+    const nz = (v - 0.5) * 2; // -1 .. 1
+    const pz = nz * 7.6;
+    const arch = Math.abs(nz) < 0.72 ? Math.cos((nz / 0.72) * (Math.PI / 2)) * 1.45 : 0;
+    out[0] = px; out[1] = 5.35 + arch; out[2] = pz;
+    out[3] = cGraniteLite[0]; out[4] = cGraniteLite[1]; out[5] = cGraniteLite[2];
+    out[6] = u; out[7] = v;
+  }, [0.15, 1, 0]);
+  R.grid(6, 12, (u, v, out) => {
+    const px = lerp(72.7, 78.2, u);
+    const nz = (v - 0.5) * 2;
+    const pz = nz * 7.3;
+    const arch = Math.abs(nz) < 0.72 ? Math.cos((nz / 0.72) * (Math.PI / 2)) * 1.45 : 0;
+    out[0] = px; out[1] = 5.58 + arch; out[2] = pz;
+    out[3] = cRoofLib[0]; out[4] = cRoofLib[1]; out[5] = cRoofLib[2];
+    out[6] = u * 2; out[7] = v * 4;
+  }, [0.15, 1, 0]);
+  // 雨棚两侧方形黑框宫灯石柱（实景照片门廊左右各一盏方形庭院灯）
+  for (const s of [-1, 1]) {
+    S.box(76.2, 3.2, s * 9.2, 0.95, 2.5, 0.95, cGranite);
+    M.box(76.2, 4.85, s * 9.2, 0.72, 0.85, 0.72, C('#2c3034'));
+    GW.box(76.2, 4.85, s * 9.2, 0.52, 0.62, 0.52, _warmGlow);
+  }
+
+  // ★ 门口一对百年校庆青石石狮子（对照实景照片：对称矗立于大台阶南北两侧高方座上，面向正东 +X！）
+  for (const s of [-1, 1]) {
+    const lx = 84.6, lz = s * 14.2;
+    // 三层厚重青灰花岗岩须弥高基座（实景照片中底座高约 2.3m，四角被学子摩挲得温润厚重）
+    S.box(lx, 0.42, lz, 2.75, 0.84, 2.45, cLion);
+    S.box(lx, 1.32, lz, 2.25, 1.05, 2.02, C('#8c8a82'));
+    S.box(lx, 2.02, lz, 2.52, 0.38, 2.26, cLion);
+    // 威武蹲踞石狮（面向 +X 东方：昂首挺胸、卷鬣宽肩、前爪踏球/幼狮）
+    S.sphere(lx - 0.18, 2.86, lz, 0.92, 0.88, 0.74, 10, 8, cLion);      // 雄健狮躯
+    S.sphere(lx + 0.26, 3.68, lz, 0.64, 0.66, 0.62, 10, 8, cLion);      // 昂扬狮首
+    S.sphere(lx + 0.05, 3.74, lz, 0.52, 0.72, 0.72, 8, 6, C('#8a8880'));// 满头螺髻卷鬣
+    S.box(lx + 0.72, 3.56, lz, 0.36, 0.28, 0.46, cLion);                // 张口狮吻
+    S.cyl(lx + 0.56, 2.20, lz - 0.36, 0.21, 0.18, 1.02, 7, cLion);      // 左前肢
+    S.cyl(lx + 0.56, 2.20, lz + 0.36, 0.21, 0.18, 1.02, 7, cLion);      // 右前肢
+    S.sphere(lx + 0.76, 2.42, lz + s * 0.32, 0.28, 0.28, 0.28, 8, 6, cLion); // 足下绣球/幼狮
+    S.sphere(lx - 0.82, 2.75, lz, 0.34, 0.52, 0.28, 7, 5, cLion);       // 上卷狮尾
+
+    // 石狮外侧实景同款：硕大浑圆修剪松柏球（高约 4.5m，紧贴台阶南北两端草坪角！）
+    A.push().translate(88.2, 0, s * 20.2);
+    S.box(0, 0.25, 0, 5.4, 0.5, 5.4, cGranite);
+    A.sphere(0, 2.35, 0, 2.45, 2.25, 2.45, 12, 9, cShrub);
+    A.sphere(0, 3.65, 0, 1.65, 1.45, 1.65, 10, 8, C('#38623a'));
+    A.pop();
+
+    // 东广场弧形草坪黑铁艺矮护栏（还原实景照片前景左右两侧铁艺围栏）
+    for (let r = 0; r < 7; r++) {
+      const rx = 93.5 + r * 2.8, rz = s * (16.5 + r * 1.15);
+      M.box(rx, 0.38, rz, 0.09, 0.76, 0.09, C('#262c30'));
+      if (r < 6) {
+        const nrx = 93.5 + (r + 1) * 2.8, nrz = s * (16.5 + (r + 1) * 1.15);
+        const ang = Math.atan2(nrz - rz, nrx - rx), seg = Math.hypot(nrx - rx, nrz - rz);
+        M.push().translate((rx + nrx) * 0.5, 0.68, (rz + nrz) * 0.5).rotY(-ang);
+        M.box(0, 0, 0, seg, 0.07, 0.07, C('#262c30'));
+        M.box(0, -0.34, 0, seg, 0.05, 0.05, C('#262c30'));
+        M.pop();
       }
     }
   }
-  GL.prism(20, 20.1, 0, 14.5, 4.4, 4, C(COL.glassLite), { rot: Math.PI / 4, r2: 0.2 });
-  R.box(22, 20.3, 0, 48, 0.8, 66, C(COL.greyRoof));
-  GL.box(-3, 9.2, 0, 12, 14, 26, cGlass);
-  GW.box(-3, 9.2, 0, 11.4, 12.5, 24, _warmGlow);
 
-  for (const b of [M, R, S, GL, GW]) b.pop();
-  addPlaque('北京大学图书馆', x - 44.6, y0 + 15.2, z, -Math.PI / 2, 7.2, 1.7, { bg: '#2c3a44', fg: '#f6e09e', border: '#c8a858' });
-  WALK.walls.push({ cx: x, cz: z, hw: 49, hd: 34, rot: 0 });
+  // =========================================================================
+  // D. 相对独立的「北阁（北配楼）」与「南阁（南配楼）」+ 架空二层透空连廊！
+  //    （实测坐标：北阁中心 (83, 253.0)，南阁中心 (83, 360.6)，与主区留出 5.4m 清晰独立间距，
+  //      仅以二层玻璃飞廊相连，各自冠以独立四角攒尖灰瓦亭阁屋顶！）
+  // =========================================================================
+  for (const s of [-1, 1]) {
+    const px = 83.2, pz = s * 54.4; // 北阁 z_rel = -54.4 (z=252.4)，南阁 z_rel = +54.4 (z=361.2)
+    const pw = 22.4, pd = 22.4, ph = 10.6; // 独立三层方形亭阁体量，显著低于主楼以显层次
+    // 独立花岗岩台基与朝向内广场/东侧的独立台阶入口
+    S.box(px, 0.55, pz, pd + 2.2, 1.5, pw + 2.2, _stone);
+    for (let st = 0; st < 4; st++) {
+      S.box(px, 1.2 - st * 0.28, pz - s * (pw / 2 + 1.1 + st * 0.55), 7.6, 0.3, 0.58, cGraniteLite);
+    }
+    // 阁楼四面立柱与明快玻璃花格窗
+    M.box(px, 1.3 + ph / 2, pz, pd, ph, pw, cGranite);
+    for (let k = -2; k <= 2; k++) {
+      const off = k * 4.8;
+      M.box(px + pd / 2 + 0.15, 1.3 + ph / 2, pz + off, 0.65, ph, 0.72, cGraniteLite);
+      M.box(px - pd / 2 - 0.15, 1.3 + ph / 2, pz + off, 0.65, ph, 0.72, cGraniteLite);
+      M.box(px + off, 1.3 + ph / 2, pz + pw / 2 + 0.15, 0.72, ph, 0.65, cGraniteLite);
+      M.box(px + off, 1.3 + ph / 2, pz - pw / 2 - 0.15, 0.72, ph, 0.65, cGraniteLite);
+    }
+    for (let f = 0; f < 3; f++) {
+      const fy = 3.2 + f * 3.3;
+      M.box(px, fy - 1.45, pz, pd + 0.4, 0.55, pw + 0.4, cGraniteLite);
+      for (let k = -1.5; k <= 1.5; k += 1) {
+        const ko = k * 4.8;
+        const lit = hash2(k * 11 + s * 7, f * 17 + 1) < 0.74;
+        const B = lit ? GW : GL, wc = lit ? _warmGlow : cGlass;
+        B.box(px + pd / 2 + 0.06, fy, pz + ko, 0.14, 2.0, 3.6, wc);
+        B.box(px - pd / 2 - 0.06, fy, pz + ko, 0.14, 2.0, 3.6, wc);
+        B.box(px + ko, fy, pz + pw / 2 + 0.06, 3.6, 2.0, 0.14, wc);
+        B.box(px + ko, fy, pz - pw / 2 - 0.06, 3.6, 2.0, 0.14, wc);
+      }
+    }
+    // ★ 关肇邺原设计标志：南北配楼（南阁/北阁）独立四角攒尖灰瓦屋顶 + 攒尖宝顶！
+    R.push().translate(px, 0, pz);
+    roofGeo(R, { w: pd + 0.6, d: pw + 0.6, ov: 2.0, h: 5.4, y: 1.3 + ph, c: cRoofLib, type: 'w', up: 1.05 });
+    R.cyl(0, 1.3 + ph + 5.25, 0, 0.65, 0.35, 0.65, 8, cRoofDark);
+    R.cyl(0, 1.3 + ph + 5.9, 0, 0.28, 0.06, 0.95, 8, cRoofDark);
+    R.pop();
+
+    // ★ 架空透空连廊（连接主区 z_rel=±38.2 与南北阁内侧墙 z_rel=±43.2，跨度 5.2m，底层完全镂空可通行，二层通透玻璃连桥 + 灰瓦廊顶！）
+    const bx = 73.2, bz = s * 40.7, bSpan = 5.6;
+    // 连廊底层独立廊柱（底层架空通透，直观体现南北阁与主区的空间独立性！）
+    for (const cxOff of [-2.4, 2.4]) {
+      M.cyl(bx + cxOff, 0.5, bz - s * 1.8, 0.32, 0.32, 4.1, 8, cGraniteLite);
+      M.cyl(bx + cxOff, 0.5, bz + s * 1.8, 0.32, 0.32, 4.1, 8, cGraniteLite);
+    }
+    // 二层架空连桥底板、两侧通透落地玻璃窗与小巧灰瓦双坡连廊顶
+    M.box(bx, 4.6, bz, 5.8, 0.48, bSpan + 0.4, cGraniteLite);
+    GL.box(bx, 6.2, bz, 5.4, 2.75, bSpan + 0.2, cGlass);
+    GW.box(bx, 6.1, bz, 4.6, 2.2, bSpan, _warmGlow);
+    M.box(bx, 7.72, bz, 6.0, 0.38, bSpan + 0.4, cGraniteLite);
+    R.push().translate(bx, 0, bz).rotY(Math.PI / 2);
+    roofGeo(R, { w: bSpan + 0.8, d: 5.8, ov: 0.75, h: 1.45, y: 7.9, c: cRoofLib, type: 'y', up: 0.35 });
+    R.pop();
+  }
+
+  // =========================================================================
+  // E. 西区（1975 西楼旧馆：真实 OSM 三翼“E”字形书库与两处静谧采光内院，x ∈ [-40, 22.5]）
+  // =========================================================================
+  const wH = 14.2;
+  // 南北贯通脊楼（x ∈ [4, 22.5], z_rel ∈ [-43, +56]）
+  M.box(13.2, 0.8 + wH / 2, 6.5, 18.6, wH, 98.0, C('#dcd6c8'));
+  R.box(13.2, 0.9 + wH, 6.5, 19.4, 0.55, 98.8, cRoofLib);
+  // 向西伸向静园的三道“E”字形书库翼楼（北翼 z_rel=-38，中翼 z_rel=7，南翼 z_rel=50）
+  const fingers = [[-38.0, 13.8, false], [7.0, 23.6, true], [50.0, 15.6, false]];
+  for (const [fz, fw, hasBigRoof] of fingers) {
+    M.box(-17.5, 0.8 + wH / 2, fz, 44.0, wH, fw, C('#dcd6c8'));
+    for (let f = 0; f < 4; f++) {
+      const fy = 2.8 + f * 3.3;
+      for (let ix = -35; ix <= 0; ix += 5.2) {
+        const lit = hash2(ix * 7 + fz, f * 13 + 3) < 0.68;
+        const B = lit ? GW : GL, wc = lit ? _warmGlow : cGlass;
+        B.box(ix, fy, fz + fw / 2 + 0.06, 3.4, 1.9, 0.12, wc);
+        B.box(ix, fy, fz - fw / 2 - 0.06, 3.4, 1.9, 0.12, wc);
+      }
+    }
+    if (hasBigRoof) {
+      // 西门中轴经典歇山灰瓦屋顶（面向静园草坪）
+      R.push().translate(-17.5, 0, fz);
+      roofGeo(R, { w: 44.4, d: fw + 0.4, ov: 1.4, h: 4.5, y: 0.85 + wH, c: cRoofLib, type: 'x', up: 0.72 });
+      R.pop();
+    } else {
+      R.box(-17.5, 0.9 + wH, fz, 44.8, 0.55, fw + 0.8, cRoofLib);
+    }
+  }
+
+  for (const b of [M, A, R, S, GL, GW]) b.pop();
+
+  // =========================================================================
+  // F. 高清牌匾：东门邓小平黑底金字巨匾 + 南阁/北阁独立匾额 + 西门匾额 + 碰撞体积
+  // =========================================================================
+  addPlaque('北京大学图书馆', 73.65, y0 + 18.85, z0, Math.PI / 2, 9.6, 2.25, { bg: '#181b1e', fg: '#eac25e', border: '#8e7438' });
+  addPlaque('北配楼 · 北阁', 83.2, y0 + 10.6, z0 - 54.4 + 11.45, 0, 4.6, 1.2, { bg: '#222830', fg: '#f2d98b', border: '#a88c4a' });
+  addPlaque('南配楼 · 南阁', 83.2, y0 + 10.6, z0 + 54.4 - 11.45, Math.PI, 4.6, 1.2, { bg: '#222830', fg: '#f2d98b', border: '#a88c4a' });
+  addPlaque('北京大学图书馆（西门）', -39.8, y0 + 13.6, z0 + 7.0, -Math.PI / 2, 6.8, 1.5, { bg: '#242a30', fg: '#f2d98b', border: '#a88c4a' });
+
+  WALK.walls.push({ cx: 48, cz: z0, hw: 26.5, hd: 39.2, rot: 0 });
+  WALK.walls.push({ cx: 83.2, cz: z0 - 54.4, hw: 11.8, hd: 11.8, rot: 0 });
+  WALK.walls.push({ cx: 83.2, cz: z0 + 54.4, hw: 11.8, hd: 11.8, rot: 0 });
+  WALK.walls.push({ cx: -9, cz: z0 + 6, hw: 31.5, hd: 50.0, rot: 0 });
 }
 
 // ---- 2. 百周年纪念讲堂（实测 82, 526，图书馆正南、三角地正北）----
@@ -351,7 +597,7 @@ function buildYitiField() {
 }
 
 function buildModernLandmarks() {
-  // 图书馆已由 06c_osm_buildings.js 按真实 140m×130m OSM 轮廓精准构建
+  buildLibrary();
   buildCentennialHall();
   buildMay4thStadium();
   buildYitiField();

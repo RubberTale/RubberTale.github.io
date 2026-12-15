@@ -100,9 +100,10 @@ function canPlantTree(x, z, allowShore) {
       if (pointInPoly(x, z, it.p.p)) return false;
     }
   }
-  // 避开核心礼仪广场（含办公楼前华表大草坪，保证一对华表通透醒目不被树冠遮挡！）
+  // 避开核心礼仪广场（含办公楼前华表草坪、百讲南广场、图书馆西门与东门石狮礼仪大广场及观景主轴！）
   if (sdBoxRot(x, z, 82, 578, 44, 24, 0) < 0) return false;
   if (sdBoxRot(x, z, -28, 306, 22, 38, 0) < 0) return false;
+  if (sdBoxRot(x, z, 118, 305, 48, 38, 0) < 0) return false;
   if (sdBoxRot(x, z, -342, 6, 56, 30, 0) < 0) return false;
   // 花神庙小门脸湖畔观景视线与通往斯诺墓的小径留白，其余周边密植松林以还原“万绿丛中一点红”
   if (Math.hypot(x - 56.5, z - 56.5) < 10.5 || Math.hypot(x - 58.5, z - 66) < 6.2 || Math.hypot(x - 57.5, z - 80.5) < 5.0) return false;
