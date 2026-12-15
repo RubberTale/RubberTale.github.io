@@ -283,7 +283,7 @@ async function main() {
   const labelNodes = [];
   for (const l of LM) {
     const el = document.createElement('div');
-    el.className = 'lbl' + (l.major ? ' major' : '') + (l.water ? ' water' : '');
+    el.className = 'lbl' + (l.major ? ' major' : '') + (l.college ? ' college' : '') + (l.water ? ' water' : '');
     el.innerHTML = `<div class="plaque">${l.name}</div><div class="stem"></div><div class="pin"></div>`;
     el.addEventListener('click', (e) => { e.stopPropagation(); focusLandmark(l, false); });
     labelsEl.appendChild(el);
@@ -316,23 +316,43 @@ async function main() {
     walk.pitch = 0.03;
   }
 
-  // 快捷胜景按钮 + 全校地标实时模糊搜索
+  // 快捷导览双栏切换（名胜与生活 / 院系大楼）+ 全校地标实时模糊搜索
   const viewGrid = $('viewGrid');
-  const quickBtns = new Map();
-  for (const id of QUICK_VIEWS) {
-    const l = LM.find((k) => k.id === id);
-    if (!l) continue;
-    const btn = document.createElement('button');
-    btn.textContent = l.name
+  let activeTab = P.get('tab') === 'college' ? 'college' : 'scenic';
+  function shortBtnLabel(l) {
+    const map = {
+      guanghua1: '光华1号楼', guanghua: '光华2号楼', faxue: '法学院', zhengguan: '政府管理学院',
+      renwen: '李兆基人文学苑', yuanpei: '元培·俄文楼', langrun: '国发院·朗润园',
+      xinchuan: '新闻与传播', xinguan: '信管·对外汉语', kaogu: '考古·赛克勒',
+      shuxue: '数学·理科一号', wuli: '物理·理科二号', shengke: '生命科学学院', huanjing: '环境·微纳大厦',
+    };
+    if (map[l.id]) return map[l.id];
+    return l.name
       .replace(/（.*?）/, '')
       .replace(' · 石舫', '')
+      .replace(' · 国家发展研究院', '')
       .replace('邱德拔体育馆 · 游泳馆', '邱德拔·游泳馆')
       .replace('三角地 · 新太阳', '三角地·新太阳')
       .replace('北京大学', '');
-    btn.addEventListener('click', () => focusLandmark(l, false));
-    viewGrid.appendChild(btn);
-    quickBtns.set(l.id, btn);
   }
+  function renderQuickTab(tab) {
+    activeTab = tab;
+    $('tabScenic').classList.toggle('on', tab === 'scenic');
+    $('tabCollege').classList.toggle('on', tab === 'college');
+    viewGrid.innerHTML = '';
+    const ids = tab === 'college' ? COLLEGE_VIEWS : QUICK_VIEWS;
+    for (const id of ids) {
+      const l = LM.find((k) => k.id === id);
+      if (!l) continue;
+      const btn = document.createElement('button');
+      btn.textContent = shortBtnLabel(l);
+      btn.addEventListener('click', () => focusLandmark(l, false));
+      viewGrid.appendChild(btn);
+    }
+    if (typeof miniMap !== 'undefined' && miniMap.setTab) miniMap.setTab(tab);
+  }
+  $('tabScenic').addEventListener('click', () => renderQuickTab('scenic'));
+  $('tabCollege').addEventListener('click', () => renderQuickTab('college'));
   const searchIn = $('lmSearch'), searchClear = $('lmClear'), searchRes = $('searchRes');
   function renderSearch(q) {
     const kw = (q || '').trim().toLowerCase();
@@ -342,12 +362,12 @@ async function main() {
     searchRes.innerHTML = '';
     if (!hits.length) {
       const empty = document.createElement('div');
-      empty.textContent = '未找到匹配地标';
+      empty.textContent = '未找到匹配地标或院系';
       searchRes.appendChild(empty);
     } else {
       for (const l of hits) {
         const row = document.createElement('div');
-        row.innerHTML = `<span>${l.name}</span><i>${l.major ? '核心胜景' : '燕园地标'}</i>`;
+        row.innerHTML = `<span>${l.name}</span><i>${l.college ? '院系学术' : (l.major ? '核心胜景' : '燕园地标')}</i>`;
         row.addEventListener('click', () => {
           focusLandmark(l, false);
           searchRes.classList.remove('on');
@@ -381,6 +401,7 @@ async function main() {
     }
   });
   miniMap.show(true); // 默认开启可随时收起的燕园微缩地图
+  renderQuickTab(activeTab);
 
   // ---- 地面高度与可步入桥面/冬日冰面判断 ----
   function surfaceH(x, z) {
@@ -722,18 +743,20 @@ async function main() {
     renderer.setRenderTarget(null);
     renderer.render(postScene, postCam);
 
-    // 9. 更新浮动名称标识投影（按焦点/距离优先级排序 + 屏幕空间智能避让防堆叠 + 远近透视缩放）
+    // 9. 更新浮动名称标识投影（按焦点/院系模式/距离优先级排序 + 屏幕空间智能避让防堆叠 + 远近透视缩放）
     if (showLabels) {
       const vw = window.innerWidth, vh = window.innerHeight;
       const lowCam = camera.position.y < 68;
+      const colMode = activeTab === 'college';
       const maxMajorDist = lowCam ? 620 : 1320;
+      const maxColDist = colMode ? 1550 : (lowCam ? 520 : 1120);
       const maxMinorDist = lowCam ? 340 : 580;
       const cands = [];
       for (const n of labelNodes) {
         projV.copy(n.pos).project(camera);
         const dist = camera.position.distanceTo(n.pos);
         const isAct = n.l === activeLM;
-        const maxD = isAct ? 1800 : (n.l.major ? maxMajorDist : maxMinorDist);
+        const maxD = isAct ? 1800 : (n.l.college ? maxColDist : (n.l.major ? maxMajorDist : maxMinorDist));
         const inView = projV.z < 1 && projV.x > -0.98 && projV.x < 0.98 && projV.y > -0.96 && projV.y < 0.96 && dist < maxD;
         if (!inView) {
           n.el.style.opacity = '0';
@@ -741,7 +764,8 @@ async function main() {
           continue;
         }
         const sx = (projV.x * 0.5 + 0.5) * vw, sy = (-projV.y * 0.5 + 0.5) * vh;
-        const prio = (isAct ? -10000 : 0) + dist - (n.l.major ? 140 : 0);
+        const modeBoost = colMode ? (n.l.college ? -360 : 80) : (n.l.major ? -140 : (n.l.college ? -75 : 0));
+        const prio = (isAct ? -10000 : 0) + dist + modeBoost;
         cands.push({ n, sx, sy, dist, isAct, maxD, prio });
       }
       cands.sort((a, b) => a.prio - b.prio);

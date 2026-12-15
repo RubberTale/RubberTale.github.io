@@ -215,14 +215,89 @@ const LM = [
     desc: '未名湖中央绿树成荫的小岛，西端探入湖心的石舫为清代淑春园遗存，岛上立湖心亭与乾隆御笔诗碑，南以石桥连岸。',
   },
   {
-    id: 'guanghua1', name: '光华老楼（1号楼）', major: false, x: 188, z: 440, y: 22,
+    id: 'guanghua1', name: '光华管理学院（1号楼）', major: false, college: true, x: 188, z: 440, y: 22,
     cam: [88, 52, 470], look: [195, 10, 440], walk: [148, 440, -Math.PI / 2],
     desc: '光华管理学院1号楼（光华老楼），位于百周年纪念讲堂东北、图书馆东南。标志性的凹字形建筑主体，西向开口庭院（豁口）正对百周年纪念讲堂与图书馆中轴方向。',
   },
   {
-    id: 'guanghua', name: '光华新楼与法学院', major: false, x: 335, z: -75, y: 22,
-    cam: [225, 52, -15], look: [335, 12, -85], walk: [262, -60, -1.2],
-    desc: '坐落于燕园东北部的现代社科学术建筑群，自南向北汇聚法学院（凯原楼、陈明楼）、光华管理学院2号楼、政府管理学院（廖凯原楼）及经济学院大楼。',
+    id: 'jingji', name: '经济学院', major: true, college: true, x: 277, z: -248, y: 26,
+    cam: [188, 48, -172], look: [277, 13, -248], walk: [242, -238, -Math.PI / 2],
+    desc: '北京大学经济学院大楼（孝义金晖楼），矗立于燕园东北部社科学术核心区（光华2号楼正北、李兆基人文学苑正东、校医院西侧）。溯源1912年北大经济学门，是中国高等院校中最早建立的专门经济学系科。',
+  },
+  {
+    id: 'guanghua', name: '光华管理学院（2号楼）', major: false, college: true, x: 312, z: -108, y: 22,
+    cam: [222, 46, -42], look: [315, 11, -112], walk: [268, -95, -Math.PI / 2],
+    desc: '坐落于燕园东北部、一体东操场东北侧的光华管理学院新楼群（含阿里巴巴报告厅与2号楼），北接经济学院，东邻政府管理学院，南连法学院。',
+  },
+  {
+    id: 'faxue', name: '法学院（凯原楼·陈明楼）', major: false, college: true, x: 335, z: 12, y: 23,
+    cam: [245, 44, 72], look: [338, 11, 5], walk: [298, 18, -Math.PI / 2],
+    desc: '位于一体东操场正东侧的法学院建筑群，由南侧法学院凯原楼（含法学图书馆、模拟法庭）与北侧陈明楼南北呼应组成，传承自1904年京师大学堂法律学门。',
+  },
+  {
+    id: 'zhengguan', name: '政府管理学院（廖凯原楼）', major: false, college: true, x: 416, z: -122, y: 24,
+    cam: [332, 52, -45], look: [416, 12, -122], walk: [378, -115, -Math.PI / 2],
+    desc: '位于光华管理学院2号楼与法学院陈明楼正东、校医院正南的宏伟现代院楼（廖凯原楼），承载政治学、公共管理与区域经济学教学科研。',
+  },
+  {
+    id: 'renwen', name: '人文学苑（中文·历史·哲学）', major: false, college: true, x: 162, z: -262, y: 15,
+    cam: [92, 40, -182], look: [165, 6, -268], walk: [128, -245, -Math.PI / 2],
+    desc: '坐落于未名湖东北、朗润园东侧与经济学院西侧的李兆基人文学苑古典灰瓦合院群，汇聚北京大学中国语言文学系、历史学系与哲学系（宗教学系）三大文科重镇。',
+  },
+  {
+    id: 'waiyuan', name: '外国语学院', major: false, college: true, x: 253, z: -364, y: 19,
+    cam: [178, 42, -296], look: [253, 9, -364], walk: [222, -355, -Math.PI / 2],
+    desc: '位于经济学院大楼正北、人文学苑东北的外国语学院新楼，与未名湖西岸历史悠久的外文楼遥相呼应，涵盖数十种东方与西方语言文学学科。',
+  },
+  {
+    id: 'guoguan', name: '国际关系学院', major: false, college: true, x: -246, z: 322, y: 16,
+    cam: [-176, 38, 392], look: [-246, 7, 322], walk: [-212, 325, Math.PI / 2],
+    desc: '位于静园六院西侧、勺园东侧的国际关系学院大楼与秋林报告厅，绿树环抱、中西合璧，是中国高校最早建立的国际关系教学与外交研究重镇。',
+  },
+  {
+    id: 'yuanpei', name: '元培学院 · 俄文楼', major: false, college: true, x: -84, z: 194, y: 19,
+    cam: [-28, 30, 245], look: [-84, 9, 194], walk: [-58, 196, Math.PI / 2],
+    desc: '坐落于未名湖南岸、静园草坪正北端的经典大屋顶古典院楼（俄文楼），今为北京大学元培学院（博雅通识教育本科院系）办公与教学核心所在。',
+  },
+  {
+    id: 'xinchuan', name: '新闻与传播学院（蒙民伟楼）', major: false, college: true, x: 185, z: 843, y: 19,
+    cam: [118, 36, 895], look: [185, 9, 843], walk: [156, 843, -Math.PI / 2],
+    desc: '位于校园南门东侧、五四体育场西南侧的蒙民伟楼，为北京大学新闻与传播学院院楼，北邻方李邦琴楼与教育学院，传承蔡元培先生倡导的新闻学研究会文脉。',
+  },
+  {
+    id: 'xinguan', name: '信管系 · 对外汉语（方李邦琴楼）', major: false, college: true, x: 179, z: 743, y: 19,
+    cam: [112, 36, 795], look: [179, 9, 743], walk: [150, 743, -Math.PI / 2],
+    desc: '位于五四体育中心看台西侧、蒙民伟楼与教育学院之间的方李邦琴楼，为信息管理系与对外汉语教育学院共同院楼。',
+  },
+  {
+    id: 'jiaoyu', name: '教育学院', major: false, college: true, x: 172, z: 632, y: 21,
+    cam: [108, 38, 682], look: [172, 10, 632], walk: [146, 632, -Math.PI / 2],
+    desc: '位于新太阳学生中心东侧、农园食堂正西侧、五四路沿线的教育学院大楼，南接方李邦琴楼与蒙民伟楼构成五四路西侧社科院系走廊。',
+  },
+  {
+    id: 'kaogu', name: '考古文博 · 赛克勒博物馆', major: false, college: true, x: -318, z: -135, y: 16,
+    cam: [-242, 36, -72], look: [-318, 7, -135], walk: [-282, -118, Math.PI / 2],
+    desc: '坐落于西区鸣鹤园与红湖畔的赛克勒考古与艺术博物馆及北侧考古文博学院院落，馆藏珍贵历史文物与田野考古标本，古典灰瓦展厅隐于荷塘古柏间。',
+  },
+  {
+    id: 'shuxue', name: '数学 · 信科（理科一号楼）', major: false, college: true, x: 292, z: 433, y: 28,
+    cam: [204, 52, 495], look: [295, 14, 433], walk: [248, 433, -Math.PI / 2],
+    desc: '位于理教南侧、百讲东北的宏伟理科一号楼及西邻智华楼，是北京大学数学科学学院（“北大四大疯人院”之首）与信息科学技术学院/计算机学科的核心大本营。',
+  },
+  {
+    id: 'wuli', name: '物理学院（理科二号楼）', major: false, college: true, x: 424, z: 427, y: 28,
+    cam: [342, 52, 488], look: [424, 14, 427], walk: [384, 427, -Math.PI / 2],
+    desc: '位于英杰交流中心正东、东门南侧的理科二号楼（逸夫苑）及紧邻的理科三号/五号楼群，承载物理学院、地球与空间科学学院、城市与环境学院等核心理工院系。',
+  },
+  {
+    id: 'shengke', name: '生命科学学院（金光楼）', major: false, college: true, x: 417, z: 245, y: 21,
+    cam: [338, 42, 305], look: [417, 10, 245], walk: [376, 268, -1.3],
+    desc: '位于东校门内北侧的生命科学学院大楼（金光生命科学大楼）与西侧吕志和楼，南临东门主干道与理教，是现代生物科学与交叉学科研究重镇。',
+  },
+  {
+    id: 'huanjing', name: '环境学院 · 微纳电子大厦', major: false, college: true, x: 412, z: 14, y: 22,
+    cam: [326, 46, 82], look: [408, 11, 14], walk: [348, 22, -Math.PI / 2],
+    desc: '位于法学院凯原楼东侧的微纳电子大厦（集成电路学院）与环境科学与工程学院大楼（刘水楼），构成燕园东侧中段的前沿工科与环境科学集群。',
   },
   {
     id: 'qiudeba', name: '邱德拔体育馆 · 游泳馆', major: true, x: 446, z: 678, y: 24,
@@ -255,9 +330,9 @@ const LM = [
     desc: '未名湖正北的清代古园，曲水环岛、夏荷满塘，古朴厅堂隐于绿树红墙之间。',
   },
   {
-    id: 'langrun', name: '朗润园', major: true, x: 93, z: -213, y: 12,
+    id: 'langrun', name: '朗润园 · 国家发展研究院', major: true, college: true, x: 93, z: -213, y: 12,
     cam: [15, 36, -135], look: [93, 5, -213], walk: [93, -152, Math.PI],
-    desc: '未名湖东北侧的皇家古园遗址，今为北京大学国家发展研究院（致福轩）所在，东临李兆基人文学苑。',
+    desc: '未名湖东北侧的皇家古园遗址，今为北京大学国家发展研究院（国发院 · 致福轩）所在，东临李兆基人文学苑与经济学院。',
   },
   {
     id: 'minghe', name: '鸣鹤园', major: false, x: -350, z: -140, y: 10,
@@ -346,5 +421,6 @@ const LM = [
   },
 ];
 
-const TOUR_IDS = ['ximen', 'bangong', 'weiming', 'island', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'yannan', 'erjiao', 'nongyuan', 'wusi', 'qiudeba', 'hospital', 'langrun'];
+const TOUR_IDS = ['ximen', 'bangong', 'weiming', 'island', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'yannan', 'jingji', 'erjiao', 'nongyuan', 'wusi', 'qiudeba', 'hospital', 'langrun'];
 const QUICK_VIEWS = ['ximen', 'bangong', 'weiming', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'sanjiaodi', 'yannan', 'guanghua1', 'erjiao', 'nongyuan', 'jiayuan', 'wusi', 'qiudeba', 'hospital'];
+const COLLEGE_VIEWS = ['jingji', 'guanghua1', 'guanghua', 'faxue', 'zhengguan', 'guoguan', 'renwen', 'yuanpei', 'waiyuan', 'langrun', 'xinchuan', 'xinguan', 'jiaoyu', 'kaogu', 'shuxue', 'wuli', 'shengke', 'huanjing'];

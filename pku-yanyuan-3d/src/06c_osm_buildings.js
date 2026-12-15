@@ -271,33 +271,119 @@ function buildAllOsmBuildings() {
       addCapPoly(G.modern, outer, holes, yTop + 0.15, cRoofFlat, false);
     }
 
-    // 重要地标与食堂/校医院悬挂高清匾额
-    if (B.n === '第一教学楼') addPlaque('第一教学楼', cx, yTop - 0.8, bb[3] + 0.35, 0, 5.6, 1.45, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '第二教学楼（李兆基楼）') addPlaque('第二教学楼', bb[0] - 0.35, yTop - 2.0, cz, -Math.PI / 2, 6.2, 1.55, { bg: '#2c3a44', fg: '#f6e09e', border: '#c8a858' });
-    else if (B.n === '光华管理学院1号楼') addPlaque('光华管理学院', cx + 12, yTop - 2.2, cz, -Math.PI / 2, 6.4, 1.55, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '第一体育馆') addPlaque('第一体育馆', bb[2] + 0.35, yTop - 2.2, cz, Math.PI / 2, 5.4, 1.45, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '临湖轩') addPlaque('临湖轩', cx, yTop - 0.9, bb[1] - 0.35, Math.PI, 3.4, 1.15);
-    else if (B.n === '农园餐厅') addPlaque('农园食堂', bb[0] - 0.35, yTop - 1.4, cz, -Math.PI / 2, 5.2, 1.35, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '燕南食堂') addPlaque('燕南美食', bb[0] - 0.35, yTop - 1.0, cz, -Math.PI / 2, 4.4, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
+    // 智能贴墙挂牌器：自动寻找目标朝向最醒目、最平整的真实外墙段，100% 严丝合缝贴合任意凹凸多边形与斜向院楼外立面！
+    const orient = ringOrientation(outer);
+    const mountWallPlaque = (dir, text, y, w, h, st) => {
+      const dMap = { W: [-1, 0], E: [1, 0], S: [0, 1], N: [0, -1] };
+      const [dx, dz] = dMap[dir];
+      let best = null, bestScore = -1e9;
+      for (let i = 0; i < outer.length; i++) {
+        const a = outer[i], b = outer[(i + 1) % outer.length];
+        const ex = b[0] - a[0], ez = b[1] - a[1];
+        const len = Math.hypot(ex, ez);
+        if (len < 4.5) continue;
+        const nx = (ez / len) * orient, nz = (-ex / len) * orient;
+        const dot = nx * dx + nz * dz;
+        if (dot < 0.52) continue;
+        const mx = (a[0] + b[0]) * 0.5, mz = (a[1] + b[1]) * 0.5;
+        const score = Math.min(len, 26) * 1.6 * dot + ((mx - cx) * dx + (mz - cz) * dz) * 0.55;
+        if (score > bestScore) {
+          bestScore = score;
+          best = { mx, mz, nx, nz, len };
+        }
+      }
+      if (best) {
+        const pw = Math.min(w, Math.max(3.4, best.len - 0.9));
+        addPlaque(text, best.mx + best.nx * 0.22, y, best.mz + best.nz * 0.22, Math.atan2(best.nx, best.nz), pw, h, st);
+      } else {
+        const fx = dir === 'W' ? bb[0] - 0.25 : (dir === 'E' ? bb[2] + 0.25 : cx);
+        const fz = dir === 'N' ? bb[1] - 0.25 : (dir === 'S' ? bb[3] + 0.25 : cz);
+        addPlaque(text, fx, y, fz, Math.atan2(dx, dz), w, h, st);
+      }
+    };
+
+    // 重要教学楼、全校院系大楼、食堂、场馆与校医院悬挂高清 3D 立面牌匾
+    const colStyle = { bg: '#1d324d', fg: '#f6e29c', border: '#c9a652' };
+    const cnColStyle = { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' };
+    const foodStyle = { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' };
+    if (B.n === '第一教学楼') mountWallPlaque('S', '第一教学楼', yTop - 0.9, 5.6, 1.45, cnColStyle);
+    else if (B.n === '第二教学楼（李兆基楼）') mountWallPlaque('W', '第二教学楼', yTop - 2.0, 6.2, 1.55, colStyle);
+    else if (B.n === '第四教学楼') mountWallPlaque('W', '第四教学楼', yTop - 1.6, 5.2, 1.35, colStyle);
+    else if (B.n === '第一体育馆') mountWallPlaque('E', '第一体育馆', yTop - 2.2, 5.4, 1.45, cnColStyle);
+    else if (B.n === '临湖轩') mountWallPlaque('N', '临湖轩', yTop - 0.7, 3.2, 1.05, cnColStyle);
+    // ---- 经管法政社科与人文院系楼群 ----
+    else if (B.n.indexOf('经济学院') >= 0) {
+      mountWallPlaque('W', '北京大学经济学院', yTop - 2.1, 7.4, 1.65, colStyle);
+      mountWallPlaque('S', '经济学院', yTop - 2.1, 6.2, 1.55, colStyle);
+    }
+    else if (B.n === '光华管理学院1号楼') addPlaque('光华管理学院', cx + 12, yTop - 2.2, cz, -Math.PI / 2, 6.6, 1.6, cnColStyle);
+    else if (B.n === '光华管理学院') mountWallPlaque('W', '光华管理学院', yTop - 2.0, 6.8, 1.6, colStyle);
+    else if (B.n === '光华管理学院2号楼') mountWallPlaque('S', '光华管理学院2号楼', yTop - 1.8, 7.4, 1.55, colStyle);
+    else if (B.n === '法学院（凯原楼）') {
+      mountWallPlaque('W', '法学院 · 凯原楼', yTop - 2.0, 7.0, 1.6, colStyle);
+      mountWallPlaque('S', '法学院', yTop - 2.0, 5.2, 1.45, colStyle);
+    }
+    else if (B.n === '法学院（陈明楼）') mountWallPlaque('W', '法学院 · 陈明楼', yTop - 2.2, 7.0, 1.6, colStyle);
+    else if (B.n.indexOf('政府管理学院') >= 0) {
+      mountWallPlaque('W', '政府管理学院', yTop - 2.2, 7.2, 1.65, colStyle);
+      mountWallPlaque('S', '廖凯原楼', yTop - 2.2, 5.6, 1.5, colStyle);
+    }
+    else if (B.n.indexOf('国际关系学院') >= 0) mountWallPlaque('E', '国际关系学院', yTop - 1.4, 6.8, 1.55, cnColStyle);
+    else if (B.n === '外国语学院') mountWallPlaque('W', '外国语学院', yTop - 1.8, 6.4, 1.55, colStyle);
+    else if (B.n === '外文楼') mountWallPlaque('S', '外文楼', yTop - 1.0, 4.2, 1.2, cnColStyle);
+    else if (B.n === '俄文楼') mountWallPlaque('E', '俄文楼 · 元培学院', yTop - 1.2, 6.4, 1.4, cnColStyle);
+    else if (B.n === '历史学系') mountWallPlaque('W', '历史学系', yTop - 1.0, 4.6, 1.25, cnColStyle);
+    else if (B.n === '中国语言文学系') mountWallPlaque('S', '中国语言文学系', yTop - 1.0, 5.8, 1.25, cnColStyle);
+    else if (B.n.indexOf('哲学系') >= 0) mountWallPlaque('W', '哲学系', yTop - 1.1, 4.2, 1.2, cnColStyle);
+    else if (B.n === '李兆基人文学苑' && (bb[2] - bb[0]) > 50) mountWallPlaque('S', '李兆基人文学苑', yTop - 1.0, 6.2, 1.35, cnColStyle);
+    else if (B.n === '哲学楼') mountWallPlaque('S', '哲学楼', yTop - 1.1, 4.4, 1.25, cnColStyle);
+    else if (B.n === '文史楼') mountWallPlaque('S', '文史楼', yTop - 1.2, 4.4, 1.25, cnColStyle);
+    else if (B.n === '地学楼') mountWallPlaque('S', '地学楼', yTop - 1.2, 4.4, 1.25, cnColStyle);
+    else if (B.n.indexOf('古籍图书馆') >= 0) mountWallPlaque('S', '古籍图书馆', yTop - 1.1, 5.0, 1.3, cnColStyle);
+    else if (B.n.indexOf('新闻与传播学院') >= 0) mountWallPlaque('W', '新闻与传播学院', yTop - 1.8, 6.8, 1.55, colStyle);
+    else if (B.n.indexOf('方李邦琴楼') >= 0) mountWallPlaque('W', '信管系 · 对外汉语学院', yTop - 1.8, 7.6, 1.55, colStyle);
+    else if (B.n === '教育学院') mountWallPlaque('W', '教育学院', yTop - 1.8, 5.6, 1.5, colStyle);
+    else if (B.n === '考古文博学院') mountWallPlaque('E', '考古文博学院', yTop - 1.1, 5.6, 1.35, cnColStyle);
+    else if (B.n.indexOf('赛克勒') >= 0) mountWallPlaque('S', '赛克勒考古与艺术博物馆', yTop - 1.1, 8.2, 1.45, cnColStyle);
+    else if (B.n === '校史馆') mountWallPlaque('E', '校史馆', yTop - 1.0, 4.2, 1.2, cnColStyle);
+    // ---- 理工医与前沿交叉院系楼群 ----
+    else if (B.n === '理科一号楼') mountWallPlaque('W', '理科一号楼（数学·信科）', yTop - 2.4, 8.4, 1.7, colStyle);
+    else if (B.n.indexOf('理科二号楼') >= 0) mountWallPlaque('W', '理科二号楼（物理学院）', yTop - 2.4, 8.2, 1.7, colStyle);
+    else if (B.n.indexOf('理科三号楼') >= 0) mountWallPlaque('N', '理科三号楼', yTop - 2.4, 6.2, 1.55, colStyle);
+    else if (B.n === '理科五号楼') mountWallPlaque('W', '理科五号楼', yTop - 2.0, 6.2, 1.55, colStyle);
+    else if (B.n === '生命科学学院大楼') {
+      mountWallPlaque('S', '生命科学学院', yTop - 1.8, 6.6, 1.55, colStyle);
+      mountWallPlaque('W', '金光生命科学大楼', yTop - 1.8, 7.4, 1.55, colStyle);
+    }
+    else if (B.n === '吕志和楼') mountWallPlaque('S', '吕志和楼（生命科学）', yTop - 1.8, 7.2, 1.55, colStyle);
+    else if (B.n.indexOf('环境科学与工程学院') >= 0) mountWallPlaque('W', '环境科学与工程学院', yTop - 2.0, 7.8, 1.6, colStyle);
+    else if (B.n === '微纳电子大厦') mountWallPlaque('W', '微纳电子大厦（集成电路）', yTop - 2.0, 8.2, 1.6, colStyle);
+    else if (B.n === '英杰交流中心') mountWallPlaque('W', '英杰交流中心', yTop - 1.8, 6.4, 1.5, colStyle);
+    else if (B.n.indexOf('电化教学楼') >= 0) mountWallPlaque('W', '智华楼（电教）', yTop - 1.8, 6.0, 1.5, colStyle);
+    else if (B.n === '王克桢楼') mountWallPlaque('W', '王克桢楼（心理·工学院）', yTop - 1.8, 8.0, 1.55, colStyle);
+    else if (B.n.indexOf('科维理') >= 0) mountWallPlaque('S', '科维理天文研究所', yTop - 1.6, 7.0, 1.5, colStyle);
+    // ---- 食堂、场馆与校医院 ----
+    else if (B.n === '农园餐厅') mountWallPlaque('W', '农园食堂', yTop - 1.4, 5.2, 1.35, foodStyle);
+    else if (B.n === '燕南食堂') mountWallPlaque('W', '燕南美食', yTop - 1.0, 4.4, 1.25, foodStyle);
     else if (B.n.indexOf('家园食堂') >= 0) {
-      addPlaque('家园食堂', bb[2] + 0.35, yTop - 1.6, cz, Math.PI / 2, 5.6, 1.45, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-      addPlaque('家园食堂', cx, yTop - 1.6, bb[3] + 0.35, 0, 5.6, 1.45, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
+      mountWallPlaque('E', '家园食堂', yTop - 1.6, 5.6, 1.45, foodStyle);
+      mountWallPlaque('S', '家园食堂', yTop - 1.6, 5.6, 1.45, foodStyle);
     }
     else if (B.n === '艺园餐厅') {
-      addPlaque('艺园餐厅', cx, yTop - 1.2, bb[3] + 0.35, 0, 5.0, 1.35, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-      addPlaque('艺园餐厅', bb[2] + 0.35, yTop - 1.2, cz, Math.PI / 2, 5.0, 1.35, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
+      mountWallPlaque('S', '艺园餐厅', yTop - 1.2, 5.0, 1.35, foodStyle);
+      mountWallPlaque('E', '艺园餐厅', yTop - 1.2, 5.0, 1.35, foodStyle);
     }
-    else if (B.n === '学五食堂') addPlaque('学五食堂', cx, yTop - 1.0, bb[3] + 0.35, 0, 4.6, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '学一食堂') addPlaque('学一食堂', cx, yTop - 0.9, bb[3] + 0.35, 0, 4.8, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '松林餐厅') addPlaque('松林餐厅', cx, yTop - 0.8, bb[3] + 0.35, 0, 4.2, 1.15, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '勺园食堂') addPlaque('勺园食堂', bb[2] + 0.35, yTop - 1.2, cz, Math.PI / 2, 4.6, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n.indexOf('佟园') >= 0) addPlaque('佟园清真餐厅', cx, yTop - 0.8, bb[3] + 0.35, 0, 4.8, 1.15, { bg: '#1e5c48', fg: '#f4f0dc', border: '#c6b478' });
-    else if (B.n.indexOf('理科教学楼') >= 0) addPlaque('理科教学楼', bb[0] - 0.35, yTop - 2.2, cz, -Math.PI / 2, 6.2, 1.55, { bg: '#2c3a44', fg: '#f6e09e', border: '#c8a858' });
-    else if (B.n.indexOf('第三教学楼') >= 0) addPlaque('第三教学楼', cx, yTop - 1.8, bb[3] + 0.35, 0, 5.8, 1.45, { bg: '#2c3a44', fg: '#f6e09e', border: '#c8a858' });
-    else if (B.n === '第二体育馆') addPlaque('第二体育馆', cx, yTop - 1.5, bb[3] + 0.35, 0, 5.4, 1.4, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n.indexOf('新太阳') >= 0) addPlaque('新太阳学生中心', cx, yTop - 1.6, bb[1] - 0.35, Math.PI, 6.8, 1.5, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '五四体育中心') addPlaque('五四体育中心', bb[2] + 0.35, yTop - 1.8, cz, Math.PI / 2, 6.4, 1.5, { bg: '#20364c', fg: '#f6e29c', border: '#c9a652' });
-    else if (B.n === '北京大学校医院') addPlaque('✚ 北京大学校医院', bb[0] - 0.35, yTop - 1.8, cz, -Math.PI / 2, 7.2, 1.6, { bg: '#f4f6f8', fg: '#c82424', border: '#c82424' });
+    else if (B.n === '学五食堂') mountWallPlaque('S', '学五食堂', yTop - 1.0, 4.6, 1.25, foodStyle);
+    else if (B.n === '学一食堂') mountWallPlaque('S', '学一食堂', yTop - 0.9, 4.8, 1.25, foodStyle);
+    else if (B.n === '松林餐厅') mountWallPlaque('S', '松林餐厅', yTop - 0.8, 4.2, 1.15, foodStyle);
+    else if (B.n === '勺园食堂') mountWallPlaque('E', '勺园食堂', yTop - 1.2, 4.6, 1.25, foodStyle);
+    else if (B.n.indexOf('佟园') >= 0) mountWallPlaque('S', '佟园清真餐厅', yTop - 0.8, 4.8, 1.15, { bg: '#1e5c48', fg: '#f4f0dc', border: '#c6b478' });
+    else if (B.n.indexOf('理科教学楼') >= 0) mountWallPlaque('W', '理科教学楼', yTop - 2.2, 6.2, 1.55, colStyle);
+    else if (B.n.indexOf('第三教学楼') >= 0) mountWallPlaque('S', '第三教学楼', yTop - 1.8, 5.8, 1.45, colStyle);
+    else if (B.n === '第二体育馆') mountWallPlaque('S', '第二体育馆', yTop - 1.5, 5.4, 1.4, cnColStyle);
+    else if (B.n.indexOf('新太阳') >= 0) mountWallPlaque('N', '新太阳学生中心', yTop - 1.6, 6.8, 1.5, cnColStyle);
+    else if (B.n === '五四体育中心') mountWallPlaque('E', '五四体育中心', yTop - 1.8, 6.4, 1.5, colStyle);
+    else if (B.n === '北京大学校医院') mountWallPlaque('W', '✚ 北京大学校医院', yTop - 1.8, 7.2, 1.6, { bg: '#f4f6f8', fg: '#c82424', border: '#c82424' });
 
     // 注册精确碰撞盒与树木避让多边形
     OSM_BLDG_BOXES.push({ o: outer, h: holes, bb });

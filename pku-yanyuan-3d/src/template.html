@@ -33,6 +33,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b0e14;color:var(--pa
   background:linear-gradient(180deg,rgba(134,34,26,.90),rgba(78,18,14,.90));border:1px solid rgba(235,210,150,.72);border-radius:3px;
   box-shadow:0 3px 12px rgba(0,0,0,.52);backdrop-filter:blur(3px)}
 .lbl.major .plaque{font-size:15px;padding:3px 11px 4px;letter-spacing:.15em;border-color:#f3dea4}
+.lbl.college .plaque{background:linear-gradient(180deg,rgba(26,54,92,.92),rgba(14,31,56,.92));color:#f7e7ba;border-color:rgba(224,194,124,.82)}
 .lbl.water .plaque{background:linear-gradient(180deg,rgba(22,74,102,.90),rgba(12,42,64,.90));color:#daf2f6;border-color:rgba(164,224,235,.72)}
 .lbl.active .plaque{background:linear-gradient(180deg,rgba(186,52,38,.98),rgba(116,24,18,.98));border-color:#ffe7a6;color:#fff9e6;
   box-shadow:0 0 18px rgba(246,215,142,.48),0 4px 14px rgba(0,0,0,.6)}
@@ -180,12 +181,16 @@ body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #per
     </div>
   </div>
   <div class="sec">
-    <h3>燕园胜景</h3>
+    <h3>燕园导览</h3>
     <div class="search-wrap">
-      <input type="text" id="lmSearch" placeholder="搜索全校 35+ 地标 / 院系 / 食堂…" autocomplete="off">
+      <input type="text" id="lmSearch" placeholder="搜索 50+ 胜景 / 经济学院等院系 / 食堂…" autocomplete="off">
       <button id="lmClear" title="清空">✕</button>
     </div>
     <div id="searchRes"></div>
+    <div class="grid" style="margin-bottom:6px">
+      <button id="tabScenic" class="on">名胜与生活</button>
+      <button id="tabCollege">院系大楼</button>
+    </div>
     <div class="grid" id="viewGrid"></div>
   </div>
   <div class="sec">

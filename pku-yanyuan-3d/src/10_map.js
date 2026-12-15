@@ -13,7 +13,7 @@ function makeMiniMap(onMove) {
   const base = document.createElement('canvas');
   const W_SMALL = 242, W_BIG = 436;
   let W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0;
-  let expanded = false, userHidden = false, shown = false;
+  let expanded = false, userHidden = false, shown = false, mapTab = 'scenic';
   let clickTimer = 0, hitList = [], hoverLM = null;
 
   const aspect = (MAP_BOUNDS.z1 - MAP_BOUNDS.z0) / (MAP_BOUNDS.x1 - MAP_BOUNDS.x0);
@@ -125,14 +125,15 @@ function makeMiniMap(onMove) {
     for (const l of LM) {
       const x = mx(l.x), y = my(l.z);
       hitList.push({ l, x, y });
-      g.beginPath(); g.arc(x, y, l.major ? 3.0 : 1.8, 0, TAU);
-      g.fillStyle = l.major ? '#f2d288' : 'rgba(243,234,216,.65)'; g.fill();
-      if (l.major) { g.beginPath(); g.arc(x, y, 5.4, 0, TAU); g.strokeStyle = 'rgba(242,210,136,.42)'; g.lineWidth = 1; g.stroke(); }
+      const emph = mapTab === 'college' ? !!l.college : !!l.major;
+      g.beginPath(); g.arc(x, y, emph ? 3.0 : 1.8, 0, TAU);
+      g.fillStyle = l.college ? '#8ec8ff' : (l.major ? '#f2d288' : 'rgba(243,234,216,.65)'); g.fill();
+      if (emph) { g.beginPath(); g.arc(x, y, 5.2, 0, TAU); g.strokeStyle = l.college ? 'rgba(142,200,255,.45)' : 'rgba(242,210,136,.42)'; g.lineWidth = 1; g.stroke(); }
     }
     g.font = fs + 'px "STKaiti","KaiTi","Noto Serif CJK SC","Microsoft YaHei",serif';
     g.textBaseline = 'middle';
     const putTxt = (l, col) => {
-      const label = l.name.replace(/（.*?）/, '').replace(' · 学生生活区', '').replace(' · 石舫', '').replace('北京大学', '');
+      const label = l.name.replace(/（.*?）/, '').replace(' · 学生生活区', '').replace(' · 石舫', '').replace(' · 国家发展研究院', '').replace('北京大学', '');
       const x = mx(l.x), y = my(l.z) - 8;
       const tw = g.measureText(label).width;
       if (!fits(x - tw / 2 - 2, y - fs / 2 - 1, tw + 4, fs + 2)) return;
@@ -140,8 +141,13 @@ function makeMiniMap(onMove) {
       g.lineWidth = 3; g.strokeStyle = 'rgba(8,11,17,.94)'; g.strokeText(label, x, y);
       g.fillStyle = col; g.fillText(label, x, y);
     };
-    for (const l of LM) if (l.major) putTxt(l, l.water ? '#bfe8f2' : '#f7e4b6');
-    if (expanded) for (const l of LM) if (!l.major) putTxt(l, 'rgba(243,234,216,.76)');
+    if (mapTab === 'college') {
+      for (const l of LM) if (l.college) putTxt(l, '#cbe6ff');
+      if (expanded) for (const l of LM) if (!l.college && l.major) putTxt(l, '#f7e4b6');
+    } else {
+      for (const l of LM) if (l.major) putTxt(l, l.water ? '#bfe8f2' : (l.college ? '#cbe6ff' : '#f7e4b6'));
+      if (expanded) for (const l of LM) if (!l.major) putTxt(l, l.college ? 'rgba(203,230,255,.85)' : 'rgba(243,234,216,.76)');
+    }
 
     // 指北针
     g.save();
@@ -280,6 +286,7 @@ function makeMiniMap(onMove) {
 
   return {
     show,
+    setTab(t) { mapTab = t; if (shown) drawBase(); },
     update(pt, mode) {
       if (!shown) return;
       drawOverlay(pt, mode);

@@ -33,6 +33,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b0e14;color:var(--pa
   background:linear-gradient(180deg,rgba(134,34,26,.90),rgba(78,18,14,.90));border:1px solid rgba(235,210,150,.72);border-radius:3px;
   box-shadow:0 3px 12px rgba(0,0,0,.52);backdrop-filter:blur(3px)}
 .lbl.major .plaque{font-size:15px;padding:3px 11px 4px;letter-spacing:.15em;border-color:#f3dea4}
+.lbl.college .plaque{background:linear-gradient(180deg,rgba(26,54,92,.92),rgba(14,31,56,.92));color:#f7e7ba;border-color:rgba(224,194,124,.82)}
 .lbl.water .plaque{background:linear-gradient(180deg,rgba(22,74,102,.90),rgba(12,42,64,.90));color:#daf2f6;border-color:rgba(164,224,235,.72)}
 .lbl.active .plaque{background:linear-gradient(180deg,rgba(186,52,38,.98),rgba(116,24,18,.98));border-color:#ffe7a6;color:#fff9e6;
   box-shadow:0 0 18px rgba(246,215,142,.48),0 4px 14px rgba(0,0,0,.6)}
@@ -180,12 +181,16 @@ body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #per
     </div>
   </div>
   <div class="sec">
-    <h3>燕园胜景</h3>
+    <h3>燕园导览</h3>
     <div class="search-wrap">
-      <input type="text" id="lmSearch" placeholder="搜索全校 35+ 地标 / 院系 / 食堂…" autocomplete="off">
+      <input type="text" id="lmSearch" placeholder="搜索 50+ 胜景 / 经济学院等院系 / 食堂…" autocomplete="off">
       <button id="lmClear" title="清空">✕</button>
     </div>
     <div id="searchRes"></div>
+    <div class="grid" style="margin-bottom:6px">
+      <button id="tabScenic" class="on">名胜与生活</button>
+      <button id="tabCollege">院系大楼</button>
+    </div>
     <div class="grid" id="viewGrid"></div>
   </div>
   <div class="sec">
@@ -709,14 +714,89 @@ const LM = [
     desc: '未名湖中央绿树成荫的小岛，西端探入湖心的石舫为清代淑春园遗存，岛上立湖心亭与乾隆御笔诗碑，南以石桥连岸。',
   },
   {
-    id: 'guanghua1', name: '光华老楼（1号楼）', major: false, x: 188, z: 440, y: 22,
+    id: 'guanghua1', name: '光华管理学院（1号楼）', major: false, college: true, x: 188, z: 440, y: 22,
     cam: [88, 52, 470], look: [195, 10, 440], walk: [148, 440, -Math.PI / 2],
     desc: '光华管理学院1号楼（光华老楼），位于百周年纪念讲堂东北、图书馆东南。标志性的凹字形建筑主体，西向开口庭院（豁口）正对百周年纪念讲堂与图书馆中轴方向。',
   },
   {
-    id: 'guanghua', name: '光华新楼与法学院', major: false, x: 335, z: -75, y: 22,
-    cam: [225, 52, -15], look: [335, 12, -85], walk: [262, -60, -1.2],
-    desc: '坐落于燕园东北部的现代社科学术建筑群，自南向北汇聚法学院（凯原楼、陈明楼）、光华管理学院2号楼、政府管理学院（廖凯原楼）及经济学院大楼。',
+    id: 'jingji', name: '经济学院', major: true, college: true, x: 277, z: -248, y: 26,
+    cam: [188, 48, -172], look: [277, 13, -248], walk: [242, -238, -Math.PI / 2],
+    desc: '北京大学经济学院大楼（孝义金晖楼），矗立于燕园东北部社科学术核心区（光华2号楼正北、李兆基人文学苑正东、校医院西侧）。溯源1912年北大经济学门，是中国高等院校中最早建立的专门经济学系科。',
+  },
+  {
+    id: 'guanghua', name: '光华管理学院（2号楼）', major: false, college: true, x: 312, z: -108, y: 22,
+    cam: [222, 46, -42], look: [315, 11, -112], walk: [268, -95, -Math.PI / 2],
+    desc: '坐落于燕园东北部、一体东操场东北侧的光华管理学院新楼群（含阿里巴巴报告厅与2号楼），北接经济学院，东邻政府管理学院，南连法学院。',
+  },
+  {
+    id: 'faxue', name: '法学院（凯原楼·陈明楼）', major: false, college: true, x: 335, z: 12, y: 23,
+    cam: [245, 44, 72], look: [338, 11, 5], walk: [298, 18, -Math.PI / 2],
+    desc: '位于一体东操场正东侧的法学院建筑群，由南侧法学院凯原楼（含法学图书馆、模拟法庭）与北侧陈明楼南北呼应组成，传承自1904年京师大学堂法律学门。',
+  },
+  {
+    id: 'zhengguan', name: '政府管理学院（廖凯原楼）', major: false, college: true, x: 416, z: -122, y: 24,
+    cam: [332, 52, -45], look: [416, 12, -122], walk: [378, -115, -Math.PI / 2],
+    desc: '位于光华管理学院2号楼与法学院陈明楼正东、校医院正南的宏伟现代院楼（廖凯原楼），承载政治学、公共管理与区域经济学教学科研。',
+  },
+  {
+    id: 'renwen', name: '人文学苑（中文·历史·哲学）', major: false, college: true, x: 162, z: -262, y: 15,
+    cam: [92, 40, -182], look: [165, 6, -268], walk: [128, -245, -Math.PI / 2],
+    desc: '坐落于未名湖东北、朗润园东侧与经济学院西侧的李兆基人文学苑古典灰瓦合院群，汇聚北京大学中国语言文学系、历史学系与哲学系（宗教学系）三大文科重镇。',
+  },
+  {
+    id: 'waiyuan', name: '外国语学院', major: false, college: true, x: 253, z: -364, y: 19,
+    cam: [178, 42, -296], look: [253, 9, -364], walk: [222, -355, -Math.PI / 2],
+    desc: '位于经济学院大楼正北、人文学苑东北的外国语学院新楼，与未名湖西岸历史悠久的外文楼遥相呼应，涵盖数十种东方与西方语言文学学科。',
+  },
+  {
+    id: 'guoguan', name: '国际关系学院', major: false, college: true, x: -246, z: 322, y: 16,
+    cam: [-176, 38, 392], look: [-246, 7, 322], walk: [-212, 325, Math.PI / 2],
+    desc: '位于静园六院西侧、勺园东侧的国际关系学院大楼与秋林报告厅，绿树环抱、中西合璧，是中国高校最早建立的国际关系教学与外交研究重镇。',
+  },
+  {
+    id: 'yuanpei', name: '元培学院 · 俄文楼', major: false, college: true, x: -84, z: 194, y: 19,
+    cam: [-28, 30, 245], look: [-84, 9, 194], walk: [-58, 196, Math.PI / 2],
+    desc: '坐落于未名湖南岸、静园草坪正北端的经典大屋顶古典院楼（俄文楼），今为北京大学元培学院（博雅通识教育本科院系）办公与教学核心所在。',
+  },
+  {
+    id: 'xinchuan', name: '新闻与传播学院（蒙民伟楼）', major: false, college: true, x: 185, z: 843, y: 19,
+    cam: [118, 36, 895], look: [185, 9, 843], walk: [156, 843, -Math.PI / 2],
+    desc: '位于校园南门东侧、五四体育场西南侧的蒙民伟楼，为北京大学新闻与传播学院院楼，北邻方李邦琴楼与教育学院，传承蔡元培先生倡导的新闻学研究会文脉。',
+  },
+  {
+    id: 'xinguan', name: '信管系 · 对外汉语（方李邦琴楼）', major: false, college: true, x: 179, z: 743, y: 19,
+    cam: [112, 36, 795], look: [179, 9, 743], walk: [150, 743, -Math.PI / 2],
+    desc: '位于五四体育中心看台西侧、蒙民伟楼与教育学院之间的方李邦琴楼，为信息管理系与对外汉语教育学院共同院楼。',
+  },
+  {
+    id: 'jiaoyu', name: '教育学院', major: false, college: true, x: 172, z: 632, y: 21,
+    cam: [108, 38, 682], look: [172, 10, 632], walk: [146, 632, -Math.PI / 2],
+    desc: '位于新太阳学生中心东侧、农园食堂正西侧、五四路沿线的教育学院大楼，南接方李邦琴楼与蒙民伟楼构成五四路西侧社科院系走廊。',
+  },
+  {
+    id: 'kaogu', name: '考古文博 · 赛克勒博物馆', major: false, college: true, x: -318, z: -135, y: 16,
+    cam: [-242, 36, -72], look: [-318, 7, -135], walk: [-282, -118, Math.PI / 2],
+    desc: '坐落于西区鸣鹤园与红湖畔的赛克勒考古与艺术博物馆及北侧考古文博学院院落，馆藏珍贵历史文物与田野考古标本，古典灰瓦展厅隐于荷塘古柏间。',
+  },
+  {
+    id: 'shuxue', name: '数学 · 信科（理科一号楼）', major: false, college: true, x: 292, z: 433, y: 28,
+    cam: [204, 52, 495], look: [295, 14, 433], walk: [248, 433, -Math.PI / 2],
+    desc: '位于理教南侧、百讲东北的宏伟理科一号楼及西邻智华楼，是北京大学数学科学学院（“北大四大疯人院”之首）与信息科学技术学院/计算机学科的核心大本营。',
+  },
+  {
+    id: 'wuli', name: '物理学院（理科二号楼）', major: false, college: true, x: 424, z: 427, y: 28,
+    cam: [342, 52, 488], look: [424, 14, 427], walk: [384, 427, -Math.PI / 2],
+    desc: '位于英杰交流中心正东、东门南侧的理科二号楼（逸夫苑）及紧邻的理科三号/五号楼群，承载物理学院、地球与空间科学学院、城市与环境学院等核心理工院系。',
+  },
+  {
+    id: 'shengke', name: '生命科学学院（金光楼）', major: false, college: true, x: 417, z: 245, y: 21,
+    cam: [338, 42, 305], look: [417, 10, 245], walk: [376, 268, -1.3],
+    desc: '位于东校门内北侧的生命科学学院大楼（金光生命科学大楼）与西侧吕志和楼，南临东门主干道与理教，是现代生物科学与交叉学科研究重镇。',
+  },
+  {
+    id: 'huanjing', name: '环境学院 · 微纳电子大厦', major: false, college: true, x: 412, z: 14, y: 22,
+    cam: [326, 46, 82], look: [408, 11, 14], walk: [348, 22, -Math.PI / 2],
+    desc: '位于法学院凯原楼东侧的微纳电子大厦（集成电路学院）与环境科学与工程学院大楼（刘水楼），构成燕园东侧中段的前沿工科与环境科学集群。',
   },
   {
     id: 'qiudeba', name: '邱德拔体育馆 · 游泳馆', major: true, x: 446, z: 678, y: 24,
@@ -749,9 +829,9 @@ const LM = [
     desc: '未名湖正北的清代古园，曲水环岛、夏荷满塘，古朴厅堂隐于绿树红墙之间。',
   },
   {
-    id: 'langrun', name: '朗润园', major: true, x: 93, z: -213, y: 12,
+    id: 'langrun', name: '朗润园 · 国家发展研究院', major: true, college: true, x: 93, z: -213, y: 12,
     cam: [15, 36, -135], look: [93, 5, -213], walk: [93, -152, Math.PI],
-    desc: '未名湖东北侧的皇家古园遗址，今为北京大学国家发展研究院（致福轩）所在，东临李兆基人文学苑。',
+    desc: '未名湖东北侧的皇家古园遗址，今为北京大学国家发展研究院（国发院 · 致福轩）所在，东临李兆基人文学苑与经济学院。',
   },
   {
     id: 'minghe', name: '鸣鹤园', major: false, x: -350, z: -140, y: 10,
@@ -840,8 +920,9 @@ const LM = [
   },
 ];
 
-const TOUR_IDS = ['ximen', 'bangong', 'weiming', 'island', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'yannan', 'erjiao', 'nongyuan', 'wusi', 'qiudeba', 'hospital', 'langrun'];
+const TOUR_IDS = ['ximen', 'bangong', 'weiming', 'island', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'yannan', 'jingji', 'erjiao', 'nongyuan', 'wusi', 'qiudeba', 'hospital', 'langrun'];
 const QUICK_VIEWS = ['ximen', 'bangong', 'weiming', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'sanjiaodi', 'yannan', 'guanghua1', 'erjiao', 'nongyuan', 'jiayuan', 'wusi', 'qiudeba', 'hospital'];
+const COLLEGE_VIEWS = ['jingji', 'guanghua1', 'guanghua', 'faxue', 'zhengguan', 'guoguan', 'renwen', 'yuanpei', 'waiyuan', 'langrun', 'xinchuan', 'xinguan', 'jiaoyu', 'kaogu', 'shuxue', 'wuli', 'shengke', 'huanjing'];
 
 
 // ===== 01b_osm_data.js =====
@@ -2994,33 +3075,119 @@ function buildAllOsmBuildings() {
       addCapPoly(G.modern, outer, holes, yTop + 0.15, cRoofFlat, false);
     }
 
-    // 重要地标与食堂/校医院悬挂高清匾额
-    if (B.n === '第一教学楼') addPlaque('第一教学楼', cx, yTop - 0.8, bb[3] + 0.35, 0, 5.6, 1.45, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '第二教学楼（李兆基楼）') addPlaque('第二教学楼', bb[0] - 0.35, yTop - 2.0, cz, -Math.PI / 2, 6.2, 1.55, { bg: '#2c3a44', fg: '#f6e09e', border: '#c8a858' });
-    else if (B.n === '光华管理学院1号楼') addPlaque('光华管理学院', cx + 12, yTop - 2.2, cz, -Math.PI / 2, 6.4, 1.55, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '第一体育馆') addPlaque('第一体育馆', bb[2] + 0.35, yTop - 2.2, cz, Math.PI / 2, 5.4, 1.45, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '临湖轩') addPlaque('临湖轩', cx, yTop - 0.9, bb[1] - 0.35, Math.PI, 3.4, 1.15);
-    else if (B.n === '农园餐厅') addPlaque('农园食堂', bb[0] - 0.35, yTop - 1.4, cz, -Math.PI / 2, 5.2, 1.35, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '燕南食堂') addPlaque('燕南美食', bb[0] - 0.35, yTop - 1.0, cz, -Math.PI / 2, 4.4, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
+    // 智能贴墙挂牌器：自动寻找目标朝向最醒目、最平整的真实外墙段，100% 严丝合缝贴合任意凹凸多边形与斜向院楼外立面！
+    const orient = ringOrientation(outer);
+    const mountWallPlaque = (dir, text, y, w, h, st) => {
+      const dMap = { W: [-1, 0], E: [1, 0], S: [0, 1], N: [0, -1] };
+      const [dx, dz] = dMap[dir];
+      let best = null, bestScore = -1e9;
+      for (let i = 0; i < outer.length; i++) {
+        const a = outer[i], b = outer[(i + 1) % outer.length];
+        const ex = b[0] - a[0], ez = b[1] - a[1];
+        const len = Math.hypot(ex, ez);
+        if (len < 4.5) continue;
+        const nx = (ez / len) * orient, nz = (-ex / len) * orient;
+        const dot = nx * dx + nz * dz;
+        if (dot < 0.52) continue;
+        const mx = (a[0] + b[0]) * 0.5, mz = (a[1] + b[1]) * 0.5;
+        const score = Math.min(len, 26) * 1.6 * dot + ((mx - cx) * dx + (mz - cz) * dz) * 0.55;
+        if (score > bestScore) {
+          bestScore = score;
+          best = { mx, mz, nx, nz, len };
+        }
+      }
+      if (best) {
+        const pw = Math.min(w, Math.max(3.4, best.len - 0.9));
+        addPlaque(text, best.mx + best.nx * 0.22, y, best.mz + best.nz * 0.22, Math.atan2(best.nx, best.nz), pw, h, st);
+      } else {
+        const fx = dir === 'W' ? bb[0] - 0.25 : (dir === 'E' ? bb[2] + 0.25 : cx);
+        const fz = dir === 'N' ? bb[1] - 0.25 : (dir === 'S' ? bb[3] + 0.25 : cz);
+        addPlaque(text, fx, y, fz, Math.atan2(dx, dz), w, h, st);
+      }
+    };
+
+    // 重要教学楼、全校院系大楼、食堂、场馆与校医院悬挂高清 3D 立面牌匾
+    const colStyle = { bg: '#1d324d', fg: '#f6e29c', border: '#c9a652' };
+    const cnColStyle = { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' };
+    const foodStyle = { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' };
+    if (B.n === '第一教学楼') mountWallPlaque('S', '第一教学楼', yTop - 0.9, 5.6, 1.45, cnColStyle);
+    else if (B.n === '第二教学楼（李兆基楼）') mountWallPlaque('W', '第二教学楼', yTop - 2.0, 6.2, 1.55, colStyle);
+    else if (B.n === '第四教学楼') mountWallPlaque('W', '第四教学楼', yTop - 1.6, 5.2, 1.35, colStyle);
+    else if (B.n === '第一体育馆') mountWallPlaque('E', '第一体育馆', yTop - 2.2, 5.4, 1.45, cnColStyle);
+    else if (B.n === '临湖轩') mountWallPlaque('N', '临湖轩', yTop - 0.7, 3.2, 1.05, cnColStyle);
+    // ---- 经管法政社科与人文院系楼群 ----
+    else if (B.n.indexOf('经济学院') >= 0) {
+      mountWallPlaque('W', '北京大学经济学院', yTop - 2.1, 7.4, 1.65, colStyle);
+      mountWallPlaque('S', '经济学院', yTop - 2.1, 6.2, 1.55, colStyle);
+    }
+    else if (B.n === '光华管理学院1号楼') addPlaque('光华管理学院', cx + 12, yTop - 2.2, cz, -Math.PI / 2, 6.6, 1.6, cnColStyle);
+    else if (B.n === '光华管理学院') mountWallPlaque('W', '光华管理学院', yTop - 2.0, 6.8, 1.6, colStyle);
+    else if (B.n === '光华管理学院2号楼') mountWallPlaque('S', '光华管理学院2号楼', yTop - 1.8, 7.4, 1.55, colStyle);
+    else if (B.n === '法学院（凯原楼）') {
+      mountWallPlaque('W', '法学院 · 凯原楼', yTop - 2.0, 7.0, 1.6, colStyle);
+      mountWallPlaque('S', '法学院', yTop - 2.0, 5.2, 1.45, colStyle);
+    }
+    else if (B.n === '法学院（陈明楼）') mountWallPlaque('W', '法学院 · 陈明楼', yTop - 2.2, 7.0, 1.6, colStyle);
+    else if (B.n.indexOf('政府管理学院') >= 0) {
+      mountWallPlaque('W', '政府管理学院', yTop - 2.2, 7.2, 1.65, colStyle);
+      mountWallPlaque('S', '廖凯原楼', yTop - 2.2, 5.6, 1.5, colStyle);
+    }
+    else if (B.n.indexOf('国际关系学院') >= 0) mountWallPlaque('E', '国际关系学院', yTop - 1.4, 6.8, 1.55, cnColStyle);
+    else if (B.n === '外国语学院') mountWallPlaque('W', '外国语学院', yTop - 1.8, 6.4, 1.55, colStyle);
+    else if (B.n === '外文楼') mountWallPlaque('S', '外文楼', yTop - 1.0, 4.2, 1.2, cnColStyle);
+    else if (B.n === '俄文楼') mountWallPlaque('E', '俄文楼 · 元培学院', yTop - 1.2, 6.4, 1.4, cnColStyle);
+    else if (B.n === '历史学系') mountWallPlaque('W', '历史学系', yTop - 1.0, 4.6, 1.25, cnColStyle);
+    else if (B.n === '中国语言文学系') mountWallPlaque('S', '中国语言文学系', yTop - 1.0, 5.8, 1.25, cnColStyle);
+    else if (B.n.indexOf('哲学系') >= 0) mountWallPlaque('W', '哲学系', yTop - 1.1, 4.2, 1.2, cnColStyle);
+    else if (B.n === '李兆基人文学苑' && (bb[2] - bb[0]) > 50) mountWallPlaque('S', '李兆基人文学苑', yTop - 1.0, 6.2, 1.35, cnColStyle);
+    else if (B.n === '哲学楼') mountWallPlaque('S', '哲学楼', yTop - 1.1, 4.4, 1.25, cnColStyle);
+    else if (B.n === '文史楼') mountWallPlaque('S', '文史楼', yTop - 1.2, 4.4, 1.25, cnColStyle);
+    else if (B.n === '地学楼') mountWallPlaque('S', '地学楼', yTop - 1.2, 4.4, 1.25, cnColStyle);
+    else if (B.n.indexOf('古籍图书馆') >= 0) mountWallPlaque('S', '古籍图书馆', yTop - 1.1, 5.0, 1.3, cnColStyle);
+    else if (B.n.indexOf('新闻与传播学院') >= 0) mountWallPlaque('W', '新闻与传播学院', yTop - 1.8, 6.8, 1.55, colStyle);
+    else if (B.n.indexOf('方李邦琴楼') >= 0) mountWallPlaque('W', '信管系 · 对外汉语学院', yTop - 1.8, 7.6, 1.55, colStyle);
+    else if (B.n === '教育学院') mountWallPlaque('W', '教育学院', yTop - 1.8, 5.6, 1.5, colStyle);
+    else if (B.n === '考古文博学院') mountWallPlaque('E', '考古文博学院', yTop - 1.1, 5.6, 1.35, cnColStyle);
+    else if (B.n.indexOf('赛克勒') >= 0) mountWallPlaque('S', '赛克勒考古与艺术博物馆', yTop - 1.1, 8.2, 1.45, cnColStyle);
+    else if (B.n === '校史馆') mountWallPlaque('E', '校史馆', yTop - 1.0, 4.2, 1.2, cnColStyle);
+    // ---- 理工医与前沿交叉院系楼群 ----
+    else if (B.n === '理科一号楼') mountWallPlaque('W', '理科一号楼（数学·信科）', yTop - 2.4, 8.4, 1.7, colStyle);
+    else if (B.n.indexOf('理科二号楼') >= 0) mountWallPlaque('W', '理科二号楼（物理学院）', yTop - 2.4, 8.2, 1.7, colStyle);
+    else if (B.n.indexOf('理科三号楼') >= 0) mountWallPlaque('N', '理科三号楼', yTop - 2.4, 6.2, 1.55, colStyle);
+    else if (B.n === '理科五号楼') mountWallPlaque('W', '理科五号楼', yTop - 2.0, 6.2, 1.55, colStyle);
+    else if (B.n === '生命科学学院大楼') {
+      mountWallPlaque('S', '生命科学学院', yTop - 1.8, 6.6, 1.55, colStyle);
+      mountWallPlaque('W', '金光生命科学大楼', yTop - 1.8, 7.4, 1.55, colStyle);
+    }
+    else if (B.n === '吕志和楼') mountWallPlaque('S', '吕志和楼（生命科学）', yTop - 1.8, 7.2, 1.55, colStyle);
+    else if (B.n.indexOf('环境科学与工程学院') >= 0) mountWallPlaque('W', '环境科学与工程学院', yTop - 2.0, 7.8, 1.6, colStyle);
+    else if (B.n === '微纳电子大厦') mountWallPlaque('W', '微纳电子大厦（集成电路）', yTop - 2.0, 8.2, 1.6, colStyle);
+    else if (B.n === '英杰交流中心') mountWallPlaque('W', '英杰交流中心', yTop - 1.8, 6.4, 1.5, colStyle);
+    else if (B.n.indexOf('电化教学楼') >= 0) mountWallPlaque('W', '智华楼（电教）', yTop - 1.8, 6.0, 1.5, colStyle);
+    else if (B.n === '王克桢楼') mountWallPlaque('W', '王克桢楼（心理·工学院）', yTop - 1.8, 8.0, 1.55, colStyle);
+    else if (B.n.indexOf('科维理') >= 0) mountWallPlaque('S', '科维理天文研究所', yTop - 1.6, 7.0, 1.5, colStyle);
+    // ---- 食堂、场馆与校医院 ----
+    else if (B.n === '农园餐厅') mountWallPlaque('W', '农园食堂', yTop - 1.4, 5.2, 1.35, foodStyle);
+    else if (B.n === '燕南食堂') mountWallPlaque('W', '燕南美食', yTop - 1.0, 4.4, 1.25, foodStyle);
     else if (B.n.indexOf('家园食堂') >= 0) {
-      addPlaque('家园食堂', bb[2] + 0.35, yTop - 1.6, cz, Math.PI / 2, 5.6, 1.45, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-      addPlaque('家园食堂', cx, yTop - 1.6, bb[3] + 0.35, 0, 5.6, 1.45, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
+      mountWallPlaque('E', '家园食堂', yTop - 1.6, 5.6, 1.45, foodStyle);
+      mountWallPlaque('S', '家园食堂', yTop - 1.6, 5.6, 1.45, foodStyle);
     }
     else if (B.n === '艺园餐厅') {
-      addPlaque('艺园餐厅', cx, yTop - 1.2, bb[3] + 0.35, 0, 5.0, 1.35, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-      addPlaque('艺园餐厅', bb[2] + 0.35, yTop - 1.2, cz, Math.PI / 2, 5.0, 1.35, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
+      mountWallPlaque('S', '艺园餐厅', yTop - 1.2, 5.0, 1.35, foodStyle);
+      mountWallPlaque('E', '艺园餐厅', yTop - 1.2, 5.0, 1.35, foodStyle);
     }
-    else if (B.n === '学五食堂') addPlaque('学五食堂', cx, yTop - 1.0, bb[3] + 0.35, 0, 4.6, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '学一食堂') addPlaque('学一食堂', cx, yTop - 0.9, bb[3] + 0.35, 0, 4.8, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '松林餐厅') addPlaque('松林餐厅', cx, yTop - 0.8, bb[3] + 0.35, 0, 4.2, 1.15, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n === '勺园食堂') addPlaque('勺园食堂', bb[2] + 0.35, yTop - 1.2, cz, Math.PI / 2, 4.6, 1.25, { bg: '#7c241b', fg: '#fae4a2', border: '#e0bc62' });
-    else if (B.n.indexOf('佟园') >= 0) addPlaque('佟园清真餐厅', cx, yTop - 0.8, bb[3] + 0.35, 0, 4.8, 1.15, { bg: '#1e5c48', fg: '#f4f0dc', border: '#c6b478' });
-    else if (B.n.indexOf('理科教学楼') >= 0) addPlaque('理科教学楼', bb[0] - 0.35, yTop - 2.2, cz, -Math.PI / 2, 6.2, 1.55, { bg: '#2c3a44', fg: '#f6e09e', border: '#c8a858' });
-    else if (B.n.indexOf('第三教学楼') >= 0) addPlaque('第三教学楼', cx, yTop - 1.8, bb[3] + 0.35, 0, 5.8, 1.45, { bg: '#2c3a44', fg: '#f6e09e', border: '#c8a858' });
-    else if (B.n === '第二体育馆') addPlaque('第二体育馆', cx, yTop - 1.5, bb[3] + 0.35, 0, 5.4, 1.4, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n.indexOf('新太阳') >= 0) addPlaque('新太阳学生中心', cx, yTop - 1.6, bb[1] - 0.35, Math.PI, 6.8, 1.5, { bg: '#6e1d17', fg: '#f8df8c', border: '#e0bc62' });
-    else if (B.n === '五四体育中心') addPlaque('五四体育中心', bb[2] + 0.35, yTop - 1.8, cz, Math.PI / 2, 6.4, 1.5, { bg: '#20364c', fg: '#f6e29c', border: '#c9a652' });
-    else if (B.n === '北京大学校医院') addPlaque('✚ 北京大学校医院', bb[0] - 0.35, yTop - 1.8, cz, -Math.PI / 2, 7.2, 1.6, { bg: '#f4f6f8', fg: '#c82424', border: '#c82424' });
+    else if (B.n === '学五食堂') mountWallPlaque('S', '学五食堂', yTop - 1.0, 4.6, 1.25, foodStyle);
+    else if (B.n === '学一食堂') mountWallPlaque('S', '学一食堂', yTop - 0.9, 4.8, 1.25, foodStyle);
+    else if (B.n === '松林餐厅') mountWallPlaque('S', '松林餐厅', yTop - 0.8, 4.2, 1.15, foodStyle);
+    else if (B.n === '勺园食堂') mountWallPlaque('E', '勺园食堂', yTop - 1.2, 4.6, 1.25, foodStyle);
+    else if (B.n.indexOf('佟园') >= 0) mountWallPlaque('S', '佟园清真餐厅', yTop - 0.8, 4.8, 1.15, { bg: '#1e5c48', fg: '#f4f0dc', border: '#c6b478' });
+    else if (B.n.indexOf('理科教学楼') >= 0) mountWallPlaque('W', '理科教学楼', yTop - 2.2, 6.2, 1.55, colStyle);
+    else if (B.n.indexOf('第三教学楼') >= 0) mountWallPlaque('S', '第三教学楼', yTop - 1.8, 5.8, 1.45, colStyle);
+    else if (B.n === '第二体育馆') mountWallPlaque('S', '第二体育馆', yTop - 1.5, 5.4, 1.4, cnColStyle);
+    else if (B.n.indexOf('新太阳') >= 0) mountWallPlaque('N', '新太阳学生中心', yTop - 1.6, 6.8, 1.5, cnColStyle);
+    else if (B.n === '五四体育中心') mountWallPlaque('E', '五四体育中心', yTop - 1.8, 6.4, 1.5, colStyle);
+    else if (B.n === '北京大学校医院') mountWallPlaque('W', '✚ 北京大学校医院', yTop - 1.8, 7.2, 1.6, { bg: '#f4f6f8', fg: '#c82424', border: '#c82424' });
 
     // 注册精确碰撞盒与树木避让多边形
     OSM_BLDG_BOXES.push({ o: outer, h: holes, bb });
@@ -4316,7 +4483,7 @@ async function main() {
   const labelNodes = [];
   for (const l of LM) {
     const el = document.createElement('div');
-    el.className = 'lbl' + (l.major ? ' major' : '') + (l.water ? ' water' : '');
+    el.className = 'lbl' + (l.major ? ' major' : '') + (l.college ? ' college' : '') + (l.water ? ' water' : '');
     el.innerHTML = `<div class="plaque">${l.name}</div><div class="stem"></div><div class="pin"></div>`;
     el.addEventListener('click', (e) => { e.stopPropagation(); focusLandmark(l, false); });
     labelsEl.appendChild(el);
@@ -4349,23 +4516,43 @@ async function main() {
     walk.pitch = 0.03;
   }
 
-  // 快捷胜景按钮 + 全校地标实时模糊搜索
+  // 快捷导览双栏切换（名胜与生活 / 院系大楼）+ 全校地标实时模糊搜索
   const viewGrid = $('viewGrid');
-  const quickBtns = new Map();
-  for (const id of QUICK_VIEWS) {
-    const l = LM.find((k) => k.id === id);
-    if (!l) continue;
-    const btn = document.createElement('button');
-    btn.textContent = l.name
+  let activeTab = P.get('tab') === 'college' ? 'college' : 'scenic';
+  function shortBtnLabel(l) {
+    const map = {
+      guanghua1: '光华1号楼', guanghua: '光华2号楼', faxue: '法学院', zhengguan: '政府管理学院',
+      renwen: '李兆基人文学苑', yuanpei: '元培·俄文楼', langrun: '国发院·朗润园',
+      xinchuan: '新闻与传播', xinguan: '信管·对外汉语', kaogu: '考古·赛克勒',
+      shuxue: '数学·理科一号', wuli: '物理·理科二号', shengke: '生命科学学院', huanjing: '环境·微纳大厦',
+    };
+    if (map[l.id]) return map[l.id];
+    return l.name
       .replace(/（.*?）/, '')
       .replace(' · 石舫', '')
+      .replace(' · 国家发展研究院', '')
       .replace('邱德拔体育馆 · 游泳馆', '邱德拔·游泳馆')
       .replace('三角地 · 新太阳', '三角地·新太阳')
       .replace('北京大学', '');
-    btn.addEventListener('click', () => focusLandmark(l, false));
-    viewGrid.appendChild(btn);
-    quickBtns.set(l.id, btn);
   }
+  function renderQuickTab(tab) {
+    activeTab = tab;
+    $('tabScenic').classList.toggle('on', tab === 'scenic');
+    $('tabCollege').classList.toggle('on', tab === 'college');
+    viewGrid.innerHTML = '';
+    const ids = tab === 'college' ? COLLEGE_VIEWS : QUICK_VIEWS;
+    for (const id of ids) {
+      const l = LM.find((k) => k.id === id);
+      if (!l) continue;
+      const btn = document.createElement('button');
+      btn.textContent = shortBtnLabel(l);
+      btn.addEventListener('click', () => focusLandmark(l, false));
+      viewGrid.appendChild(btn);
+    }
+    if (typeof miniMap !== 'undefined' && miniMap.setTab) miniMap.setTab(tab);
+  }
+  $('tabScenic').addEventListener('click', () => renderQuickTab('scenic'));
+  $('tabCollege').addEventListener('click', () => renderQuickTab('college'));
   const searchIn = $('lmSearch'), searchClear = $('lmClear'), searchRes = $('searchRes');
   function renderSearch(q) {
     const kw = (q || '').trim().toLowerCase();
@@ -4375,12 +4562,12 @@ async function main() {
     searchRes.innerHTML = '';
     if (!hits.length) {
       const empty = document.createElement('div');
-      empty.textContent = '未找到匹配地标';
+      empty.textContent = '未找到匹配地标或院系';
       searchRes.appendChild(empty);
     } else {
       for (const l of hits) {
         const row = document.createElement('div');
-        row.innerHTML = `<span>${l.name}</span><i>${l.major ? '核心胜景' : '燕园地标'}</i>`;
+        row.innerHTML = `<span>${l.name}</span><i>${l.college ? '院系学术' : (l.major ? '核心胜景' : '燕园地标')}</i>`;
         row.addEventListener('click', () => {
           focusLandmark(l, false);
           searchRes.classList.remove('on');
@@ -4414,6 +4601,7 @@ async function main() {
     }
   });
   miniMap.show(true); // 默认开启可随时收起的燕园微缩地图
+  renderQuickTab(activeTab);
 
   // ---- 地面高度与可步入桥面/冬日冰面判断 ----
   function surfaceH(x, z) {
@@ -4755,18 +4943,20 @@ async function main() {
     renderer.setRenderTarget(null);
     renderer.render(postScene, postCam);
 
-    // 9. 更新浮动名称标识投影（按焦点/距离优先级排序 + 屏幕空间智能避让防堆叠 + 远近透视缩放）
+    // 9. 更新浮动名称标识投影（按焦点/院系模式/距离优先级排序 + 屏幕空间智能避让防堆叠 + 远近透视缩放）
     if (showLabels) {
       const vw = window.innerWidth, vh = window.innerHeight;
       const lowCam = camera.position.y < 68;
+      const colMode = activeTab === 'college';
       const maxMajorDist = lowCam ? 620 : 1320;
+      const maxColDist = colMode ? 1550 : (lowCam ? 520 : 1120);
       const maxMinorDist = lowCam ? 340 : 580;
       const cands = [];
       for (const n of labelNodes) {
         projV.copy(n.pos).project(camera);
         const dist = camera.position.distanceTo(n.pos);
         const isAct = n.l === activeLM;
-        const maxD = isAct ? 1800 : (n.l.major ? maxMajorDist : maxMinorDist);
+        const maxD = isAct ? 1800 : (n.l.college ? maxColDist : (n.l.major ? maxMajorDist : maxMinorDist));
         const inView = projV.z < 1 && projV.x > -0.98 && projV.x < 0.98 && projV.y > -0.96 && projV.y < 0.96 && dist < maxD;
         if (!inView) {
           n.el.style.opacity = '0';
@@ -4774,7 +4964,8 @@ async function main() {
           continue;
         }
         const sx = (projV.x * 0.5 + 0.5) * vw, sy = (-projV.y * 0.5 + 0.5) * vh;
-        const prio = (isAct ? -10000 : 0) + dist - (n.l.major ? 140 : 0);
+        const modeBoost = colMode ? (n.l.college ? -360 : 80) : (n.l.major ? -140 : (n.l.college ? -75 : 0));
+        const prio = (isAct ? -10000 : 0) + dist + modeBoost;
         cands.push({ n, sx, sy, dist, isAct, maxD, prio });
       }
       cands.sort((a, b) => a.prio - b.prio);
@@ -4837,7 +5028,7 @@ function makeMiniMap(onMove) {
   const base = document.createElement('canvas');
   const W_SMALL = 242, W_BIG = 436;
   let W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0;
-  let expanded = false, userHidden = false, shown = false;
+  let expanded = false, userHidden = false, shown = false, mapTab = 'scenic';
   let clickTimer = 0, hitList = [], hoverLM = null;
 
   const aspect = (MAP_BOUNDS.z1 - MAP_BOUNDS.z0) / (MAP_BOUNDS.x1 - MAP_BOUNDS.x0);
@@ -4949,14 +5140,15 @@ function makeMiniMap(onMove) {
     for (const l of LM) {
       const x = mx(l.x), y = my(l.z);
       hitList.push({ l, x, y });
-      g.beginPath(); g.arc(x, y, l.major ? 3.0 : 1.8, 0, TAU);
-      g.fillStyle = l.major ? '#f2d288' : 'rgba(243,234,216,.65)'; g.fill();
-      if (l.major) { g.beginPath(); g.arc(x, y, 5.4, 0, TAU); g.strokeStyle = 'rgba(242,210,136,.42)'; g.lineWidth = 1; g.stroke(); }
+      const emph = mapTab === 'college' ? !!l.college : !!l.major;
+      g.beginPath(); g.arc(x, y, emph ? 3.0 : 1.8, 0, TAU);
+      g.fillStyle = l.college ? '#8ec8ff' : (l.major ? '#f2d288' : 'rgba(243,234,216,.65)'); g.fill();
+      if (emph) { g.beginPath(); g.arc(x, y, 5.2, 0, TAU); g.strokeStyle = l.college ? 'rgba(142,200,255,.45)' : 'rgba(242,210,136,.42)'; g.lineWidth = 1; g.stroke(); }
     }
     g.font = fs + 'px "STKaiti","KaiTi","Noto Serif CJK SC","Microsoft YaHei",serif';
     g.textBaseline = 'middle';
     const putTxt = (l, col) => {
-      const label = l.name.replace(/（.*?）/, '').replace(' · 学生生活区', '').replace(' · 石舫', '').replace('北京大学', '');
+      const label = l.name.replace(/（.*?）/, '').replace(' · 学生生活区', '').replace(' · 石舫', '').replace(' · 国家发展研究院', '').replace('北京大学', '');
       const x = mx(l.x), y = my(l.z) - 8;
       const tw = g.measureText(label).width;
       if (!fits(x - tw / 2 - 2, y - fs / 2 - 1, tw + 4, fs + 2)) return;
@@ -4964,8 +5156,13 @@ function makeMiniMap(onMove) {
       g.lineWidth = 3; g.strokeStyle = 'rgba(8,11,17,.94)'; g.strokeText(label, x, y);
       g.fillStyle = col; g.fillText(label, x, y);
     };
-    for (const l of LM) if (l.major) putTxt(l, l.water ? '#bfe8f2' : '#f7e4b6');
-    if (expanded) for (const l of LM) if (!l.major) putTxt(l, 'rgba(243,234,216,.76)');
+    if (mapTab === 'college') {
+      for (const l of LM) if (l.college) putTxt(l, '#cbe6ff');
+      if (expanded) for (const l of LM) if (!l.college && l.major) putTxt(l, '#f7e4b6');
+    } else {
+      for (const l of LM) if (l.major) putTxt(l, l.water ? '#bfe8f2' : (l.college ? '#cbe6ff' : '#f7e4b6'));
+      if (expanded) for (const l of LM) if (!l.major) putTxt(l, l.college ? 'rgba(203,230,255,.85)' : 'rgba(243,234,216,.76)');
+    }
 
     // 指北针
     g.save();
@@ -5104,6 +5301,7 @@ function makeMiniMap(onMove) {
 
   return {
     show,
+    setTab(t) { mapTab = t; if (shown) drawBase(); },
     update(pt, mode) {
       if (!shown) return;
       drawOverlay(pt, mode);
