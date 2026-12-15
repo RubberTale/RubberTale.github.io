@@ -7,7 +7,7 @@ const G = {
   roof: new MB(),    // 琉璃瓦 / 青灰筒瓦举折屋面
   stone: new MB(),   // 汉白玉台基、石狮、华表、石舫、石鱼、桥栏
   modern: new MB(),  // 现代石材/砖墙/混凝土建筑
-  glass: new MB(),   // 玻璃幕墙与百讲穹顶
+  glass: new MB(),   // 玻璃幕墙与采光天窗
   glow: new MB(),    // 夜间自习灯火、灯笼、博雅塔泛光
 };
 const PLAQUES = [];  // 独立高清 Canvas 牌匾网格

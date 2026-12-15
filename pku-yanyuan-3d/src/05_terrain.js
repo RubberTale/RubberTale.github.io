@@ -127,7 +127,7 @@ function makeTerrain(detailTex) {
     // 校园核心礼仪广场铺装（图书馆西/东广场、百讲南广场、西门华表广场）
     if (y > 0.35) {
       const dLib = sdBoxRot(x, z, -28, 306, 26, 48, 0);
-      const dBj = sdBoxRot(x, z, 82, 578, 48, 28, 0);
+      const dBj = sdBoxRot(x, z, 98, 554, 38, 32, 0);
       const dBg = sdBoxRot(x, z, -342, 6, 54, 20, 0);
       const dPl = Math.min(dLib, dBj, dBg);
       if (dPl < 3) c = mixC(c, cPlaza, (1 - smooth(-1, 3, dPl)) * 0.9);

@@ -102,8 +102,8 @@ function buildCampusDetails() {
     }
   }
 
-  // 6. 百周年纪念讲堂南广场「三角地」文化宣传长廊（北大学子青春记忆符号：朱红廊柱 + 灰瓦挑檐 + 暖光海报橱窗）
-  const tx = 66, tz = 584, ty = terrainH(tx, tz);
+  // 6. 百周年纪念讲堂西南侧（百讲南路南侧实测三角地花园内）「三角地」文化宣传长廊（朱红廊柱 + 灰瓦挑檐 + 暖光海报橱窗）
+  const tx = 65, tz = 593, ty = terrainH(tx, tz);
   for (const b of [A, R, S, GW]) b.push().translate(tx, ty, tz);
   S.box(0, 0.14, 0, 20.5, 0.32, 2.2, _stone);
   for (let i = -3; i <= 3; i++) {

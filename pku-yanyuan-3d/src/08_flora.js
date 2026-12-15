@@ -100,8 +100,9 @@ function canPlantTree(x, z, allowShore) {
       if (pointInPoly(x, z, it.p.p)) return false;
     }
   }
-  // 避开核心礼仪广场（含办公楼前华表草坪、百讲南广场、图书馆西门与东门石狮礼仪大广场及观景主轴！）
-  if (sdBoxRot(x, z, 82, 578, 44, 24, 0) < 0) return false;
+  // 避开核心礼仪广场（含办公楼前华表草坪、百讲建筑本体与东南喷泉前广场、图书馆西门与东门石狮礼仪大广场及观景主轴！）
+  if (x >= 32 && x <= 122 && z >= 469 && z <= 576) return false;
+  if (x >= 64 && x <= 140 && z >= 515 && z <= 587) return false;
   if (sdBoxRot(x, z, -28, 306, 22, 38, 0) < 0) return false;
   if (sdBoxRot(x, z, 118, 305, 48, 38, 0) < 0) return false;
   if (sdBoxRot(x, z, -342, 6, 56, 30, 0) < 0) return false;
