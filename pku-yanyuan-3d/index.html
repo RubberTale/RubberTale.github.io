@@ -713,9 +713,9 @@ const LM = [
     desc: '位于三教与农园正南、邱德拔体育馆西侧的标准田径足球场。红白跑道环抱绿茵，西侧五四体育中心大看台巍然矗立，从清晨晨跑到夜间灯火通明的荧光夜跑，活力不息。',
   },
   {
-    id: 'island', name: '湖心岛 · 石舫', major: true, x: 46, z: -18, y: 10,
-    cam: [-22, 18, 42], look: [46, 5, -18], walk: [56, 8, Math.PI],
-    desc: '未名湖中央绿树成荫的小岛，西端探入湖心的石舫为清代淑春园遗存，岛上立湖心亭与乾隆御笔诗碑，南以石桥连岸。',
+    id: 'island', name: '湖心岛 · 石舫', major: true, x: 20, z: 2, y: 4.5,
+    cam: [39, 6.2, 22], look: [19, 1.3, 1.5], walk: [20, 9.2, -2.35],
+    desc: '未名湖湖心岛东岸静卧的清代淑春园遗存石舫（不系舟），全长约 22 米、宽约 6 米，南北向泊于碧波之上，平头微翘船艏朝南、船尾朝北。1860 年上部木构舱楼焚毁，现存多层青白石须弥座船身基座、露天青石条板甲板与十座遗存汉白玉鼓镜柱础石，西以短石板跳板小桥接岛岸，步上船头正可遥望东南对岸的博雅塔。',
   },
   {
     id: 'guanghua1', name: '光华管理学院（1号楼）', major: false, college: true, x: 188, z: 440, y: 22,
@@ -2675,18 +2675,234 @@ function buildBoyaPagoda() {
 function buildWeimingFeatures() {
   const A = G.arch, R = G.roof, S = G.stone;
 
-  // (a) 石舫（实测 20, -19，湖心岛西端探入未名湖）
-  S.push().translate(20, 0.15, -19).rotY(0.12);
-  S.box(0, 0.35, 0, 16.0, 1.5, 4.8, _stone);
-  S.prism(-8.8, -0.4, 0, 2.4, 1.5, 4, _stone, { rot: Math.PI / 4 });
-  S.box(5.0, 1.35, 0, 4.4, 0.65, 4.6, _stone);
-  for (let i = -6; i <= 6; i += 1.5) {
-    S.box(i, 1.5, 2.2, 0.22, 0.85, 0.22, _stone);
-    S.box(i, 1.5, -2.2, 0.22, 0.85, 0.22, _stone);
+  // (a) 未名湖石舫（不系舟，清乾隆淑春园遗存：实测泊于湖心岛东岸水中 (19.8, 2.0)，南北纵向，全长 22m × 宽 6m，
+  //     平头微翘中式画舫船艏朝南、平齐船尾朝北；1860 年上部木构舱楼焚毁，现仅存多层青白石须弥座船身基座、
+  //     露天大块青石铺装甲板、遗存十座汉白玉鼓镜柱顶石与低矮船帮压边石，西侧以短石板跳板小桥接湖心岛东岸驳岸！）
+  {
+    const bx = 19.8, bz = 2.0, brot = 0.025;
+    const HALF_L = 11.0; // 总长 22.0m (z: -11 船尾北 .. +11 船头南)
+    const cWet = C('#6a6e6a');       // 水线湿渍青灰基石
+    const cLowerA = C('#9c988d');    // 下枋青白石（冷灰）
+    const cLowerB = C('#a8a397');    // 下枋青白石（暖灰）
+    const cWaist = C('#878278');     // 须弥座束腰阴影面
+    const cPilaster = C('#b3ada0');  // 束腰间柱与雕刻线脚
+    const cCopingA = C('#c5bfb2');   // 船舷上枋压顶青白石
+    const cCopingB = C('#bbb5a7');   // 压顶石交替色块
+    const cDeckA = C('#c8c2b4');     // 甲板大青石板
+    const cDeckB = C('#bab4a6');     // 甲板风化色差石板
+    const cMarble = C('#dcd7ca');    // 遗存汉白玉鼓镜柱础石
+    const cMortise = C('#5d5b56');   // 柱础榫眼 / 栏杆残卯
+
+    // 真实中式平头画舫船型参数函数（u ∈ [-1, 1]，u=+1 为朝南船头，u=-1 为朝北船尾）
+    const halfW = (u) => {
+      if (u > 0.42) {
+        const t = (u - 0.42) / 0.58;
+        return 3.00 - 1.12 * t * t; // 平头中式画舫船艏收窄至宽 3.76m（非欧式尖角）
+      }
+      if (u < -0.56) {
+        const t = (-0.56 - u) / 0.44;
+        return 3.00 - 0.62 * t * t; // 船尾微收至宽 4.76m
+      }
+      return 3.00;
+    };
+    const botY = (u) => {
+      if (u > 0.46) {
+        const t = (u - 0.46) / 0.54;
+        return lerp(-1.25, 0.52, Math.pow(t, 1.35)); // 船头斜挑离水，留出凌波阴影
+      }
+      if (u < -0.60) {
+        const t = (-0.60 - u) / 0.40;
+        return lerp(-1.25, 0.28, Math.pow(t, 1.4));  // 船尾微收离水
+      }
+      return -1.25;
+    };
+    const sheerY = (u) => {
+      if (u > 0.50) {
+        const t = (u - 0.50) / 0.50;
+        return 1.22 + 0.22 * t * t; // 船头微翘起弧 (+22cm)
+      }
+      if (u < -0.58) {
+        const t = (-0.58 - u) / 0.42;
+        return 1.22 + 0.10 * t * t; // 船尾略翘 (+10cm)
+      }
+      return 1.22;
+    };
+
+    S.push().translate(bx, 0, bz).rotY(brot);
+
+    // 1. 多层青白石须弥座船身放样（水下基座 → 下枋 → 凹进须弥束腰 → 出挑冰盘檐压顶石）
+    const N = 26;
+    const us = [];
+    for (let i = 0; i <= N; i++) us.push(-1 + (2 * i) / N);
+
+    // 纵向分层剖面：[yBotFn, yTopFn, offBot, offTop, colA, colB]
+    const tiers = [
+      [(u) => botY(u), (u) => Math.max(botY(u), 0.24), 0.08, 0.04, cWet, cWet],
+      [(u) => Math.max(botY(u), 0.24), (u) => Math.max(botY(u), 0.64), 0.03, 0.0, cLowerA, cLowerB],
+      [(u) => Math.max(botY(u), 0.64), (u) => Math.max(botY(u), 0.94), -0.09, -0.09, cWaist, cWaist],
+      [(u) => Math.max(botY(u), 0.94), (u) => sheerY(u), 0.05, 0.12, cCopingA, cCopingB],
+    ];
+
+    for (let ti = 0; ti < tiers.length; ti++) {
+      const [y0f, y1f, ob, ot, cA, cB] = tiers[ti];
+      for (let i = 0; i < N; i++) {
+        const u0 = us[i], u1 = us[i + 1];
+        const z0 = u0 * HALF_L, z1 = u1 * HALF_L;
+        const yb0 = y0f(u0), yt0 = y1f(u0), yb1 = y0f(u1), yt1 = y1f(u1);
+        if (yt0 - yb0 < 0.01 && yt1 - yb1 < 0.01) continue;
+        const col = (i + ti) % 2 === 0 ? cA : cB;
+        const wb0 = halfW(u0) + ob, wt0 = halfW(u0) + ot;
+        const wb1 = halfW(u1) + ob, wt1 = halfW(u1) + ot;
+        const segLen = Math.hypot(z1 - z0, wt1 - wt0);
+        // 东舷 (+X) 与 西舷 (-X)
+        S.face([wb0, yb0, z0], [wb1, yb1, z1], [wt1, yt1, z1], [wt0, yt0, z0], [1, 0, 0], col, segLen * 0.5, (yt0 - yb0) * 0.5);
+        S.face([-wb1, yb1, z1], [-wb0, yb0, z0], [-wt0, yt0, z0], [-wt1, yt1, z1], [-1, 0, 0], col, segLen * 0.5, (yt0 - yb0) * 0.5);
+        // 上枋冰盘檐底面封口（让出挑檐口有清晰立体阴影）
+        if (ti === 3) {
+          const prevW0 = halfW(u0) - 0.09, prevW1 = halfW(u1) - 0.09;
+          S.face([prevW0, yb0, z0], [prevW1, yb1, z1], [wb1, yb1, z1], [wb0, yb0, z0], [0, -1, 0], cWaist, segLen * 0.5, 0.2);
+          S.face([-wb0, yb0, z0], [-wb1, yb1, z1], [-prevW1, yb1, z1], [-prevW0, yb0, z0], [0, -1, 0], cWaist, segLen * 0.5, 0.2);
+        }
+        // 下枋顶部收口台面
+        if (ti === 1) {
+          const inW0 = halfW(u0) - 0.09, inW1 = halfW(u1) - 0.09;
+          S.face([wt0, yt0, z0], [wt1, yt1, z1], [inW1, yt1, z1], [inW0, yt0, z0], [0, 1, 0], cLowerA, segLen * 0.5, 0.15);
+          S.face([-inW0, yt0, z0], [-inW1, yt1, z1], [-wt1, yt1, z1], [-wt0, yt0, z0], [0, 1, 0], cLowerA, segLen * 0.5, 0.15);
+        }
+      }
+      // 船头平直艏板 (+Z, u=+1) 与 船尾平齐艉板 (-Z, u=-1)
+      for (const [endU, nz] of [[1, 1], [-1, -1]]) {
+        const ez = endU * HALF_L;
+        const yb = y0f(endU), yt = y1f(endU);
+        if (yt - yb < 0.01) continue;
+        const wb = halfW(endU) + ob, wt = halfW(endU) + ot;
+        if (nz > 0) S.face([-wb, yb, ez], [wb, yb, ez], [wt, yt, ez], [-wt, yt, ez], [0, 0, 1], cA, wb, yt - yb);
+        else S.face([wb, yb, ez], [-wb, yb, ez], [-wt, yt, ez], [wt, yt, ez], [0, 0, -1], cA, wb, yt - yb);
+      }
+    }
+
+    // 船底斜挑封底板（防止从低视角仰望船头挑出水面底部看到空心！）
+    for (let i = 0; i < N; i++) {
+      const u0 = us[i], u1 = us[i + 1];
+      const z0 = u0 * HALF_L, z1 = u1 * HALF_L;
+      const yb0 = botY(u0), yb1 = botY(u1);
+      const wb0 = halfW(u0) + 0.08, wb1 = halfW(u1) + 0.08;
+      S.face([-wb0, yb0, z0], [-wb1, yb1, z1], [wb1, yb1, z1], [wb0, yb0, z0], [0, -1, 0], cWet, 1, 1);
+    }
+
+    // 2. 须弥座束腰雕饰间柱（每 1.8m 一道竖向圭角石棱）+ 船舷青白石排水口（浅雕吐水石槽）
+    for (let z = -9.0; z <= 9.2; z += 1.8) {
+      const u = z / HALF_L;
+      const yb = Math.max(botY(u), 0.64), yt = Math.max(botY(u), 0.94);
+      if (yt - yb < 0.12) continue;
+      const wx = halfW(u) - 0.04;
+      for (const sx of [-1, 1]) {
+        S.box(sx * wx, (yb + yt) * 0.5, z, 0.10, yt - yb, 0.24, cPilaster);
+      }
+    }
+    // 船头正中浮雕海棠池石额与双道束腰横枋
+    S.box(0, 0.92, HALF_L + 0.04, 2.8, 0.22, 0.14, cPilaster);
+    S.box(0, 1.38, HALF_L + 0.11, 3.92, 0.16, 0.16, cCopingA);
+    // 东舷（面向未名湖与博雅塔）四处青白石排水石槽（小巧古朴）
+    for (const sz of [-6.4, -2.0, 2.4, 6.2]) {
+      const u = sz / HALF_L;
+      const wx = halfW(u) + 0.16;
+      S.box(wx, 1.04, sz, 0.34, 0.12, 0.22, cPilaster);
+      S.box(wx + 0.06, 1.07, sz, 0.24, 0.05, 0.12, cWet);
+    }
+
+    // 3. 露天青白石巨幅条石甲板（无假围栏！忠实还原 1860 年木楼焚毁后的开阔沧桑石台）
+    for (let i = 0; i < N; i++) {
+      const u0 = us[i], u1 = us[i + 1];
+      const z0 = u0 * HALF_L, z1 = u1 * HALF_L;
+      const yt0 = sheerY(u0), yt1 = sheerY(u1);
+      const wt0 = halfW(u0) + 0.12, wt1 = halfW(u1) + 0.12;
+      // 沿横向分成 4 块大青石板，呈真实错缝色差
+      for (let k = 0; k < 4; k++) {
+        const f0 = -1 + k * 0.5, f1 = f0 + 0.5;
+        const col = ((i + k) % 2 === 0) ? cDeckA : cDeckB;
+        S.face(
+          [f0 * wt0, yt0, z0], [f1 * wt0, yt0, z0],
+          [f1 * wt1, yt1, z1], [f0 * wt1, yt1, z1],
+          [0, 1, 0], col, 0.6, 0.6
+        );
+      }
+    }
+
+    // 4. 船帮低矮连续压边石牙（顺应船艏收窄与起翘曲线平滑放样，零锯齿！高仅 14cm，西侧登船口留敞口）
+    const curbH = 0.145, curbW = 0.34;
+    for (let i = 0; i < N; i++) {
+      const u0 = us[i], u1 = us[i + 1];
+      const z0 = u0 * HALF_L, z1 = u1 * HALF_L, zm = (z0 + z1) * 0.5;
+      const y0 = sheerY(u0), y1 = sheerY(u1);
+      const wo0 = halfW(u0) + 0.11, wo1 = halfW(u1) + 0.11;
+      const wi0 = wo0 - curbW, wi1 = wo1 - curbW;
+      const col = i % 2 === 0 ? cCopingA : cCopingB;
+      const colSide = i % 2 === 0 ? cCopingB : cLowerB;
+      // 东侧完整连续压边石牙
+      S.face([wo0, y0, z0], [wo1, y1, z1], [wo1, y1 + curbH, z1], [wo0, y0 + curbH, z0], [1, 0, 0], colSide, 0.5, 0.2);
+      S.face([wi1, y1, z1], [wi0, y0, z0], [wi0, y0 + curbH, z0], [wi1, y1 + curbH, z1], [-1, 0, 0], colSide, 0.5, 0.2);
+      S.face([wi0, y0 + curbH, z0], [wo0, y0 + curbH, z0], [wo1, y1 + curbH, z1], [wi1, y1 + curbH, z1], [0, 1, 0], col, 0.5, 0.3);
+      // 西侧在登船跳板口 (z ∈ [-2.3, +0.5]) 留出平坦缺口供步入
+      if (zm < -2.3 || zm > 0.5) {
+        S.face([-wo1, y1, z1], [-wo0, y0, z0], [-wo0, y0 + curbH, z0], [-wo1, y1 + curbH, z1], [-1, 0, 0], colSide, 0.5, 0.2);
+        S.face([-wi0, y0, z0], [-wi1, y1, z1], [-wi1, y1 + curbH, z1], [-wi0, y0 + curbH, z0], [1, 0, 0], colSide, 0.5, 0.2);
+        S.face([-wo0, y0 + curbH, z0], [-wi0, y0 + curbH, z0], [-wi1, y1 + curbH, z1], [-wo1, y1 + curbH, z1], [0, 1, 0], col, 0.5, 0.3);
+      }
+      if (i % 3 === 1 && Math.abs(zm) < 8.5) {
+        const ym = (y0 + y1) * 0.5;
+        const wm = (wo0 + wo1 + wi0 + wi1) * 0.25;
+        S.box(wm, ym + curbH + 0.008, zm, 0.11, 0.016, 0.11, cMortise);
+        if (zm < -2.3 || zm > 0.5) S.box(-wm, ym + curbH + 0.008, zm, 0.11, 0.016, 0.11, cMortise);
+      }
+    }
+    // 船头平直压边石与船尾压边石
+    S.box(0, sheerY(1) + curbH * 0.5, HALF_L - 0.14, (halfW(1) + 0.11) * 2, curbH, 0.36, cCopingA);
+    S.box(0, sheerY(-1) + curbH * 0.5, -HALF_L + 0.14, (halfW(-1) + 0.11) * 2, curbH, 0.36, cCopingB);
+
+    // 5. 后舱微抬一级石台（还原当年尾舱飞楼高出中舱约 16cm 的石作台基，带单级青石踏步）
+    S.box(0, 1.22 + 0.085, -7.8, 5.15, 0.17, 4.4, cDeckA);
+    S.box(0, 1.22 + 0.055, -5.45, 2.2, 0.11, 0.42, cCopingA);
+
+    // 6. 遗存清代汉白玉鼓镜柱础石（10 座对称排布于中舱与后舱，无声见证 1860 年焚毁的飞楼木构！）
+    const plinthCoords = [
+      [2.28, 4.4], [-2.28, 4.4],
+      [2.28, 1.8], [-2.28, 1.8],
+      [2.28, -0.8], // 西侧 z=-0.8 为登船口留白
+      [2.28, -3.4], [-2.28, -3.4],
+      [2.16, -6.2], [-2.16, -6.2],
+      [2.04, -9.2], [-2.04, -9.2],
+    ];
+    for (const [px, pz] of plinthCoords) {
+      const py = pz < -5.6 ? 1.39 : 1.22;
+      S.box(px, py + 0.045, pz, 0.48, 0.09, 0.48, cCopingB);                 // 方形青石素平底磉
+      S.cyl(px, py + 0.09, pz, 0.21, 0.18, 0.09, 12, cMarble);               // 汉白玉鼓镜柱顶石
+      S.cyl(px, py + 0.18, pz, 0.065, 0.065, 0.014, 8, cMortise);            // 中心古柱榫眼
+    }
+
+    // 7. 西侧登船青石板跳板小桥（长 4.6m × 宽 2.5m，双块厚青石板跨水直连湖心岛东岸自然青石小码头！）
+    const gz = -0.9;
+    // 水中两道青石桥墩
+    for (const dpx of [-3.65, -5.45]) {
+      S.box(dpx, 0.12, gz, 0.65, 2.2, 2.35, cWet);
+      S.box(dpx, 1.08, gz, 0.78, 0.22, 2.55, cLowerA);
+    }
+    // 桥面两块厚重青白石板 + 极低石边牙
+    S.box(-4.95, 1.22, gz - 0.56, 4.55, 0.20, 1.08, cDeckA);
+    S.box(-4.95, 1.22, gz + 0.56, 4.55, 0.20, 1.08, cDeckB);
+    S.box(-4.95, 1.34, gz - 1.15, 4.45, 0.12, 0.22, cCopingA);
+    S.box(-4.95, 1.34, gz + 1.15, 4.45, 0.12, 0.22, cCopingA);
+    // 岛岸登桥青石小码头与自然衔接地坡踏步（紧扣跳板口，不生硬拉长挡岸景）
+    S.box(-6.95, 0.48, gz, 1.65, 1.65, 5.2, cLowerB);
+    S.box(-6.95, 1.32, gz, 1.75, 0.16, 5.4, cCopingB);
+    S.box(-7.55, 1.44, gz, 1.20, 0.16, 3.0, cDeckA);
+
+    S.pop();
+
+    // 注册步入模式可通行甲板（支持从湖心岛经青石跳板直接步上石舫船头遥望博雅塔！）
+    WALK.decks.push({ cx: bx, cz: bz, hw: 2.85, hd: 10.6, rot: brot, h: 1.26 });
+    WALK.decks.push({ cx: bx - 4.9, cz: bz - 0.9, hw: 2.5, hd: 1.25, rot: brot, h: 1.32 });
   }
-  S.box(0, 1.9, 2.2, 15.0, 0.18, 0.24, _stone);
-  S.box(0, 1.9, -2.2, 15.0, 0.18, 0.24, _stone);
-  S.pop();
 
   // (b) 翻尾石鱼（实测 -106, 17，未名湖西半部水中）
   S.push().translate(-106, 0.0, 17).rotY(0.55);
@@ -2698,9 +2914,8 @@ function buildWeimingFeatures() {
   S.box(0, 3.9, -1.0, 1.6, 0.88, 0.28, _stone);
   S.pop();
 
-  // (c) 湖心岛湖心亭 & 乾隆御笔诗碑
-  octPavilion({ x: 32, z: -12, r: 4.4, h: 4.0, roof: 'greyRoof', roofH: 3.8 });
-  S.push().translate(16, Math.max(0.8, terrainH(16, -6)), -6).rotY(0.35);
+  // (c) 湖心岛东坡乾隆御笔诗碑（实测置干地岛岸；鲁斯亭/岛厅由 OSM 实测坐标 (-9.4, -3.2) 精准营造）
+  S.push().translate(6.5, Math.max(1.2, terrainH(6.5, -13.5)), -13.5).rotY(0.35);
   S.box(0, 0.45, 0, 1.6, 0.9, 1.1, _stone);
   S.box(0, 2.1, 0, 1.1, 2.6, 0.36, _stone);
   S.pop();
@@ -8029,7 +8244,7 @@ function makeMiniMap(onMove) {
       [-40, 348, 44, 16, 'rgba(222,198,138,.78)'],   // 图书馆西楼南翼
       [421, 623, 72, 92, 'rgba(164,214,238,.78)'],   // 邱德拔体育馆
       [407, 681, 24, 38, 'rgba(92,196,238,.88)'],    // 北京大学游泳馆
-      [12, -21, 16, 5, 'rgba(232,214,168,.85)'],     // 石舫
+      [17, -9, 6, 22, 'rgba(232,214,168,.88)'],      // 未名湖石舫（湖心岛东岸南北向）
     ];
     for (const [rx, rz, rw, rd, rc] of heroRects) {
       g.fillStyle = rc;
