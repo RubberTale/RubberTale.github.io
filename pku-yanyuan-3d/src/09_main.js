@@ -139,6 +139,8 @@ async function main() {
   await tick('栽植银杏垂柳与四季林木…', 0.86);
   const flora = makeFlora(Q.dens);
   scene.add(flora.group);
+  const campusStudent = makeCampusStudent();
+  scene.add(campusStudent.group);
   const ambientAudio = makeAmbientAudio();
 
   // ---- 灯光系统 ----
@@ -200,6 +202,7 @@ async function main() {
   SEASON_U.uSnow.value = curSnow; SEASON_U.uIce.value = curIce;
   SEASON_U.uGColA.value.copy(curGA); SEASON_U.uGColB.value.copy(curGB); SEASON_U.uGColC.value.copy(curGC);
   flora.applySeason(SEASONS[seasonIdx]);
+  campusStudent.applySeason(SEASONS[seasonIdx]);
 
   function setSeason(idx, instant) {
     seasonIdx = clamp(idx, 0, 3);
@@ -207,6 +210,7 @@ async function main() {
     targetSnow = s.snow; targetIce = s.ice;
     SEASON_U.uSeason.value = seasonIdx;
     flora.applySeason(s);
+    campusStudent.applySeason(s);
     if (instant) {
       curSnow = targetSnow; curIce = targetIce;
       curGA.set(s.gA); curGB.set(s.gB); curGC.set(s.gC);
@@ -253,10 +257,10 @@ async function main() {
 
   function syncOrbitFromCamera(lookPt) {
     const dx = camera.position.x - lookPt.x, dy = camera.position.y - lookPt.y, dz = camera.position.z - lookPt.z;
-    const dist = Math.max(20, Math.hypot(dx, dy, dz));
+    const dist = Math.max(mode === 'follow' ? 3.0 : 5.5, Math.hypot(dx, dy, dz));
     orb.tx = lookPt.x; orb.ty = lookPt.y; orb.tz = lookPt.z;
     orb.dist = dist;
-    orb.pitch = clamp(Math.asin(clamp(dy / dist, -0.95, 0.95)), 0.06, 1.42);
+    orb.pitch = clamp(Math.asin(clamp(dy / dist, -0.95, 0.95)), 0.04, 1.42);
     orb.yaw = Math.atan2(dx, dz);
   }
 
@@ -265,12 +269,15 @@ async function main() {
     $('btnOrbit').classList.toggle('on', m === 'orbit');
     $('btnWalk').classList.toggle('on', m === 'walk');
     $('btnTour').classList.toggle('on', m === 'tour');
+    if ($('btnStudent')) $('btnStudent').classList.toggle('on', m === 'follow');
     if (m === 'walk') {
       miniMap.show(true);
       $('hint').innerHTML = '<b>W A S D</b> 漫步燕园 · <b>拖动</b>环顾 · <b>Shift</b> 疾行 · <b>冬季可踏冰未名湖</b>';
     } else if (m === 'tour') {
       tourT = 0;
       $('hint').innerHTML = '正在自动巡礼燕园胜景 · <b>任意拖动</b>退出巡游';
+    } else if (m === 'follow') {
+      $('hint').innerHTML = '正在跟拍<b>自习女生</b>（百讲 → 图书馆） · <b>拖动</b> 360° 环视 · <b>滚轮</b>拉近查看细节';
     } else {
       $('hint').innerHTML = '<b>左键拖动</b>旋转 · <b>右键/Shift</b> 平移 · <b>滚轮</b>缩放 · <b>双击地面</b>飞临';
     }
@@ -290,12 +297,48 @@ async function main() {
     labelNodes.push({ l, el, pos: new THREE.Vector3(l.x, terrainH(l.x, l.z) + l.y, l.z) });
   }
 
+  let studentCardOn = false;
   function showCard(l) {
+    studentCardOn = false;
     activeLM = l;
     $('cardName').textContent = l.name;
     $('cardDesc').textContent = l.desc;
+    $('cardFly').textContent = '飞临俯瞰';
+    $('cardEnter').textContent = '步入此景';
     cardEl.classList.add('show');
     for (const n of labelNodes) n.el.classList.toggle('active', n.l === l);
+  }
+  function focusStudent(instant, resetStart) {
+    if (resetStart) campusStudent.resetToHall();
+    const st = campusStudent.getState();
+    studentCardOn = true;
+    activeLM = null;
+    for (const n of labelNodes) n.el.classList.remove('active');
+    $('cardName').textContent = '赶去自习的北大女生';
+    $('cardDesc').textContent = '背着双肩包、怀抱教材与笔记本，正从百周年纪念讲堂外广场快步赶往北京大学图书馆东门上自习。可拖动 360° 环视或滚轮拉近细看造型与步态。';
+    $('cardFly').textContent = '从百讲重新出发';
+    $('cardEnter').textContent = '步入身旁同行';
+    cardEl.classList.add('show');
+
+    setMode('follow');
+    // 电影感前右 3/4 机位：人物居中偏前，背景正好完整收入百周年纪念讲堂 45° 巨柱廊！
+    const camYaw = st.yaw - 1.38;
+    const dist = 5.6;
+    const pitch = 0.20;
+    const lookPos = [st.x, st.y + 1.02, st.z];
+    const camPos = [
+      st.x + Math.sin(camYaw) * Math.cos(pitch) * dist,
+      st.y + 1.02 + Math.sin(pitch) * dist,
+      st.z + Math.cos(camYaw) * Math.cos(pitch) * dist,
+    ];
+    if (instant) {
+      orb.tx = lookPos[0]; orb.ty = lookPos[1]; orb.tz = lookPos[2];
+      orb.dist = dist; orb.yaw = camYaw; orb.pitch = pitch;
+      orbitCamPos(orb, camera.position);
+      camera.lookAt(orb.tx, orb.ty, orb.tz);
+    } else {
+      startFly(camPos, lookPos, 1.15);
+    }
   }
   function focusLandmark(l, instant) {
     showCard(l);
@@ -455,8 +498,8 @@ async function main() {
     } else {
       if (drag === 1) {
         orb.yaw -= dx * 0.0052;
-        orb.pitch = clamp(orb.pitch + dy * 0.0046, 0.06, 1.44);
-      } else {
+        orb.pitch = clamp(orb.pitch + dy * 0.0046, mode === 'follow' ? 0.04 : 0.06, 1.44);
+      } else if (mode !== 'follow') {
         const pan = orb.dist * 0.0014;
         const cy = Math.cos(orb.yaw), sy = Math.sin(orb.yaw);
         orb.tx = clamp(orb.tx + (-cy * dx - sy * dy) * pan, WORLD.x0, WORLD.x1);
@@ -466,8 +509,10 @@ async function main() {
   });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    if (mode === 'orbit') {
-      orb.dist = clamp(orb.dist * Math.exp(e.deltaY * 0.0011), 24, 1180);
+    if (mode === 'orbit' || mode === 'follow') {
+      const minD = mode === 'follow' ? 2.8 : 5.5;
+      const maxD = mode === 'follow' ? 180 : 1180;
+      orb.dist = clamp(orb.dist * Math.exp(e.deltaY * 0.0011), minD, maxD);
     }
   }, { passive: false });
 
@@ -525,6 +570,7 @@ async function main() {
     else walkToSpot(-456, 6, -Math.PI / 2);
   });
   $('btnTour').addEventListener('click', () => setMode('tour'));
+  $('btnStudent').addEventListener('click', () => focusStudent(false, false));
   $('btnHome').addEventListener('click', () => {
     setMode('orbit');
     cardEl.classList.remove('show');
@@ -556,29 +602,58 @@ async function main() {
   $('cardClose').addEventListener('click', () => {
     cardEl.classList.remove('show');
     activeLM = null;
+    studentCardOn = false;
     for (const n of labelNodes) n.el.classList.remove('active');
   });
-  $('cardFly').addEventListener('click', () => { if (activeLM) focusLandmark(activeLM, false); });
-  $('cardEnter').addEventListener('click', () => { if (activeLM && activeLM.walk) walkToSpot(activeLM.walk[0], activeLM.walk[1], activeLM.walk[2]); });
+  $('cardFly').addEventListener('click', () => {
+    if (studentCardOn) focusStudent(false, true);
+    else if (activeLM) focusLandmark(activeLM, false);
+  });
+  $('cardEnter').addEventListener('click', () => {
+    if (studentCardOn) {
+      const st = campusStudent.getState();
+      const sx = st.x - Math.sin(st.yaw) * 2.4 + Math.cos(st.yaw) * 2.0;
+      const sz = st.z - Math.cos(st.yaw) * 2.4 - Math.sin(st.yaw) * 2.0;
+      const lookYaw = Math.atan2(sx - st.x, sz - st.z);
+      walkToSpot(sx, sz, lookYaw);
+    } else if (activeLM && activeLM.walk) {
+      walkToSpot(activeLM.walk[0], activeLM.walk[1], activeLM.walk[2]);
+    }
+  });
   $('panelCollapse').addEventListener('click', () => $('panel').classList.add('collapsed'));
   $('panelToggle').addEventListener('click', () => $('panel').classList.remove('collapsed'));
 
-  // URL 预设视角直达（便于分享指定风景或自动视觉验收截图）
+  // URL 预设视角直达（便于分享指定风景或自动视觉验收截图：支持 ?view=id 或 ?cam=x,y,z&look=tx,ty,tz&season=0..3&t=hour）
+  if (P.has('season')) setSeason(clamp(parseInt(P.get('season'), 10) || 0, 0, 3), true);
+  if (P.has('t')) { hour = clamp(parseFloat(P.get('t')) || 16.2, 0, 24); slider.value = hour; playing = false; }
   const reqView = P.get('view');
-  if (reqView === 'overview') {
+  const reqCam = P.get('cam'), reqLook = P.get('look');
+  if (reqCam && reqLook) {
+    const cp = reqCam.split(',').map(Number), lp = reqLook.split(',').map(Number);
+    if (cp.length === 3 && lp.length === 3) {
+      camera.position.set(cp[0], cp[1], cp[2]);
+      camera.lookAt(lp[0], lp[1], lp[2]);
+      syncOrbitFromCamera(new THREE.Vector3(lp[0], lp[1], lp[2]));
+    }
+    setMode('orbit');
+  } else if (reqView === 'overview') {
     camera.position.set(-220, 290, 740); camera.lookAt(20, 8, 220);
     syncOrbitFromCamera(new THREE.Vector3(20, 8, 220));
+    setMode('orbit');
+  } else if (reqView === 'student') {
+    focusStudent(true, true);
   } else if (reqView) {
     const lm = LM.find((k) => k.id === reqView);
     if (lm) focusLandmark(lm, true);
+    else setMode('orbit');
   } else {
     orbitCamPos(orb, camera.position);
     camera.lookAt(orb.tx, orb.ty, orb.tz);
+    setMode('orbit');
   }
-  setMode('orbit');
 
   await tick('燕园盛景已就绪', 1.0);
-  if (P.has('view')) {
+  if (P.has('view') || P.has('cam')) {
     $('loading').style.display = 'none';
   } else {
     $('loading').classList.add('done');
@@ -631,14 +706,35 @@ async function main() {
     glowMat.color.copy(glowDayCol).lerp(glowNightCol, glowFactor);
     glowMat.color.multiplyScalar(lerp(0.65, 2.35, glowFactor));
 
+    // 3.5 先推进校园人物，确保跟拍机位零抖动对齐
+    campusStudent.update(dt, simT, wind);
+
     // 4. 相机更新
     if (fly) {
       fly.t += dt / fly.dur;
       const e = ease(sat(fly.t));
+      if (mode === 'follow') {
+        const st = campusStudent.getState();
+        const camYaw = st.yaw - 1.38, dist = 5.6, pitch = 0.20;
+        fly.l1.set(st.x, st.y + 1.02, st.z);
+        fly.p1.set(
+          st.x + Math.sin(camYaw) * Math.cos(pitch) * dist,
+          st.y + 1.02 + Math.sin(pitch) * dist,
+          st.z + Math.cos(camYaw) * Math.cos(pitch) * dist
+        );
+      }
       camera.position.lerpVectors(fly.p0, fly.p1, e);
       const lk = new THREE.Vector3().lerpVectors(fly.l0, fly.l1, e);
       camera.lookAt(lk);
       if (fly.t >= 1) { syncOrbitFromCamera(fly.l1); fly = null; }
+    } else if (mode === 'follow') {
+      const st = campusStudent.getState();
+      const kF = 1 - Math.exp(-dt * 12);
+      orb.tx = lerp(orb.tx, st.x, kF);
+      orb.ty = lerp(orb.ty, st.y + 1.02, kF);
+      orb.tz = lerp(orb.tz, st.z, kF);
+      orbitCamPos(orb, camera.position);
+      camera.lookAt(orb.tx, orb.ty, orb.tz);
     } else if (mode === 'walk') {
       const spd = (keys.ShiftLeft || keys.ShiftRight ? 26 : 12.5) * dt;
       let mx = 0, mz = 0;

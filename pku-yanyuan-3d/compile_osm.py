@@ -134,10 +134,14 @@ def classify_building(name, tags, cx, cz, area):
     roof = 'greyRoof'
     wall = 'cream'
 
-    # 燕南园片区 (50~66号楼及园内住宅)
-    if (-165 <= cx <= 25 and 465 <= cz <= 615 and area < 950 and '科研' not in name and '核磁' not in name):
+    # 燕南园片区 (50~66号楼及园内历史名人故居：民国青灰砖墙体，中式院落一层、西式洋楼二层)
+    if (-165 <= cx <= 25 and 465 <= cz <= 628 and area < 950 and '科研' not in name and '核磁' not in name):
         style = 'yn'
-        floors = floors or 2
+        wall = '#757978'
+        if any(k in name for k in ['55', '56', '57', '58', '63']):
+            floors = 1
+        else:
+            floors = 2
     # 北京大学图书馆
     elif '图书馆' in name and '古籍' not in name:
         style = 'lib'

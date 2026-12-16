@@ -31,17 +31,7 @@ function buildCampusDetails() {
     }
   }
 
-  // 2. 燕南园东入口青砖园门与「燕南园」碑匾（面向百周年纪念讲堂西侧主路）
-  const ex = 10, ez = 532, ey = terrainH(ex, ez);
-  S.push().translate(ex, ey, ez).rotY(Math.PI / 2);
-  S.box(0, 0.35, 0, 7.2, 0.7, 2.2, _stone);
-  S.box(-2.8, 2.1, 0, 0.9, 3.6, 0.9, _stone);
-  S.box(2.8, 2.1, 0, 0.9, 3.6, 0.9, _stone);
-  S.pop();
-  R.push().translate(ex, ey, ez).rotY(Math.PI / 2);
-  roofGeo(R, { w: 6.4, d: 1.8, ov: 0.65, h: 1.8, y: 3.9, c: 'greyRoof', type: 'x', up: 0.45 });
-  R.pop();
-  addPlaque('燕南园', ex + 0.55, ey + 3.45, ez, Math.PI / 2, 3.2, 1.1, { bg: '#5a1a15', fg: '#f6de94', border: '#d8b45c' });
+  // 2. 燕南园（50~66号历史建筑群、北京西郊虎皮石矮墙、乾隆花神庙碑与无大门自然坡道入口）已移至 buildYannanyuan() 实景精雕
 
   // 3. 沿真实 OSM 校园主干道布设复古路灯（入夜亮起暖光）
   const lampC = C('#2a3136');

@@ -153,10 +153,18 @@ function makeTerrain(detailTex) {
       }
     }
 
-    // 455 条真实校园道路与环湖步径着色
+    // 455+ 条真实校园道路与环湖步径着色（燕南园内还原古法修缮的暖灰旧质感洋灰路与青砖庭院步径）
     if (y > 0.25) {
+      const inYannan = (x >= -166 && x <= 28 && z >= 462 && z <= 629);
       const rd = roadSD(x, z);
-      if (rd < 1.5) c = mixC(c, cRoad, (1 - smooth(-0.6, 1.5, rd)) * 0.9);
+      if (rd < 1.6) {
+        const cPath = inYannan ? C('#9b9589') : cRoad;
+        c = mixC(c, cPath, (1 - smooth(-0.6, 1.6, rd)) * 0.92);
+      } else if (inYannan) {
+        // 燕南园古树林荫下温润的深苔草地与青砖小院微肌理
+        const moss = fbm(x * 0.09 + 5, z * 0.09 + 11, 2);
+        c = mixC(c, C('#3f6832'), 0.28 + 0.18 * moss);
+      }
     }
 
     col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];

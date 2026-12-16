@@ -240,6 +240,12 @@ function buildAllOsmBuildings() {
     y0 = Math.max(0.6, y0);
 
     const style = B.s;
+    // 燕南园 50~66 号共 17 栋历史名人故居交由 buildYannanyuan() 按实景照片 1:1 精雕，此处仅注册精确轮廓供林木避让与漫步碰撞
+    if (style === 'yn') {
+      OSM_BLDG_BOXES.push({ o: outer, h: holes, bb });
+      WALK.walls.push({ cx: (bb[0] + bb[2]) * 0.5, cz: (bb[1] + bb[3]) * 0.5, hw: (bb[2] - bb[0]) * 0.5 + 0.35, hd: (bb[3] - bb[1]) * 0.5 + 0.35, rot: 0, poly: outer, holes });
+      continue;
+    }
     const floors = B.f || 3;
     const fh = style === 'cn' ? 4.2 : (style === 'yn' ? 3.3 : (style === 'lib' ? 3.9 : 3.55));
     const H = floors * fh;

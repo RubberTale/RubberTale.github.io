@@ -88,11 +88,16 @@ function makeMiniMap(onMove) {
       g.stroke();
     }
 
-    // 5. 全部实测建筑真实轮廓 + S 级手工精雕标志建筑金色轮廓补齐
+    // 5. 全部实测建筑真实轮廓（燕南园区分红机瓦洋楼与青砖灰瓦中式名居）+ S 级手工精雕标志建筑金色轮廓补齐
+    const ynRedSet = new Set(['52号楼', '54号楼', '60号楼', '65号楼', '66号楼']);
     for (const B of OSM_BUILDINGS) {
       g.beginPath(); traceRing(g, B.o);
       for (const h of B.h) traceRing(g, h);
-      g.fillStyle = B.s === 'cn' || B.s === 'yn' ? 'rgba(182,118,92,.64)' : (B.s === 'lib' ? 'rgba(232,208,148,.82)' : 'rgba(196,204,214,.46)');
+      if (B.s === 'yn') {
+        g.fillStyle = ynRedSet.has(B.n) ? 'rgba(202,108,84,.84)' : 'rgba(154,166,174,.78)';
+      } else {
+        g.fillStyle = B.s === 'cn' ? 'rgba(182,118,92,.64)' : (B.s === 'lib' ? 'rgba(232,208,148,.82)' : 'rgba(196,204,214,.46)');
+      }
       g.fill('evenodd');
     }
     const heroRects = [

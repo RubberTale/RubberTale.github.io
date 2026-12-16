@@ -426,6 +426,528 @@ function makeFlora(dens) {
   return { group, applySeason, update };
 }
 
+// ---- 校园人物原型：百周年纪念讲堂外背书包赶往图书馆自习的女学生 ----
+function makeCampusStudent() {
+  const group = new THREE.Group();
+  group.name = 'campusStudent';
+
+  // 1. 实测真实路线：百周年纪念讲堂东南前广场（45°柱廊与旱喷泉之间）→ 讲堂东侧主干道（OSM #4）→ 图书馆东门石狮广场 → 拾级而上入馆自习
+  const rawPts = [
+    [82.5, 566.5],
+    [95.5, 557.5],
+    [108.5, 545.5],
+    [122.0, 532.0],
+    [136.0, 524.5],
+    [134.0, 484.0],
+    [131.0, 415.0],
+    [129.0, 350.0],
+    [126.0, 307.0],
+    [112.0, 307.0],
+    [92.0, 307.0],
+    [82.5, 307.0],
+    [76.2, 307.0],
+  ];
+
+  // 对折线拐角进行 Catmull-Rom 细化采样并按弧长建表，保证匀速前行、转弯自然不僵硬
+  const curve = new THREE.CatmullRomCurve3(
+    rawPts.map(([x, z]) => new THREE.Vector3(x, 0, z)),
+    false,
+    'centripetal',
+    0.45
+  );
+  const SAMPLES = 420;
+  const pathPts = [];
+  const cumLen = [0];
+  let totalLen = 0;
+  for (let i = 0; i <= SAMPLES; i++) {
+    const p = curve.getPoint(i / SAMPLES);
+    pathPts.push(p);
+    if (i > 0) {
+      totalLen += Math.hypot(p.x - pathPts[i - 1].x, p.z - pathPts[i - 1].z);
+      cumLen.push(totalLen);
+    }
+  }
+
+  function samplePath(s) {
+    const sc = clamp(s, 0, totalLen);
+    let lo = 0, hi = SAMPLES;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (cumLen[mid] <= sc) lo = mid;
+      else hi = mid;
+    }
+    const segL = Math.max(1e-5, cumLen[hi] - cumLen[lo]);
+    const t = (sc - cumLen[lo]) / segL;
+    const a = pathPts[lo], b = pathPts[hi];
+    const x = lerp(a.x, b.x, t);
+    const z = lerp(a.z, b.z, t);
+    const a0 = pathPts[Math.max(0, lo - 2)];
+    const b0 = pathPts[Math.min(SAMPLES, hi + 2)];
+    const yaw = Math.atan2(b0.x - a0.x, b0.z - a0.z);
+    return { x, z, yaw };
+  }
+
+  // 路线地面高程：精确贴合百讲广场花岗岩铺装 (+0.075) 与图书馆东门十级花岗岩台阶 (0 -> +1.92)
+  function studentGroundY(x, z) {
+    let y = terrainH(x, z);
+    if (x >= 56 && x <= 141 && z >= 505 && z <= 585) {
+      y = Math.max(y, terrainH(82, 526) + 0.075);
+    }
+    if (z >= 286 && z <= 328 && x >= 74 && x <= 93) {
+      const libY0 = terrainH(52, 307);
+      const stairT = clamp((91.5 - x) / (91.5 - 82.8), 0, 1);
+      y = Math.max(y, libY0 + stairT * 1.92);
+    }
+    return y;
+  }
+
+  // 2. 材质（支持四季低饱和学院风换装与平滑淡入淡出）
+  const mats = {
+    skin: new THREE.MeshStandardMaterial({ color: '#f1ccb0', roughness: 0.72, metalness: 0.02 }),
+    hair: new THREE.MeshStandardMaterial({ color: '#241c19', roughness: 0.46, metalness: 0.08 }),
+    tie: new THREE.MeshStandardMaterial({ color: '#a8362e', roughness: 0.75 }),
+    coat: new THREE.MeshStandardMaterial({ color: '#c8a882', roughness: 0.84, metalness: 0.02 }),
+    shirt: new THREE.MeshStandardMaterial({ color: '#f5f1e8', roughness: 0.86 }),
+    skirt: new THREE.MeshStandardMaterial({ color: '#2c3b52', roughness: 0.86 }),
+    leg: new THREE.MeshStandardMaterial({ color: '#2b2e38', roughness: 0.84 }),
+    sock: new THREE.MeshStandardMaterial({ color: '#f2efe8', roughness: 0.85 }),
+    shoe: new THREE.MeshStandardMaterial({ color: '#efece4', roughness: 0.72 }),
+    sole: new THREE.MeshStandardMaterial({ color: '#c4beb2', roughness: 0.88 }),
+    pack: new THREE.MeshStandardMaterial({ color: '#465d6e', roughness: 0.82 }),
+    packTrim: new THREE.MeshStandardMaterial({ color: '#2f3f4c', roughness: 0.78 }),
+    zipper: new THREE.MeshStandardMaterial({ color: '#d4bd8a', roughness: 0.35, metalness: 0.65 }),
+    bottle: new THREE.MeshStandardMaterial({ color: '#d9e3e8', roughness: 0.32, metalness: 0.45 }),
+    bookA: new THREE.MeshStandardMaterial({ color: '#8f2c24', roughness: 0.74 }),
+    bookB: new THREE.MeshStandardMaterial({ color: '#395a78', roughness: 0.76 }),
+    bookC: new THREE.MeshStandardMaterial({ color: '#e6d8b5', roughness: 0.82 }),
+    pages: new THREE.MeshStandardMaterial({ color: '#f6f2e7', roughness: 0.90 }),
+    scarf: new THREE.MeshStandardMaterial({ color: '#eee5d5', roughness: 0.90 }),
+  };
+  const allBodyMats = Object.values(mats);
+
+  function mk(geo, mat, cast) {
+    const m = new THREE.Mesh(geo, mat);
+    m.castShadow = cast !== false;
+    m.receiveShadow = true;
+    return m;
+  }
+
+  // 根容器（+Z 为前进方向，+X 为人物左侧，-X 为人物右侧，-Z 为背部）
+  const root = new THREE.Group();
+  group.add(root);
+
+  // 脚底柔和接触阴影贴片（确保近景 4m 审视时牢牢贴地、绝不悬空）
+  const shTex = canvasTex(64, 64, (g, w, h) => {
+    const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(12,16,24,0.44)');
+    gr.addColorStop(0.55, 'rgba(12,16,24,0.18)');
+    gr.addColorStop(1, 'rgba(12,16,24,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, false);
+  const shadowMat = new THREE.MeshBasicMaterial({
+    map: shTex, transparent: true, opacity: 0.85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2,
+  });
+  const shadowDisc = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.84), shadowMat);
+  shadowDisc.rotation.x = -Math.PI / 2;
+  shadowDisc.position.y = 0.025;
+  root.add(shadowDisc);
+
+  // 骨盆与全身主枢轴（总身高约 1.64m）
+  const body = new THREE.Group();
+  body.position.y = 0.86;
+  root.add(body);
+
+  // ---- 下装：A字百褶及膝裙 ----
+  const skirt = mk(new THREE.CylinderGeometry(0.136, 0.242, 0.44, 16), mats.skirt);
+  skirt.scale.set(1.06, 1.0, 0.88);
+  skirt.position.set(0, -0.17, 0);
+  body.add(skirt);
+
+  // ---- 关节化双腿（髋关节 + 膝关节弯曲 + 脚踝短袜 + 白色帆布运动鞋）----
+  function buildLeg(sideX) {
+    const hip = new THREE.Group();
+    hip.position.set(sideX, -0.02, 0);
+    const thigh = mk(new THREE.CylinderGeometry(0.060, 0.048, 0.40, 10), mats.leg);
+    thigh.position.y = -0.20;
+    hip.add(thigh);
+
+    const knee = new THREE.Group();
+    knee.position.y = -0.40;
+    hip.add(knee);
+
+    const kneeJoint = mk(new THREE.SphereGeometry(0.046, 8, 6), mats.leg);
+    knee.add(kneeJoint);
+
+    const calf = mk(new THREE.CylinderGeometry(0.046, 0.034, 0.37, 10), mats.leg);
+    calf.position.y = -0.185;
+    knee.add(calf);
+
+    const sock = mk(new THREE.CylinderGeometry(0.038, 0.036, 0.075, 10), mats.sock);
+    sock.position.y = -0.355;
+    knee.add(sock);
+
+    const foot = new THREE.Group();
+    foot.position.set(0, -0.405, 0.035);
+    const shoeUpper = mk(new THREE.BoxGeometry(0.080, 0.055, 0.212), mats.shoe);
+    shoeUpper.position.y = 0.015;
+    const shoeToe = mk(new THREE.SphereGeometry(0.040, 8, 6), mats.shoe);
+    shoeToe.scale.set(1.0, 0.68, 1.15);
+    shoeToe.position.set(0, 0.008, 0.094);
+    const shoeSole = mk(new THREE.BoxGeometry(0.084, 0.022, 0.222), mats.sole);
+    shoeSole.position.y = -0.018;
+    foot.add(shoeUpper, shoeToe, shoeSole);
+    knee.add(foot);
+
+    return { hip, knee };
+  }
+  const legL = buildLeg(0.084);
+  const legR = buildLeg(-0.084);
+  body.add(legL.hip, legR.hip);
+
+  // ---- 上身躯干（略微前倾，呈现赶着去图书馆占座的轻快急促感）----
+  const torso = new THREE.Group();
+  torso.position.y = 0.02;
+  torso.rotation.x = 0.075;
+  body.add(torso);
+
+  const waist = mk(new THREE.CylinderGeometry(0.144, 0.130, 0.42, 14), mats.coat);
+  waist.scale.set(1.12, 1.0, 0.78);
+  waist.position.y = 0.21;
+  torso.add(waist);
+
+  // 圆润肩线（自然包覆肩头，无拼接断层）
+  const shoulders = mk(new THREE.SphereGeometry(0.156, 14, 10), mats.coat);
+  shoulders.scale.set(1.18, 0.54, 0.76);
+  shoulders.position.set(0, 0.395, 0);
+  torso.add(shoulders);
+
+  // 胸前米白内搭衬衫与翻领细节
+  const innerShirt = mk(new THREE.BoxGeometry(0.086, 0.35, 0.032), mats.shirt);
+  innerShirt.position.set(0, 0.23, 0.096);
+  torso.add(innerShirt);
+  for (const s of [-1, 1]) {
+    const collar = mk(new THREE.BoxGeometry(0.052, 0.042, 0.028), mats.shirt);
+    collar.position.set(s * 0.040, 0.422, 0.078);
+    collar.rotation.z = -s * 0.42;
+    torso.add(collar);
+  }
+
+  // 冬日针织围巾（仅冬季显示）
+  const scarfGroup = new THREE.Group();
+  const scarfRing = mk(new THREE.TorusGeometry(0.078, 0.032, 8, 16), mats.scarf);
+  scarfRing.rotation.x = Math.PI / 2;
+  scarfRing.position.set(0, 0.445, 0.01);
+  const scarfTail = mk(new THREE.BoxGeometry(0.068, 0.22, 0.03), mats.scarf);
+  scarfTail.position.set(-0.045, 0.33, 0.115);
+  scarfTail.rotation.z = 0.12;
+  scarfGroup.add(scarfRing, scarfTail);
+  scarfGroup.visible = false;
+  torso.add(scarfGroup);
+
+  // ---- 学院风双肩书包（紧贴后背 + 贴身肩带 + 前副袋拉链 + 侧袋保温杯）----
+  const backpack = new THREE.Group();
+  backpack.position.set(0, 0.22, -0.148);
+  backpack.rotation.x = -0.04;
+  torso.add(backpack);
+
+  const packMain = mk(new THREE.BoxGeometry(0.268, 0.345, 0.132), mats.pack);
+  backpack.add(packMain);
+  const packTop = mk(new THREE.CylinderGeometry(0.066, 0.066, 0.268, 10), mats.pack);
+  packTop.rotation.z = Math.PI / 2;
+  packTop.position.set(0, 0.170, 0);
+  backpack.add(packTop);
+  const packPocket = mk(new THREE.BoxGeometry(0.218, 0.160, 0.042), mats.packTrim);
+  packPocket.position.set(0, -0.066, -0.076);
+  backpack.add(packPocket);
+  const packZip = mk(new THREE.BoxGeometry(0.180, 0.012, 0.012), mats.zipper);
+  packZip.position.set(0, 0.014, -0.098);
+  backpack.add(packZip);
+  const packHandle = mk(new THREE.TorusGeometry(0.030, 0.008, 6, 10, Math.PI), mats.packTrim);
+  packHandle.position.set(0, 0.232, 0);
+  backpack.add(packHandle);
+  // 侧袋保温杯
+  const bottleBody = mk(new THREE.CylinderGeometry(0.025, 0.023, 0.152, 10), mats.bottle);
+  bottleBody.position.set(-0.148, -0.035, -0.01);
+  const bottleCap = mk(new THREE.CylinderGeometry(0.022, 0.024, 0.025, 10), mats.packTrim);
+  bottleCap.position.set(-0.148, 0.050, -0.01);
+  backpack.add(bottleBody, bottleCap);
+  // 贴身双肩背带（顺着肩头与前胸贴合，不悬空）
+  for (const s of [-1, 1]) {
+    const strapTop = mk(new THREE.BoxGeometry(0.026, 0.022, 0.185), mats.packTrim);
+    strapTop.position.set(s * 0.104, 0.205, 0.125);
+    const strapFront = mk(new THREE.BoxGeometry(0.026, 0.275, 0.020), mats.packTrim);
+    strapFront.position.set(s * 0.104, 0.070, 0.228);
+    strapFront.rotation.x = 0.12;
+    backpack.add(strapTop, strapFront);
+  }
+
+  // ---- 颈部、头部、刘海与两段式顺滑高马尾 ----
+  const headGroup = new THREE.Group();
+  headGroup.position.set(0, 0.455, 0.01);
+  torso.add(headGroup);
+
+  const neck = mk(new THREE.CylinderGeometry(0.040, 0.044, 0.085, 10), mats.skin);
+  neck.position.y = 0.025;
+  headGroup.add(neck);
+
+  const head = mk(new THREE.SphereGeometry(0.104, 14, 12), mats.skin);
+  head.scale.set(0.93, 1.07, 0.97);
+  head.position.set(0, 0.142, 0.006);
+  headGroup.add(head);
+
+  // 秀发发冠 + 修饰刘海
+  const hairCap = mk(new THREE.SphereGeometry(0.112, 14, 10), mats.hair);
+  hairCap.scale.set(0.98, 1.05, 1.04);
+  hairCap.position.set(0, 0.156, -0.016);
+  headGroup.add(hairCap);
+  const bangs = mk(new THREE.SphereGeometry(0.095, 10, 8), mats.hair);
+  bangs.scale.set(1.02, 0.48, 0.56);
+  bangs.position.set(0, 0.206, 0.056);
+  headGroup.add(bangs);
+  for (const s of [-1, 1]) {
+    const sideLock = mk(new THREE.CylinderGeometry(0.023, 0.014, 0.145, 8), mats.hair);
+    sideLock.position.set(s * 0.087, 0.125, 0.032);
+    sideLock.rotation.z = s * 0.14;
+    headGroup.add(sideLock);
+  }
+  // 发圈 + 顺滑衔接高马尾辫
+  const hairTie = mk(new THREE.TorusGeometry(0.026, 0.011, 7, 12), mats.tie);
+  hairTie.position.set(0, 0.178, -0.118);
+  headGroup.add(hairTie);
+
+  const ponytail = new THREE.Group();
+  ponytail.position.set(0, 0.178, -0.122);
+  headGroup.add(ponytail);
+  const ponyUpper = mk(new THREE.CylinderGeometry(0.025, 0.039, 0.145, 10), mats.hair);
+  ponyUpper.position.set(0, -0.068, -0.045);
+  ponyUpper.rotation.x = 0.52;
+  ponytail.add(ponyUpper);
+  const ponyTip = new THREE.Group();
+  ponyTip.position.set(0, -0.125, -0.082);
+  ponytail.add(ponyTip);
+  const ponyJoint = mk(new THREE.SphereGeometry(0.038, 9, 7), mats.hair);
+  ponyTip.add(ponyJoint);
+  const ponyLower = mk(new THREE.ConeGeometry(0.037, 0.178, 10), mats.hair);
+  ponyLower.rotation.x = Math.PI + 0.18;
+  ponyLower.position.set(0, -0.084, -0.018);
+  ponyTip.add(ponyLower);
+
+  // ---- 右臂（圆润肩头 + 肘部球节无缝衔接，自然前后大步摆动）----
+  const armR = new THREE.Group();
+  armR.position.set(-0.168, 0.382, 0);
+  torso.add(armR);
+  const shoulderCapR = mk(new THREE.SphereGeometry(0.045, 10, 8), mats.coat);
+  const upperArmR = mk(new THREE.CylinderGeometry(0.041, 0.035, 0.270, 10), mats.coat);
+  upperArmR.position.y = -0.135;
+  armR.add(shoulderCapR, upperArmR);
+  const elbowR = new THREE.Group();
+  elbowR.position.y = -0.270;
+  armR.add(elbowR);
+  const elbowCapR = mk(new THREE.SphereGeometry(0.035, 9, 7), mats.coat);
+  const foreArmR = mk(new THREE.CylinderGeometry(0.034, 0.026, 0.240, 10), mats.coat);
+  foreArmR.position.y = -0.12;
+  const handR = mk(new THREE.SphereGeometry(0.030, 8, 6), mats.skin);
+  handR.scale.set(0.85, 1.15, 0.95);
+  handR.position.y = -0.252;
+  elbowR.add(elbowCapR, foreArmR, handR);
+
+  // ---- 左臂（怀抱两本教材 + 笔记本紧贴胸侧，赶去图书馆自习！）----
+  const armL = new THREE.Group();
+  armL.position.set(0.168, 0.382, 0);
+  armL.rotation.set(-0.20, 0, -0.10);
+  torso.add(armL);
+  const shoulderCapL = mk(new THREE.SphereGeometry(0.045, 10, 8), mats.coat);
+  const upperArmL = mk(new THREE.CylinderGeometry(0.041, 0.035, 0.260, 10), mats.coat);
+  upperArmL.position.y = -0.13;
+  armL.add(shoulderCapL, upperArmL);
+  const elbowL = new THREE.Group();
+  elbowL.position.y = -0.260;
+  elbowL.rotation.set(-1.38, 0.22, 0.22);
+  armL.add(elbowL);
+  const elbowCapL = mk(new THREE.SphereGeometry(0.035, 9, 7), mats.coat);
+  const foreArmL = mk(new THREE.CylinderGeometry(0.034, 0.026, 0.232, 10), mats.coat);
+  foreArmL.position.y = -0.115;
+  const handL = mk(new THREE.SphereGeometry(0.030, 8, 6), mats.skin);
+  handL.scale.set(0.95, 1.1, 0.85);
+  handL.position.y = -0.242;
+  elbowL.add(elbowCapL, foreArmL, handL);
+
+  // 怀中教材与自习笔记本（紧贴左胸前臂，北大红教材 + 蓝灰讲义 + 淡黄笔记本）
+  const books = new THREE.Group();
+  books.position.set(-0.028, -0.145, -0.022);
+  books.rotation.set(0.32, -0.22, 0.22);
+  elbowL.add(books);
+  const b1Cover = mk(new THREE.BoxGeometry(0.192, 0.030, 0.260), mats.bookA);
+  const b1Pages = mk(new THREE.BoxGeometry(0.185, 0.022, 0.253), mats.pages);
+  b1Pages.position.x = 0.005;
+  const b2Cover = mk(new THREE.BoxGeometry(0.180, 0.025, 0.244), mats.bookB);
+  b2Cover.position.set(-0.004, 0.029, 0.004);
+  b2Cover.rotation.y = 0.08;
+  const b3Note = mk(new THREE.BoxGeometry(0.152, 0.014, 0.212), mats.bookC);
+  b3Note.position.set(0.006, 0.051, -0.005);
+  b3Note.rotation.y = -0.12;
+  books.add(b1Cover, b1Pages, b2Cover, b3Note);
+
+  // 3. 四季穿搭联动
+  function applySeason(seasonObj) {
+    const id = seasonObj.id;
+    scarfGroup.visible = (id === 3);
+    if (id === 0) {
+      mats.coat.color.set('#7a96a6');
+      mats.skirt.color.set('#b8a48a');
+      mats.leg.color.set('#e8c6aa');
+      mats.pack.color.set('#d8cfc0');
+      mats.packTrim.color.set('#9e9484');
+      mats.tie.color.set('#d89588');
+    } else if (id === 1) {
+      mats.coat.color.set('#eef3f7');
+      mats.skirt.color.set('#4c6b8a');
+      mats.leg.color.set('#ecc7aa');
+      mats.pack.color.set('#c8beaa');
+      mats.packTrim.color.set('#8f8574');
+      mats.tie.color.set('#4c78a8');
+    } else if (id === 2) {
+      mats.coat.color.set('#c8a882');
+      mats.skirt.color.set('#2c3b52');
+      mats.leg.color.set('#2b2e38');
+      mats.pack.color.set('#465d6e');
+      mats.packTrim.color.set('#2f3f4c');
+      mats.tie.color.set('#a8362e');
+    } else {
+      mats.coat.color.set('#8f332e');
+      mats.skirt.color.set('#2e333c');
+      mats.leg.color.set('#20232a');
+      mats.pack.color.set('#384654');
+      mats.packTrim.color.set('#232c36');
+      mats.tie.color.set('#e8dec8');
+    }
+  }
+
+  // 4. 实时行走状态（开场即位于百周年纪念讲堂正前广场，快步赶往图书馆）
+  const WALK_SPEED = 1.78;
+  const START_DIST = 11.5;
+  const PAUSE_END = 1.3;
+  const RESPAWN_GAP = 1.0;
+  let sDist = START_DIST;
+  let phase = 'walk';
+  let phaseT = 0;
+  let stridePhase = 0;
+  let curYaw = samplePath(START_DIST).yaw;
+  const curPos = new THREE.Vector3();
+
+  function setOpacity(alpha) {
+    const a = clamp(alpha, 0, 1);
+    const trans = a < 0.995;
+    for (const m of allBodyMats) {
+      if (m.transparent !== trans) { m.transparent = trans; m.needsUpdate = true; }
+      m.opacity = a;
+    }
+    shadowMat.opacity = 0.85 * a;
+    root.visible = a > 0.02;
+  }
+
+  function resetToHall() {
+    sDist = START_DIST;
+    phase = 'walk';
+    phaseT = 0;
+    const p = samplePath(sDist);
+    curYaw = p.yaw;
+    curPos.set(p.x, studentGroundY(p.x, p.z), p.z);
+    root.position.copy(curPos);
+    root.rotation.y = curYaw;
+    setOpacity(1);
+  }
+  resetToHall();
+
+  function update(dt, time, wind) {
+    let moveFactor = 1.0;
+    let alpha = 1.0;
+
+    if (phase === 'walk') {
+      const onStairs = (curPos.z < 325 && curPos.x < 92.5);
+      const spd = onStairs ? WALK_SPEED * 0.72 : WALK_SPEED;
+      sDist += spd * dt;
+      if (sDist < 4.0) alpha = smooth(0.0, 4.0, sDist);
+      if (sDist >= totalLen) {
+        sDist = totalLen;
+        phase = 'arrive';
+        phaseT = 0;
+      }
+      stridePhase += dt * (onStairs ? 5.6 : 6.7);
+    } else if (phase === 'arrive') {
+      phaseT += dt;
+      moveFactor = Math.max(0, 1 - phaseT * 2.2);
+      alpha = 1 - smooth(0.45, PAUSE_END, phaseT);
+      if (phaseT >= PAUSE_END) {
+        phase = 'respawn';
+        phaseT = 0;
+      }
+    } else {
+      phaseT += dt;
+      moveFactor = 0;
+      alpha = 0;
+      if (phaseT >= RESPAWN_GAP) {
+        sDist = 0;
+        phase = 'walk';
+        phaseT = 0;
+        curYaw = samplePath(0).yaw;
+      }
+    }
+
+    const pt = samplePath(sDist);
+    let dyaw = pt.yaw - curYaw;
+    while (dyaw > Math.PI) dyaw -= TAU;
+    while (dyaw < -Math.PI) dyaw += TAU;
+    curYaw += dyaw * (1 - Math.exp(-dt * 8.5));
+
+    const gy = studentGroundY(pt.x, pt.z);
+    curPos.set(pt.x, gy, pt.z);
+    root.position.copy(curPos);
+    root.rotation.y = curYaw;
+    setOpacity(alpha);
+
+    const ph = stridePhase;
+    const swL = Math.sin(ph) * moveFactor;
+    const swR = Math.sin(ph + Math.PI) * moveFactor;
+
+    body.position.y = 0.86 + Math.abs(Math.sin(ph)) * 0.042 * moveFactor;
+    body.rotation.z = Math.sin(ph) * 0.032 * moveFactor;
+    skirt.rotation.z = -Math.sin(ph) * 0.045 * moveFactor;
+
+    legL.hip.rotation.x = -swL * 0.56;
+    legR.hip.rotation.x = -swR * 0.56;
+    legL.knee.rotation.x = (Math.max(0, -Math.cos(ph)) * 0.72 + Math.max(0, swL) * 0.12) * moveFactor;
+    legR.knee.rotation.x = (Math.max(0, -Math.cos(ph + Math.PI)) * 0.72 + Math.max(0, swR) * 0.12) * moveFactor;
+
+    torso.rotation.y = Math.sin(ph) * 0.085 * moveFactor;
+    torso.rotation.x = 0.03 + 0.065 * moveFactor;
+
+    armR.rotation.x = swR * 0.62;
+    elbowR.rotation.x = -(0.22 + Math.max(0, -swR) * 0.42) * moveFactor - 0.08;
+
+    armL.rotation.x = -0.20 + Math.sin(ph * 2) * 0.025 * moveFactor;
+    elbowL.rotation.x = -1.38 + Math.cos(ph * 2) * 0.035 * moveFactor;
+
+    headGroup.rotation.y = Math.sin(time * 0.55) * 0.08 - torso.rotation.y * 0.5;
+    headGroup.rotation.x = -0.025 + Math.sin(ph * 2) * 0.018 * moveFactor;
+
+    const windWob = Math.sin(time * 3.1) * (0.04 + wind * 0.14);
+    ponytail.rotation.z = Math.sin(ph - 0.55) * 0.24 * moveFactor + windWob;
+    ponytail.rotation.x = 0.06 + Math.abs(Math.sin(ph - 0.35)) * 0.18 * moveFactor + wind * 0.12;
+    ponyTip.rotation.z = Math.sin(ph - 1.15) * 0.22 * moveFactor + windWob * 0.7;
+  }
+
+  function getState() {
+    return {
+      x: curPos.x, y: curPos.y, z: curPos.z, yaw: curYaw,
+      progress: clamp(sDist / totalLen, 0, 1),
+      phase,
+    };
+  }
+
+  return { group, applySeason, update, getState, resetToHall };
+}
+
 // ---- 纯 Web Audio API 零依赖燕园环境音（轻风拂柳 + 湖波 + 远钟声）----
 function makeAmbientAudio() {
   let ctx = null, gain = null, filter = null, on = false, bellTimer = 0;
