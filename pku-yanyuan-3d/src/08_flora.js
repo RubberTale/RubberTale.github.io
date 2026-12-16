@@ -948,6 +948,528 @@ function makeCampusStudent() {
   return { group, applySeason, update, getState, resetToHall };
 }
 
+// ---- 校园人物原型二：沿百讲—图书馆—文史楼—理教—二教主干道骑单车的北大男生 ----
+function makeCampusCyclist() {
+  const group = new THREE.Group();
+  group.name = 'campusCyclist';
+
+  // 1. 实测全校园核心教学区闭环主干道（宽 5.6~7.2m OSM 柏油大道，零穿模、靠右通行不与步行女生碰撞）
+  //    百讲东侧主路 → 光华1号楼/哲学楼 → 图书馆东门 → 文史楼/老生物楼 → 理教西路 → 二教/农园北路 → 回到百讲东南口
+  const rawLoop = [
+    [143.5, 584.5],
+    [139.5, 540.0],
+    [137.5, 484.0],
+    [134.2, 415.0],
+    [132.2, 350.0],
+    [129.2, 302.0],
+    [126.8, 260.5],
+    [144.0, 259.2],
+    [190.0, 257.2],
+    [233.0, 255.2],
+    [235.2, 300.0],
+    [238.2, 350.0],
+    [244.0, 435.0],
+    [249.0, 513.0],
+    [251.0, 578.0],
+    [215.0, 581.2],
+    [180.0, 583.2],
+  ];
+
+  const curve = new THREE.CatmullRomCurve3(
+    rawLoop.map(([x, z]) => new THREE.Vector3(x, 0, z)),
+    true,
+    'centripetal',
+    0.45
+  );
+  const SAMPLES = 720;
+  const pathPts = [];
+  const cumLen = [0];
+  let totalLen = 0;
+  for (let i = 0; i <= SAMPLES; i++) {
+    const p = curve.getPoint((i % SAMPLES) / SAMPLES);
+    pathPts.push(p);
+    if (i > 0) {
+      totalLen += Math.hypot(p.x - pathPts[i - 1].x, p.z - pathPts[i - 1].z);
+      cumLen.push(totalLen);
+    }
+  }
+
+  function sampleLoop(s) {
+    const sc = ((s % totalLen) + totalLen) % totalLen;
+    let lo = 0, hi = SAMPLES;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (cumLen[mid] <= sc) lo = mid;
+      else hi = mid;
+    }
+    const segL = Math.max(1e-5, cumLen[hi] - cumLen[lo]);
+    const t = (sc - cumLen[lo]) / segL;
+    const a = pathPts[lo], b = pathPts[hi];
+    const x = lerp(a.x, b.x, t);
+    const z = lerp(a.z, b.z, t);
+    const pPrev = pathPts[(lo - 3 + SAMPLES) % SAMPLES];
+    const pNext = pathPts[(hi + 3) % SAMPLES];
+    const yaw = Math.atan2(pNext.x - pPrev.x, pNext.z - pPrev.z);
+    // 前瞻弯道曲率用于自然压弯与车把微转
+    const pPrev2 = pathPts[(lo - 9 + SAMPLES) % SAMPLES];
+    const pNext2 = pathPts[(hi + 9) % SAMPLES];
+    const y1 = Math.atan2(a.x - pPrev2.x, a.z - pPrev2.z);
+    const y2 = Math.atan2(pNext2.x - b.x, pNext2.z - b.z);
+    let dYaw = y2 - y1;
+    while (dYaw > Math.PI) dYaw -= TAU;
+    while (dYaw < -Math.PI) dYaw += TAU;
+    return { x, z, yaw, turn: clamp(dYaw, -0.7, 0.7) };
+  }
+
+  function bikeGroundY(x, z) {
+    let y = terrainH(x, z);
+    // 贴合百讲广场东沿铺装
+    if (x >= 56 && x <= 141.5 && z >= 505 && z <= 585) {
+      y = Math.max(y, terrainH(82, 526) + 0.075);
+    }
+    return y;
+  }
+
+  // 2. 材质（车架与四季男士学院风穿搭）
+  const mats = {
+    tire: new THREE.MeshStandardMaterial({ color: '#22252b', roughness: 0.90, metalness: 0.05 }),
+    metal: new THREE.MeshStandardMaterial({ color: '#c2cad2', roughness: 0.34, metalness: 0.72 }),
+    frame: new THREE.MeshStandardMaterial({ color: '#2b5968', roughness: 0.42, metalness: 0.35 }),
+    dark: new THREE.MeshStandardMaterial({ color: '#262a30', roughness: 0.78, metalness: 0.12 }),
+    redRefl: new THREE.MeshStandardMaterial({ color: '#c43228', roughness: 0.38, metalness: 0.2 }),
+    skin: new THREE.MeshStandardMaterial({ color: '#ecc2a2', roughness: 0.74, metalness: 0.02 }),
+    hair: new THREE.MeshStandardMaterial({ color: '#1f1b19', roughness: 0.56, metalness: 0.05 }),
+    jacket: new THREE.MeshStandardMaterial({ color: '#374c63', roughness: 0.82, metalness: 0.02 }),
+    tee: new THREE.MeshStandardMaterial({ color: '#f0eee8', roughness: 0.86 }),
+    pants: new THREE.MeshStandardMaterial({ color: '#b4a186', roughness: 0.86 }),
+    shoe: new THREE.MeshStandardMaterial({ color: '#e6e4de', roughness: 0.72 }),
+    sole: new THREE.MeshStandardMaterial({ color: '#3a3e46', roughness: 0.86 }),
+    pack: new THREE.MeshStandardMaterial({ color: '#323944', roughness: 0.82 }),
+    packTrim: new THREE.MeshStandardMaterial({ color: '#222730', roughness: 0.78 }),
+    scarf: new THREE.MeshStandardMaterial({ color: '#d8d0c0', roughness: 0.90 }),
+    note: new THREE.MeshStandardMaterial({ color: '#d8ceb4', roughness: 0.82 }),
+  };
+
+  function mk(geo, mat, cast) {
+    const m = new THREE.Mesh(geo, mat);
+    m.castShadow = cast !== false;
+    m.receiveShadow = true;
+    return m;
+  }
+  const _vA = new THREE.Vector3(), _vB = new THREE.Vector3(), _vMid = new THREE.Vector3(), _vDir = new THREE.Vector3();
+  const _upY = new THREE.Vector3(0, 1, 0);
+  function addTube(parent, p1, p2, rad, mat) {
+    _vA.set(p1[0], p1[1], p1[2]);
+    _vB.set(p2[0], p2[1], p2[2]);
+    _vDir.subVectors(_vB, _vA);
+    const len = _vDir.length();
+    if (len < 1e-4) return null;
+    const m = mk(new THREE.CylinderGeometry(rad, rad, len, 8), mat);
+    _vMid.addVectors(_vA, _vB).multiplyScalar(0.5);
+    m.position.copy(_vMid);
+    m.quaternion.setFromUnitVectors(_upY, _vDir.normalize());
+    parent.add(m);
+    return m;
+  }
+
+  // 根容器（+Z 前进方向）
+  const root = new THREE.Group();
+  group.add(root);
+
+  // 车底柔和拉长接触阴影
+  const shTex = canvasTex(64, 64, (g, w, h) => {
+    const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(12,16,24,0.44)');
+    gr.addColorStop(0.55, 'rgba(12,16,24,0.18)');
+    gr.addColorStop(1, 'rgba(12,16,24,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, false);
+  const shadowDisc = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.82, 1.92),
+    new THREE.MeshBasicMaterial({ map: shTex, transparent: true, opacity: 0.82, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
+  );
+  shadowDisc.rotation.x = -Math.PI / 2;
+  shadowDisc.position.y = 0.025;
+  root.add(shadowDisc);
+
+  // 倾斜压弯容器（绕地面轮胎接地点 Z 轴侧倾）
+  const leanGroup = new THREE.Group();
+  root.add(leanGroup);
+
+  // ---- 自行车主体（轮径 0.68m，轴距 1.06m，校园经典通勤单车 + 前车筐）----
+  const WHEEL_R = 0.34;
+  function buildWheel() {
+    const wg = new THREE.Group();
+    const tire = mk(new THREE.TorusGeometry(WHEEL_R - 0.022, 0.024, 9, 26), mats.tire);
+    tire.rotation.y = Math.PI / 2;
+    const rim = mk(new THREE.TorusGeometry(WHEEL_R - 0.044, 0.011, 7, 22), mats.metal);
+    rim.rotation.y = Math.PI / 2;
+    const hub = mk(new THREE.CylinderGeometry(0.022, 0.022, 0.075, 10), mats.metal);
+    hub.rotation.z = Math.PI / 2;
+    wg.add(tire, rim, hub);
+    for (let i = 0; i < 6; i++) {
+      const sp = mk(new THREE.CylinderGeometry(0.0045, 0.0045, (WHEEL_R - 0.044) * 2, 5), mats.metal, false);
+      sp.rotation.x = (i / 6) * Math.PI;
+      wg.add(sp);
+    }
+    return wg;
+  }
+
+  const rearWheel = buildWheel();
+  rearWheel.position.set(0, WHEEL_R, -0.53);
+  leanGroup.add(rearWheel);
+
+  // 经典钻石型车架节点
+  const BB = [0, 0.29, -0.05];
+  const SC = [0, 0.77, -0.22];
+  const HT = [0, 0.80, 0.34];
+  const HB = [0, 0.64, 0.39];
+  const RA = [0, WHEEL_R, -0.53];
+  addTube(leanGroup, BB, SC, 0.019, mats.frame);      // 立管
+  addTube(leanGroup, BB, HB, 0.020, mats.frame);      // 下管
+  addTube(leanGroup, SC, HT, 0.018, mats.frame);      // 上管
+  addTube(leanGroup, HB, HT, 0.021, mats.frame);      // 头管
+  for (const s of [-1, 1]) {
+    addTube(leanGroup, [s * 0.025, BB[1], BB[2]], [s * 0.042, RA[1], RA[2]], 0.012, mats.frame); // 后下叉
+    addTube(leanGroup, [s * 0.018, SC[1], SC[2]], [s * 0.042, RA[1], RA[2]], 0.011, mats.frame); // 后上叉
+  }
+  // 座管 + 车座 + 后尾反光片
+  addTube(leanGroup, SC, [0, 0.90, -0.26], 0.013, mats.metal);
+  const saddle = mk(new THREE.BoxGeometry(0.145, 0.045, 0.255), mats.dark);
+  saddle.position.set(0, 0.92, -0.26);
+  const rearRefl = mk(new THREE.BoxGeometry(0.036, 0.022, 0.014), mats.redRefl, false);
+  rearRefl.position.set(0, 0.87, -0.37);
+  leanGroup.add(saddle, rearRefl);
+
+  // 牙盘、曲柄与始终保持水平的左右脚踏（绕 X 轴随车速同步踩踏）
+  const CRANK_R = 0.165;
+  const crankGroup = new THREE.Group();
+  crankGroup.position.set(BB[0], BB[1], BB[2]);
+  leanGroup.add(crankGroup);
+  const chainring = mk(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 16), mats.metal);
+  chainring.rotation.z = Math.PI / 2;
+  chainring.position.x = -0.052;
+  crankGroup.add(chainring);
+  const crankArmL = mk(new THREE.BoxGeometry(0.018, CRANK_R, 0.026), mats.metal);
+  crankArmL.position.set(0.088, CRANK_R * 0.5, 0);
+  const crankArmR = mk(new THREE.BoxGeometry(0.018, CRANK_R, 0.026), mats.metal);
+  crankArmR.position.set(-0.088, -CRANK_R * 0.5, 0);
+  crankGroup.add(crankArmL, crankArmR);
+  const pedalL = mk(new THREE.BoxGeometry(0.088, 0.020, 0.072), mats.dark);
+  pedalL.position.set(0.125, CRANK_R, 0);
+  const pedalR = mk(new THREE.BoxGeometry(0.088, 0.020, 0.072), mats.dark);
+  pedalR.position.set(-0.125, -CRANK_R, 0);
+  crankGroup.add(pedalL, pedalR);
+
+  // 前叉、车把、前轮与经典燕园金属车筐（随弯道微转！）
+  const steerGroup = new THREE.Group();
+  steerGroup.position.set(0, 0.72, 0.365);
+  leanGroup.add(steerGroup);
+  const frontWheel = buildWheel();
+  frontWheel.position.set(0, WHEEL_R - 0.72, 0.53 - 0.365);
+  steerGroup.add(frontWheel);
+  for (const s of [-1, 1]) {
+    addTube(steerGroup, [s * 0.036, -0.07, 0.02], [s * 0.044, WHEEL_R - 0.72, 0.53 - 0.365], 0.013, mats.frame);
+  }
+  addTube(steerGroup, [0, 0.06, -0.02], [0, 0.26, -0.04], 0.014, mats.metal); // 把立
+  const handleBar = mk(new THREE.CylinderGeometry(0.013, 0.013, 0.54, 10), mats.metal);
+  handleBar.rotation.z = Math.PI / 2;
+  handleBar.position.set(0, 0.265, -0.04);
+  steerGroup.add(handleBar);
+  for (const s of [-1, 1]) {
+    const grip = mk(new THREE.CylinderGeometry(0.017, 0.017, 0.115, 8), mats.dark);
+    grip.rotation.z = Math.PI / 2;
+    grip.position.set(s * 0.225, 0.265, -0.055);
+    grip.rotation.y = -s * 0.18;
+    steerGroup.add(grip);
+  }
+  // 金属前车筐 + 里面放着一本笔记/文件夹
+  const basket = new THREE.Group();
+  basket.position.set(0, 0.135, 0.14);
+  steerGroup.add(basket);
+  const bBot = mk(new THREE.BoxGeometry(0.27, 0.014, 0.19), mats.dark);
+  bBot.position.y = -0.095;
+  basket.add(bBot);
+  for (const yBar of [-0.09, 0.0, 0.09]) {
+    const fBar = mk(new THREE.BoxGeometry(0.28, 0.011, 0.011), mats.dark, false); fBar.position.set(0, yBar, 0.095);
+    const bkBar = mk(new THREE.BoxGeometry(0.28, 0.011, 0.011), mats.dark, false); bkBar.position.set(0, yBar, -0.095);
+    const lBar = mk(new THREE.BoxGeometry(0.011, 0.011, 0.19), mats.dark, false); lBar.position.set(0.14, yBar, 0);
+    const rBar = mk(new THREE.BoxGeometry(0.011, 0.011, 0.19), mats.dark, false); rBar.position.set(-0.14, yBar, 0);
+    basket.add(fBar, bkBar, lBar, rBar);
+  }
+  for (const sx of [-0.14, 0.14]) for (const sz of [-0.095, 0.095]) {
+    const post = mk(new THREE.CylinderGeometry(0.006, 0.006, 0.19, 6), mats.dark, false);
+    post.position.set(sx, 0, sz);
+    basket.add(post);
+  }
+  const bNote = mk(new THREE.BoxGeometry(0.18, 0.025, 0.14), mats.note);
+  bNote.position.set(0, -0.072, 0);
+  bNote.rotation.y = 0.18;
+  basket.add(bNote);
+
+  // ---- 骑行男生人物（身高约 1.76m，自然坐姿 + 真实 2 骨解析 IK 锁脚踏 + 双手扶把 + 双肩书包）----
+  const rider = new THREE.Group();
+  rider.position.set(0, 0.96, -0.25); // 坐骨基准位
+  leanGroup.add(rider);
+
+  // 骨盆
+  const pelvis = mk(new THREE.CylinderGeometry(0.145, 0.152, 0.14, 12), mats.pants);
+  pelvis.scale.set(1.12, 1.0, 0.88);
+  pelvis.position.set(0, 0.03, 0);
+  rider.add(pelvis);
+
+  // 上身躯干（自然前倾骑行姿态）
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.08, 0.01);
+  torso.rotation.x = 0.34;
+  rider.add(torso);
+
+  const chest = mk(new THREE.CylinderGeometry(0.168, 0.145, 0.48, 14), mats.jacket);
+  chest.scale.set(1.14, 1.0, 0.78);
+  chest.position.y = 0.24;
+  torso.add(chest);
+
+  const shoulders = mk(new THREE.SphereGeometry(0.175, 14, 10), mats.jacket);
+  shoulders.scale.set(1.22, 0.52, 0.74);
+  shoulders.position.set(0, 0.455, 0);
+  torso.add(shoulders);
+
+  const innerTee = mk(new THREE.BoxGeometry(0.082, 0.38, 0.030), mats.tee);
+  innerTee.position.set(0, 0.26, 0.118);
+  torso.add(innerTee);
+
+  // 冬日男士围巾（仅冬季显示）
+  const scarfGroup = new THREE.Group();
+  const scarfRing = mk(new THREE.TorusGeometry(0.084, 0.034, 8, 16), mats.scarf);
+  scarfRing.rotation.x = Math.PI / 2;
+  scarfRing.position.set(0, 0.505, 0.01);
+  scarfGroup.add(scarfRing);
+  scarfGroup.visible = false;
+  torso.add(scarfGroup);
+
+  // 男生深炭灰双肩书包（紧贴后背 + 贴身双肩带）
+  const pack = new THREE.Group();
+  pack.position.set(0, 0.26, -0.175);
+  pack.rotation.x = -0.05;
+  torso.add(pack);
+  const packBody = mk(new THREE.BoxGeometry(0.30, 0.39, 0.155), mats.pack);
+  const packTop = mk(new THREE.CylinderGeometry(0.077, 0.077, 0.30, 10), mats.pack);
+  packTop.rotation.z = Math.PI / 2;
+  packTop.position.y = 0.192;
+  const packPkt = mk(new THREE.BoxGeometry(0.24, 0.17, 0.042), mats.packTrim);
+  packPkt.position.set(0, -0.075, -0.088);
+  pack.add(packBody, packTop, packPkt);
+  for (const s of [-1, 1]) {
+    const stTop = mk(new THREE.BoxGeometry(0.032, 0.024, 0.20), mats.packTrim);
+    stTop.position.set(s * 0.125, 0.225, 0.135);
+    const stFrt = mk(new THREE.BoxGeometry(0.032, 0.30, 0.022), mats.packTrim);
+    stFrt.position.set(s * 0.125, 0.08, 0.252);
+    stFrt.rotation.x = 0.12;
+    pack.add(stTop, stFrt);
+  }
+
+  // 颈部、头部与清爽男生短发
+  const headGroup = new THREE.Group();
+  headGroup.position.set(0, 0.515, 0.02);
+  headGroup.rotation.x = -0.26; // 抵消躯干前倾，目视前方校园大道
+  torso.add(headGroup);
+  const neck = mk(new THREE.CylinderGeometry(0.048, 0.052, 0.09, 10), mats.skin);
+  neck.position.y = 0.025;
+  const head = mk(new THREE.SphereGeometry(0.112, 14, 12), mats.skin);
+  head.scale.set(0.95, 1.07, 1.0);
+  head.position.set(0, 0.152, 0.006);
+  const hairTop = mk(new THREE.SphereGeometry(0.119, 14, 10), mats.hair);
+  hairTop.scale.set(0.99, 0.96, 1.05);
+  hairTop.position.set(0, 0.172, -0.012);
+  const hairFringe = mk(new THREE.SphereGeometry(0.096, 10, 8), mats.hair);
+  hairFringe.scale.set(1.02, 0.44, 0.60);
+  hairFringe.position.set(0, 0.218, 0.046);
+  const hairBack = mk(new THREE.CylinderGeometry(0.098, 0.082, 0.11, 10), mats.hair);
+  hairBack.position.set(0, 0.132, -0.038);
+  headGroup.add(neck, head, hairTop, hairFringe, hairBack);
+
+  // 左右双臂（平滑肩头与肘部球节，自然伸向前方紧握车把！）
+  function buildRiderArm(sideSign) {
+    const sh = new THREE.Group();
+    sh.position.set(sideSign * 0.195, 0.44, 0.01);
+    sh.rotation.set(-0.98, -sideSign * 0.06, sideSign * 0.08);
+    torso.add(sh);
+    const shCap = mk(new THREE.SphereGeometry(0.049, 10, 8), mats.jacket);
+    const uArm = mk(new THREE.CylinderGeometry(0.046, 0.039, 0.295, 10), mats.jacket);
+    uArm.position.y = -0.145;
+    sh.add(shCap, uArm);
+    const el = new THREE.Group();
+    el.position.y = -0.295;
+    el.rotation.set(-0.34, 0, -sideSign * 0.05);
+    sh.add(el);
+    const elCap = mk(new THREE.SphereGeometry(0.039, 9, 7), mats.jacket);
+    const fArm = mk(new THREE.CylinderGeometry(0.038, 0.030, 0.275, 10), mats.jacket);
+    fArm.position.y = -0.138;
+    const hand = mk(new THREE.SphereGeometry(0.034, 8, 6), mats.skin);
+    hand.position.y = -0.285;
+    el.add(elCap, fArm, hand);
+    return { sh, el };
+  }
+  const armL = buildRiderArm(1);
+  const armR = buildRiderArm(-1);
+
+  // 2 骨解析 IK 双腿（大腿 L1=0.44m，小腿 L2=0.43m，脚底实时精确锁在旋转脚踏上！）
+  const L1 = 0.44, L2 = 0.43;
+  function buildRiderLeg(sideX) {
+    const hip = new THREE.Group();
+    hip.position.set(sideX, 0.0, 0.0);
+    rider.add(hip);
+    const hipCap = mk(new THREE.SphereGeometry(0.068, 10, 8), mats.pants);
+    const thigh = mk(new THREE.CylinderGeometry(0.068, 0.055, L1, 10), mats.pants);
+    thigh.position.y = -L1 * 0.5;
+    hip.add(hipCap, thigh);
+
+    const knee = new THREE.Group();
+    knee.position.y = -L1;
+    hip.add(knee);
+    const kneeCap = mk(new THREE.SphereGeometry(0.054, 9, 7), mats.pants);
+    const calf = mk(new THREE.CylinderGeometry(0.053, 0.042, L2, 10), mats.pants);
+    calf.position.y = -L2 * 0.5;
+    knee.add(kneeCap, calf);
+
+    const foot = new THREE.Group();
+    foot.position.y = -L2;
+    knee.add(foot);
+    const shoe = mk(new THREE.BoxGeometry(0.088, 0.062, 0.235), mats.shoe);
+    shoe.position.set(0, -0.01, 0.045);
+    const sole = mk(new THREE.BoxGeometry(0.092, 0.022, 0.242), mats.sole);
+    sole.position.set(0, -0.042, 0.045);
+    foot.add(shoe, sole);
+    return { hip, knee, foot };
+  }
+  const legL = buildRiderLeg(0.115);
+  const legR = buildRiderLeg(-0.115);
+
+  // 2D 解析 IK：在 YZ 平面内求 (hipRotX, kneeRotX)，使脚踝精准落于 (dy, dz)
+  function solveLegIK(leg, dy, dz) {
+    // dy < 0 (在髋下方), dz (相对髋前后)
+    const d = clamp(Math.hypot(dy, dz), 0.18, L1 + L2 - 0.015);
+    // 膝盖只能向前 (+Z) 凸出、小腿向后 (-Z) 弯折
+    const alpha = Math.atan2(dz, -dy); // 从竖直向下 -Y 朝 +Z 方向偏转角
+    const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+    const cosB = clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1);
+    const hipForward = alpha + Math.acos(cosA); // 大腿向前 (+Z) 抬起角
+    const kneeBend = Math.PI - Math.acos(cosB); // 膝关节向后 (-Z) 弯折角 (>= 0)
+    // 右手定则：绕 +X 旋转 -theta 使 -Y 朝 +Z 抬起；旋转 +theta 使 -Y 朝 -Z 弯折
+    leg.hip.rotation.x = -hipForward;
+    leg.knee.rotation.x = kneeBend;
+    // 脚掌保持贴合水平脚踏
+    leg.foot.rotation.x = hipForward - kneeBend;
+  }
+
+  // 3. 四季男士穿搭联动
+  function applySeason(seasonObj) {
+    const id = seasonObj.id;
+    scarfGroup.visible = (id === 3);
+    if (id === 0) {
+      // 春：浅橄榄绿工装衬衫夹克 + 深靛蓝牛仔裤
+      mats.jacket.color.set('#5e7362');
+      mats.pants.color.set('#35485e');
+      mats.pack.color.set('#38404a');
+    } else if (id === 1) {
+      // 夏：清爽浅灰蓝短袖 Polo + 炭灰休闲裤
+      mats.jacket.color.set('#c8d8e6');
+      mats.pants.color.set('#444c56');
+      mats.pack.color.set('#4c545e');
+    } else if (id === 2) {
+      // 秋（默认）：深藏蓝学院夹克 + 暖卡其休闲裤 + 深炭灰双肩包
+      mats.jacket.color.set('#374c63');
+      mats.pants.color.set('#b4a186');
+      mats.pack.color.set('#323944');
+    } else {
+      // 冬：深铁灰羽绒服 + 燕麦围巾 + 深灰牛仔裤
+      mats.jacket.color.set('#2c3440');
+      mats.pants.color.set('#28303b');
+      mats.pack.color.set('#262c34');
+    }
+  }
+
+  // 4. 实时骑行动画（开场位于百周年纪念讲堂东侧主干道，顺着校园林荫道轻松巡航）
+  const RIDE_SPEED = 4.6;   // 舒适校园骑行速度 (~16.5 km/h)
+  const START_DIST = 26.0;  // 初始位于百讲东侧主路（紧邻百讲广场与自习女生同框！）
+  let sDist = START_DIST;
+  let wheelAngle = 0;
+  let crankAngle = 0.6;
+  let curYaw = sampleLoop(START_DIST).yaw;
+  let curLean = 0;
+  let curSteer = 0;
+  const curPos = new THREE.Vector3();
+
+  function resetToHall() {
+    sDist = START_DIST;
+    const p = sampleLoop(sDist);
+    curYaw = p.yaw;
+    curLean = 0;
+    curSteer = 0;
+    curPos.set(p.x, bikeGroundY(p.x, p.z), p.z);
+    root.position.copy(curPos);
+    root.rotation.y = curYaw;
+  }
+  resetToHall();
+
+  function update(dt, time) {
+    sDist = (sDist + RIDE_SPEED * dt) % totalLen;
+    const pt = sampleLoop(sDist);
+
+    let dyaw = pt.yaw - curYaw;
+    while (dyaw > Math.PI) dyaw -= TAU;
+    while (dyaw < -Math.PI) dyaw += TAU;
+    curYaw += dyaw * (1 - Math.exp(-dt * 9.0));
+
+    const gy = bikeGroundY(pt.x, pt.z);
+    curPos.set(pt.x, gy, pt.z);
+    root.position.copy(curPos);
+    root.rotation.y = curYaw;
+
+    // 弯道压弯侧倾与前叉微转
+    const targetLean = clamp(-pt.turn * 0.24, -0.15, 0.15);
+    const targetSteer = clamp(pt.turn * 0.38, -0.26, 0.26);
+    const kSmooth = 1 - Math.exp(-dt * 7.5);
+    curLean = lerp(curLean, targetLean, kSmooth);
+    curSteer = lerp(curSteer, targetSteer, kSmooth);
+    leanGroup.rotation.z = curLean;
+    steerGroup.rotation.y = curSteer;
+
+    // 车轮滚动与踩踏联动（+X 方向为左，前滚绕 +X 正旋转）
+    wheelAngle += (RIDE_SPEED / WHEEL_R) * dt;
+    rearWheel.rotation.x = wheelAngle;
+    frontWheel.rotation.x = wheelAngle;
+
+    crankAngle += 5.4 * dt; // 轻松约 52 RPM 校园踏频
+    crankGroup.rotation.x = crankAngle;
+    pedalL.rotation.x = -crankAngle;
+    pedalR.rotation.x = -crankAngle;
+
+    // 计算左右脚踏在 rider 局部坐标系下的精准 (dy, dz) 并解 2 骨 IK
+    // crankGroup 在 (0, 0.29, -0.05)，rider 髋部在 (0, 0.96, -0.25)
+    // pedalL 初始在 (0, +CRANK_R, 0)，绕 +X 旋转 crankAngle 后：(y, z) = (cos*R, sin*R)
+    const pLy = BB[1] + Math.cos(crankAngle) * CRANK_R + 0.045;
+    const pLz = BB[2] + Math.sin(crankAngle) * CRANK_R;
+    const pRy = BB[1] - Math.cos(crankAngle) * CRANK_R + 0.045;
+    const pRz = BB[2] - Math.sin(crankAngle) * CRANK_R;
+    solveLegIK(legL, pLy - rider.position.y, pLz - rider.position.z);
+    solveLegIK(legR, pRy - rider.position.y, pRz - rider.position.z);
+
+    // 随踩踏轻微耸肩/躯干律动 + 随弯道自然转头看路
+    torso.rotation.z = Math.sin(crankAngle) * 0.025;
+    torso.rotation.x = 0.34 + Math.cos(crankAngle * 2) * 0.012;
+    armL.sh.rotation.y = -0.06 + curSteer * 0.28;
+    armR.sh.rotation.y = 0.06 + curSteer * 0.28;
+    headGroup.rotation.y = curSteer * 0.55 + Math.sin(time * 0.45) * 0.06;
+  }
+
+  function getState() {
+    return { x: curPos.x, y: curPos.y, z: curPos.z, yaw: curYaw };
+  }
+
+  return { group, applySeason, update, getState, resetToHall };
+}
+
 // ---- 纯 Web Audio API 零依赖燕园环境音（轻风拂柳 + 湖波 + 远钟声）----
 function makeAmbientAudio() {
   let ctx = null, gain = null, filter = null, on = false, bellTimer = 0;
