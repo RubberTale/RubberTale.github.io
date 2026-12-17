@@ -71,6 +71,7 @@ skip_render:
   - "jin-genealogy/**"
   - "pku-yanyuan-3d/**"
   - "pku-changping-200-3d/**"
+  - "lyyz-1990s-3d/**"
   - "google*.html"
   - "**/narration-video-suite/**"
   - "**/旁白/**"

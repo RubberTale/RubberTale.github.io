@@ -674,6 +674,15 @@ html {
       </a>
     </div>
     <div class="flink-list-item">
+      <a href="/lyyz-1990s-3d/" title="福建省龙岩第一中学 · 1994—1997 记忆 3D 漫游" target="_blank">
+        <div class="flink-item-icon">
+          <img src="https://api.iconify.design/lucide:school.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="龙岩一中 · 1994—1997 3D">
+        </div>
+        <div class="flink-item-name">龙岩一中 · 1994—1997 3D</div>
+        <div class="flink-item-desc">结合 OSM 实测老校区轮廓与 90 年代记忆复刻和平路 40 号虎岭山下老校园：含和平路正门、桦树大道、自行车棚、实验楼、敞开式体操馆、三道门、老男女生宿舍、圆形厕所、五层教学楼、旧平房、慈勤体育场与水塔。</div>
+      </a>
+    </div>
+    <div class="flink-list-item">
       <a href="/roman/" title="罗马历史演进交互地图" target="_blank">
         <div class="flink-item-icon">
           <img src="https://api.iconify.design/lucide:map-pin.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="罗马历史地图">
