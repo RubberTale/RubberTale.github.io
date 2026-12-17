@@ -139,24 +139,24 @@ top:
       <div class="news-list" style="font-size: 0.88rem; line-height: 1.6;">
         <ul style="padding-left: 0; list-style: none; margin: 0 0 8px 0;">
           <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#8b5cf6;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="Perplexity完成新一轮融资，估值达350亿美元，NVIDIA参与投资">Perplexity获NVIDIA参投估值350亿</a>
-          </li>
-          <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
             <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="WSJ独家：OpenAI 11月多业务线营收未达预期，企业销售缺口42%">OpenAI营收未达标增长显著放缓</a>
+            <a href="/2026/12/18/%E7%BE%8E%E5%8F%82%E8%AE%AE%E9%99%A2%E8%B4%A8%E8%AF%A2Nvidia%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8818%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="美国商务部长Lutnick在参议院听证会上就Nvidia受限芯片流向中国问题接受质询，引发对出口管制问责制的关注。">美参议院质询Nvidia芯片出口</a>
           </li>
           <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#3b82f6;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="中芯国际联合创始人称受设备限制，先进制程落后台积电5-6年">SMIC承认与TSMC差距扩大至5-6年</a>
+            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin-right:6px;vertical-align:middle;"></span>
+            <a href="/2026/12/18/%E7%BE%8E%E5%8F%82%E8%AE%AE%E9%99%A2%E8%B4%A8%E8%AF%A2Nvidia%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8818%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="Nvidia指出AI数据中心因效率低下损失高达40%的电力，基础设施瓶颈正从算力转向电网连接与能效管理。">Nvidia披露数据中心40%电力损耗</a>
+          </li>
+          <li style="margin-bottom: 7px; border-bottom: 1px dashed rgba(128, 128, 128, 0.2); padding-bottom: 5px;">
+            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-right:6px;vertical-align:middle;"></span>
+            <a href="/2026/12/18/%E7%BE%8E%E5%8F%82%E8%AE%AE%E9%99%A2%E8%B4%A8%E8%AF%A2Nvidia%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8818%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="开发者生态从单一云端智能体转向本地多智能体并行编排，强调安全边界与自主控制，Gartner开始追踪AI软件工厂。">AI编程智能体本地化编排兴起</a>
           </li>
           <li style="margin-bottom: 4px;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-right:6px;vertical-align:middle;"></span>
-            <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="AI智能体数据基础设施ClickHouse获高盛领投5亿美元E轮融资">ClickHouse融资5亿估值250亿美元</a>
+            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#3b82f6;margin-right:6px;vertical-align:middle;"></span>
+            <a href="/2026/12/18/%E7%BE%8E%E5%8F%82%E8%AE%AE%E9%99%A2%E8%B4%A8%E8%AF%A2Nvidia%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8818%E6%97%A5%EF%BC%89/" style="color: inherit; text-decoration: none;" title="Tesla Optimus、Figure、Boston Dynamics Atlas等机器人被证实已在真实房间中执行实际工作任务，具身智能商业化加速。">具身智能机器人进入真实作业</a>
           </li>
         </ul>
         <div style="text-align: right; margin-top: 4px;">
-          <a href="/2026/12/15/Perplexity%E8%8E%B7350%E4%BA%BF%E4%BC%B0%E5%80%BC%E8%9E%8D%E8%B5%84%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8815%E6%97%A5%EF%BC%89/" style="font-size: 0.82rem; color: #8b5cf6; font-weight: 500; text-decoration: none;">完整解读与趋势 →</a>
+          <a href="/2026/12/18/%E7%BE%8E%E5%8F%82%E8%AE%AE%E9%99%A2%E8%B4%A8%E8%AF%A2Nvidia%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%EF%BC%9A%E5%85%A8%E7%90%83AI%E5%89%8D%E6%B2%BF%E5%A4%A7%E4%BA%8B%E9%80%9F%E8%A7%88%EF%BC%882026%E5%B9%B412%E6%9C%8818%E6%97%A5%EF%BC%89/" style="font-size: 0.82rem; color: #8b5cf6; font-weight: 500; text-decoration: none;">完整解读与趋势 →</a>
         </div>
       </div>
   - class_name: card-fed-rate
