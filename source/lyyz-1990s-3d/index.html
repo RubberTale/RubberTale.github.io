@@ -474,7 +474,7 @@ const LM = [
   {
     id: 'lab', name: '实验楼', major: true, x: 42, z: 104, y: 19,
     cam: [18, 22, 146], look: [42, 9, 104], walk: [44, 120, 0.11],
-    desc: '正对校门前方的四层实验楼，当年物理、化学、生物实验课都在这里进行。实验楼北面便是四面敞开的体操馆，东侧则是通往教学区的三道门。',
+    desc: '正对校门前方的四层实验楼，当年物理、化学、生物实验课都在这里进行。实验楼北面便是四面敞开的体操馆，南侧校道往东依次立着奋斗之门、智慧之门、成功之门三道门。',
   },
   {
     id: 'gym_open', name: '体操馆（敞开式）', major: true, x: 38, z: 72, y: 12,
@@ -482,9 +482,9 @@ const LM = [
     desc: '位于实验楼北面的经典敞开式体操馆——只有挑高屋顶与一圈立柱，四面完全敞开通风，下雨天上体育课或课间练单双杠、跳箱的好去处。',
   },
   {
-    id: 'sandaomen', name: '三道门', major: true, x: 86, z: 104, y: 11,
-    cam: [76, 14, 132], look: [88, 5, 100], walk: [88, 118, 0.11],
-    desc: '位于实验楼右侧（东侧）的标志性三道门，三孔并列。穿过三道门一路向北，便进入男生宿舍楼与主教学楼所在的东侧院落。',
+    id: 'sandaomen', name: '三道门', major: true, x: 65, z: 114.5, y: 11,
+    cam: [40, 11, 127], look: [72, 4, 114], walk: [49, 115.3, -1.52],
+    desc: '位于实验楼南侧横向校道往东一段的三座独立平顶方柱门，自西向东依次为「奋斗之门」「智慧之门」「成功之门」。穿过三道门继续往东拐向北，便通往男生宿舍楼与主教学楼。',
   },
   {
     id: 'boys_dorm', name: '男生宿舍楼', major: true, x: 108, z: 76, y: 19,
@@ -556,14 +556,14 @@ const OSM_ROADS = [
   // 解放南路（东侧主干道）
   {"w":12.0,"p":[[87.8,-210.6],[121.6,-127.5],[160.9,6.6],[168.5,39.6],[189.3,128.9],[188.7,142.4],[172.4,196.8],[163.1,246.7]]},
   // 进大门桦树大道 -> 实验楼前
-  {"w":7.5,"p":[[50,159],[47.5,134],[45,114]]},
-  // 实验楼前横向校道 -> 三道门 -> 自行车棚
-  {"w":6.5,"p":[[18,116],[45,114],[86,112],[122,126]]},
+  {"w":7.5,"p":[[50,159],[47.5,134],[45,115.5]]},
+  // 实验楼前横向校道 -> 三道门（自西向东）-> 自行车棚
+  {"w":6.5,"p":[[18,116.5],[45,115.5],[86,113.5],[122,126]]},
   // 穿过三道门 -> 男生宿舍 -> 教学楼前
-  {"w":6.0,"p":[[86,112],[84,84],[74,54],[72,22]]},
+  {"w":6.0,"p":[[86,113.5],[84,84],[74,54],[72,22]]},
   // 实验楼东侧/西侧绕行至体操馆与主斜坡
-  {"w":5.5,"p":[[68,112],[64,74],[52,50],[18,52]]},
-  {"w":5.5,"p":[[18,116],[16,78],[18,52]]},
+  {"w":5.5,"p":[[70,114.3],[65,74],[52,50],[18,52]]},
+  {"w":5.5,"p":[[18,116.5],[16,78],[18,52]]},
   // 主斜坡大道（从下方穿过女生宿舍东侧爬上慈勤体育场）
   {"w":7.5,"p":[[18,52],[16,24],[18,-8]]},
   // 坡中支路 -> 校食堂 & 篮球场
@@ -1896,28 +1896,37 @@ function buildAllLandmarksLYYZ() {
     addPlaque('体 操 馆', gx + Math.sin(rot) * (D * 0.52), gy + H + 0.1, gz + Math.cos(rot) * (D * 0.52), rot, 4.8, 1.0, { bg: '#1d324d', fg: '#f6e29c', border: '#c9a652' });
   }
 
-  // 4. 三道门（实验楼右侧，三孔并列经典门楼）
+  // 4. 三道门（实验楼南侧校道往东一段，自西向东三座独立平顶方柱门）
   {
-    const tx = 86, tz = 104, ty = terrainH(tx, tz), rot = 0.11;
-    for (const b of [A, R, M, S]) b.push().translate(tx, ty, tz).rotY(rot);
-    // 四根门柱形成左、中（主）、右三道门洞
-    const xs = [-8.2, -3.2, 3.2, 8.2];
-    for (let i = 0; i < xs.length; i++) {
-      const tall = (i === 1 || i === 2);
-      const ph = tall ? 5.6 : 4.6;
-      S.box(xs[i], 0.35, 0, 1.8, 0.7, 1.7, cGrey);
-      M.box(xs[i], ph * 0.5 + 0.2, 0, 1.45, ph - 0.3, 1.35, cCream);
-      S.box(xs[i], ph + 0.15, 0, 1.7, 0.28, 1.6, cGrey);
+    const x0 = 45, z0 = 115.5, x1 = 86, z1 = 113.5;
+    const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz);
+    const ux = dx / len, uz = dz / len; // 指向东侧（前进方向）
+    const rot = Math.atan2(-ux, -uz);   // 局部 +z 朝西，迎面朝向自西向东走来的行人
+    const gates = [
+      { label: '奋斗之门', x: 56 },
+      { label: '智慧之门', x: 65 },
+      { label: '成功之门', x: 74 },
+    ];
+    const plaqueStyle = { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' };
+    for (const g of gates) {
+      const t = (g.x - x0) / dx;
+      const gx = g.x, gz = z0 + dz * t, gy = terrainH(gx, gz);
+      for (const b of [M, S]) b.push().translate(gx, gy, gz).rotY(rot);
+      // 左右两根方柱（跨路南北两侧）
+      for (const sx of [-3.75, 3.75]) {
+        S.box(sx, 0.35, 0, 1.35, 0.7, 1.35, cGrey);
+        M.box(sx, 2.75, 0, 1.05, 4.1, 1.05, cWhite);
+        S.box(sx, 4.9, 0, 1.25, 0.24, 1.25, cGrey);
+      }
+      // 四四方方的平顶横梁与压顶
+      M.box(0, 5.42, 0, 9.2, 0.92, 1.15, cCream);
+      S.box(0, 5.96, 0, 9.6, 0.22, 1.4, cGrey);
+      for (const b of [M, S]) b.pop();
+      // 东西双面挂匾，来回通行皆可见
+      const off = 0.62;
+      addPlaque(g.label, gx + Math.sin(rot) * off, gy + 5.42, gz + Math.cos(rot) * off, rot, 4.4, 0.82, plaqueStyle);
+      addPlaque(g.label, gx - Math.sin(rot) * off, gy + 5.42, gz - Math.cos(rot) * off, rot + Math.PI, 4.4, 0.82, plaqueStyle);
     }
-    // 中门高额 + 两侧次额
-    M.box(0, 6.2, 0, 8.4, 1.0, 1.7, cRed);
-    R.box(0, 6.9, 0, 9.6, 0.45, 2.5, cRoof);
-    for (const side of [-1, 1]) {
-      M.box(side * 5.7, 5.1, 0, 5.2, 0.78, 1.5, cBrick);
-      R.box(side * 5.7, 5.65, 0, 6.0, 0.38, 2.2, cRoof);
-    }
-    for (const b of [A, R, M, S]) b.pop();
-    addPlaque('三 道 门', tx + Math.sin(rot) * 1.0, ty + 6.2, tz + Math.cos(rot) * 1.0, rot, 5.0, 1.05, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
   }
 
   // 5. 男生宿舍东南角：圆形厕所
@@ -2157,7 +2166,7 @@ function canPlantTree(x, z, allowOutside) {
   if (Math.hypot(x - 68, z + 88) < 16) return false;
   if (Math.hypot(x - 136, z - 88) < 7.5) return false;
   if (Math.hypot(x - 88, z + 158) < 7.0) return false;
-  if (Math.hypot(x - 86, z - 104) < 10.0) return false;
+  if (sdBoxRot(x, z, 65, 114.5, 14, 6.5, -0.05) < 1.5) return false;
   for (let i = 0; i < _PBOX.length; i++) {
     const it = _PBOX[i], bb = it.bb;
     if (x >= bb[0] - 2.5 && x <= bb[2] + 2.5 && z >= bb[1] - 2.5 && z <= bb[3] + 2.5) {
