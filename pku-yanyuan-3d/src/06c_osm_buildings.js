@@ -240,12 +240,18 @@ function buildAllOsmBuildings() {
     y0 = Math.max(0.6, y0);
 
     const style = B.s;
-    // 燕南园 50~66 号共 17 栋历史名人故居交由 buildYannanyuan() 按实景照片 1:1 精雕，此处仅注册精确轮廓供林木避让与漫步碰撞
-    if (style === 'yn') {
+    // 燕南园 50~66 号与校史馆交由专属实景函数 1:1 精雕，此处仅注册精确轮廓供林木避让与漫步碰撞
+    if (style === 'yn' || B.n === '校史馆') {
       OSM_BLDG_BOXES.push({ o: outer, h: holes, bb });
       WALK.walls.push({ cx: (bb[0] + bb[2]) * 0.5, cz: (bb[1] + bb[3]) * 0.5, hw: (bb[2] - bb[0]) * 0.5 + 0.35, hd: (bb[3] - bb[1]) * 0.5 + 0.35, rot: 0, poly: outer, holes });
       continue;
     }
+    // 1998 年后兴建的现代楼宇自动归入 modern 年代层，切换至「90年代燕园」时一键退回历史天际线
+    const isModernOnly = (
+      /家园食堂|新太阳|理科教学楼|第二教学楼|英杰|光华管理学院2号楼|光华管理学院$|凯原楼|陈明楼|政府管理学院|经济学院|人文学苑|历史学系|中国语言文学系|哲学系|生命科学学院|吕志和|微纳电子|环境科学|王克桢|方李邦琴|新闻与传播|教育学院|外国语学院|五四体育中心|科维理|廖凯原|农园/.test(B.n || '')
+      || (cx > 265 && cz < 65 && cz > -390 && style === 'mod')
+    );
+    setBuildEra(isModernOnly ? 'modern' : 'shared');
     const floors = B.f || 3;
     const fh = style === 'cn' ? 4.2 : (style === 'yn' ? 3.3 : (style === 'lib' ? 3.9 : 3.55));
     const H = floors * fh;
@@ -395,4 +401,5 @@ function buildAllOsmBuildings() {
     OSM_BLDG_BOXES.push({ o: outer, h: holes, bb });
     WALK.walls.push({ cx: (bb[0] + bb[2]) * 0.5, cz: (bb[1] + bb[3]) * 0.5, hw: (bb[2] - bb[0]) * 0.5 + 0.4, hd: (bb[3] - bb[1]) * 0.5 + 0.4, rot: 0, poly: outer, holes });
   }
+  setBuildEra('shared');
 }

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>北京大学 · 昌平200号 3D 全景</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0d131a;color:#f3ebd9;
+  font-family:"PingFang SC","Noto Serif SC","Songti SC","Microsoft YaHei",serif;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.lbl{position:absolute;left:0;top:0;transform-origin:center bottom;pointer-events:auto;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;margin-left:-120px;width:240px;margin-top:-36px;transition:opacity .25s}
+.lbl .plaque{padding:4px 11px;border-radius:4px;font-size:12px;letter-spacing:1.4px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(128,28,22,.92),rgba(86,16,14,.92));
+  border:1px solid rgba(232,196,118,.78);color:#fbf0d6;box-shadow:0 3px 12px rgba(0,0,0,.45);transition:transform .2s}
+.lbl.major .plaque{font-size:13px;padding:5px 13px;letter-spacing:2px;font-weight:600}
+.lbl.water .plaque{background:linear-gradient(180deg,rgba(24,78,108,.92),rgba(14,48,70,.92));border-color:rgba(156,214,238,.78)}
+.lbl:hover .plaque,.lbl.active .plaque{transform:translateY(-2px) scale(1.06);border-color:#ffdf8c}
+.lbl .stem{width:1px;height:14px;background:linear-gradient(180deg,rgba(232,196,118,.85),rgba(232,196,118,.1))}
+.lbl .pin{width:6px;height:6px;border-radius:50%;background:#f7d888;box-shadow:0 0 8px rgba(247,216,136,.95)}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 56%,rgba(8,12,18,.34) 100%)}
+#title{position:fixed;left:22px;top:18px;z-index:5;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+#title h1{font-size:34px;font-weight:600;letter-spacing:5px;color:#f5e4ba;line-height:1.1}
+#title .seal{display:inline-block;margin-left:10px;padding:2px 7px;font-size:12px;letter-spacing:1.5px;
+  vertical-align:middle;background:rgba(152,32,26,.92);border:1px solid #e7be68;color:#fdecc8;border-radius:2px}
+#title p{margin-top:6px;font-size:13px;letter-spacing:2.4px;color:rgba(243,235,217,.88)}
+#panel{position:fixed;right:18px;top:18px;width:276px;max-height:calc(100vh - 36px);overflow-y:auto;z-index:6;
+  background:rgba(16,20,27,.76);backdrop-filter:blur(14px);border:1px solid rgba(226,194,126,.28);border-radius:8px;
+  padding:14px 14px 12px;box-shadow:0 12px 38px rgba(0,0,0,.45);transition:transform .3s ease,opacity .3s ease}
+#panel.collapsed{transform:translateX(300px);opacity:0;pointer-events:none}
+.phead{display:flex;align-items:center;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid rgba(226,194,126,.2);margin-bottom:11px}
+.phead span{font-size:14px;letter-spacing:2.5px;color:#f0d79a}
+.phead button,#panelToggle{background:rgba(255,255,255,.07);border:1px solid rgba(226,194,126,.3);color:#f3ebd9;
+  border-radius:4px;cursor:pointer;padding:3px 8px;font-size:12px}
+#panelToggle{position:fixed;right:18px;top:18px;z-index:5;padding:8px 12px;font-size:15px;display:none;background:rgba(16,20,27,.8);border-radius:6px}
+#panel.collapsed+#panelToggle{display:block}
+.sec{margin-bottom:12px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sec h3{font-size:11px;letter-spacing:2.4px;color:rgba(240,215,154,.78);margin-bottom:7px;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+button,a.navbtn{font-family:inherit;font-size:12px;letter-spacing:.8px;color:#eee4cf;text-decoration:none;text-align:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(226,194,126,.22);border-radius:5px;padding:7px 6px;cursor:pointer;display:block;transition:all .18s}
+button:hover,a.navbtn:hover{background:rgba(182,58,44,.32);border-color:rgba(240,204,126,.65);color:#fff6e2}
+button.on{background:linear-gradient(180deg,rgba(166,42,32,.86),rgba(118,24,18,.88));border-color:#f0c975;color:#fff6dc}
+#clock{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+#clock .shichen{font-size:20px;color:#f4d993;letter-spacing:2px}
+#clock .hhmm{font-size:13px;font-family:monospace;color:#f3ebd9}
+#clock .phase{font-size:11px;color:rgba(243,235,217,.74)}
+.row{display:flex;align-items:center;gap:8px;margin-top:6px}
+input[type=range]{flex:1;accent-color:#e2b254;height:4px;cursor:pointer}
+#seasonDesc,.sub{font-size:11px;color:rgba(243,235,217,.68);line-height:1.55;margin-top:6px}
+.search-wrap{position:relative;margin-bottom:7px}
+#lmSearch{width:100%;padding:6px 10px;border-radius:5px;font-family:inherit;font-size:12px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(226,194,126,.28);color:#f7efdd;outline:none}
+#searchRes{display:none;max-height:140px;overflow-y:auto;margin-bottom:7px;background:rgba(12,16,22,.92);border:1px solid rgba(226,194,126,.28);border-radius:5px}
+#searchRes.on{display:block}
+#searchRes div{padding:6px 9px;font-size:12px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+#searchRes div:hover{background:rgba(166,42,32,.48)}
+#card{position:fixed;left:22px;top:92px;width:320px;z-index:5;background:rgba(16,20,27,.82);backdrop-filter:blur(14px);
+  border:1px solid rgba(226,194,126,.36);border-radius:8px;padding:15px 16px 13px;box-shadow:0 12px 34px rgba(0,0,0,.48);
+  opacity:0;transform:translateY(-10px);pointer-events:none;transition:all .26s ease}
+#card.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#card h2{font-size:18px;color:#f5db98;letter-spacing:2px;margin-bottom:7px;padding-right:24px}
+#card p{font-size:12.5px;line-height:1.72;color:rgba(243,235,217,.9);margin-bottom:10px}
+#card .btns{display:flex;gap:8px}#card .btns button{flex:1}
+#card .close{position:absolute;right:10px;top:9px;background:none;border:none;font-size:18px;color:rgba(243,235,217,.7);padding:2px 6px}
+#map{position:fixed;left:22px;bottom:18px;z-index:6;width:248px;background:rgba(14,18,25,.82);backdrop-filter:blur(14px);
+  border:1px solid rgba(226,194,126,.34);border-radius:8px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.5)}
+#map.hidden{opacity:0;pointer-events:none;transform:translateY(14px)}
+#map .mhead{display:flex;align-items:center;gap:5px;padding:6px 8px;border-bottom:1px solid rgba(226,194,126,.2);background:rgba(255,255,255,.03)}
+#map .mtitle{font-size:12px;letter-spacing:2px;color:#f2d795;margin-right:auto}
+#map .mpos{font-size:10.5px;color:rgba(243,235,217,.78)}
+#map .mhead button{padding:2px 6px;font-size:11px}
+#map .mwrap{padding:6px}#map canvas{display:block;width:100%;border-radius:4px;cursor:pointer}
+#map .mfoot{padding:0 8px 6px;font-size:10px;color:rgba(243,235,217,.58);text-align:center}
+#mapShow{position:fixed;left:22px;bottom:18px;z-index:5;display:none;padding:7px 11px;font-size:13px;background:rgba(16,20,27,.84);border:1px solid rgba(226,194,126,.34);border-radius:6px}
+#mapShow.on{display:block}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;padding:6px 14px;border-radius:20px;
+  font-size:11.5px;background:rgba(14,18,24,.68);border:1px solid rgba(226,194,126,.22);color:rgba(243,235,217,.86);white-space:nowrap}
+#perf{position:fixed;right:18px;bottom:14px;z-index:4;font-size:11px;font-family:monospace;color:rgba(243,235,217,.6);pointer-events:none}
+body.pure #panel,body.pure #panelToggle,body.pure #card,body.pure #hint,body.pure #title,body.pure #perf,body.pure #map,body.pure #mapShow{opacity:0!important;pointer-events:none!important}
+#pureExit{position:fixed;right:18px;top:18px;z-index:9;display:none;padding:7px 13px;font-size:12px;background:rgba(16,20,27,.8);border:1px solid rgba(226,194,126,.4);border-radius:6px}
+body.pure #pureExit{display:block}
+#loading{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,#241614 0%,#12161f 58%,#090d13 100%);transition:opacity .7s ease}
+#loading.done{opacity:0;pointer-events:none}
+#loading h1{font-size:40px;letter-spacing:9px;color:#f4daa0;margin-bottom:10px}
+#loading p{font-size:13px;letter-spacing:3px;color:rgba(243,235,217,.74);margin-bottom:24px}
+#bar{width:240px;height:3px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+#bar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,#b83428,#f3cc6e);transition:width .25s ease}
+#step{margin-top:10px;font-size:11.5px;color:rgba(243,235,217,.64)}
+#err{position:fixed;left:20px;bottom:20px;right:20px;background:rgba(130,20,20,.92);padding:14px;font:13px/1.6 monospace;white-space:pre-wrap;z-index:30;display:none;border-radius:4px}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0"></canvas>
+<div id="labels"></div>
+<div id="vignette"></div>
+
+<div id="title">
+  <h1>北京大学<span class="seal">昌平 · 200号</span></h1>
+  <p>天寿山下 · 60-200# 昌平老园区 3D 全景</p>
+</div>
+
+<div id="panel">
+  <div class="phead"><span>200号游览</span><button id="panelCollapse">✕</button></div>
+  <div class="sec">
+    <h3>校区切换</h3>
+    <a class="navbtn" href="../pku-yanyuan-3d/">↩ 返回燕园主校区 3D</a>
+  </div>
+  <div class="sec">
+    <h3>四季</h3>
+    <div class="grid g4">
+      <button data-season="0">春</button><button data-season="1">夏</button>
+      <button data-season="2" class="on">秋</button><button data-season="3">冬</button>
+    </div>
+    <p id="seasonDesc">天寿山下 · 200号金秋</p>
+  </div>
+  <div class="sec">
+    <h3>时辰</h3>
+    <div id="clock"><span class="shichen" id="shichen">申时</span><span class="phase" id="phase">午后</span><span class="hhmm" id="hhmm">15:48</span></div>
+    <div class="row"><input type="range" id="timeSlider" min="0" max="24" step="0.02" value="15.8"></div>
+    <div class="grid g3" style="margin-top:6px">
+      <button id="btnPlay" class="on">昼夜流转</button><button data-t="7.5">晨光</button><button data-t="15.8">午后</button>
+      <button data-t="17.8">夕照</button><button data-t="18.6">落日</button><button data-t="22.0">月夜</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>游园</h3>
+    <div class="grid">
+      <button id="btnOrbit" class="on">鸟瞰环视</button><button id="btnWalk">步入200号</button>
+      <button id="btnTour">自动巡礼</button><button id="btnHome">全园鸟瞰</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>200号导览</h3>
+    <div class="search-wrap"><input type="text" id="lmSearch" placeholder="搜索 1号楼 / 主楼 / 图书馆 / 操场…" autocomplete="off"></div>
+    <div id="searchRes"></div>
+    <div class="grid" id="viewGrid"></div>
+  </div>
+  <div class="sec">
+    <h3>景致</h3>
+    <div class="grid">
+      <button id="btnLabels" class="on">地标名称</button><button id="btnPure">纯净赏景 (H)</button>
+      <button id="btnFull">全屏沉浸 (F)</button>
+    </div>
+  </div>
+</div>
+<button id="panelToggle">☰</button>
+<button id="pureExit">退出纯净赏景 (H)</button>
+
+<div id="card">
+  <button class="close" id="cardClose">×</button>
+  <h2 id="cardName"></h2>
+  <p id="cardDesc"></p>
+  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button></div>
+</div>
+
+<div id="map" class="hidden">
+  <div class="mhead"><span class="mtitle">200号全图</span><span class="mpos" id="mapPos"></span><button id="mapSize">⤢</button><button id="mapHide">✕</button></div>
+  <div class="mwrap"><canvas id="mapCanvas"></canvas></div>
+  <div class="mfoot">单击地标前往 · 双击任意处移步</div>
+</div>
+<button id="mapShow">图</button>
+<div id="hint"></div>
+<div id="perf"></div>
+<div id="loading"><h1>北京大学 · 200号</h1><p>天寿山下 · 昌平园区 3D 全景营造中</p><div id="bar"><i id="barFill"></i></div><div id="step">初始化引擎…</div></div>
+<div id="err"></div>
+
+<script>/*__THREE_JS__*/</script>
+<script>
+/*__APP_JS__*/
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@ const LAKES = [
   { id: 'minghe', x: -385, z: -78, rx: 32, rz: 36, wob: 0.11, seed: 5.1 },
   { id: 'hehua', x: -388, z: -222, rx: 46, rz: 58, wob: 0.11, seed: 5.9 },
   { id: 'honghu', x: -240, z: -222, rx: 34, rz: 44, wob: 0.10, seed: 6.4 },
-  { id: 'shaohai', x: -370, z: 215, rx: 34, rz: 46, wob: 0.08, seed: 7.2 },
+  { id: 'shaohai', x: -373, z: 230, rx: 14, rz: 16, wob: 0.08, seed: 7.2 },
   // 镜春园 & 朗润园（北区古典水系）
   { id: 'jingchun', x: -108, z: -240, rx: 66, rz: 54, wob: 0.10, seed: 8.1 },
   { id: 'langrun', x: 93, z: -213, rx: 56, rz: 48, wob: 0.10, seed: 9.3 },
@@ -110,11 +110,10 @@ const ROADS = [
   { name: '燕南园环路', w: 4.2, p: [[12, 510], [-36, 512], [-96, 518], [-152, 530], [-145, 588], [-68, 608], [6, 588], [12, 510]] },
 ];
 
-// ---- 桥梁 ----
+// ---- 桥梁（严格遵循燕园实景：移除未名湖中虚构的南桥与东曲桥，仅保留真实存在的校友桥与西/北区园林石桥）----
 const BRIDGES = [
   { name: '校友桥', x: -393, z: 6, rot: 0, len: 24, w: 9.0, style: 'marble' },            // 西校门内白石拱桥
-  { name: '湖心岛南桥', x: 58, z: 32, rot: Math.PI / 2, len: 30, w: 3.4, style: 'arch' }, // 南岸连湖心岛石拱桥
-  { name: '湖心岛东曲桥', x: 112, z: -18, rot: 0, len: 26, w: 2.8, style: 'zigzag' },     // 东岸通岛曲桥
+  { name: '湖心岛北小桥', x: -45, z: -46, rot: Math.PI / 2 - 0.25, len: 13, w: 3.2, style: 'arch' }, // 真实北岸连湖心岛小石桥
   { name: '镜春石桥', x: -108, z: -182, rot: Math.PI / 2, len: 18, w: 3.4, style: 'arch' },
   { name: '朗润石桥', x: 93, z: -162, rot: Math.PI / 2, len: 18, w: 3.4, style: 'arch' },
   { name: '鸣鹤木桥', x: -385, z: -120, rot: Math.PI / 2, len: 18, w: 3.2, style: 'wood' },
@@ -185,17 +184,17 @@ const LM = [
     desc: '位于图书馆正西、南北修长的宽阔草坪，东西两侧对称分布静园一至六院传统灰砖红柱四合院落。春日玉兰紫藤盛放，秋日朗朗书声与落叶相伴。',
   },
   {
-    id: 'baijiang', name: '百周年纪念讲堂', major: true, x: 76, z: 526, y: 28,
+    id: 'baijiang', name: '百周年纪念讲堂', major: true, era: 'modern', x: 76, z: 526, y: 28,
     cam: [143, 11.2, 589], look: [80, 11.8, 532], walk: [117, 566, 0.82],
     desc: '为庆祝北京大学建校100周年兴建的文化艺术殿堂（关肇邺院士主持设计，2000年启用）。全楼以暖米灰花岗岩石材饰面，两翼沿正交路网前伸抱合，主立面以45°切角迎向东南开阔广场与圆形下沉旱喷泉；九开间双拼方柱巨柱廊中央镶嵌如意卷草浮雕石匾“百周年纪念讲堂（1898—1998）”，两翼设八角花窗与青灰筒瓦四坡顶角楼，东嵌四季庭院，中央高耸阶梯退台耳楼与井字八角窗舞台塔顶。',
   },
   {
-    id: 'erjiao', name: '第二教学楼（二教）', major: true, x: 317, z: 564, y: 24,
+    id: 'erjiao', name: '第二教学楼（二教）', major: true, era: 'modern', x: 317, z: 564, y: 24,
     cam: [215, 48, 635], look: [322, 12, 564], walk: [255, 564, -Math.PI / 2],
     desc: '现代大型综合教学楼（李兆基楼），位于百周年纪念讲堂正东、东南门内、理教正南，紧邻南侧三教（刘卿楼）与四教及西南侧农园食堂，是燕园课容量最大的教学核心。',
   },
   {
-    id: 'lijiao', name: '理教与理科楼群', major: true, x: 315, z: 375, y: 26,
+    id: 'lijiao', name: '理教与理科楼群', major: true, era: 'modern', x: 315, z: 375, y: 26,
     cam: [208, 56, 445], look: [335, 14, 370], walk: [252, 345, -Math.PI / 2],
     desc: '位于东门内南侧、图书馆东侧与二教正北的现代化理科建筑集群，包含理科教学楼（黄廷方楼）及理科一号、二号、三号、五号楼与英杰交流中心。',
   },
@@ -300,7 +299,7 @@ const LM = [
     desc: '位于法学院凯原楼东侧的微纳电子大厦（集成电路学院）与环境科学与工程学院大楼（刘水楼），构成燕园东侧中段的前沿工科与环境科学集群。',
   },
   {
-    id: 'qiudeba', name: '邱德拔体育馆 · 游泳馆', major: true, x: 446, z: 678, y: 24,
+    id: 'qiudeba', name: '邱德拔体育馆 · 游泳馆', major: true, era: 'modern', x: 446, z: 678, y: 24,
     cam: [355, 36, 756], look: [444, 9, 682], walk: [392, 702, -1.2],
     desc: '位于校园东南角、五四体育场东侧的2008年北京奥运会乒乓球馆，以“中国脊”白色双曲面大屋盖著称。其地下二层（B2层）即为今日北京大学标准室内恒温游泳馆（50米×21米八泳道，西南侧设碧蓝采光下沉入口厅），接棒昔日燕园老游泳池与五四游泳馆。',
   },
@@ -350,12 +349,12 @@ const LM = [
     desc: '俗称“燕南美食”，位于图书馆与哲学楼正南、百周年纪念讲堂正北、燕南园东口旁，是往来图书馆与百讲最便捷的人气食堂。',
   },
   {
-    id: 'nongyuan', name: '农园食堂', major: true, x: 221, z: 647, y: 18,
+    id: 'nongyuan', name: '农园食堂', major: true, era: 'modern', x: 221, z: 647, y: 18,
     cam: [135, 42, 718], look: [221, 9, 647], walk: [175, 650, -Math.PI / 2],
     desc: '燕园体量最大、人气最旺的三层现代化大食堂之一，紧邻二教、三教与五四体育场北侧，香锅与夜宵远近闻名。',
   },
   {
-    id: 'jiayuan', name: '家园食堂（原学二片区）', major: true, x: -155, z: 703, y: 18,
+    id: 'jiayuan', name: '家园食堂（原学二片区）', major: true, era: 'modern', x: -155, z: 703, y: 18,
     cam: [-192, 64, 838], look: [-194, 8, 695], walk: [-112, 705, Math.PI / 2],
     desc: '矗立于南区宿舍腹地的四层旗舰餐饮综合楼（由原学二/学三/康博斯片区改造升级）。正西隔艺园路紧邻艺园餐厅，西北为学五食堂，正南紧邻松林餐厅与学一食堂。',
   },
@@ -405,9 +404,54 @@ const LM = [
     desc: '位于静园草坪正南、燕南园西北的经典灰瓦坡顶体育馆，东西两侧环绕二体篮球场与二体网球场，是日常羽毛球、网球与体能课的核心场馆。',
   },
   {
-    id: 'weimingshi', name: '未名湖题字石 · 蔡元培像', major: false, x: -165, z: 22, y: 8,
-    cam: [-142, 11, 56], look: [-168, 3.5, 16], walk: [-152, 36, 2.4],
-    desc: '未名湖西岸绿柳掩映间的钱穆定名、朱文镌刻「未名湖」天然卧石碑，西北侧松柏环抱蔡元培先生铜像，东望跃出碧波的翻尾石鱼与远方博雅塔影。',
+    id: 'weimingshi', name: '未名湖题字石 · 蔡元培像', major: false, x: -178, z: -2, y: 8,
+    cam: [-166, 6.2, 11], look: [-178, 3.0, -2], walk: [-174, 5, 0.3],
+    desc: '未名湖西岸、办公楼以东松柏草坪上的蔡元培先生青铜半身像（1982 年由 77、78 级毕业生集资捐建，曾竹韶创作，许德珩题写“蔡元培先生”），东南侧绿柳水畔立钱穆定名、朱文镌刻的「未名湖」天然卧石碑。',
+  },
+  {
+    id: 'cervantes', name: '塞万提斯像', major: false, x: -316, z: 207, y: 8,
+    cam: [-316, 6.2, 222], look: [-316, 3.0, 207], walk: [-316, 216, 0],
+    desc: '矗立于校史馆南侧、西侧门内荷花池东南畔绿茵草坪上的西班牙大文豪米格尔·德·塞万提斯全身铜像（高约 2.35 米，1986 年 10 月西班牙马德里市政府赠予北京并安放燕园）。铜像身披文艺复兴披风、右手持书、腰挎长剑，文武双全、神情坚毅。',
+  },
+  {
+    id: 'xicemen', name: '西侧门（机动车门）', major: false, x: -420, z: 185, y: 10,
+    cam: [-468, 17, 206], look: [-418, 3.8, 185], walk: [-444, 188, -Math.PI / 2],
+    desc: '位于古典西校门（校友门）以南、沿颐和园路紧邻勺园西侧的机动车专用出入口。门内双向机动车道配居中值班岗亭、红白道闸与车牌识别系统，向东直通勺园停车场与校内西干道。',
+  },
+  {
+    id: 'xinanmen', name: '西南门（小西门）', major: false, x: -350, z: 768, y: 10,
+    cam: [-398, 17, 790], look: [-348, 3.5, 768], walk: [-374, 772, -Math.PI / 2],
+    desc: '坐落于燕园西南角、紧邻 48 楼与畅春园的经典校门（师生昵称“小西门”），门脸朝西正对颐和园路（海淀桥北）。为行人与自行车高频出入通道，配灰瓦门楼、门卫室与多道刷卡/人脸识别闸机。',
+  },
+  {
+    id: 'xiaoshiguan', name: '北京大学校史馆', major: true, era: 'modern', x: -301, z: 152, y: 13,
+    cam: [-345, 11.2, 144], look: [-301, 4.8, 149], walk: [-322, 146, -Math.PI / 2],
+    desc: '坐落于西侧门内荷花池东岸、化学南楼南侧的北京大学校史馆（1998 年百年校庆奠基，2001 年落成，2019 年改陈重开）。地上首层以米白花岗岩高台基托起通透落地玻璃幕墙与白色外廊大圆柱，覆拉丝银灰金属檐口与青灰筒瓦大庑殿屋顶，入口悬江泽民题「北京大学校史馆」鎏金匾额。',
+  },
+  {
+    id: 'nanyimen', name: '南一门（老小南门片区）', major: false, era: 'modern', x: -170, z: 907, y: 10,
+    cam: [-170, 13.5, 948], look: [-170, 3.2, 906], walk: [-170, 928, Math.PI],
+    desc: '位于燕园南墙西段、39 楼西南侧与 41 楼东南侧之间（学宿南二街南口，毗邻历史上老小南门与南墙旧址），门脸朝南面向海淀路。作为西南门施工改造期间的替代通道，专供行人与非机动车刷脸/刷卡通行。',
+  },
+  {
+    id: 'dafanting', name: '大饭厅 · 老大讲堂 (90s)', major: true, era: '90s', x: 76, z: 524, y: 19,
+    cam: [130, 16.5, 586], look: [76, 8.5, 528], walk: [98, 566, 0.55],
+    desc: '1952 年院系调整北大迁入燕园时兴建的传奇大饭厅（1983 年加装座椅改称大讲堂，1998 年拆除原址兴建百周年纪念讲堂）。严格参照百讲官网档案老照片复刻：通长高侧窗采光气楼人字大屋顶、青灰砖墙、深棕红木格大窗、门前影讯海报墙与周边挂满红柿子的柿子林。',
+  },
+  {
+    id: 'boshi', name: '博实商店 · 包子摊 (90s)', major: true, era: '90s', x: -32, z: 641, y: 9,
+    cam: [-10, 8.2, 623], look: [-27, 2.8, 641], walk: [-24, 631, 0],
+    desc: '位于 29 楼北侧燕南路旁的 90 年代燕园生活核心——博实商店（博实超市），门前清晨热气腾腾的「包子大叔」早点摊（竹蒸笼热包子、豆浆、粽子）与电话卡旧书摊，串联起几代北大学子的青春烟火记忆。',
+  },
+  {
+    id: 'kangbosi', name: '老学二 · 康博斯餐厅 (90s)', major: true, era: '90s', x: -158, z: 698, y: 13,
+    cam: [-102, 22, 742], look: [-158, 6, 698], walk: [-122, 702, Math.PI / 2],
+    desc: '2016 年拆建家园食堂之前矗立于南区宿舍腹地的经典红砖双食堂——北侧老学二食堂与南侧老学三食堂（康博斯餐厅），当年排长队的康博斯香辣炸鸡腿饭是全校闻名的传奇美食。',
+  },
+  {
+    id: 'xiaonanmen', name: '老南墙 · 小南门商业街 (90s)', major: true, era: '90s', x: -170, z: 907, y: 9,
+    cam: [-170, 16.5, 964], look: [-170, 3.0, 908], walk: [-170, 926, Math.PI],
+    desc: '2001 年南墙整治复建之前，位于 38/39 楼与 40/41 楼之间面向海淀路的简朴老小南门，以及门外灯火通明的 90 年代南墙商业街（风入松书店、飞宇网吧、旧书复印社与小南门小吃摊）。',
   },
   {
     id: 'dongmen', name: '东校门', major: false, x: 512, z: 283, y: 12,
@@ -422,5 +466,6 @@ const LM = [
 ];
 
 const TOUR_IDS = ['ximen', 'bangong', 'weiming', 'island', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'yannan', 'jingji', 'erjiao', 'nongyuan', 'wusi', 'qiudeba', 'hospital', 'langrun'];
-const QUICK_VIEWS = ['ximen', 'bangong', 'weiming', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'sanjiaodi', 'yannan', 'guanghua1', 'erjiao', 'nongyuan', 'jiayuan', 'wusi', 'qiudeba', 'hospital'];
+const QUICK_VIEWS = ['ximen', 'bangong', 'weiming', 'boya', 'xiaoshiguan', 'yijiao', 'library', 'jingyuan', 'baijiang', 'sanjiaodi', 'yannan', 'erjiao', 'nongyuan', 'jiayuan', 'wusi', 'qiudeba', 'hospital', 'cervantes'];
+const ERA90S_VIEWS = ['dafanting', 'sanjiaodi', 'boshi', 'kangbosi', 'xiaonanmen', 'ximen', 'bangong', 'weiming', 'boya', 'yijiao', 'library', 'jingyuan', 'yannan', 'xueyi', 'xuewu', 'wusi', 'yiti', 'cervantes'];
 const COLLEGE_VIEWS = ['jingji', 'guanghua1', 'guanghua', 'faxue', 'zhengguan', 'guoguan', 'renwen', 'yuanpei', 'waiyuan', 'langrun', 'xinchuan', 'xinguan', 'jiaoyu', 'kaogu', 'shuxue', 'wuli', 'shengke', 'huanjing'];

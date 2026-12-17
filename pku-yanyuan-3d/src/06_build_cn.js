@@ -2,15 +2,29 @@
 // ---------------------------------------------------------------------------
 // 06 燕园中式与燕京复古建筑引擎：台基、红柱、青砖墙、彩画额枋、举折飞檐屋面、高清匾额
 // ---------------------------------------------------------------------------
-const G = {
-  arch: new MB(),    // 传统砖木墙体、柱廊、彩画
-  roof: new MB(),    // 琉璃瓦 / 青灰筒瓦举折屋面
-  stone: new MB(),   // 汉白玉台基、石狮、华表、石舫、石鱼、桥栏
-  modern: new MB(),  // 现代石材/砖墙/混凝土建筑
-  glass: new MB(),   // 玻璃幕墙与采光天窗
-  glow: new MB(),    // 夜间自习灯火、灯笼、博雅塔泛光
+function _makeEraBucket() {
+  return {
+    arch: new MB(),    // 传统砖木墙体、柱廊、彩画
+    roof: new MB(),    // 琉璃瓦 / 青灰筒瓦举折屋面
+    stone: new MB(),   // 汉白玉台基、石狮、华表、石舫、石鱼、桥栏
+    modern: new MB(),  // 现代石材/砖墙/混凝土建筑
+    glass: new MB(),   // 玻璃幕墙与采光天窗
+    glow: new MB(),    // 夜间自习灯火、灯笼、博雅塔泛光
+    plaques: [],       // 独立高清 Canvas 牌匾网格
+  };
+}
+const ERA_DATA = {
+  shared: _makeEraBucket(), // 跨年代常驻历史与老建筑（未名湖、西门、办公楼、一教、1975 图书馆西楼、燕南园、老宿舍、老食堂等）
+  modern: _makeEraBucket(), // 1998 年后落成的今日燕园建筑（图书馆东楼、百讲、校史馆、家园、邱德拔、理教、二教、新院楼、南一门等）
+  era90s: _makeEraBucket(), // 1990 年代老燕园怀旧建筑（大饭厅/老大讲堂、老三角地、博实商店、老学二/康博斯、老小南门等）
 };
-const PLAQUES = [];  // 独立高清 Canvas 牌匾网格
+let G = ERA_DATA.shared;
+let PLAQUES = ERA_DATA.shared.plaques;
+function setBuildEra(key) {
+  const b = ERA_DATA[key] || ERA_DATA.shared;
+  G = b;
+  PLAQUES = b.plaques;
+}
 const WALK = { walls: [], decks: [] };
 
 function tileTexture() {

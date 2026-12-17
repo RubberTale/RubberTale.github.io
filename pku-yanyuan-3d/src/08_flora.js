@@ -108,6 +108,8 @@ function canPlantTree(x, z, allowShore) {
   if (sdBoxRot(x, z, -342, 6, 56, 30, 0) < 0) return false;
   // 花神庙小门脸湖畔观景视线与通往斯诺墓的小径留白，其余周边密植松林以还原“万绿丛中一点红”
   if (Math.hypot(x - 56.5, z - 56.5) < 10.5 || Math.hypot(x - 58.5, z - 66) < 6.2 || Math.hypot(x - 57.5, z - 80.5) < 5.0) return false;
+  // 西侧门车道通行口、南一门出入口、校史馆西广场视线与塞万提斯像草坪留白
+  if (Math.hypot(x + 420, z - 185) < 10.0 || Math.hypot(x + 169.5, z - 907.4) < 9.5 || Math.hypot(x + 318, z - 150) < 13.5 || Math.hypot(x + 316, z - 207) < 5.8) return false;
   // 避开全部 230 栋 OSM 真实建筑多边形（带 2.6m 缓冲，且允许中庭留白）
   for (let i = 0; i < OSM_BLDG_BOXES.length; i++) {
     const b = OSM_BLDG_BOXES[i], bb = b.bb;
@@ -194,6 +196,15 @@ function makeFlora(dens) {
       if (canPlantTree(px, pz)) pushTree('pine', px, pz, 0.92 + rand() * 0.48);
     }
   }
+  // 西侧门—勺园北路—西门荷花池与勺海周边浓荫树阵（对照卫星实景，水塘掩映于垂柳与阔叶林荫之间）
+  for (let i = 0; i < Math.round(95 * dens); i++) {
+    const wx = lerp(-415, -315, rand()), wz = lerp(110, 260, rand());
+    const wd = waterSD(wx, wz);
+    if (wd > 1.8 && canPlantTree(wx, wz, wd < 9.0)) {
+      const sp = wd < 7.5 ? 'willow' : (rand() < 0.32 ? 'pine' : 'broad');
+      pushTree(sp, wx, wz, 0.92 + rand() * 0.36);
+    }
+  }
 
   // 5. 全校其余林荫区阔叶乔木（梧桐/国槐/红枫）
   const totalBroad = Math.round(980 * dens);
@@ -266,6 +277,12 @@ function makeFlora(dens) {
     const a = rand() * TAU, r = 0.25 + rand() * 0.62;
     const lx = pond.x + Math.cos(a) * pond.rx * r, lz = pond.z + Math.sin(a) * pond.rz * r;
     if (terrainH(lx, lz) < -0.35) lotusPts.push([lx, lz, 0.7 + rand() * 0.65]);
+  }
+  // 勺海夏日满塘荷叶荷花（对照盛夏卫星实景，勺海池面广植荷花！）
+  for (let i = 0; i < 58; i++) {
+    const a = rand() * TAU, r = Math.sqrt(rand()) * 0.92;
+    const lx = -373 + Math.cos(a) * 12.5 * r, lz = 230 + Math.sin(a) * 14.5 * r;
+    if (terrainH(lx, lz) < -0.25) lotusPts.push([lx, lz, 0.85 + rand() * 0.55]);
   }
   if (lotusPts.length) {
     const pads = new THREE.InstancedMesh(padGeo, padMat, lotusPts.length);

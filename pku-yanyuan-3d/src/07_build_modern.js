@@ -68,6 +68,8 @@ function modernBlock(o) {
 //         西侧 1975 三翼“E”字形采光天井西楼旧馆）----
 function buildLibrary() {
   const z0 = 306.8, y0 = terrainH(46, z0);
+  // A~D 东楼新馆及南北阁（1998 落成）归入 modern 年代层；E 1975 西楼旧馆归入 shared 常驻层！
+  setBuildEra('modern');
   const M = G.modern, A = G.arch, R = G.roof, S = G.stone, GL = G.glass, GW = G.glow;
   const cGranite = C('#d6d2c9');       // 东楼标志性浅灰白花岗岩立面
   const cGraniteLite = C('#e6e3dc');   // 立柱与线脚亮灰白石材
@@ -308,44 +310,45 @@ function buildLibrary() {
     R.pop();
   }
 
+  for (const b of [M, A, R, S, GL, GW]) b.pop();
+  // 东楼与南北阁牌匾（仅现代年代显示）
+  addPlaque('北京大学图书馆', 73.65, y0 + 18.85, z0, Math.PI / 2, 9.6, 2.25, { bg: '#181b1e', fg: '#eac25e', border: '#8e7438' });
+  addPlaque('北配楼 · 北阁', 83.2, y0 + 10.6, z0 - 54.4 + 11.45, 0, 4.6, 1.2, { bg: '#222830', fg: '#f2d98b', border: '#a88c4a' });
+  addPlaque('南配楼 · 南阁', 83.2, y0 + 10.6, z0 + 54.4 - 11.45, Math.PI, 4.6, 1.2, { bg: '#222830', fg: '#f2d98b', border: '#a88c4a' });
+
   // =========================================================================
-  // E. 西区（1975 西楼旧馆：真实 OSM 三翼“E”字形书库与两处静谧采光内院，x ∈ [-40, 22.5]）
+  // E. 西区（1975 西楼旧馆：真实 OSM 三翼“E”字形书库与两处静谧采光内院，x ∈ [-40, 22.5]，常驻跨年代！）
   // =========================================================================
+  setBuildEra('shared');
+  const Mw = G.modern, Rw = G.roof, GLw = G.glass, GWw = G.glow;
+  for (const b of [Mw, Rw, GLw, GWw]) b.push().translate(0, y0, z0);
   const wH = 14.2;
   // 南北贯通脊楼（x ∈ [4, 22.5], z_rel ∈ [-43, +56]）
-  M.box(13.2, 0.8 + wH / 2, 6.5, 18.6, wH, 98.0, C('#dcd6c8'));
-  R.box(13.2, 0.9 + wH, 6.5, 19.4, 0.55, 98.8, cRoofLib);
+  Mw.box(13.2, 0.8 + wH / 2, 6.5, 18.6, wH, 98.0, C('#dcd6c8'));
+  Rw.box(13.2, 0.9 + wH, 6.5, 19.4, 0.55, 98.8, cRoofLib);
   // 向西伸向静园的三道“E”字形书库翼楼（北翼 z_rel=-38，中翼 z_rel=7，南翼 z_rel=50）
   const fingers = [[-38.0, 13.8, false], [7.0, 23.6, true], [50.0, 15.6, false]];
   for (const [fz, fw, hasBigRoof] of fingers) {
-    M.box(-17.5, 0.8 + wH / 2, fz, 44.0, wH, fw, C('#dcd6c8'));
+    Mw.box(-17.5, 0.8 + wH / 2, fz, 44.0, wH, fw, C('#dcd6c8'));
     for (let f = 0; f < 4; f++) {
       const fy = 2.8 + f * 3.3;
       for (let ix = -35; ix <= 0; ix += 5.2) {
         const lit = hash2(ix * 7 + fz, f * 13 + 3) < 0.68;
-        const B = lit ? GW : GL, wc = lit ? _warmGlow : cGlass;
+        const B = lit ? GWw : GLw, wc = lit ? _warmGlow : cGlass;
         B.box(ix, fy, fz + fw / 2 + 0.06, 3.4, 1.9, 0.12, wc);
         B.box(ix, fy, fz - fw / 2 - 0.06, 3.4, 1.9, 0.12, wc);
       }
     }
     if (hasBigRoof) {
       // 西门中轴经典歇山灰瓦屋顶（面向静园草坪）
-      R.push().translate(-17.5, 0, fz);
-      roofGeo(R, { w: 44.4, d: fw + 0.4, ov: 1.4, h: 4.5, y: 0.85 + wH, c: cRoofLib, type: 'x', up: 0.72 });
-      R.pop();
+      Rw.push().translate(-17.5, 0, fz);
+      roofGeo(Rw, { w: 44.4, d: fw + 0.4, ov: 1.4, h: 4.5, y: 0.85 + wH, c: cRoofLib, type: 'x', up: 0.72 });
+      Rw.pop();
     } else {
-      R.box(-17.5, 0.9 + wH, fz, 44.8, 0.55, fw + 0.8, cRoofLib);
+      Rw.box(-17.5, 0.9 + wH, fz, 44.8, 0.55, fw + 0.8, cRoofLib);
     }
   }
-
-  for (const b of [M, A, R, S, GL, GW]) b.pop();
-
-  // =========================================================================
-  // F. 高清牌匾：东门邓小平黑底金字巨匾 + 南阁/北阁独立匾额 + 西门匾额 + 碰撞体积
-  // =========================================================================
-  addPlaque('北京大学图书馆', 73.65, y0 + 18.85, z0, Math.PI / 2, 9.6, 2.25, { bg: '#181b1e', fg: '#eac25e', border: '#8e7438' });
-  addPlaque('北配楼 · 北阁', 83.2, y0 + 10.6, z0 - 54.4 + 11.45, 0, 4.6, 1.2, { bg: '#222830', fg: '#f2d98b', border: '#a88c4a' });
-  addPlaque('南配楼 · 南阁', 83.2, y0 + 10.6, z0 + 54.4 - 11.45, Math.PI, 4.6, 1.2, { bg: '#222830', fg: '#f2d98b', border: '#a88c4a' });
+  for (const b of [Mw, Rw, GLw, GWw]) b.pop();
   addPlaque('北京大学图书馆（西门）', -39.8, y0 + 13.6, z0 + 7.0, -Math.PI / 2, 6.8, 1.5, { bg: '#242a30', fg: '#f2d98b', border: '#a88c4a' });
 
   WALK.walls.push({ cx: 48, cz: z0, hw: 26.5, hd: 39.2, rot: 0 });
@@ -1138,9 +1141,9 @@ function buildQiudebaGym() {
   WALK.walls.push({ cx: sx, cz: sz, hw: 12, hd: 19, rot: 0 });
 }
 
-// ---- 5. 东校门(512,283)、东南门(498,507)、南校门(159,900)、西南门(-349,769) ----
+// ---- 5. 东校门(512,283)、东南门(498,507)、南校门(159,900)、西侧门(-420,185)、西南门(-350,768) ----
 function buildModernGates() {
-  const M = G.modern, S = G.stone, GW = G.glow;
+  const A = G.arch, R = G.roof, M = G.modern, S = G.stone, GL = G.glass, GW = G.glow;
 
   // 东校门（实测 512, 283）
   const ey = terrainH(512, 283);
@@ -1166,6 +1169,121 @@ function buildModernGates() {
   M.box(0, 5.8, 0, 24, 1.5, 2.8, C('#7b261e'));
   for (const b of [M, S, GW]) b.pop();
   addPlaque('北京大学', 159, ny + 5.8, 901.5, 0, 5.0, 1.45, { bg: '#7b261e', fg: '#f8df8c', border: '#e0bc62' });
+
+  // 西侧门（机动车专用主出入口，实测西墙 -419.6, 184.5，衔接 OSM Road 177 宽 7.2m 进校大道，直通勺园停车场！）
+  // 西墙走向顺应颐和园路略偏东南 (rotY = -Math.PI/2 + 0.117 使 +Z 朝西面颐和园路，+X 朝南)
+  const wcx = -419.6, wcz = 184.5, wcy = terrainH(wcx, wcz), wcRot = -Math.PI / 2 + 0.117;
+  const cBrickW = C('#7c7870'), cRoofG = C('#4c525b'), cGateRed = C('#74241c'), cDark = C('#262c32'), cBarRed = C('#c83228'), cBarWht = C('#f0ede6'), cYel = C('#d8a62a');
+  for (const b of [A, R, M, S, GL, GW]) b.push().translate(wcx, wcy, wcz).rotY(wcRot);
+  // 左右厚重青灰砖石门墩与汉白玉压顶
+  for (const sx of [-9.4, 9.4]) {
+    S.box(sx, 0.35, 0, 3.0, 0.72, 2.4, _stone);
+    A.box(sx, 2.45, 0, 2.6, 3.6, 2.0, cBrickW);
+    S.box(sx, 4.42, 0, 2.9, 0.36, 2.3, _stone);
+  }
+  // 跨机动车双车道的现代中式门楼横梁 + 灰瓦挑檐 + 檐下暖光灯带
+  M.box(0, 5.15, 0, 22.6, 1.15, 2.6, cGateRed);
+  R.box(0, 5.88, 0, 23.8, 0.36, 3.4, cRoofG);
+  GW.box(0, 4.52, 0, 19.6, 0.16, 0.32, _warmGlow);
+  // 居中门卫值班亭（分隔进校/出校双向机动车道，四面暗框玻璃岗亭 + 室内暖光）
+  S.box(0, 0.16, 0, 2.1, 0.34, 4.2, _stone);
+  A.box(0, 0.72, 0, 1.75, 0.85, 3.1, cBrickW);
+  GL.box(0, 1.72, 0, 1.65, 1.25, 2.9, C('#3a5668'));
+  GW.box(0, 1.72, 0, 1.35, 0.95, 2.5, _warmGlow);
+  M.box(0, 2.52, 0, 2.25, 0.28, 3.6, cRoofG);
+  // 双向机动车红白条纹起落道闸机箱 + 道闸杆 + 车牌识别立柱 + 路面黄黑减速带
+  for (const [bx, dir, raised] of [[-1.35, -1, 0.38], [1.35, 1, 0.04]]) {
+    M.box(bx, 0.56, 0.95, 0.38, 1.12, 0.38, cDark);
+    M.box(bx, 0.98, 1.16, 0.34, 0.16, 0.06, cYel);
+    // 红白相间起落杆（进校侧微抬放行、出校侧平放）
+    M.push().translate(bx + dir * 0.2, 0.92, 0.95).rotZ(dir * raised);
+    for (let k = 0; k < 6; k++) {
+      M.box(dir * (0.45 + k * 0.68), 0, 0, 0.66, 0.08, 0.05, k % 2 === 0 ? cBarRed : cBarWht);
+    }
+    M.pop();
+    // 车牌识别立柱与补光灯
+    M.cyl(bx + dir * 0.15, 0, 2.35, 0.07, 0.06, 1.65, 6, cDark);
+    M.box(bx + dir * 0.15, 1.55, 2.48, 0.24, 0.32, 0.18, cDark);
+    GW.box(bx + dir * 0.15, 1.62, 2.58, 0.16, 0.08, 0.04, _coolGlow);
+  }
+  // 路面减速带
+  for (let s = -7; s <= 7; s++) {
+    if (Math.abs(s) <= 1) continue;
+    M.box(s * 0.85, 0.04, 1.9, 0.78, 0.07, 0.34, s % 2 === 0 ? cYel : cDark);
+  }
+  // 北侧人行刷卡闸机小口
+  for (const gx of [-7.2, -6.1]) {
+    M.box(gx, 0.52, 0.3, 0.22, 1.04, 1.15, C('#b4bcc4'));
+    GW.box(gx, 1.06, 0.65, 0.16, 0.04, 0.22, C('#46d87c'));
+  }
+  for (const b of [A, R, M, S, GL, GW]) b.pop();
+  const wcOffX = Math.sin(wcRot) * 1.42, wcOffZ = Math.cos(wcRot) * 1.42;
+  addPlaque('北京大学 · 西侧门', wcx + wcOffX, wcy + 5.15, wcz + wcOffZ, wcRot, 5.4, 1.18, { bg: '#74241c', fg: '#f8df8c', border: '#e0bc62' });
+
+  // 西南门（小西门，实测西墙南端 -350.0, 768.0，毗邻畅春园与南区 43~45 号学生宿舍，人行与自行车主口！）
+  const swx = -350.0, swz = 768.0, swy = terrainH(swx, swz), swRot = -Math.PI / 2 + 0.117;
+  for (const b of [A, R, M, S, GL, GW]) b.push().translate(swx, swy, swz).rotY(swRot);
+  // 左右青砖汉白玉石门墩
+  for (const sx of [-7.6, 7.6]) {
+    S.box(sx, 0.32, 0, 2.5, 0.65, 2.1, _stone);
+    A.box(sx, 2.25, 0, 2.15, 3.2, 1.75, cBrickW);
+    S.box(sx, 3.98, 0, 2.45, 0.32, 2.0, _stone);
+  }
+  // 灰瓦四坡挑檐中式现代门楼顶 + 朱红额枋
+  M.box(0, 4.42, 0, 18.2, 0.86, 2.2, cGateRed);
+  GW.box(0, 3.94, 0, 14.5, 0.14, 0.28, _warmGlow);
+  modernHipRoof(R, M, { w: 17.8, d: 2.5, ov: 0.72, h: 1.45, y: 4.92, tileCol: cRoofG, ridgeCol: C('#343a42'), soffitCol: C('#dcd6ca') });
+  // 侧边门卫室（南侧门墩内侧）
+  A.box(4.75, 1.35, -0.35, 3.1, 2.7, 2.4, cBrickW);
+  GL.box(4.75, 1.55, 0.88, 2.2, 1.15, 0.12, C('#3a5668'));
+  GW.box(4.75, 1.55, 0.78, 1.9, 0.92, 0.1, _warmGlow);
+  R.box(4.75, 2.82, -0.35, 3.6, 0.24, 2.9, cRoofG);
+  // 四道不锈钢人脸识别 / 刷校园卡人行与自行车通道闸机
+  for (let i = 0; i < 5; i++) {
+    const gx = -5.4 + i * 1.65;
+    M.box(gx, 0.50, 0.25, 0.24, 1.0, 1.25, C('#bec6ce'));
+    M.box(gx, 1.28, 0.55, 0.16, 0.26, 0.12, cDark); // 顶置人脸识别终端
+    GW.box(gx, 1.30, 0.62, 0.12, 0.18, 0.03, _coolGlow);
+    if (i < 4) {
+      // 半透明翼闸挡板
+      GL.box(gx + 0.82, 0.66, 0.25, 0.86, 0.42, 0.04, C('#6cb8d8'));
+    }
+  }
+  for (const b of [A, R, M, S, GL, GW]) b.pop();
+  const swOffX = Math.sin(swRot) * 1.56, swOffZ = Math.cos(swRot) * 1.56;
+  addPlaque('北京大学 · 西南门', swx + swOffX, swy + 4.32, swz + swOffZ, swRot, 4.8, 0.94, { bg: '#74241c', fg: '#f8df8c', border: '#e0bc62' });
+
+  // 南一门（实测南墙西段 -169.5, 907.4，位于 39 楼西南侧、41 楼东南侧，朝南面向海淀路，仅今日燕园显示；90 年代模式由老小南门替代！）
+  setBuildEra('modern');
+  {
+    const Am = G.arch, Rm = G.roof, Mm = G.modern, Sm = G.stone, GLm = G.glass, GWm = G.glow;
+    const s1x = -169.5, s1z = 907.4, s1y = terrainH(s1x, s1z), s1Rot = 0.022;
+    for (const b of [Am, Rm, Mm, Sm, GLm, GWm]) b.push().translate(s1x, s1y, s1z).rotY(s1Rot);
+    Sm.box(0, 0.05, -2.5, 13.8, 0.12, 16.0, C('#a6a197'));
+    for (const sx of [-5.8, 5.8]) {
+      Sm.box(sx, 0.30, 0, 2.2, 0.60, 1.9, _stone);
+      Am.box(sx, 2.15, 0, 1.85, 3.1, 1.60, cBrickW);
+      Sm.box(sx, 3.82, 0, 2.15, 0.28, 1.85, _stone);
+    }
+    Mm.box(0, 4.24, 0, 14.2, 0.78, 2.0, cGateRed);
+    GWm.box(0, 3.80, 0, 11.2, 0.12, 0.24, _warmGlow);
+    modernHipRoof(Rm, Mm, { w: 13.9, d: 2.35, ov: 0.65, h: 1.30, y: 4.68, tileCol: cRoofG, ridgeCol: C('#343a42'), soffitCol: C('#dcd6ca') });
+    Am.box(3.45, 1.30, -0.30, 2.55, 2.6, 2.15, cBrickW);
+    GLm.box(3.45, 1.48, 0.80, 1.85, 1.10, 0.12, C('#3a5668'));
+    GWm.box(3.45, 1.48, 0.72, 1.60, 0.88, 0.10, _warmGlow);
+    Rm.box(3.45, 2.70, -0.30, 3.0, 0.22, 2.55, cRoofG);
+    for (let i = 0; i < 5; i++) {
+      const gx = -4.25 + i * 1.48;
+      Mm.box(gx, 0.48, 0.22, 0.22, 0.96, 1.18, C('#bec6ce'));
+      Mm.box(gx, 1.22, 0.50, 0.15, 0.24, 0.12, cDark);
+      GWm.box(gx, 1.24, 0.57, 0.11, 0.16, 0.03, _coolGlow);
+      if (i < 4) GLm.box(gx + 0.74, 0.64, 0.22, 0.76, 0.40, 0.04, C('#6cb8d8'));
+    }
+    for (const b of [Am, Rm, Mm, Sm, GLm, GWm]) b.pop();
+    const s1OffX = Math.sin(s1Rot) * 1.62, s1OffZ = Math.cos(s1Rot) * 1.62;
+    addPlaque('北京大学 · 南一门', s1x + s1OffX, s1y + 3.92, s1z + s1OffZ, s1Rot, 4.4, 0.84, { bg: '#74241c', fg: '#f8df8c', border: '#e0bc62' });
+  }
+  setBuildEra('shared');
 }
 
 // ---- 3b. 一体体育场（东操场，实测 218, -67，紧邻第一体育馆东侧）+ 二体/五四室外球场 ----
@@ -2060,12 +2178,91 @@ function buildYannanyuan() {
   }
 }
 
+// ---- 8. 北京大学校史馆（实测 -301, 151.7，西门内荷花池东岸，严格参照官网实景照 1:1 精雕：
+//         地上首层浅米白花岗岩高台基 + 环廊浅白圆柱与全通透落地玻璃幕墙 + 南段实墙高侧采光窗 +
+//         拉丝银灰斜切金属檐口 + 庄重青灰筒瓦大庑殿屋顶 + 西北石阶入口与江泽民题“北京大学校史馆”鎏金大匾）----
+function buildHistoryMuseum() {
+  const x0 = -301.0, z0 = 151.7, y0 = terrainH(x0, z0);
+  const M = G.modern, R = G.roof, S = G.stone, GL = G.glass, GW = G.glow;
+  const cPlinth = C('#d7d0c3');    // 浅米白花岗岩台基与阶梯
+  const cWall = C('#c7c2b7');      // 浅暖灰石材实墙
+  const cCol = C('#eae5da');       // 环廊米白大圆柱
+  const cFascia = C('#adb4bc');    // 实景标志拉丝银灰金属斜檐口
+  const cRoof = C('#555b63');      // 青灰筒瓦大庑殿屋顶
+  const cRidge = C('#3a4048');     // 脊瓦与正吻
+  const cGlass = C('#4a6e82');     // 通透幕墙玻璃
+  const cMull = C('#687078');      // 铝框窗棂
+  const W = 16.0, L = 42.6;        // 严格贴合 OSM 实测轮廓 16m × 43m
+
+  for (const b of [M, R, S, GL, GW]) b.push().translate(x0, y0, z0);
+
+  // 1. 浅米白花岗岩高台基（向西临荷花池舒展的观景基台 + 西北入口石阶 + 入口坡道护栏）
+  S.box(0, 0.45, 0, W + 2.2, 2.3, L + 2.2, cPlinth);
+  S.box(-W / 2 - 2.2, 0.12, -11.5, 4.6, 1.5, 13.5, cPlinth); // 西北入口石阶前坪
+  for (let st = 0; st < 5; st++) {
+    S.box(-W / 2 - 2.6 - st * 0.42, 0.86 - st * 0.22, -13.2, 0.48, 0.24, 6.4, cPlinth);
+  }
+  // 荷花池东岸贴地花岗岩低矮台坎（还原实景照湖畔草坡层次）
+  S.box(-W / 2 - 4.4, -0.38, 2.5, 1.2, 0.9, L - 4.0, C('#bcb6a8'));
+
+  // 2. 首层核心展厅体量（北/中段全通透落地玻璃幕墙 + 南段实墙高侧采光窗，1:1 对应实景照）
+  const plinthTop = 1.60;
+  const hallH = 4.65;
+  // 内部暖色调展厅墙芯（透过玻璃幕墙隐约可见柔和展览灯光）
+  M.box(1.4, plinthTop + hallH * 0.5, -2.5, W - 5.2, hallH - 0.1, L - 10.5, C('#dfd8ca'));
+  // 南段实心花岗岩展厅外墙（z ∈ [11.5, 21.3]）+ 檐下高侧采光长条窗
+  M.box(0, plinthTop + 1.85, 16.2, W - 0.8, 3.7, 9.6, cWall);
+  GL.box(0, plinthTop + 4.10, 16.2, W - 0.6, 0.72, 9.8, cGlass);
+  // 环绕西、北、东三面的全高落地透明玻璃幕墙（内嵌暖光）
+  const gLen = 30.8, gCz = -5.2;
+  GL.box(-W / 2 + 1.25, plinthTop + hallH * 0.5, gCz, 0.16, hallH - 0.25, gLen, cGlass);
+  GL.box(W / 2 - 1.25, plinthTop + hallH * 0.5, gCz, 0.16, hallH - 0.25, gLen, cGlass);
+  GL.box(0, plinthTop + hallH * 0.5, -L / 2 + 1.25, W - 2.6, hallH - 0.25, 0.16, cGlass);
+  GW.box(-W / 2 + 1.52, plinthTop + hallH * 0.5, gCz, 0.10, hallH - 0.8, gLen - 1.2, _warmGlow);
+  GW.box(W / 2 - 1.52, plinthTop + hallH * 0.5, gCz, 0.10, hallH - 0.8, gLen - 1.2, _warmGlow);
+  // 幕墙竖向铝合金分格立梃
+  for (let gz = -19.5; gz <= 9.5; gz += 2.6) {
+    M.box(-W / 2 + 1.20, plinthTop + hallH * 0.5, gz, 0.10, hallH, 0.10, cMull);
+    M.box(W / 2 - 1.20, plinthTop + hallH * 0.5, gz, 0.10, hallH, 0.10, cMull);
+  }
+  // 3. 标志性白色外廊大圆柱（西立面 7 根 + 东立面 7 根 + 北端中柱，与实景照柱距完全一致）
+  const colZ = [-20.4, -15.2, -9.8, -4.4, 1.0, 6.4, 11.4];
+  for (const cz of colZ) {
+    M.cyl(-W / 2 + 0.55, plinthTop, cz, 0.42, 0.40, hallH + 0.15, 10, cCol);
+    M.cyl(W / 2 - 0.55, plinthTop, cz, 0.42, 0.40, hallH + 0.15, 10, cCol);
+  }
+  for (const cx of [-3.6, 3.6]) {
+    M.cyl(cx, plinthTop, -L / 2 + 0.55, 0.42, 0.40, hallH + 0.15, 10, cCol);
+  }
+
+  // 4. 实景标志：拉丝银灰斜切金属大檐口 + 庄重青灰筒瓦大庑殿屋顶（1:1 还原 xsg_about_8/9 实景照！）
+  const eaveY = plinthTop + hallH;
+  M.box(0, eaveY + 0.18, 0, W + 2.4, 0.36, L + 2.4, C('#d6d9de'));
+  M.box(0, eaveY + 0.58, 0, W + 1.8, 0.46, L + 1.8, cFascia);
+  modernHipRoof(R, M, {
+    w: W + 0.8, d: L + 0.8, ov: 1.55, h: 4.55, y: eaveY + 0.82,
+    tileCol: cRoof, ridgeCol: cRidge, soffitCol: cFascia,
+  });
+
+  // 5. 西北入口磨砂银灰玻璃门楣框（承托“北京大学校史馆”鎏金题字）
+  M.box(-W / 2 + 0.52, plinthTop + 3.65, -13.2, 0.35, 1.22, 7.6, C('#8c969c'));
+  for (const b of [M, R, S, GL, GW]) b.pop();
+
+  // 西立面入口江泽民题「北京大学校史馆」银灰底鎏金大匾 + 东立面标识匾
+  addPlaque('北京大学校史馆', x0 - W / 2 + 0.30, y0 + plinthTop + 3.65, z0 - 13.2, -Math.PI / 2, 7.2, 1.12, { bg: '#7b868c', fg: '#f6d578', border: '#c4cbd0' });
+  addPlaque('北京大学校史馆', x0 + W / 2 - 0.30, y0 + plinthTop + 3.65, z0 - 8.0, Math.PI / 2, 6.0, 1.05, { bg: '#7b868c', fg: '#f6d578', border: '#c4cbd0' });
+}
+
 function buildModernLandmarks() {
   buildLibrary();
+  setBuildEra('modern');
   buildCentennialHall();
+  buildQiudebaGym();
+  buildHistoryMuseum();
+  setBuildEra('shared');
   buildYannanyuan();
   buildMay4thStadium();
   buildYitiField();
-  buildQiudebaGym();
   buildModernGates();
+  if (typeof buildEra90sLandmarks === 'function') buildEra90sLandmarks();
 }

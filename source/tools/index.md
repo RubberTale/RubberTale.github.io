@@ -665,6 +665,15 @@ html {
       </a>
     </div>
     <div class="flink-list-item">
+      <a href="/pku-changping-200-3d/" title="北京大学 · 昌平 200 号园区 3D 全景" target="_blank">
+        <div class="flink-item-icon">
+          <img src="https://api.iconify.design/lucide:building-2.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="北京大学 · 昌平 200 号 3D">
+        </div>
+        <div class="flink-item-name">北京大学 · 昌平 200 号 3D</div>
+        <div class="flink-item-desc">基于 OpenStreetMap 1:1 实测复刻天寿山麓昌平 200 号全园：涵盖南门、主楼 A/B/C 座、图书馆、1–4 号红砖宿舍楼、食堂、大操场、游泳池与十片篮球场。</div>
+      </a>
+    </div>
+    <div class="flink-list-item">
       <a href="/roman/" title="罗马历史演进交互地图" target="_blank">
         <div class="flink-item-icon">
           <img src="https://api.iconify.design/lucide:map-pin.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="罗马历史地图">

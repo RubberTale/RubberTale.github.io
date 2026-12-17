@@ -70,6 +70,7 @@ skip_render:
   - "song-genealogy/**"
   - "jin-genealogy/**"
   - "pku-yanyuan-3d/**"
+  - "pku-changping-200-3d/**"
   - "google*.html"
   - "**/narration-video-suite/**"
   - "**/旁白/**"

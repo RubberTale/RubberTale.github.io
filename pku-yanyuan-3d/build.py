@@ -16,7 +16,9 @@ MODULES = [
     '06c_osm_buildings.js',
     '07_build_modern.js',
     '07b_campus_zones.js',
+    '07c_era90s.js',
     '08_flora.js',
+    '08b_interiors.js',
     '09_main.js',
     '10_map.js',
 ]

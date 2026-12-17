@@ -114,21 +114,30 @@ async function main() {
   }), 0.25);
   const glowMat = withClip(new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color('#6f8ca0'), side: THREE.DoubleSide }), 0);
 
-  const buckets = [
-    [G.arch, archMat, 'arch', true, true],
-    [G.roof, roofMat, 'roof', true, true],
-    [G.stone, stoneMat, 'stone', true, true],
-    [G.modern, modernMat, 'modern', true, true],
-    [G.glass, glassMat, 'glass', false, true],
-    [G.glow, glowMat, 'glow', false, false],
-  ];
-  for (const [buf, mat, name, cs, rs] of buckets) {
-    if (!buf.n) continue;
-    const m = new THREE.Mesh(buf.build(), mat);
-    m.castShadow = cs; m.receiveShadow = rs; m.frustumCulled = false; m.name = name;
-    scene.add(m);
+  function mountEraBucket(bucket, target, tag) {
+    const specs = [
+      [bucket.arch, archMat, 'arch', true, true],
+      [bucket.roof, roofMat, 'roof', true, true],
+      [bucket.stone, stoneMat, 'stone', true, true],
+      [bucket.modern, modernMat, 'modern', true, true],
+      [bucket.glass, glassMat, 'glass', false, true],
+      [bucket.glow, glowMat, 'glow', false, false],
+    ];
+    for (const [buf, mat, name, cs, rs] of specs) {
+      if (!buf.n) continue;
+      const m = new THREE.Mesh(buf.build(), mat);
+      m.castShadow = cs; m.receiveShadow = rs; m.frustumCulled = false; m.name = tag + '_' + name;
+      target.add(m);
+    }
+    for (const pl of bucket.plaques) target.add(pl);
   }
-  for (const pl of PLAQUES) scene.add(pl);
+  mountEraBucket(ERA_DATA.shared, scene, 'shared');
+  const eraModernGroup = new THREE.Group(); eraModernGroup.name = 'era_modern';
+  mountEraBucket(ERA_DATA.modern, eraModernGroup, 'modern');
+  scene.add(eraModernGroup);
+  const era90sGroup = new THREE.Group(); era90sGroup.name = 'era_90s'; era90sGroup.visible = false;
+  mountEraBucket(ERA_DATA.era90s, era90sGroup, 'era90s');
+  scene.add(era90sGroup);
 
   // ---- 水面（带实时倒影与冬日冰面）----
   await tick('注入未名湖碧波与倒影…', 0.72);
@@ -143,6 +152,32 @@ async function main() {
   scene.add(campusStudent.group);
   const campusCyclist = makeCampusCyclist();
   scene.add(campusCyclist.group);
+  const libInterior = makeLibraryInterior();
+  scene.add(libInterior.group);
+  const jiayuanInterior = makeJiayuanInterior();
+  scene.add(jiayuanInterior.group);
+  const dormInterior = makeDormInterior();
+  scene.add(dormInterior.group);
+  const INTERIORS = {
+    library: {
+      obj: libInterior, btn: 'btnLibInterior', defaultSpot: 'boya', exitLm: 'library',
+      title: '图书馆 · 大钊阅览室',
+      desc: '严格参照北大图书馆东楼四层实景照 1:1 复刻：白色条形格栅吊顶与大理石地面、明式胡桃木阅览长桌、「铁肩担道义 / 妙手著文章」书法楹联、斜顶文献展柜与中式红木古籍书柜；透过北侧方格高窗正可直望实时 3D 博雅塔与四季天光。',
+      hint: '<b>W A S D</b> 室内漫步 · <b>拖动</b>环顾四周 · 窗外同步四季昼夜<b>真实博雅塔</b> · <b>Esc</b> 返回燕园',
+    },
+    jiayuan: {
+      obj: jiayuanInterior, btn: 'btnJiayuanInterior', defaultSpot: 'piano', exitLm: 'jiayuan',
+      title: '家园食堂 · 实景内景',
+      desc: '严格参照北大餐饮中心官方实景照 1:1 复刻：发光弧角三角白色舞台与黑色三角钢琴、黑边暖杏云朵吊顶、青灰砖墙 18 盏错落壁灯、四面发光玻璃格栅通高天井（可俯瞰底层绿蓝玻璃方格地面与 45° 白方桌）、东侧竖向落地窗蓝灰卡座与南墙杨辛题「家 園」书法巨匾。',
+      hint: '<b>W A S D</b> 漫步家园食堂 · <b>拖动</b>环顾 · 底部切换<b>钢琴大厅 / 通高天井 / 落地窗卡座</b> · <b>Esc</b> 返回燕园',
+    },
+    dorm: {
+      obj: dormInterior, btn: 'btnDormInterior', defaultSpot: 'corridor', exitLm: 'xueyi',
+      title: '燕园四人间 · 上床下桌',
+      desc: '严格参照北大公寓“焕新计划”官方实景照 1:1 复刻：哑光黑钢架配暖原木色上床下桌、护栏激光刻「北京大学」与校徽、中央四步抽屉储物步梯（每级双条亮绿防滑条）、桌上标志性海军蓝数码迷彩北大卧具包、电脑台灯与南窗暖气片。',
+      hint: '<b>W A S D</b> 漫步四人间寝室 · <b>拖动</b> 360° 环视 · <b>Esc</b> 返回燕园',
+    },
+  };
   const ambientAudio = makeAmbientAudio();
 
   // ---- 灯光系统 ----
@@ -193,6 +228,35 @@ async function main() {
   }
   rebuildTargets();
   window.addEventListener('resize', rebuildTargets);
+
+  // ---- 年代切换（今日燕园 / 90年代燕园：大饭厅、老三角地、博实商店、老学二/康博斯、老小南门）----
+  let curEra = P.get('era') === '90s' ? '90s' : 'modern';
+  function setEra(era) {
+    curEra = era === '90s' ? '90s' : 'modern';
+    eraModernGroup.visible = (curEra === 'modern');
+    era90sGroup.visible = (curEra === '90s');
+    // 自习女生攀登 1998 图书馆东门十级台阶，90 年代模式隐藏以避免悬空
+    campusStudent.group.visible = (curEra === 'modern');
+    document.querySelectorAll('[data-era]').forEach((b) => b.classList.toggle('on', b.dataset.era === curEra));
+    const ts = $('titleSub');
+    if (ts) ts.textContent = curEra === '90s' ? '一塔湖图 · 1990s 老燕园怀旧复原' : '一塔湖图 · 今日燕园全校 3D 盛景';
+    const ed = $('eraDesc');
+    if (ed) ed.textContent = curEra === '90s' ? '1990s 怀旧 · 大饭厅/老三角地/博实/康博斯/小南门' : '今日实景 · 含百讲/校史馆/家园';
+    if (typeof renderQuickTab === 'function') renderQuickTab(activeTab);
+  }
+  document.querySelectorAll('[data-era]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const next = b.dataset.era;
+      setEra(next);
+      if (next === '90s' && activeLM && activeLM.era === 'modern') {
+        const df = LM.find((k) => k.id === 'dafanting');
+        if (df) focusLandmark(df, false);
+      } else if (next === 'modern' && activeLM && activeLM.era === '90s') {
+        const bj = LM.find((k) => k.id === 'baijiang');
+        if (bj) focusLandmark(bj, false);
+      }
+    });
+  });
 
   // ---- 状态与四季 / 时辰控制 ----
   let seasonIdx = P.has('season') ? clamp(parseInt(P.get('season'), 10) || 0, 0, 3) : 2; // 默认最美燕园金秋
@@ -269,11 +333,101 @@ async function main() {
   }
 
   let followTarget = null; // 'student' | 'cyclist' | null
+  let interiorMode = null; // 'library' | 'jiayuan' | 'dorm' | null
   function activeActor() {
     return followTarget === 'cyclist' ? campusCyclist : campusStudent;
   }
+  function activeInterior() {
+    return interiorMode ? INTERIORS[interiorMode] : null;
+  }
+
+  const BASE_FOV = camera.fov;
+  function exitInterior(flyOut) {
+    if (!interiorMode) return;
+    const prev = INTERIORS[interiorMode];
+    prev.obj.setActive(false);
+    interiorMode = null;
+    if (camera.fov !== BASE_FOV) { camera.fov = BASE_FOV; camera.updateProjectionMatrix(); }
+    $('interiorBar').classList.remove('on');
+    for (const k of Object.keys(INTERIORS)) {
+      const b = $(INTERIORS[k].btn);
+      if (b) b.classList.remove('on');
+    }
+    labelsEl.style.display = showLabels ? '' : 'none';
+    if (flyOut) {
+      const lm = LM.find((k) => k.id === prev.exitLm);
+      if (lm) focusLandmark(lm, false);
+    }
+  }
+
+  function setInteriorSpot(spotKey) {
+    const cfg = activeInterior();
+    if (!cfg) return;
+    const sp = cfg.obj.spots[spotKey] || cfg.obj.spots[cfg.defaultSpot];
+    walk.x = sp.pos[0]; walk.y = sp.pos[1]; walk.z = sp.pos[2];
+    walk.yaw = sp.yaw; walk.pitch = sp.pitch;
+    document.querySelectorAll('#interiorBar [data-ispot]').forEach((b) => b.classList.toggle('on', b.dataset.ispot === spotKey));
+  }
+
+  function enterInterior(kind, spotKey) {
+    const cfg = INTERIORS[kind];
+    if (!cfg) return;
+    if (curEra !== 'modern' && (kind === 'library' || kind === 'jiayuan')) setEra('modern');
+    for (const k of Object.keys(INTERIORS)) {
+      INTERIORS[k].obj.setActive(k === kind);
+      const b = $(INTERIORS[k].btn);
+      if (b) b.classList.toggle('on', k === kind);
+    }
+    interiorMode = kind;
+    followTarget = null;
+    actorCardKind = null;
+    activeLM = null;
+    fly = null;
+    labelsEl.style.display = 'none';
+    miniMap.show(false);
+    $('btnOrbit').classList.remove('on');
+    $('btnWalk').classList.remove('on');
+    $('btnTour').classList.remove('on');
+    if ($('btnStudent')) $('btnStudent').classList.remove('on');
+    if ($('btnCyclist')) $('btnCyclist').classList.remove('on');
+
+    // 动态渲染当前内景底部切换栏
+    const bar = $('interiorBar');
+    bar.innerHTML = '';
+    for (const [sk, sv] of Object.entries(cfg.obj.spots)) {
+      const btn = document.createElement('button');
+      btn.dataset.ispot = sk;
+      btn.textContent = sv.name;
+      btn.addEventListener('click', () => setInteriorSpot(sk));
+      bar.appendChild(btn);
+    }
+    const exBtn = document.createElement('button');
+    exBtn.className = 'exit';
+    exBtn.textContent = '走出返回燕园 (Esc)';
+    exBtn.addEventListener('click', () => exitInterior(true));
+    bar.appendChild(exBtn);
+    bar.classList.add('on');
+
+    mode = 'walk';
+    // 室内建筑摄影广角镜头（宿舍 72° / 食堂与图书馆 56°），视野舒展自然无局促感
+    const targetFov = kind === 'dorm' ? 72 : 56;
+    if (camera.fov !== targetFov) { camera.fov = targetFov; camera.updateProjectionMatrix(); }
+    setInteriorSpot(spotKey || cfg.defaultSpot);
+    camera.position.set(walk.x, walk.y, walk.z);
+    const cp = Math.cos(walk.pitch), sp = Math.sin(walk.pitch);
+    camera.lookAt(walk.x - Math.sin(walk.yaw) * cp * 10, walk.y + sp * 10, walk.z - Math.cos(walk.yaw) * cp * 10);
+
+    $('cardName').textContent = cfg.title;
+    $('cardDesc').textContent = cfg.desc;
+    $('cardFly').textContent = '复位主视角';
+    $('cardEnter').textContent = '走出返回燕园';
+    if ($('cardInteriorRow')) $('cardInteriorRow').style.display = 'none';
+    cardEl.classList.add('show');
+    $('hint').innerHTML = cfg.hint;
+  }
 
   function setMode(m) {
+    if (interiorMode) exitInterior(false);
     mode = m; fly = null;
     if (m !== 'follow') followTarget = null;
     $('btnOrbit').classList.toggle('on', m === 'orbit');
@@ -310,6 +464,7 @@ async function main() {
   }
 
   let actorCardKind = null; // 'student' | 'cyclist' | null
+  const LM_INTERIOR_MAP = { library: ['library', '步入图书馆东楼内景'], jiayuan: ['jiayuan', '步入家园食堂内景'], xueyi: ['dorm', '步入四人间宿舍内景'] };
   function showCard(l) {
     actorCardKind = null;
     activeLM = l;
@@ -317,6 +472,11 @@ async function main() {
     $('cardDesc').textContent = l.desc;
     $('cardFly').textContent = '飞临俯瞰';
     $('cardEnter').textContent = '步入此景';
+    const im = LM_INTERIOR_MAP[l.id];
+    if ($('cardInteriorRow')) {
+      $('cardInteriorRow').style.display = im ? 'flex' : 'none';
+      if (im && $('cardInterior')) $('cardInterior').textContent = im[1];
+    }
     cardEl.classList.add('show');
     for (const n of labelNodes) n.el.classList.toggle('active', n.l === l);
   }
@@ -338,6 +498,7 @@ async function main() {
       $('cardFly').textContent = '从百讲重新出发';
       $('cardEnter').textContent = '步入身旁同行';
     }
+    if ($('cardInteriorRow')) $('cardInteriorRow').style.display = 'none';
     cardEl.classList.add('show');
 
     followTarget = kind;
@@ -362,6 +523,7 @@ async function main() {
     }
   }
   function focusLandmark(l, instant) {
+    if (l.era && l.era !== curEra) setEra(l.era);
     showCard(l);
     setMode('orbit');
     if (instant) {
@@ -389,6 +551,8 @@ async function main() {
       renwen: '李兆基人文学苑', yuanpei: '元培·俄文楼', langrun: '国发院·朗润园',
       xinchuan: '新闻与传播', xinguan: '信管·对外汉语', kaogu: '考古·赛克勒',
       shuxue: '数学·理科一号', wuli: '物理·理科二号', shengke: '生命科学学院', huanjing: '环境·微纳大厦',
+      xiaoshiguan: '校史馆', dafanting: '大饭厅(90s)', boshi: '博实商店(90s)',
+      kangbosi: '老学二·康博斯', xiaonanmen: '老小南门(90s)',
     };
     if (map[l.id]) return map[l.id];
     return l.name
@@ -404,7 +568,7 @@ async function main() {
     $('tabScenic').classList.toggle('on', tab === 'scenic');
     $('tabCollege').classList.toggle('on', tab === 'college');
     viewGrid.innerHTML = '';
-    const ids = tab === 'college' ? COLLEGE_VIEWS : QUICK_VIEWS;
+    const ids = tab === 'college' ? COLLEGE_VIEWS : (curEra === '90s' ? ERA90S_VIEWS : QUICK_VIEWS);
     for (const id of ids) {
       const l = LM.find((k) => k.id === id);
       if (!l) continue;
@@ -465,7 +629,7 @@ async function main() {
     }
   });
   miniMap.show(true); // 默认开启可随时收起的燕园微缩地图
-  renderQuickTab(activeTab);
+  setEra(curEra);
 
   // ---- 地面高度与可步入桥面/冬日冰面判断 ----
   function surfaceH(x, z) {
@@ -568,8 +732,9 @@ async function main() {
       e.preventDefault();
       playing = !playing;
       $('btnPlay').classList.toggle('on', playing);
-    } else if (e.code === 'Escape' && document.body.classList.contains('noui')) {
-      togglePureMode(false);
+    } else if (e.code === 'Escape') {
+      if (document.body.classList.contains('noui')) togglePureMode(false);
+      else if (interiorMode) exitInterior(true);
     }
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
@@ -593,6 +758,13 @@ async function main() {
   $('btnTour').addEventListener('click', () => setMode('tour'));
   $('btnStudent').addEventListener('click', () => focusActor('student', false, false));
   $('btnCyclist').addEventListener('click', () => focusActor('cyclist', false, false));
+  $('btnLibInterior').addEventListener('click', () => enterInterior('library', 'boya'));
+  $('btnJiayuanInterior').addEventListener('click', () => enterInterior('jiayuan', 'piano'));
+  $('btnDormInterior').addEventListener('click', () => enterInterior('dorm', 'corridor'));
+  if ($('cardInterior')) $('cardInterior').addEventListener('click', () => {
+    const im = activeLM && LM_INTERIOR_MAP[activeLM.id];
+    if (im) enterInterior(im[0]);
+  });
   $('btnHome').addEventListener('click', () => {
     setMode('orbit');
     cardEl.classList.remove('show');
@@ -628,11 +800,14 @@ async function main() {
     for (const n of labelNodes) n.el.classList.remove('active');
   });
   $('cardFly').addEventListener('click', () => {
-    if (actorCardKind) focusActor(actorCardKind, false, true);
+    if (interiorMode) setInteriorSpot(INTERIORS[interiorMode].defaultSpot);
+    else if (actorCardKind) focusActor(actorCardKind, false, true);
     else if (activeLM) focusLandmark(activeLM, false);
   });
   $('cardEnter').addEventListener('click', () => {
-    if (actorCardKind) {
+    if (interiorMode) {
+      exitInterior(true);
+    } else if (actorCardKind) {
       const st = (actorCardKind === 'cyclist' ? campusCyclist : campusStudent).getState();
       const ahead = actorCardKind === 'cyclist' ? 4.2 : -2.4;
       const side = actorCardKind === 'cyclist' ? -3.0 : 2.0;
@@ -668,6 +843,12 @@ async function main() {
     focusActor('student', true, true);
   } else if (reqView === 'cyclist') {
     focusActor('cyclist', true, true);
+  } else if (reqView === 'lib_interior') {
+    enterInterior('library', P.get('spot') || 'boya');
+  } else if (reqView === 'jiayuan_interior') {
+    enterInterior('jiayuan', P.get('spot') || 'piano');
+  } else if (reqView === 'dorm_interior') {
+    enterInterior('dorm', P.get('spot') || 'corridor');
   } else if (reqView) {
     const lm = LM.find((k) => k.id === reqView);
     if (lm) focusLandmark(lm, true);
@@ -698,7 +879,7 @@ async function main() {
     simT += dt;
     fpsAcc += dt; fpsCnt++;
     if (fpsAcc > 0.6) {
-      $('perf').textContent = Math.round(fpsCnt / fpsAcc) + ' FPS · ' + SEASONS[seasonIdx].name + ' · 全校燕园';
+      $('perf').textContent = Math.round(fpsCnt / fpsAcc) + ' FPS · ' + SEASONS[seasonIdx].name + ' · ' + (curEra === '90s' ? '1990s老燕园' : '今日燕园');
       fpsAcc = 0; fpsCnt = 0;
     }
 
@@ -768,7 +949,7 @@ async function main() {
       orbitCamPos(orb, camera.position);
       camera.lookAt(orb.tx, orb.ty, orb.tz);
     } else if (mode === 'walk') {
-      const spd = (keys.ShiftLeft || keys.ShiftRight ? 26 : 12.5) * dt;
+      const spd = (interiorMode ? (keys.ShiftLeft || keys.ShiftRight ? 7.5 : 3.8) : (keys.ShiftLeft || keys.ShiftRight ? 26 : 12.5)) * dt;
       let mx = 0, mz = 0;
       if (keys.KeyW || keys.ArrowUp) mz -= 1;
       if (keys.KeyS || keys.ArrowDown) mz += 1;
@@ -779,14 +960,20 @@ async function main() {
         const cy = Math.cos(walk.yaw), sy = Math.sin(walk.yaw);
         const nx = walk.x + (mx * cy + mz * sy) * spd;
         const nz = walk.z + (-mx * sy + mz * cy) * spd;
-        if (canWalkTo(nx, nz)) { walk.x = nx; walk.z = nz; }
+        if (interiorMode) {
+          const [cx, cz] = INTERIORS[interiorMode].obj.clampWalk(nx, nz);
+          walk.x = cx; walk.z = cz;
+        } else if (canWalkTo(nx, nz)) { walk.x = nx; walk.z = nz; }
         else if (canWalkTo(nx, walk.z)) walk.x = nx;
         else if (canWalkTo(walk.x, nz)) walk.z = nz;
       }
-      walk.y = lerp(walk.y, surfaceH(walk.x, walk.z) + 1.8, 1 - Math.exp(-dt * 12));
+      const inEyeH = interiorMode === 'dorm' ? 1.52 : 1.68;
+      const targetEyeY = interiorMode ? (INTERIORS[interiorMode].obj.floorY + inEyeH) : (surfaceH(walk.x, walk.z) + 1.8);
+      walk.y = lerp(walk.y, targetEyeY, 1 - Math.exp(-dt * 12));
       camera.position.set(walk.x, walk.y, walk.z);
       const cp = Math.cos(walk.pitch), sp = Math.sin(walk.pitch);
       camera.lookAt(walk.x - Math.sin(walk.yaw) * cp * 10, walk.y + sp * 10, walk.z - Math.cos(walk.yaw) * cp * 10);
+      if (interiorMode) INTERIORS[interiorMode].obj.updateLights(S.night);
     } else if (mode === 'tour') {
       tourT += dt;
       const lm = LM.find((k) => k.id === TOUR_IDS[tourIdx % TOUR_IDS.length]);
@@ -872,7 +1059,7 @@ async function main() {
     renderer.render(postScene, postCam);
 
     // 9. 更新浮动名称标识投影（按焦点/院系模式/距离优先级排序 + 屏幕空间智能避让防堆叠 + 远近透视缩放）
-    if (showLabels) {
+    if (showLabels && !interiorMode) {
       const vw = window.innerWidth, vh = window.innerHeight;
       const lowCam = camera.position.y < 68;
       const colMode = activeTab === 'college';
@@ -881,6 +1068,11 @@ async function main() {
       const maxMinorDist = lowCam ? 340 : 580;
       const cands = [];
       for (const n of labelNodes) {
+        if (n.l.era && n.l.era !== curEra) {
+          n.el.style.opacity = '0';
+          n.el.style.pointerEvents = 'none';
+          continue;
+        }
         projV.copy(n.pos).project(camera);
         const dist = camera.position.distanceTo(n.pos);
         const isAct = n.l === activeLM;

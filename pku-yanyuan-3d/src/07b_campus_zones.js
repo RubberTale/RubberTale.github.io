@@ -9,7 +9,7 @@ function buildCampusDetails() {
   const wallC = C('#8a857b'), capC = C(COL.greyRoof);
 
   // 1. 真实 OpenStreetMap 北大主校区围墙（在校门开口处自动留空）
-  const gateGaps = [[-428, 6, 28], [512, 283, 26], [498, 507, 24], [159, 900, 24], [-349, 769, 20], [291, -274, 18]];
+  const gateGaps = [[-428, 6, 28], [-420, 185, 20], [512, 283, 26], [498, 507, 24], [159, 900, 24], [-169.5, 907.4, 15], [-350, 768, 20], [291, -274, 18]];
   for (let i = 0; i < OSM_CAMPUS.length; i++) {
     const a = OSM_CAMPUS[i], b = OSM_CAMPUS[(i + 1) % OSM_CAMPUS.length];
     const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -92,24 +92,29 @@ function buildCampusDetails() {
     }
   }
 
-  // 6. 百周年纪念讲堂西南侧（百讲南路南侧实测三角地花园内）「三角地」文化宣传长廊（朱红廊柱 + 灰瓦挑檐 + 暖光海报橱窗）
-  const tx = 65, tz = 593, ty = terrainH(tx, tz);
-  for (const b of [A, R, S, GW]) b.push().translate(tx, ty, tz);
-  S.box(0, 0.14, 0, 20.5, 0.32, 2.2, _stone);
-  for (let i = -3; i <= 3; i++) {
-    A.cyl(i * 3.1, 0.3, 0, 0.14, 0.13, 2.85, 8, _red);
+  // 6. 百周年纪念讲堂西南侧（百讲南路南侧实测三角地花园内）「三角地」现代宣传长廊（仅今日燕园显示；90年代模式替换为老三角地告示栏群！）
+  setBuildEra('modern');
+  {
+    const A2 = G.arch, R2 = G.roof, S2 = G.stone, GW2 = G.glow;
+    const tx = 65, tz = 593, ty = terrainH(tx, tz);
+    for (const b of [A2, R2, S2, GW2]) b.push().translate(tx, ty, tz);
+    S2.box(0, 0.14, 0, 20.5, 0.32, 2.2, _stone);
+    for (let i = -3; i <= 3; i++) {
+      A2.cyl(i * 3.1, 0.3, 0, 0.14, 0.13, 2.85, 8, _red);
+    }
+    const posterCols = [C('#c83e2b'), C('#2b5c8f'), C('#d89c2e'), C('#387a56'), C('#8c2d24'), C('#3b6488')];
+    for (let i = 0; i < 6; i++) {
+      const px = -7.75 + i * 3.1;
+      A2.box(px, 1.75, 0, 2.75, 1.55, 0.22, C('#4a2018'));
+      A2.box(px, 1.75, 0.13, 2.45, 1.28, 0.05, posterCols[i]);
+      A2.box(px, 1.75, -0.13, 2.45, 1.28, 0.05, posterCols[(i + 2) % 6]);
+      GW2.box(px, 2.42, 0, 2.4, 0.10, 0.28, _warmGlow);
+    }
+    roofGeo(R2, { w: 19.8, d: 1.5, ov: 0.65, h: 1.15, y: 3.12, c: 'greyRoof', type: 'x', up: 0.36 });
+    for (const b of [A2, R2, S2, GW2]) b.pop();
+    addPlaque('三角地', tx, ty + 3.02, tz + 0.92, 0, 2.4, 0.76, { bg: '#6e1612', fg: '#f8df8c', border: '#e0bc62' });
   }
-  const posterCols = [C('#c83e2b'), C('#2b5c8f'), C('#d89c2e'), C('#387a56'), C('#8c2d24'), C('#3b6488')];
-  for (let i = 0; i < 6; i++) {
-    const px = -7.75 + i * 3.1;
-    A.box(px, 1.75, 0, 2.75, 1.55, 0.22, C('#4a2018'));
-    A.box(px, 1.75, 0.13, 2.45, 1.28, 0.05, posterCols[i]);
-    A.box(px, 1.75, -0.13, 2.45, 1.28, 0.05, posterCols[(i + 2) % 6]);
-    GW.box(px, 2.42, 0, 2.4, 0.10, 0.28, _warmGlow);
-  }
-  roofGeo(R, { w: 19.8, d: 1.5, ov: 0.65, h: 1.15, y: 3.12, c: 'greyRoof', type: 'x', up: 0.36 });
-  for (const b of [A, R, S, GW]) b.pop();
-  addPlaque('三角地', tx, ty + 3.02, tz + 0.92, 0, 2.4, 0.76, { bg: '#6e1612', fg: '#f8df8c', border: '#e0bc62' });
+  setBuildEra('shared');
 
   // 7. 五四体育场北侧礼仪广场汉白玉旗台与迎风五星红旗（腾出图书馆东门正对石狮的实景广场中轴！）
   const fx = 266, fz = 682, fy = terrainH(fx, fz);

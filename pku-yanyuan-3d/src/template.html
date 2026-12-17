@@ -114,6 +114,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 #searchRes i{font-style:normal;font-size:10.5px;color:rgba(235,210,150,.62)}
 #pureExit{position:fixed;right:18px;bottom:18px;display:none;z-index:15;padding:6px 13px;font-size:12px;background:rgba(13,17,26,.72);border-color:rgba(235,210,150,.55)}
 body.noui #pureExit{display:block!important}
+#interiorBar{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);display:none;gap:7px;padding:7px 11px;
+  background:rgba(13,17,26,.82);border:1px solid rgba(235,210,150,.48);border-radius:24px;backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.55);z-index:12;white-space:nowrap}
+#interiorBar.on{display:flex}
+#interiorBar button{padding:5px 11px;border-radius:14px;font-size:12px}
+#interiorBar button.exit{background:linear-gradient(180deg,rgba(154,44,34,.94),rgba(104,26,20,.94));border-color:rgba(235,210,150,.85);color:#fff4d8}
+body.noui #interiorBar{display:none!important}
 
 /* ---------- 提示、帧率与加载 ---------- */
 #hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 16px;font-size:12px;letter-spacing:.1em;color:rgba(244,236,220,.84);
@@ -142,11 +149,20 @@ body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #per
 
 <div id="title">
   <h1>北京大学<span class="seal">燕园</span></h1>
-  <p>一塔湖图 · 今日燕园全校 3D 盛景</p>
+  <p id="titleSub">一塔湖图 · 今日燕园全校 3D 盛景</p>
 </div>
 
 <div id="panel">
   <div class="phead"><span>燕园游览</span><button id="panelCollapse" title="收起面板">✕</button></div>
+  <div class="sec">
+    <h3>年代与校区</h3>
+    <div class="grid">
+      <button data-era="modern" class="on">今日燕园</button>
+      <button data-era="90s">90年代燕园</button>
+    </div>
+    <p id="eraDesc" class="sub" style="margin-top:5px">今日实景 · 含百讲/校史馆/家园</p>
+    <a href="../pku-changping-200-3d/" style="display:block;margin-top:7px;padding:6px 8px;text-align:center;text-decoration:none;font-size:12px;letter-spacing:.8px;color:#f4df9e;background:rgba(255,255,255,.06);border:1px solid rgba(226,194,126,.28);border-radius:5px">↗ 昌平 200 号老校区 3D</a>
+  </div>
   <div class="sec">
     <h3>四季</h3>
     <div class="grid g4">
@@ -183,6 +199,11 @@ body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #per
       <button id="btnStudent">自习女生</button>
       <button id="btnCyclist">骑车男生</button>
     </div>
+    <div class="grid g3" style="margin-top:6px">
+      <button id="btnLibInterior">图书馆内景</button>
+      <button id="btnJiayuanInterior">家园食堂</button>
+      <button id="btnDormInterior">四人宿舍</button>
+    </div>
   </div>
   <div class="sec">
     <h3>燕园导览</h3>
@@ -218,7 +239,9 @@ body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #per
   <h2 id="cardName"></h2>
   <p id="cardDesc"></p>
   <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button></div>
+  <div class="btns" id="cardInteriorRow" style="margin-top:6px;display:none"><button id="cardInterior" class="on">步入图书馆东楼内景</button></div>
 </div>
+<div id="interiorBar"></div>
 
 <div id="map" class="hidden">
   <div class="mhead">
