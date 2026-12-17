@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 大模型发展数据展示区 · 橡胶童话智库</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --line: #e6e8ec;
+  --txt: #1b1f27;
+  --sub: #64748b;
+  --acc: #1d4ed8;
+  --acc-soft: #eff6ff;
+  --grn: #0f9960;
+  --grn-soft: #ecfdf5;
+  --org: #d97706;
+  --pur: #7c3aed;
+  --red: #dc2626;
+  --chip: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 18px 48px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.title-group h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+.title-group .subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--sub);
+}
+.badge b { color: var(--txt); font-weight: 600; }
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--txt);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.btn-back:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  background: var(--card);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sub);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab-btn:hover {
+  background: var(--chip);
+  color: var(--txt);
+}
+.tab-btn.active {
+  background: var(--acc);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+@media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+.kpi-label {
+  font-size: 12.5px;
+  color: var(--sub);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.kpi-val {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.kpi-val.blue { color: var(--acc); }
+.kpi-val.green { color: var(--grn); }
+.kpi-val.purple { color: var(--pur); }
+.kpi-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Charts Grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  margin-bottom: 16px;
+}
+.grid-2 .card { margin-bottom: 0; }
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.card-note {
+  font-size: 12px;
+  color: var(--sub);
+}
+.chart-box {
+  width: 100%;
+  height: 360px;
+}
+.chart-box.tall {
+  height: 440px;
+}
+
+/* Benchmark selector pills */
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.pill {
+  border: 1px solid var(--line);
+  background: var(--chip);
+  color: var(--txt);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pill:hover { border-color: var(--acc); color: var(--acc); }
+.pill.active {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Filter & Search bar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.search-input {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  min-width: 220px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--acc); }
+.filter-select {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fff;
+  outline: none;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 480px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  z-index: 2;
+}
+tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+tbody tr:hover { background: #f8fafc; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.tag-open { background: var(--grn-soft); color: var(--grn); }
+.tag-closed { background: var(--acc-soft); color: var(--acc); }
+.tag-unk { background: var(--chip); color: var(--sub); }
+.rank-num {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--chip);
+  font-weight: 700;
+  font-size: 12px;
+  color: #334155;
+}
+.rank-num.top3 { background: #dbeafe; color: #1d4ed8; }
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title-group">
+      <h1>AI 大模型发展数据展示区</h1>
+      <p class="subtitle">追踪全球前沿大模型算力演进、综合能力跃迁、API 性价比革命与开源/闭源竞争格局</p>
+    </div>
+    <div class="top-actions">
+      <span class="badge">数据更新: <b id="metaUpdated">-</b></span>
+      <span class="badge">ECI 最新: <b id="metaEciDate">-</b></span>
+      <span class="badge">API 最新: <b id="metaApiDate">-</b></span>
+      <a class="btn-back" href="/tools/">← 返回工具箱</a>
+      <a class="btn-back" href="/">博客首页</a>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab-btn active" data-tab="overview">1. 演进全景</button>
+    <button class="tab-btn" data-tab="capability">2. 能力跃迁</button>
+    <button class="tab-btn" data-tab="pricing">3. 性价比革命</button>
+    <button class="tab-btn" data-tab="ecosystem">4. 全球格局</button>
+  </div>
+
+  <!-- TAB 1: 演进全景 -->
+  <section class="panel active" id="panel-overview">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">收录里程碑模型数 (Epoch AI)</div>
+        <div class="kpi-val blue" id="kNotable">-</div>
+        <div class="kpi-sub">覆盖 1950–2026 全球代表性 AI 模型</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">前沿突破模型数 (Frontier)</div>
+        <div class="kpi-val purple" id="kFrontier">-</div>
+        <div class="kpi-sub" id="kOpenPctSub">开源权重占比 -</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">当前 ECI 综合能力最高分</div>
+        <div class="kpi-val green" id="kMaxEci">-</div>
+        <div class="kpi-sub" id="kTopEciSub">榜首模型: -</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">在售 API 综合中位价 ($/1M Token)</div>
+        <div class="kpi-val" id="kMedPrice">-</div>
+        <div class="kpi-sub" id="kApiCountSub">OpenRouter 实时收录 - 款模型</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">2017–2026 历年里程碑模型发布趋势（开源 vs 闭源）</h3>
+          <span class="card-note">Transformer 时代以来</span>
+        </div>
+        <div class="chart-box" id="chartYearlyReleases"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">训练算力缩放定律演进 (Log10 FLOPs)</h3>
+          <span class="card-note">10²⁶ = 100 YottaFLOPs</span>
+        </div>
+        <div class="chart-box" id="chartComputeScale"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 能力跃迁 -->
+  <section class="panel" id="panel-capability">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">闭源模型 SOTA 最高分 (ECI)</div>
+        <div class="kpi-val blue" id="kClosedSota">-</div>
+        <div class="kpi-sub" id="kClosedSotaSub">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">开源权重 SOTA 最高分 (ECI)</div>
+        <div class="kpi-val green" id="kOpenSota">-</div>
+        <div class="kpi-sub" id="kOpenSotaSub">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">闭源领先开源代差 (ECI 分差)</div>
+        <div class="kpi-val purple" id="kSotaGap">-</div>
+        <div class="kpi-sub">分差越小代表开源追赶越紧密</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ECI 综合评测模型总数</div>
+        <div class="kpi-val" id="kEciTotal">-</div>
+        <div class="kpi-sub">聚合 GPQA / SWE-bench / FrontierMath 等</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">ECI 综合能力前沿演进：开源追赶闭源曲线</h3>
+          <span class="card-note">月度历史累计最高分 (SOTA 包络线)</span>
+        </div>
+        <div class="chart-box" id="chartEciFrontier"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">15 项硬核基准 SOTA 排行（点击切换基准）</h3>
+          <span class="card-note" id="benchDesc">-</span>
+        </div>
+        <div class="pill-bar" id="benchPills"></div>
+        <div class="chart-box" id="chartBenchLeaders" style="height:310px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">ECI 综合能力模型排行榜（按最高分倒序）</h3>
+        <div class="toolbar" style="margin:0;">
+          <input class="search-input" id="eciSearch" placeholder="搜索模型名 / 厂商 / 国家...">
+          <select class="filter-select" id="eciOpenFilter">
+            <option value="all">全部开放类型</option>
+            <option value="闭源/API">仅看闭源/API</option>
+            <option value="开源权重">仅看开源权重</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>模型名称</th>
+              <th>研发机构</th>
+              <th>国家/地区</th>
+              <th>开放类型</th>
+              <th>发布日期</th>
+              <th class="num">ECI 综合分</th>
+              <th class="num">置信区间</th>
+            </tr>
+          </thead>
+          <tbody id="eciTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 性价比革命 -->
+  <section class="panel" id="panel-pricing">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">OpenRouter 实时在售模型数</div>
+        <div class="kpi-val blue" id="kApiTotal">-</div>
+        <div class="kpi-sub" id="kApiOpenPct">开源权重模型占比 -</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">付费模型平均输入价 ($/1M)</div>
+        <div class="kpi-val green" id="kAvgIn">-</div>
+        <div class="kpi-sub">Prompt Token 均价</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">付费模型平均输出价 ($/1M)</div>
+        <div class="kpi-val purple" id="kAvgOut">-</div>
+        <div class="kpi-sub">Completion Token 均价</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">最大支持上下文窗口</div>
+        <div class="kpi-val" id="kMaxCtx">-</div>
+        <div class="kpi-sub">长文本与代码库级处理上限</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">主流厂商 API 平均输入/输出价格对比（$/1M Tokens）</h3>
+        <span class="card-note">按在售模型数 Top 16 厂商统计（不含免费限流端点）</span>
+      </div>
+      <div class="chart-box" id="chartOrgPricing"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">在售主流模型 API 价格与上下文清单（按最新上线倒序）</h3>
+        <div class="toolbar" style="margin:0;">
+          <input class="search-input" id="apiSearch" placeholder="搜索模型名 / 厂商 (如 DeepSeek, Qwen, GPT)...">
+          <select class="filter-select" id="apiOpenFilter">
+            <option value="all">全部模型</option>
+            <option value="开源权重">仅看开源权重</option>
+            <option value="闭源/API">仅看闭源/API</option>
+            <option value="free">仅看免费端点</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>上线日期</th>
+              <th>模型名称</th>
+              <th>厂商</th>
+              <th>开放类型</th>
+              <th class="num">上下文长度</th>
+              <th class="num">输入价 ($/1M)</th>
+              <th class="num">输出价 ($/1M)</th>
+              <th class="num">综合价 (3:1)</th>
+            </tr>
+          </thead>
+          <tbody id="apiTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 全球格局 -->
+  <section class="panel" id="panel-ecosystem">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">美国里程碑模型数</div>
+        <div class="kpi-val blue" id="kUsTotal">-</div>
+        <div class="kpi-sub">Epoch AI 历史累计收录</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">中国里程碑模型数</div>
+        <div class="kpi-val green" id="kCnTotal">-</div>
+        <div class="kpi-sub">全球第二大前沿模型核心阵营</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">全球开源权重模型占比</div>
+        <div class="kpi-val purple" id="kGlobalOpenPct">-</div>
+        <div class="kpi-sub">权重开放下载与本地部署生态</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">中美合计占全球份额</div>
+        <div class="kpi-val" id="kUsCnShare">-</div>
+        <div class="kpi-sub">头部大模型双强格局</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">全球主要国家/地区大模型产出分布 (2017–2026)</h3>
+          <span class="card-note">按开源权重 vs 闭源/API 拆分</span>
+        </div>
+        <div class="chart-box tall" id="chartCountryDist"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">全球头部研发机构产出 Top 18 (2017–2026)</h3>
+          <span class="card-note">悬停查看各机构开源数与前沿模型数</span>
+        </div>
+        <div class="chart-box tall" id="chartOrgDist"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    数据来源：Epoch AI Notable Models、Epoch Capabilities Index (ECI) &amp; 15 Benchmarks、OpenRouter Live API · 橡胶童话智库 (RubberTale)
+  </div>
+</div>
+
+<script>
+let DATA = null;
+const charts = {};
+let activeBenchCode = null;
+
+function getChart(id) {
+  if (!charts[id]) {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    charts[id] = echarts.init(el);
+  }
+  return charts[id];
+}
+
+function fmtTag(status) {
+  if (status === '开源权重') return '<span class="tag tag-open">开源权重</span>';
+  if (status === '闭源/API') return '<span class="tag tag-closed">闭源/API</span>';
+  return '<span class="tag tag-unk">未披露</span>';
+}
+
+function fmtPrice(v, isFree) {
+  if (isFree) return '<span style="color:#0f9960;font-weight:600;">免费</span>';
+  if (v === null || v === undefined) return '-';
+  return '$' + Number(v).toFixed(v < 0.1 ? 3 : 2);
+}
+
+function fmtCtx(c) {
+  if (!c) return '-';
+  if (c >= 1000000) return (c / 1000000).toFixed(1) + 'M';
+  if (c >= 1000) return Math.round(c / 1000) + 'K';
+  return String(c);
+}
+
+function renderOverview() {
+  const k = DATA.kpi;
+  document.getElementById('kNotable').textContent = k.notable_total.toLocaleString();
+  document.getElementById('kFrontier').textContent = k.frontier_total.toLocaleString();
+  document.getElementById('kOpenPctSub').textContent = `开源权重占比 ${k.open_pct}%`;
+  document.getElementById('kMaxEci').textContent = k.max_eci;
+  document.getElementById('kTopEciSub').textContent = `榜首: ${k.top_eci_model} (${k.top_eci_org})`;
+  document.getElementById('kMedPrice').textContent = `$${k.median_blended_1m}`;
+  document.getElementById('kApiCountSub').textContent = `OpenRouter 实时收录 ${k.api_total} 款模型`;
+
+  const yr = DATA.yearly_trend;
+  const years = yr.map(d => d.year);
+
+  const c1 = getChart('chartYearlyReleases');
+  c1.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { top: 20, left: 42, right: 20, bottom: 38 },
+    xAxis: { type: 'category', data: years },
+    yAxis: { type: 'value', name: '模型数' },
+    series: [
+      { name: '闭源/API', type: 'bar', stack: 'm', itemStyle: { color: '#2563eb' }, data: yr.map(d => d.closed) },
+      { name: '开源权重', type: 'bar', stack: 'm', itemStyle: { color: '#0f9960' }, data: yr.map(d => d.open) },
+      { name: '未披露', type: 'bar', stack: 'm', itemStyle: { color: '#cbd5e1' }, data: yr.map(d => d.unknown) },
+    ]
+  });
+
+  const c2 = getChart('chartComputeScale');
+  c2.setOption({
+    tooltip: {
+      trigger: 'axis',
+      formatter: params => {
+        let s = `<b>${params[0].axisValue} 年</b><br/>`;
+        params.forEach(p => {
+          if (p.value !== null && p.value !== undefined) {
+            s += `${p.marker}${p.seriesName}: <b>10^${p.value}</b> FLOPs<br/>`;
+          }
+        });
+        return s;
+      }
+    },
+    legend: { bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { top: 20, left: 52, right: 20, bottom: 38 },
+    xAxis: { type: 'category', data: years },
+    yAxis: { type: 'value', name: 'Log10 FLOPs', min: 20 },
+    series: [
+      {
+        name: '当年最高训练算力',
+        type: 'line',
+        smooth: true,
+        symbolSize: 7,
+        lineStyle: { width: 3, color: '#7c3aed' },
+        itemStyle: { color: '#7c3aed' },
+        areaStyle: { color: 'rgba(124,58,237,0.10)' },
+        data: yr.map(d => d.max_flop)
+      },
+      {
+        name: '当年平均训练算力',
+        type: 'line',
+        smooth: true,
+        symbolSize: 6,
+        lineStyle: { width: 2.5, type: 'dashed', color: '#1d4ed8' },
+        itemStyle: { color: '#1d4ed8' },
+        data: yr.map(d => d.avg_flop)
+      }
+    ]
+  });
+}
+
+function renderCapability() {
+  const k = DATA.kpi;
+  document.getElementById('kClosedSota').textContent = k.closed_sota;
+  document.getElementById('kClosedSotaSub').textContent = `${k.top_eci_model} (${k.top_eci_org})`;
+  document.getElementById('kOpenSota').textContent = k.open_sota;
+  document.getElementById('kOpenSotaSub').textContent = `${k.top_open_model} (${k.top_open_org})`;
+  document.getElementById('kSotaGap').textContent = `+${k.sota_gap}`;
+  document.getElementById('kEciTotal').textContent = k.eci_total;
+
+  // ECI Frontier chart
+  const ef = DATA.eci_frontier;
+  const c1 = getChart('chartEciFrontier');
+  c1.setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { top: 20, left: 46, right: 20, bottom: 38 },
+    xAxis: { type: 'category', data: ef.map(d => d.ym) },
+    yAxis: { type: 'value', name: 'ECI 分', min: 80 },
+    series: [
+      {
+        name: '闭源 SOTA 前沿',
+        type: 'line',
+        smooth: false,
+        step: 'end',
+        symbol: 'none',
+        lineStyle: { width: 3, color: '#1d4ed8' },
+        itemStyle: { color: '#1d4ed8' },
+        areaStyle: { color: 'rgba(29,78,216,0.08)' },
+        data: ef.map(d => d.closed_sota)
+      },
+      {
+        name: '开源权重 SOTA 前沿',
+        type: 'line',
+        smooth: false,
+        step: 'end',
+        symbol: 'none',
+        lineStyle: { width: 3, color: '#0f9960' },
+        itemStyle: { color: '#0f9960' },
+        areaStyle: { color: 'rgba(15,153,96,0.10)' },
+        data: ef.map(d => d.open_sota)
+      }
+    ]
+  });
+
+  // Benchmark pills
+  const pillBox = document.getElementById('benchPills');
+  if (!pillBox.dataset.built) {
+    pillBox.dataset.built = '1';
+    DATA.benchmarks.forEach((b, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'pill' + (idx === 0 ? ' active' : '');
+      btn.textContent = `${b.name} (${b.cn_name})`;
+      btn.dataset.code = b.code;
+      btn.onclick = () => {
+        pillBox.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        activeBenchCode = b.code;
+        renderBenchmarkLeaders(b.code);
+      };
+      pillBox.appendChild(btn);
+    });
+    activeBenchCode = DATA.benchmarks[0]?.code;
+  }
+  if (activeBenchCode) renderBenchmarkLeaders(activeBenchCode);
+  renderEciTable();
+}
+
+function renderBenchmarkLeaders(code) {
+  const b = DATA.benchmarks.find(x => x.code === code);
+  if (!b) return;
+  document.getElementById('benchDesc').textContent = `${b.desc}（单位：${b.unit}）`;
+  const rows = [...b.leaders].reverse();
+  const c = getChart('chartBenchLeaders');
+  c.setOption({
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: params => {
+        const idx = params[0].dataIndex;
+        const item = rows[idx];
+        return `<b>${item.name}</b><br/>厂商: ${item.org} (${item.open_status})<br/>发布: ${item.date || '-'}<br/>得分: <b>${item.score} ${b.unit}</b>`;
+      }
+    },
+    grid: { top: 8, left: 160, right: 48, bottom: 24 },
+    xAxis: { type: 'value', name: b.unit },
+    yAxis: {
+      type: 'category',
+      data: rows.map(r => r.name.length > 24 ? r.name.slice(0, 23) + '…' : r.name),
+      axisLabel: { fontSize: 11.5 }
+    },
+    series: [{
+      type: 'bar',
+      data: rows.map(r => ({
+        value: r.score,
+        itemStyle: { color: r.open_status === '开源权重' ? '#0f9960' : '#2563eb', borderRadius: [0, 4, 4, 0] }
+      })),
+      label: { show: true, position: 'right', fontSize: 11, formatter: '{c}' }
+    }]
+  });
+}
+
+function renderEciTable() {
+  const q = (document.getElementById('eciSearch').value || '').trim().toLowerCase();
+  const flt = document.getElementById('eciOpenFilter').value;
+  const rows = DATA.eci_leaderboard.filter(r => {
+    if (flt !== 'all' && r.open_status !== flt) return false;
+    if (q && !(r.name + ' ' + r.org + ' ' + r.country).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const tbody = document.getElementById('eciTableBody');
+  tbody.innerHTML = rows.map((r, i) => `
+    <tr>
+      <td><span class="rank-num ${i < 3 ? 'top3' : ''}">${i + 1}</span></td>
+      <td><b>${r.name}</b></td>
+      <td>${r.org}</td>
+      <td>${r.country}</td>
+      <td>${fmtTag(r.open_status)}</td>
+      <td>${r.date || '-'}</td>
+      <td class="num"><b>${r.score}</b></td>
+      <td class="num" style="color:#64748b;">${r.ci_low ?? '-'} ~ ${r.ci_high ?? '-'}</td>
+    </tr>
+  `).join('');
+}
+
+function renderPricing() {
+  const k = DATA.kpi;
+  document.getElementById('kApiTotal').textContent = k.api_total;
+  document.getElementById('kApiOpenPct').textContent = `开源权重模型占比 ${k.api_open_pct}%`;
+  document.getElementById('kAvgIn').textContent = `$${k.avg_in_1m}`;
+  document.getElementById('kAvgOut').textContent = `$${k.avg_out_1m}`;
+  document.getElementById('kMaxCtx').textContent = k.max_ctx_k >= 1000 ? `${(k.max_ctx_k / 1000).toFixed(1)}M` : `${k.max_ctx_k}K`;
+
+  const orgs = [...DATA.api_org_pricing].sort((a, b) => a.avg_out - b.avg_out);
+  const c = getChart('chartOrgPricing');
+  c.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { bottom: 0 },
+    grid: { top: 14, left: 120, right: 36, bottom: 38 },
+    xAxis: { type: 'value', name: '$/1M Tokens' },
+    yAxis: { type: 'category', data: orgs.map(d => `${d.org} (${d.count})`) },
+    series: [
+      { name: '平均输入价', type: 'bar', itemStyle: { color: '#38bdf8' }, data: orgs.map(d => d.avg_in) },
+      { name: '平均输出价', type: 'bar', itemStyle: { color: '#1d4ed8' }, data: orgs.map(d => d.avg_out) },
+    ]
+  });
+  renderApiTable();
+}
+
+function renderApiTable() {
+  const q = (document.getElementById('apiSearch').value || '').trim().toLowerCase();
+  const flt = document.getElementById('apiOpenFilter').value;
+  const rows = DATA.api_models.filter(r => {
+    if (flt === 'free' && !r.is_free) return false;
+    if ((flt === '开源权重' || flt === '闭源/API') && r.open_status !== flt) return false;
+    if (q && !(r.name + ' ' + r.org).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const tbody = document.getElementById('apiTableBody');
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.date || '-'}</td>
+      <td><b>${r.name}</b></td>
+      <td>${r.org}</td>
+      <td>${fmtTag(r.open_status)}</td>
+      <td class="num">${fmtCtx(r.ctx)}</td>
+      <td class="num">${fmtPrice(r.in_1m, r.is_free)}</td>
+      <td class="num">${fmtPrice(r.out_1m, r.is_free)}</td>
+      <td class="num"><b>${fmtPrice(r.blend_1m, r.is_free)}</b></td>
+    </tr>
+  `).join('');
+}
+
+function renderEcosystem() {
+  const k = DATA.kpi;
+  document.getElementById('kUsTotal').textContent = k.us_total;
+  document.getElementById('kCnTotal').textContent = k.cn_total;
+  document.getElementById('kGlobalOpenPct').textContent = `${k.open_pct}%`;
+  const share = ((k.us_total + k.cn_total) * 100 / Math.max(1, k.notable_total)).toFixed(1);
+  document.getElementById('kUsCnShare').textContent = `${share}%`;
+
+  const cd = [...DATA.country_dist].reverse();
+  const c1 = getChart('chartCountryDist');
+  c1.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { bottom: 0 },
+    grid: { top: 12, left: 82, right: 32, bottom: 38 },
+    xAxis: { type: 'value', name: '模型数' },
+    yAxis: { type: 'category', data: cd.map(d => d.country) },
+    series: [
+      { name: '闭源/API', type: 'bar', stack: 'c', itemStyle: { color: '#2563eb' }, data: cd.map(d => d.closed) },
+      { name: '开源权重', type: 'bar', stack: 'c', itemStyle: { color: '#0f9960' }, data: cd.map(d => d.open) },
+    ]
+  });
+
+  const od = [...DATA.org_dist].reverse();
+  const c2 = getChart('chartOrgDist');
+  c2.setOption({
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: params => {
+        const d = od[params[0].dataIndex];
+        return `<b>${d.org}</b> (${d.country})<br/>收录总数: <b>${d.total}</b><br/>其中开源权重: ${d.open}<br/>前沿突破模型: ${d.frontier}`;
+      }
+    },
+    grid: { top: 12, left: 130, right: 40, bottom: 28 },
+    xAxis: { type: 'value', name: '模型数' },
+    yAxis: { type: 'category', data: od.map(d => d.org) },
+    series: [{
+      name: '模型总数',
+      type: 'bar',
+      itemStyle: { color: '#4f46e5', borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: 'right', fontSize: 11 },
+      data: od.map(d => d.total)
+    }]
+  });
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+  if (tab === 'overview') renderOverview();
+  if (tab === 'capability') renderCapability();
+  if (tab === 'pricing') renderPricing();
+  if (tab === 'ecosystem') renderEcosystem();
+  setTimeout(() => Object.values(charts).forEach(ch => ch && ch.resize()), 60);
+}
+
+document.getElementById('tabBar').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (btn) switchTab(btn.dataset.tab);
+});
+document.getElementById('eciSearch').addEventListener('input', renderEciTable);
+document.getElementById('eciOpenFilter').addEventListener('change', renderEciTable);
+document.getElementById('apiSearch').addEventListener('input', renderApiTable);
+document.getElementById('apiOpenFilter').addEventListener('change', renderApiTable);
+window.addEventListener('resize', () => Object.values(charts).forEach(ch => ch && ch.resize()));
+
+fetch('./data.json?t=' + Date.now())
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById('metaUpdated').textContent = d.meta.updated_at;
+    document.getElementById('metaEciDate').textContent = d.meta.latest_eci_date;
+    document.getElementById('metaApiDate').textContent = d.meta.latest_api_date;
+    renderOverview();
+  })
+  .catch(err => {
+    document.querySelector('.wrap').insertAdjacentHTML('afterbegin',
+      `<div class="card" style="border-color:#dc2626;color:#dc2626;">数据加载失败：${err.message}</div>`);
+  });
+</script>
+</body>
+</html>

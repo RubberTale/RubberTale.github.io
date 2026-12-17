@@ -567,6 +567,15 @@ html {
 <div class="flink">
   <div class="flink-list">
     <div class="flink-list-item">
+      <a href="/tools/ai-llm/" title="AI 大模型发展数据展示区" target="_blank">
+        <div class="flink-item-icon">
+          <img src="https://api.iconify.design/lucide:cpu.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="AI 大模型发展数据展示区">
+        </div>
+        <div class="flink-item-name">AI 大模型发展数据展示区</div>
+        <div class="flink-item-desc">实时追踪全球前沿大模型算力缩放定律、ECI 综合能力开源追赶曲线、15 项硬核基准 SOTA 排行、API 性价比与中美格局。</div>
+      </a>
+    </div>
+    <div class="flink-list-item">
       <a href="/tools/blog-chat/" title="问问这个博客 · 站内问答助手" target="_blank">
         <div class="flink-item-icon">
           <img src="https://api.iconify.design/lucide:message-circle-question.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="问问这个博客">

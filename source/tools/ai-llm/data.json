@@ -1,0 +1,6696 @@
+{
+  "meta": {
+    "updated_at": "2026-12-17 11:22",
+    "latest_notable_date": "2026-11-10",
+    "latest_eci_date": "2026-12-11",
+    "latest_api_date": "2026-12-15",
+    "sources": [
+      "Epoch AI Notable Models",
+      "Epoch Capabilities Index (ECI) & 15 Benchmarks",
+      "OpenRouter Live API"
+    ]
+  },
+  "kpi": {
+    "notable_total": 1104,
+    "frontier_total": 124,
+    "open_pct": 31.9,
+    "us_total": 663,
+    "cn_total": 181,
+    "eci_total": 272,
+    "max_eci": 175.1,
+    "closed_sota": 175.1,
+    "open_sota": 160.9,
+    "sota_gap": 14.2,
+    "top_eci_model": "GPT-6.3 Astra",
+    "top_eci_org": "OpenAI",
+    "top_open_model": "Kimi K3.1 Pro",
+    "top_open_org": "Moonshot (Kimi)",
+    "api_total": 473,
+    "api_open_pct": 39.3,
+    "median_blended_1m": 0.9,
+    "avg_in_1m": 1.57,
+    "avg_out_1m": 8.02,
+    "max_ctx_k": 2000
+  },
+  "yearly_trend": [
+    {
+      "year": 2017,
+      "total": 55,
+      "closed": 25,
+      "open": 1,
+      "unknown": 29,
+      "max_flop": 20.93,
+      "avg_flop": 18.56,
+      "max_params": 9.94
+    },
+    {
+      "year": 2018,
+      "total": 37,
+      "closed": 21,
+      "open": 9,
+      "unknown": 7,
+      "max_flop": 21.94,
+      "avg_flop": 18.33,
+      "max_params": 9.78
+    },
+    {
+      "year": 2019,
+      "total": 68,
+      "closed": 37,
+      "open": 31,
+      "unknown": 0,
+      "max_flop": 23.03,
+      "avg_flop": 20.03,
+      "max_params": 11.0
+    },
+    {
+      "year": 2020,
+      "total": 50,
+      "closed": 22,
+      "open": 28,
+      "unknown": 0,
+      "max_flop": 23.5,
+      "avg_flop": 20.63,
+      "max_params": 11.24
+    },
+    {
+      "year": 2021,
+      "total": 79,
+      "closed": 38,
+      "open": 41,
+      "unknown": 0,
+      "max_flop": 24.31,
+      "avg_flop": 21.65,
+      "max_params": 12.2
+    },
+    {
+      "year": 2022,
+      "total": 91,
+      "closed": 49,
+      "open": 41,
+      "unknown": 1,
+      "max_flop": 24.44,
+      "avg_flop": 22.0,
+      "max_params": 11.73
+    },
+    {
+      "year": 2023,
+      "total": 119,
+      "closed": 60,
+      "open": 59,
+      "unknown": 0,
+      "max_flop": 25.7,
+      "avg_flop": 22.38,
+      "max_params": 12.26
+    },
+    {
+      "year": 2024,
+      "total": 99,
+      "closed": 60,
+      "open": 39,
+      "unknown": 0,
+      "max_flop": 25.58,
+      "avg_flop": 24.13,
+      "max_params": 11.83
+    },
+    {
+      "year": 2025,
+      "total": 111,
+      "closed": 64,
+      "open": 47,
+      "unknown": 0,
+      "max_flop": 26.7,
+      "avg_flop": 24.46,
+      "max_params": 12.48
+    },
+    {
+      "year": 2026,
+      "total": 105,
+      "closed": 64,
+      "open": 38,
+      "unknown": 3,
+      "max_flop": 26.97,
+      "avg_flop": 24.65,
+      "max_params": 12.45
+    }
+  ],
+  "eci_frontier": [
+    {
+      "ym": "2023-02",
+      "closed_sota": null,
+      "open_sota": 102.0,
+      "gap": null
+    },
+    {
+      "ym": "2023-03",
+      "closed_sota": 121.6,
+      "open_sota": 102.0,
+      "gap": 19.6
+    },
+    {
+      "ym": "2023-04",
+      "closed_sota": 121.6,
+      "open_sota": 102.0,
+      "gap": 19.6
+    },
+    {
+      "ym": "2023-05",
+      "closed_sota": 121.6,
+      "open_sota": 102.0,
+      "gap": 19.6
+    },
+    {
+      "ym": "2023-06",
+      "closed_sota": 121.6,
+      "open_sota": 102.0,
+      "gap": 19.6
+    },
+    {
+      "ym": "2023-07",
+      "closed_sota": 121.6,
+      "open_sota": 109.9,
+      "gap": 11.7
+    },
+    {
+      "ym": "2023-08",
+      "closed_sota": 121.6,
+      "open_sota": 109.9,
+      "gap": 11.7
+    },
+    {
+      "ym": "2023-09",
+      "closed_sota": 121.6,
+      "open_sota": 109.9,
+      "gap": 11.7
+    },
+    {
+      "ym": "2023-11",
+      "closed_sota": 121.6,
+      "open_sota": 109.9,
+      "gap": 11.7
+    },
+    {
+      "ym": "2023-12",
+      "closed_sota": 121.6,
+      "open_sota": 113.4,
+      "gap": 8.2
+    },
+    {
+      "ym": "2024-01",
+      "closed_sota": 124.9,
+      "open_sota": 113.4,
+      "gap": 11.5
+    },
+    {
+      "ym": "2024-02",
+      "closed_sota": 125.7,
+      "open_sota": 113.4,
+      "gap": 12.3
+    },
+    {
+      "ym": "2024-03",
+      "closed_sota": 125.7,
+      "open_sota": 113.4,
+      "gap": 12.3
+    },
+    {
+      "ym": "2024-04",
+      "closed_sota": 126.0,
+      "open_sota": 121.6,
+      "gap": 4.4
+    },
+    {
+      "ym": "2024-05",
+      "closed_sota": 128.1,
+      "open_sota": 121.6,
+      "gap": 6.6
+    },
+    {
+      "ym": "2024-06",
+      "closed_sota": 130.0,
+      "open_sota": 122.5,
+      "gap": 7.5
+    },
+    {
+      "ym": "2024-07",
+      "closed_sota": 130.0,
+      "open_sota": 128.0,
+      "gap": 2.0
+    },
+    {
+      "ym": "2024-08",
+      "closed_sota": 130.0,
+      "open_sota": 128.0,
+      "gap": 2.0
+    },
+    {
+      "ym": "2024-09",
+      "closed_sota": 135.3,
+      "open_sota": 128.0,
+      "gap": 7.4
+    },
+    {
+      "ym": "2024-10",
+      "closed_sota": 135.3,
+      "open_sota": 128.0,
+      "gap": 7.4
+    },
+    {
+      "ym": "2024-11",
+      "closed_sota": 135.3,
+      "open_sota": 128.0,
+      "gap": 7.4
+    },
+    {
+      "ym": "2024-12",
+      "closed_sota": 141.2,
+      "open_sota": 131.7,
+      "gap": 9.6
+    },
+    {
+      "ym": "2025-01",
+      "closed_sota": 141.2,
+      "open_sota": 138.6,
+      "gap": 2.6
+    },
+    {
+      "ym": "2025-02",
+      "closed_sota": 141.2,
+      "open_sota": 138.6,
+      "gap": 2.6
+    },
+    {
+      "ym": "2025-03",
+      "closed_sota": 144.1,
+      "open_sota": 138.6,
+      "gap": 5.4
+    },
+    {
+      "ym": "2025-04",
+      "closed_sota": 147.0,
+      "open_sota": 138.6,
+      "gap": 8.4
+    },
+    {
+      "ym": "2025-05",
+      "closed_sota": 147.0,
+      "open_sota": 140.8,
+      "gap": 6.3
+    },
+    {
+      "ym": "2025-06",
+      "closed_sota": 147.4,
+      "open_sota": 140.8,
+      "gap": 6.7
+    },
+    {
+      "ym": "2025-07",
+      "closed_sota": 147.4,
+      "open_sota": 143.3,
+      "gap": 4.1
+    },
+    {
+      "ym": "2025-08",
+      "closed_sota": 150.0,
+      "open_sota": 143.3,
+      "gap": 6.7
+    },
+    {
+      "ym": "2025-09",
+      "closed_sota": 150.0,
+      "open_sota": 144.4,
+      "gap": 5.6
+    },
+    {
+      "ym": "2025-10",
+      "closed_sota": 151.4,
+      "open_sota": 144.4,
+      "gap": 6.9
+    },
+    {
+      "ym": "2025-11",
+      "closed_sota": 153.0,
+      "open_sota": 145.5,
+      "gap": 7.5
+    },
+    {
+      "ym": "2025-12",
+      "closed_sota": 157.3,
+      "open_sota": 146.2,
+      "gap": 11.0
+    },
+    {
+      "ym": "2026-01",
+      "closed_sota": 157.3,
+      "open_sota": 148.8,
+      "gap": 8.5
+    },
+    {
+      "ym": "2026-02",
+      "closed_sota": 157.3,
+      "open_sota": 148.8,
+      "gap": 8.5
+    },
+    {
+      "ym": "2026-03",
+      "closed_sota": 160.2,
+      "open_sota": 148.8,
+      "gap": 11.3
+    },
+    {
+      "ym": "2026-04",
+      "closed_sota": 162.6,
+      "open_sota": 151.8,
+      "gap": 10.7
+    },
+    {
+      "ym": "2026-05",
+      "closed_sota": 162.6,
+      "open_sota": 151.8,
+      "gap": 10.7
+    },
+    {
+      "ym": "2026-06",
+      "closed_sota": 163.7,
+      "open_sota": 153.1,
+      "gap": 10.6
+    },
+    {
+      "ym": "2026-07",
+      "closed_sota": 164.1,
+      "open_sota": 158.4,
+      "gap": 5.7
+    },
+    {
+      "ym": "2026-08",
+      "closed_sota": 164.1,
+      "open_sota": 158.4,
+      "gap": 5.7
+    },
+    {
+      "ym": "2026-09",
+      "closed_sota": 168.7,
+      "open_sota": 158.4,
+      "gap": 10.3
+    },
+    {
+      "ym": "2026-10",
+      "closed_sota": 168.7,
+      "open_sota": 160.9,
+      "gap": 7.8
+    },
+    {
+      "ym": "2026-11",
+      "closed_sota": 172.1,
+      "open_sota": 160.9,
+      "gap": 11.2
+    },
+    {
+      "ym": "2026-12",
+      "closed_sota": 175.1,
+      "open_sota": 160.9,
+      "gap": 14.2
+    }
+  ],
+  "eci_leaderboard": [
+    {
+      "name": "GPT-6.3 Astra",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-12-11",
+      "score": 175.1,
+      "ci_low": 171.1,
+      "ci_high": 179.6
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-11-09",
+      "score": 172.1,
+      "ci_low": 169.0,
+      "ci_high": 175.6
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "score": 170.5,
+      "ci_low": 167.5,
+      "ci_high": 173.9
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-11-18",
+      "score": 170.5,
+      "ci_low": 167.4,
+      "ci_high": 173.9
+    },
+    {
+      "name": "GPT-6 Astra",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-03",
+      "score": 168.7,
+      "ci_low": 166.0,
+      "ci_high": 171.8
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-11-10",
+      "score": 168.6,
+      "ci_low": 165.8,
+      "ci_high": 171.8
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "score": 168.2,
+      "ci_low": 165.3,
+      "ci_high": 171.4
+    },
+    {
+      "name": "GPT-6.1 Sol",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-29",
+      "score": 167.9,
+      "ci_low": 165.2,
+      "ci_high": 170.9
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "score": 167.8,
+      "ci_low": 165.2,
+      "ci_high": 170.7
+    },
+    {
+      "name": "GPT-6.1 Terra",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-10-26",
+      "score": 166.8,
+      "ci_low": 164.2,
+      "ci_high": 169.7
+    },
+    {
+      "name": "Gemini 4 Argon",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-10-13",
+      "score": 166.1,
+      "ci_low": 163.6,
+      "ci_high": 168.9
+    },
+    {
+      "name": "Claude Fable 5.1",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-01",
+      "score": 166.1,
+      "ci_low": 163.7,
+      "ci_high": 168.8
+    },
+    {
+      "name": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-28",
+      "score": 165.7,
+      "ci_low": 163.2,
+      "ci_high": 168.6
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-11-12",
+      "score": 165.6,
+      "ci_low": 163.1,
+      "ci_high": 168.4
+    },
+    {
+      "name": "Claude Opus 5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-24",
+      "score": 164.1,
+      "ci_low": 161.8,
+      "ci_high": 166.8
+    },
+    {
+      "name": "Claude Fable 5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-06-09",
+      "score": 163.7,
+      "ci_low": 161.4,
+      "ci_high": 166.2
+    },
+    {
+      "name": "GPT-6 Sol",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "score": 163.3,
+      "ci_low": 161.2,
+      "ci_high": 165.8
+    },
+    {
+      "name": "GPT-5.6 Sol",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "score": 162.8,
+      "ci_low": 160.6,
+      "ci_high": 165.2
+    },
+    {
+      "name": "GPT-5.5 Pro",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-04-23",
+      "score": 162.6,
+      "ci_low": 160.0,
+      "ci_high": 165.4
+    },
+    {
+      "name": "Muse Wonder",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-10-12",
+      "score": 161.3,
+      "ci_low": 159.2,
+      "ci_high": 163.6
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "org": "Moonshot (Kimi)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-10-23",
+      "score": 160.9,
+      "ci_low": 158.8,
+      "ci_high": 163.2
+    },
+    {
+      "name": "GPT-5.6 Terra",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "score": 160.6,
+      "ci_low": 158.5,
+      "ci_high": 163.0
+    },
+    {
+      "name": "Tencent Hy4",
+      "org": "Tencent",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-11-04",
+      "score": 160.6,
+      "ci_low": 158.2,
+      "ci_high": 163.1
+    },
+    {
+      "name": "Muse Ember 1.1",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-12-08",
+      "score": 160.2,
+      "ci_low": 157.8,
+      "ci_high": 163.0
+    },
+    {
+      "name": "GPT-5.4 Pro",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-03-05",
+      "score": 160.2,
+      "ci_low": 157.8,
+      "ci_high": 162.6
+    },
+    {
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-10-07",
+      "score": 160.1,
+      "ci_low": 158.0,
+      "ci_high": 162.4
+    },
+    {
+      "name": "GPT-5.5",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-04-23",
+      "score": 159.9,
+      "ci_low": 158.0,
+      "ci_high": 162.1
+    },
+    {
+      "name": "Qwen4-Max",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2026-11-16",
+      "score": 159.8,
+      "ci_low": 157.6,
+      "ci_high": 162.1
+    },
+    {
+      "name": "Claude Opus 4.8",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-05-28",
+      "score": 159.6,
+      "ci_low": 157.7,
+      "ci_high": 161.7
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1017",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-10-17",
+      "score": 158.9,
+      "ci_low": 156.8,
+      "ci_high": 161.1
+    },
+    {
+      "name": "Inkling 2 Small",
+      "org": "Thinking Machines",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-11-05",
+      "score": 158.9,
+      "ci_low": 156.4,
+      "ci_high": 161.5
+    },
+    {
+      "name": "Gemini 3.8 Flash",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-02",
+      "score": 158.6,
+      "ci_low": 156.7,
+      "ci_high": 160.5
+    },
+    {
+      "name": "Kimi K3",
+      "org": "Moonshot (Kimi)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-07-16",
+      "score": 158.4,
+      "ci_low": 156.6,
+      "ci_high": 160.4
+    },
+    {
+      "name": "Muse Spark 1.3",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-02",
+      "score": 158.2,
+      "ci_low": 156.3,
+      "ci_high": 160.3
+    },
+    {
+      "name": "Muse Ember",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-11-09",
+      "score": 158.2,
+      "ci_low": 156.0,
+      "ci_high": 160.4
+    },
+    {
+      "name": "Gemini 3.7 Flash",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-08-13",
+      "score": 158.1,
+      "ci_low": 156.2,
+      "ci_high": 160.2
+    },
+    {
+      "name": "Amazon Ergo",
+      "org": "Amazon",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-12-01",
+      "score": 157.7,
+      "ci_low": 155.4,
+      "ci_high": 160.2
+    },
+    {
+      "name": "GPT-5.4",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-03-05",
+      "score": 157.7,
+      "ci_low": 156.0,
+      "ci_high": 159.6
+    },
+    {
+      "name": "Grok 4.6",
+      "org": "xAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-08-12",
+      "score": 157.7,
+      "ci_low": 155.8,
+      "ci_high": 159.7
+    },
+    {
+      "name": "Qwen 3.8 Max",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2026-08-02",
+      "score": 157.4,
+      "ci_low": 155.4,
+      "ci_high": 159.5
+    },
+    {
+      "name": "Claude Opus 4.7",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-04-16",
+      "score": 157.3,
+      "ci_low": 155.5,
+      "ci_high": 159.2
+    },
+    {
+      "name": "GPT-5.2 Pro",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-12-11",
+      "score": 157.3,
+      "ci_low": 155.1,
+      "ci_high": 159.6
+    },
+    {
+      "name": "GLM-5.3",
+      "org": "Zhipu AI (GLM)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-08-14",
+      "score": 157.0,
+      "ci_low": 155.1,
+      "ci_high": 159.1
+    },
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-09-09",
+      "score": 156.8,
+      "ci_low": 155.0,
+      "ci_high": 158.8
+    },
+    {
+      "name": "GPT-5.6 Luna",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "score": 156.8,
+      "ci_low": 155.0,
+      "ci_high": 158.7
+    },
+    {
+      "name": "Claude Sonnet 5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-06-30",
+      "score": 156.7,
+      "ci_low": 154.8,
+      "ci_high": 158.8
+    },
+    {
+      "name": "GLM-5.4",
+      "org": "Zhipu AI (GLM)",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2026-11-23",
+      "score": 156.7,
+      "ci_low": 154.6,
+      "ci_high": 158.8
+    },
+    {
+      "name": "GPT-6 Luna",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "score": 156.7,
+      "ci_low": 154.8,
+      "ci_high": 158.6
+    },
+    {
+      "name": "Grok 4.7",
+      "org": "xAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-09-21",
+      "score": 156.5,
+      "ci_low": 154.7,
+      "ci_high": 158.5
+    },
+    {
+      "name": "Claude Opus 4.6",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-02-05",
+      "score": 156.1,
+      "ci_low": 154.5,
+      "ci_high": 158.0
+    },
+    {
+      "name": "Gemini 3.1 Pro",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-02-19",
+      "score": 156.0,
+      "ci_low": 154.4,
+      "ci_high": 157.8
+    },
+    {
+      "name": "Qwen3.8 Max (0902)",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2026-09-01",
+      "score": 155.9,
+      "ci_low": 154.0,
+      "ci_high": 157.9
+    },
+    {
+      "name": "DeepSeek V4 Pro 0813",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-08-13",
+      "score": 155.8,
+      "ci_low": 154.1,
+      "ci_high": 157.7
+    },
+    {
+      "name": "Muse Spark Open",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-10-15",
+      "score": 155.6,
+      "ci_low": 153.7,
+      "ci_high": 157.7
+    },
+    {
+      "name": "Gemini 3.5 Flash",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-05-19",
+      "score": 155.3,
+      "ci_low": 153.5,
+      "ci_high": 157.2
+    },
+    {
+      "name": "Gemini 3.6 Flash",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-21",
+      "score": 155.1,
+      "ci_low": 153.4,
+      "ci_high": 156.9
+    },
+    {
+      "name": "Muse Spark 1.2",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-08-05",
+      "score": 154.9,
+      "ci_low": 152.8,
+      "ci_high": 157.3
+    },
+    {
+      "name": "Mistral Large 4",
+      "org": "Mistral AI",
+      "country": "法国",
+      "open_status": "开源权重",
+      "date": "2026-10-29",
+      "score": 154.9,
+      "ci_low": 152.5,
+      "ci_high": 157.4
+    },
+    {
+      "name": "Grok 4.5",
+      "org": "xAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-08",
+      "score": 154.9,
+      "ci_low": 153.2,
+      "ci_high": 156.7
+    },
+    {
+      "name": "Muse Spark 1.1",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "score": 154.8,
+      "ci_low": 152.3,
+      "ci_high": 157.4
+    },
+    {
+      "name": "GPT-5.2",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-12-11",
+      "score": 154.5,
+      "ci_low": 152.9,
+      "ci_high": 156.2
+    },
+    {
+      "name": "Qwen3.7-Max",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2026-05-19",
+      "score": 154.4,
+      "ci_low": 152.6,
+      "ci_high": 156.3
+    },
+    {
+      "name": "DeepSeek V4 Flash 0731",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-07-31",
+      "score": 154.3,
+      "ci_low": 152.6,
+      "ci_high": 156.2
+    },
+    {
+      "name": "GLM-5.3-Flash",
+      "org": "Zhipu AI (GLM)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-08-20",
+      "score": 153.6,
+      "ci_low": 152.0,
+      "ci_high": 155.4
+    },
+    {
+      "name": "GLM-5.2",
+      "org": "Zhipu AI (GLM)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-06-16",
+      "score": 153.1,
+      "ci_low": 151.5,
+      "ci_high": 154.9
+    },
+    {
+      "name": "Muse Spark",
+      "org": "Meta",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-04-08",
+      "score": 153.1,
+      "ci_low": 151.1,
+      "ci_high": 155.2
+    },
+    {
+      "name": "Gemini 3 Pro",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-11-18",
+      "score": 153.0,
+      "ci_low": 151.4,
+      "ci_high": 154.6
+    },
+    {
+      "name": "Mistral Large 4 Preview",
+      "org": "Mistral AI",
+      "country": "法国",
+      "open_status": "开源权重",
+      "date": "2026-10-06",
+      "score": 153.0,
+      "ci_low": 151.3,
+      "ci_high": 154.8
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-02-17",
+      "score": 152.8,
+      "ci_low": 151.2,
+      "ci_high": 154.4
+    },
+    {
+      "name": "Gemini 3 Flash",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-12-17",
+      "score": 152.3,
+      "ci_low": 150.8,
+      "ci_high": 153.9
+    },
+    {
+      "name": "Grok 4.20",
+      "org": "xAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-02-17",
+      "score": 152.2,
+      "ci_low": 150.6,
+      "ci_high": 153.9
+    },
+    {
+      "name": "Kimi K2.6",
+      "org": "Moonshot (Kimi)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-04-20",
+      "score": 151.8,
+      "ci_low": 150.2,
+      "ci_high": 153.6
+    },
+    {
+      "name": "Claude Opus 4.5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-11-24",
+      "score": 151.7,
+      "ci_low": 150.2,
+      "ci_high": 153.2
+    },
+    {
+      "name": "Inkling 2 Mini",
+      "org": "Thinking Machines",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-11-20",
+      "score": 151.6,
+      "ci_low": 149.8,
+      "ci_high": 153.4
+    },
+    {
+      "name": "Qwen 3.8 27B",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-08-14",
+      "score": 151.5,
+      "ci_low": 149.8,
+      "ci_high": 153.2
+    },
+    {
+      "name": "GPT-5 Pro",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-10-07",
+      "score": 151.4,
+      "ci_low": 149.5,
+      "ci_high": 153.3
+    },
+    {
+      "name": "Qwen4-35B-A3B",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "未披露",
+      "date": "2026-12-04",
+      "score": 151.2,
+      "ci_low": 149.2,
+      "ci_high": 153.3
+    },
+    {
+      "name": "Kimi K2.7 Code",
+      "org": "Moonshot (Kimi)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-06-12",
+      "score": 151.2,
+      "ci_low": 149.3,
+      "ci_high": 153.2
+    },
+    {
+      "name": "Beam 1.0",
+      "org": "Reflection",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-10-05",
+      "score": 151.2,
+      "ci_low": 149.0,
+      "ci_high": 153.3
+    },
+    {
+      "name": "GPT-5.1",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-11-13",
+      "score": 150.9,
+      "ci_low": 149.4,
+      "ci_high": 152.5
+    },
+    {
+      "name": "Inkling-Small",
+      "org": "Thinking Machines",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-07-15",
+      "score": 150.7,
+      "ci_low": 149.2,
+      "ci_high": 152.4
+    },
+    {
+      "name": "GLM-5.1",
+      "org": "Zhipu AI (GLM)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-04-07",
+      "score": 150.7,
+      "ci_low": 148.8,
+      "ci_high": 152.6
+    },
+    {
+      "name": "DeepSeek-V4-Pro",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-04-24",
+      "score": 150.2,
+      "ci_low": 148.5,
+      "ci_high": 151.9
+    },
+    {
+      "name": "Grok 4.3 Beta",
+      "org": "xAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-04-17",
+      "score": 150.0,
+      "ci_low": 148.2,
+      "ci_high": 151.9
+    },
+    {
+      "name": "GPT-5",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-08-07",
+      "score": 150.0,
+      "ci_low": null,
+      "ci_high": null
+    },
+    {
+      "name": "Qwen 3.6 Max (Preview)",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "未披露",
+      "date": "2026-04-20",
+      "score": 149.8,
+      "ci_low": 147.9,
+      "ci_high": 151.8
+    },
+    {
+      "name": "GPT-5.4 Mini",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-03-17",
+      "score": 149.4,
+      "ci_low": 147.9,
+      "ci_high": 151.1
+    },
+    {
+      "name": "Qwen 3.6 Plus",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2026-03-31",
+      "score": 148.9,
+      "ci_low": 147.0,
+      "ci_high": 150.9
+    },
+    {
+      "name": "MiniMax-M3",
+      "org": "MiniMax",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-06-01",
+      "score": 148.8,
+      "ci_low": 146.8,
+      "ci_high": 150.8
+    },
+    {
+      "name": "Kimi K2.5",
+      "org": "Moonshot (Kimi)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-01-27",
+      "score": 148.8,
+      "ci_low": 147.4,
+      "ci_high": 150.3
+    },
+    {
+      "name": "Inkling",
+      "org": "Thinking Machines",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-07-15",
+      "score": 148.5,
+      "ci_low": 147.0,
+      "ci_high": 150.0
+    },
+    {
+      "name": "Qwen3.7-Plus",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2026-06-02",
+      "score": 148.0,
+      "ci_low": 146.0,
+      "ci_high": 150.0
+    },
+    {
+      "name": "Qwen3.5 397B-A17B",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-02-13",
+      "score": 147.9,
+      "ci_low": 145.9,
+      "ci_high": 150.0
+    },
+    {
+      "name": "Claude Sonnet 4.5",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-09-29",
+      "score": 147.5,
+      "ci_low": 146.1,
+      "ci_high": 148.9
+    },
+    {
+      "name": "o3-pro",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-06-10",
+      "score": 147.4,
+      "ci_low": 145.6,
+      "ci_high": 149.3
+    },
+    {
+      "name": "Nemotron 3 Ultra",
+      "org": "NVIDIA",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-06-04",
+      "score": 147.3,
+      "ci_low": 145.4,
+      "ci_high": 149.3
+    },
+    {
+      "name": "Qwen 3.5 Plus (hosted 397B-A17B)",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "未披露",
+      "date": "2026-02-16",
+      "score": 147.3,
+      "ci_low": 145.5,
+      "ci_high": 149.2
+    },
+    {
+      "name": "o3",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-04-16",
+      "score": 147.0,
+      "ci_low": 145.6,
+      "ci_high": 148.5
+    },
+    {
+      "name": "Grok 4",
+      "org": "xAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-07-09",
+      "score": 146.9,
+      "ci_low": 145.5,
+      "ci_high": 148.3
+    },
+    {
+      "name": "Qwen3.6 27B",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-04-22",
+      "score": 146.8,
+      "ci_low": 144.8,
+      "ci_high": 148.9
+    },
+    {
+      "name": "DeepSeek-V4-Flash",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-04-24",
+      "score": 146.8,
+      "ci_low": 143.4,
+      "ci_high": 150.2
+    },
+    {
+      "name": "GPT-5.4 Nano",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-03-17",
+      "score": 146.5,
+      "ci_low": 144.9,
+      "ci_high": 148.2
+    },
+    {
+      "name": "GLM-5",
+      "org": "Zhipu AI (GLM)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-02-11",
+      "score": 146.5,
+      "ci_low": 144.9,
+      "ci_high": 148.1
+    },
+    {
+      "name": "Gemma 4 31B IT",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-04-02",
+      "score": 146.5,
+      "ci_low": 144.7,
+      "ci_high": 148.2
+    },
+    {
+      "name": "Gemma 4 31B IT QAT",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "开源权重",
+      "date": "2026-06-05",
+      "score": 146.3,
+      "ci_low": 144.2,
+      "ci_high": 148.5
+    },
+    {
+      "name": "DeepSeek-V3.2",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2025-12-01",
+      "score": 146.2,
+      "ci_low": 144.8,
+      "ci_high": 147.7
+    },
+    {
+      "name": "GPT-5 mini",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-08-07",
+      "score": 146.1,
+      "ci_low": 144.6,
+      "ci_high": 147.7
+    },
+    {
+      "name": "Doubao Seed 1.8",
+      "org": "ByteDance",
+      "country": "中国",
+      "open_status": "闭源/API",
+      "date": "2025-12-18",
+      "score": 145.7,
+      "ci_low": 142.8,
+      "ci_high": 148.9
+    },
+    {
+      "name": "Kimi K2 Thinking",
+      "org": "Moonshot (Kimi)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2025-11-06",
+      "score": 145.5,
+      "ci_low": 143.7,
+      "ci_high": 147.3
+    },
+    {
+      "name": "Gemini 3.5 Flash-Lite",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-07-21",
+      "score": 145.5,
+      "ci_low": 143.9,
+      "ci_high": 147.1
+    },
+    {
+      "name": "o4-mini",
+      "org": "OpenAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-04-16",
+      "score": 145.3,
+      "ci_low": 143.9,
+      "ci_high": 146.7
+    },
+    {
+      "name": "Gemini 2.5 Pro (Jun 2025)",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-06-05",
+      "score": 144.9,
+      "ci_low": 143.6,
+      "ci_high": 146.2
+    },
+    {
+      "name": "Gemini 3.1 Flash-Lite",
+      "org": "Google",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2026-03-03",
+      "score": 144.7,
+      "ci_low": 142.7,
+      "ci_high": 146.6
+    },
+    {
+      "name": "Claude Opus 4.1",
+      "org": "Anthropic",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-08-05",
+      "score": 144.6,
+      "ci_low": 143.0,
+      "ci_high": 146.3
+    },
+    {
+      "name": "DeepSeek-V3.2-Exp",
+      "org": "DeepSeek",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2025-09-29",
+      "score": 144.4,
+      "ci_low": 142.2,
+      "ci_high": 146.7
+    },
+    {
+      "name": "Grok 4 Fast",
+      "org": "xAI",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-09-19",
+      "score": 144.3,
+      "ci_low": 142.2,
+      "ci_high": 146.4
+    },
+    {
+      "name": "Qwen 3.6 35B-A3B",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-04-14",
+      "score": 144.2,
+      "ci_low": 142.4,
+      "ci_high": 146.0
+    },
+    {
+      "name": "Gemini 2.5 Pro (Mar 2025)",
+      "org": "Google DeepMind",
+      "country": "美国",
+      "open_status": "闭源/API",
+      "date": "2025-03-31",
+      "score": 144.1,
+      "ci_low": 142.2,
+      "ci_high": 146.0
+    },
+    {
+      "name": "Qwen3.5-35B-A3B",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "开源权重",
+      "date": "2026-02-24",
+      "score": 144.1,
+      "ci_low": 141.6,
+      "ci_high": 146.7
+    },
+    {
+      "name": "Qwen 3.5 Flash (hosted 35B-A3B)",
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "open_status": "未披露",
+      "date": "2026-02-25",
+      "score": 144.0,
+      "ci_low": 142.1,
+      "ci_high": 145.8
+    }
+  ],
+  "benchmarks": [
+    {
+      "code": "otis_mock_aime",
+      "name": "OTIS Mock AIME",
+      "cn_name": "AIME 模拟竞赛",
+      "category": "前沿数学",
+      "unit": "%",
+      "desc": "美国数学邀请赛高阶模拟题基准",
+      "count": 335,
+      "top_score": 100.0,
+      "top_model": "GPT-6.1 Terra (max)",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT-6.1 Terra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-10-26",
+          "score": 100.0
+        },
+        {
+          "name": "Claude Opus 5.5 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-22",
+          "score": 100.0
+        },
+        {
+          "name": "GPT-5.5 Pro (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-04-23",
+          "score": 100.0
+        },
+        {
+          "name": "Gemini 4 Carbon (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-10",
+          "score": 100.0
+        },
+        {
+          "name": "Gemini 4 Neon (xhigh)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-18",
+          "score": 100.0
+        },
+        {
+          "name": "Claude Sonnet 5.5 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-28",
+          "score": 100.0
+        },
+        {
+          "name": "GPT-6 Astra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 100.0
+        },
+        {
+          "name": "Gemini 4 Hydrogen (xhigh)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-12",
+          "score": 100.0
+        },
+        {
+          "name": "GPT-5.5 (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-04-23",
+          "score": 100.0
+        },
+        {
+          "name": "GPT-6.1 Sol (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-29",
+          "score": 100.0
+        },
+        {
+          "name": "GPT-5.6 Sol (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-07-09",
+          "score": 100.0
+        },
+        {
+          "name": "GPT-6 Sol (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-22",
+          "score": 100.0
+        },
+        {
+          "name": "Claude Fable 5 (high)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-06-09",
+          "score": 100.0
+        },
+        {
+          "name": "Gemini 4 Argon (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-10-13",
+          "score": 100.0
+        },
+        {
+          "name": "Claude Fable 5.1 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-01",
+          "score": 100.0
+        }
+      ]
+    },
+    {
+      "code": "arc_agi",
+      "name": "ARC-AGI-1",
+      "cn_name": "抽象泛化推理 v1",
+      "category": "抽象泛化",
+      "unit": "%",
+      "desc": "衡量模型脱离记忆、进行抽象规律泛化的核心基准",
+      "count": 305,
+      "top_score": 98.5,
+      "top_model": "Claude Fable 5.2 (XHigh)",
+      "top_org": "Anthropic",
+      "leaders": [
+        {
+          "name": "Claude Fable 5.2 (XHigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-11-09",
+          "score": 98.5
+        },
+        {
+          "name": "GPT-6.1 Sol (High)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-29",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 4 Hydrogen (XHigh)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-12",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 4 Carbon (Medium)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-10",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 3.8 Flash (High)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-09-02",
+          "score": 98.5
+        },
+        {
+          "name": "GPT-6 Astra (XHigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 4 Argon (Medium)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-10-13",
+          "score": 98.5
+        },
+        {
+          "name": "GPT-6 Astra (High)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 4 Argon (High)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-10-13",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 4 Neon (Medium)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-18",
+          "score": 98.5
+        },
+        {
+          "name": "Claude Fable 5 (Max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-06-09",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 4 Neon (Low)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-18",
+          "score": 98.5
+        },
+        {
+          "name": "Claude Fable 5 (XHigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-06-09",
+          "score": 98.5
+        },
+        {
+          "name": "Claude Opus 5.5 (High)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-22",
+          "score": 98.5
+        },
+        {
+          "name": "Gemini 4 Hydrogen (High)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-12",
+          "score": 98.5
+        }
+      ]
+    },
+    {
+      "code": "math_level_5",
+      "name": "MATH Level 5",
+      "cn_name": "竞赛数学 L5",
+      "category": "前沿数学",
+      "unit": "%",
+      "desc": "高难度竞赛级数学题（Level 5）",
+      "count": 108,
+      "top_score": 98.1,
+      "top_model": "GPT-5 (high)",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT-5 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 98.1
+        },
+        {
+          "name": "GPT-5 (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 97.9
+        },
+        {
+          "name": "GPT-5 mini (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 97.8
+        },
+        {
+          "name": "o4-mini (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-04-16",
+          "score": 97.8
+        },
+        {
+          "name": "o3 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-04-16",
+          "score": 97.8
+        },
+        {
+          "name": "Claude Sonnet 4.5 (32k thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-09-29",
+          "score": 97.7
+        },
+        {
+          "name": "Qwen3-Max-Instruct",
+          "org": "Alibaba (Qwen)",
+          "open_status": "闭源/API",
+          "date": "2025-09-24",
+          "score": 97.1
+        },
+        {
+          "name": "GPT-5 mini (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 96.8
+        },
+        {
+          "name": "DeepSeek-R1 (May 2025)",
+          "org": "DeepSeek",
+          "open_status": "开源权重",
+          "date": "2025-05-28",
+          "score": 96.6
+        },
+        {
+          "name": "o3-mini (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-01-31",
+          "score": 96.5
+        },
+        {
+          "name": "claude-haiku-4-5-20251001_32K",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-10-15",
+          "score": 96.4
+        },
+        {
+          "name": "Gemini 2.5 Pro Preview (Jun 2025)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-05-06",
+          "score": 95.9
+        },
+        {
+          "name": "Gemini 2.5 Pro Preview (Mar 2025)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-03-31",
+          "score": 95.6
+        },
+        {
+          "name": "GPT-5 nano (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 95.2
+        },
+        {
+          "name": "o3-mini (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-01-31",
+          "score": 95.2
+        }
+      ]
+    },
+    {
+      "code": "gpqa_diamond",
+      "name": "GPQA Diamond",
+      "cn_name": "博士级科学问答",
+      "category": "综合推理",
+      "unit": "%",
+      "desc": "博士级别物理/生物/化学高难度多选题基准",
+      "count": 357,
+      "top_score": 96.8,
+      "top_model": "GPT-6.2 Astra (max)",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT-6.2 Astra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 96.8
+        },
+        {
+          "name": "Gemini 4 Hydrogen (xhigh)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-12",
+          "score": 96.8
+        },
+        {
+          "name": "GPT-6.3 Astra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-12-11",
+          "score": 96.5
+        },
+        {
+          "name": "Gemini 4 Carbon (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-10",
+          "score": 96.5
+        },
+        {
+          "name": "Gemini 4 Argon (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-10-13",
+          "score": 96.4
+        },
+        {
+          "name": "Gemini 4 Neon (xhigh)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-18",
+          "score": 96.3
+        },
+        {
+          "name": "GPT-6.2 Sol (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 96.2
+        },
+        {
+          "name": "Claude Fable 5.2 (with fallback, max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-11-09",
+          "score": 96.0
+        },
+        {
+          "name": "GPT-6 Astra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 95.8
+        },
+        {
+          "name": "Claude Sonnet 5.5 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-28",
+          "score": 95.6
+        },
+        {
+          "name": "Gemini 3.8 Flash (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-09-02",
+          "score": 95.4
+        },
+        {
+          "name": "GPT-6.1 Sol (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-29",
+          "score": 95.4
+        },
+        {
+          "name": "Gemini 3.7 Flash (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-08-13",
+          "score": 94.8
+        },
+        {
+          "name": "GPT-5.4 Pro (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 94.6
+        },
+        {
+          "name": "Gemini 3.1 Pro Preview",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-02-19",
+          "score": 94.4
+        }
+      ]
+    },
+    {
+      "code": "arc_agi_2",
+      "name": "ARC-AGI-2",
+      "cn_name": "抽象泛化推理 v2",
+      "category": "抽象泛化",
+      "unit": "%",
+      "desc": "更高难度的第二代 ARC 抽象推理基准",
+      "count": 293,
+      "top_score": 95.8,
+      "top_model": "GPT-6.2 Astra (XHigh)",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT-6.2 Astra (XHigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 95.8
+        },
+        {
+          "name": "GPT-6.2 Astra (Max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 95.8
+        },
+        {
+          "name": "GPT-6 Astra (Max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 95.0
+        },
+        {
+          "name": "GPT-6.2 Astra (High)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 94.6
+        },
+        {
+          "name": "GPT-6.1 Sol (Max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-29",
+          "score": 94.2
+        },
+        {
+          "name": "Gemini 4 Carbon (Medium)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-10",
+          "score": 94.2
+        },
+        {
+          "name": "Claude Fable 5.2 (XHigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-11-09",
+          "score": 93.8
+        },
+        {
+          "name": "Gemini 4 Neon (Low)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-18",
+          "score": 93.8
+        },
+        {
+          "name": "Gemini 4 Neon (Medium)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-18",
+          "score": 93.8
+        },
+        {
+          "name": "GPT-6.2 Astra (Medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 93.3
+        },
+        {
+          "name": "GPT-6 Astra (XHigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 93.3
+        },
+        {
+          "name": "Claude Opus 5.5 (High)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-22",
+          "score": 93.3
+        },
+        {
+          "name": "Claude Fable 5.2 (Max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-11-09",
+          "score": 92.5
+        },
+        {
+          "name": "Claude Opus 5.5 (XHigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-22",
+          "score": 92.5
+        },
+        {
+          "name": "GPT-5.6 Sol (Max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-07-09",
+          "score": 92.5
+        }
+      ]
+    },
+    {
+      "code": "simpleqa_verified",
+      "name": "SimpleQA Verified",
+      "cn_name": "事实准确性",
+      "category": "知识问答",
+      "unit": "%",
+      "desc": "衡量模型抗幻觉与精准事实回忆能力",
+      "count": 119,
+      "top_score": 94.0,
+      "top_model": "Claude Fable 5.2 (max)",
+      "top_org": "Anthropic",
+      "leaders": [
+        {
+          "name": "Claude Fable 5.2 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-11-09",
+          "score": 94.0
+        },
+        {
+          "name": "GPT-6.2 Astra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 78.5
+        },
+        {
+          "name": "Gemini 4 Carbon (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-10",
+          "score": 77.7
+        },
+        {
+          "name": "GPT-6.3 Astra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-12-11",
+          "score": 76.4
+        },
+        {
+          "name": "Gemini 4 Argon (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-10-13",
+          "score": 76.0
+        },
+        {
+          "name": "GPT-6 Astra (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 75.6
+        },
+        {
+          "name": "Gemini 4 Neon (xhigh)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-18",
+          "score": 75.2
+        },
+        {
+          "name": "GPT-6.1 Sol (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-29",
+          "score": 73.9
+        },
+        {
+          "name": "Gemini 3.1 Pro Preview",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-02-19",
+          "score": 73.5
+        },
+        {
+          "name": "Claude Opus 5.5 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-22",
+          "score": 72.2
+        },
+        {
+          "name": "Gemini 4 Hydrogen (xhigh)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-11-12",
+          "score": 70.9
+        },
+        {
+          "name": "Claude Fable 5.1 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-01",
+          "score": 70.8
+        },
+        {
+          "name": "GPT-6.2 Sol (max)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-11-17",
+          "score": 70.8
+        },
+        {
+          "name": "Claude Fable 5 (xhigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-06-09",
+          "score": 70.7
+        },
+        {
+          "name": "Gemini 3.8 Flash (high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-09-02",
+          "score": 69.7
+        }
+      ]
+    },
+    {
+      "code": "terminalbench",
+      "name": "Terminal-Bench",
+      "cn_name": "终端智能体操作",
+      "category": "自主智能体",
+      "unit": "%",
+      "desc": "在真实命令行终端中自主执行复杂工程任务的能力",
+      "count": 58,
+      "top_score": 84.7,
+      "top_model": "GPT-5.5",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT-5.5",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-04-23",
+          "score": 84.7
+        },
+        {
+          "name": "GPT-5.4",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 81.8
+        },
+        {
+          "name": "Claude Opus 4.7",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-04-16",
+          "score": 80.2
+        },
+        {
+          "name": "Gemini 3.1 Pro",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-02-19",
+          "score": 80.2
+        },
+        {
+          "name": "Claude Opus 4.6",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 79.8
+        },
+        {
+          "name": "GPT-5.3-Codex",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 78.4
+        },
+        {
+          "name": "Claude Opus 4.6 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 69.9
+        },
+        {
+          "name": "Gemini 3 Pro",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-11-18",
+          "score": 69.4
+        },
+        {
+          "name": "GPT-5.2-Codex",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-12-18",
+          "score": 66.5
+        },
+        {
+          "name": "GPT-5.2",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-12-11",
+          "score": 64.9
+        },
+        {
+          "name": "GPT-5.2 (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-12-11",
+          "score": 64.9
+        },
+        {
+          "name": "Gemini 3 Flash",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-12-17",
+          "score": 64.3
+        },
+        {
+          "name": "Claude Opus 4.5",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-11-24",
+          "score": 63.1
+        },
+        {
+          "name": "Claude Opus 4.5 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-11-24",
+          "score": 63.1
+        },
+        {
+          "name": "GPT-5.1-Codex-Mini",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-11-12",
+          "score": 61.6
+        }
+      ]
+    },
+    {
+      "code": "swe_bench_verified",
+      "name": "SWE-bench Verified",
+      "cn_name": "软件工程修复",
+      "category": "代码工程",
+      "unit": "%",
+      "desc": "真实 GitHub 仓库 Issue 自动修复解决率",
+      "count": 33,
+      "top_score": 83.5,
+      "top_model": "Claude Opus 4.7 (max)",
+      "top_org": "Anthropic",
+      "leaders": [
+        {
+          "name": "Claude Opus 4.7 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-04-16",
+          "score": 83.5
+        },
+        {
+          "name": "GPT-5.5 (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-04-23",
+          "score": 80.6
+        },
+        {
+          "name": "Gemini 3.5 Flash",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-05-19",
+          "score": 79.3
+        },
+        {
+          "name": "Claude Opus 4.6 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 78.7
+        },
+        {
+          "name": "GLM-5.2",
+          "org": "Zhipu AI (GLM)",
+          "open_status": "开源权重",
+          "date": "2026-06-16",
+          "score": 78.7
+        },
+        {
+          "name": "DeepSeek v4 Pro (max)",
+          "org": "DeepSeek",
+          "open_status": "开源权重",
+          "date": "2026-04-24",
+          "score": 77.6
+        },
+        {
+          "name": "Qwen3.7 Max",
+          "org": "Alibaba (Qwen)",
+          "open_status": "闭源/API",
+          "date": "2026-05-19",
+          "score": 77.3
+        },
+        {
+          "name": "GPT-5.4 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 76.9
+        },
+        {
+          "name": "Kimi K2.6",
+          "org": "Moonshot (Kimi)",
+          "open_status": "开源权重",
+          "date": "2026-04-20",
+          "score": 76.7
+        },
+        {
+          "name": "Qwen 3.6 Max (Preview)",
+          "org": "Alibaba (Qwen)",
+          "open_status": "未披露",
+          "date": "2026-04-20",
+          "score": 76.7
+        },
+        {
+          "name": "Claude Opus 4.5 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-11-24",
+          "score": 76.7
+        },
+        {
+          "name": "Gemini 3.1 Pro Preview",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-02-19",
+          "score": 75.6
+        },
+        {
+          "name": "Gemini 3 Flash Preview",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-12-17",
+          "score": 75.4
+        },
+        {
+          "name": "Claude Sonnet 4.6 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-17",
+          "score": 75.2
+        },
+        {
+          "name": "GPT-5.3 Codex (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 74.8
+        }
+      ]
+    },
+    {
+      "code": "live_bench",
+      "name": "LiveBench",
+      "cn_name": "防污染动态榜单",
+      "category": "综合推理",
+      "unit": "%",
+      "desc": "每月更新题库的防数据污染综合能力榜单",
+      "count": 52,
+      "top_score": 82.3,
+      "top_model": "Gemini 2.5 Pro Exp (Mar 2025)",
+      "top_org": "Google DeepMind",
+      "leaders": [
+        {
+          "name": "Gemini 2.5 Pro Exp (Mar 2025)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-03-25",
+          "score": 82.3
+        },
+        {
+          "name": "GPT-5.1 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-11-13",
+          "score": 78.8
+        },
+        {
+          "name": "claude-3-7-sonnet-20250219",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-02-24",
+          "score": 76.1
+        },
+        {
+          "name": "o3-mini (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-01-31",
+          "score": 75.9
+        },
+        {
+          "name": "o1 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2024-12-17",
+          "score": 75.7
+        },
+        {
+          "name": "QwQ-32B",
+          "org": "Alibaba (Qwen)",
+          "open_status": "开源权重",
+          "date": "2025-03-05",
+          "score": 72.0
+        },
+        {
+          "name": "DeepSeek-R1",
+          "org": "DeepSeek",
+          "open_status": "开源权重",
+          "date": "2025-01-20",
+          "score": 71.6
+        },
+        {
+          "name": "o3-mini (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-01-31",
+          "score": 70.0
+        },
+        {
+          "name": "GPT-4.5 Preview (Feb 2025)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-02-27",
+          "score": 69.0
+        },
+        {
+          "name": "Gemini 2.0 Flash Thinking Exp",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-01-21",
+          "score": 66.9
+        },
+        {
+          "name": "DeepSeek-V3 (Mar 2025)",
+          "org": "DeepSeek",
+          "open_status": "开源权重",
+          "date": "2025-03-24",
+          "score": 66.9
+        },
+        {
+          "name": "Gemini 2.0 Pro Exp (Feb 2025)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-02-05",
+          "score": 65.1
+        },
+        {
+          "name": "gemini-exp-1206",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2024-12-06",
+          "score": 64.1
+        },
+        {
+          "name": "o3-mini-2025-01-31_low",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-01-31",
+          "score": 62.5
+        },
+        {
+          "name": "qwen2.5-max",
+          "org": "Alibaba (Qwen)",
+          "open_status": "闭源/API",
+          "date": "2025-01-28",
+          "score": 62.3
+        }
+      ]
+    },
+    {
+      "code": "os_world",
+      "name": "OSWorld",
+      "cn_name": "桌面系统智能体",
+      "category": "自主智能体",
+      "unit": "%",
+      "desc": "真实操作系统 GUI 环境下跨应用自主操作成功率",
+      "count": 9,
+      "top_score": 72.1,
+      "top_model": "Claude Sonnet 4.6 (no thinking)",
+      "top_org": "Anthropic",
+      "leaders": [
+        {
+          "name": "Claude Sonnet 4.6 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-17",
+          "score": 72.1
+        },
+        {
+          "name": "Claude Opus 4.5 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-11-24",
+          "score": 66.3
+        },
+        {
+          "name": "Kimi K2.5",
+          "org": "Moonshot (Kimi)",
+          "open_status": "开源权重",
+          "date": "2026-01-27",
+          "score": 63.3
+        },
+        {
+          "name": "Claude Sonnet 4.5 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-09-29",
+          "score": 62.9
+        },
+        {
+          "name": "claude-sonnet-4-20250514",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-05-22",
+          "score": 43.9
+        },
+        {
+          "name": "claude-3-7-sonnet-20250219",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-02-24",
+          "score": 35.8
+        },
+        {
+          "name": "computer-use-preview-2025-03-11",
+          "org": "Other",
+          "open_status": "未披露",
+          "date": "2025-03-11",
+          "score": 31.3
+        },
+        {
+          "name": "o3 (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-04-16",
+          "score": 23.0
+        },
+        {
+          "name": "Qwen2.5-VL-72B-Instruct",
+          "org": "Alibaba (Qwen)",
+          "open_status": "开源权重",
+          "date": "2024-09-19",
+          "score": 5.0
+        }
+      ]
+    },
+    {
+      "code": "hle",
+      "name": "Humanity's Last Exam",
+      "cn_name": "人类最后考试",
+      "category": "综合推理",
+      "unit": "%",
+      "desc": "覆盖百余学科前沿难题的多模态极限学术基准",
+      "count": 51,
+      "top_score": 54.8,
+      "top_model": "GPT 6 Astra",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT 6 Astra",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-09-03",
+          "score": 54.8
+        },
+        {
+          "name": "Fable 5.1 (xhigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-01",
+          "score": 46.5
+        },
+        {
+          "name": "gemini-3.1-pro-preview (thinking high)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-02-19",
+          "score": 46.4
+        },
+        {
+          "name": "Sonnet 5.5 (xhigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-09-28",
+          "score": 46.1
+        },
+        {
+          "name": "Gemini 3.8 Flash",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-09-02",
+          "score": 44.5
+        },
+        {
+          "name": "gpt-5.4-pro-2026-03-05",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 44.3
+        },
+        {
+          "name": "Muse Spark",
+          "org": "Meta",
+          "open_status": "闭源/API",
+          "date": "2026-04-08",
+          "score": 40.6
+        },
+        {
+          "name": "gemini-3-pro-preview",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-11-18",
+          "score": 37.5
+        },
+        {
+          "name": "gpt-5.4-2026-03-05 (xhigh thinking)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 36.2
+        },
+        {
+          "name": "claude-opus-4-7",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-04-16",
+          "score": 36.2
+        },
+        {
+          "name": "claude-opus-4-6-thinking-max",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 34.4
+        },
+        {
+          "name": "gpt-5-pro-2025-10-06",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-10-07",
+          "score": 31.6
+        },
+        {
+          "name": "Claude Haiku 5.5",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-10-07",
+          "score": 30.1
+        },
+        {
+          "name": "gpt-5.2-2025-12-11",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-12-11",
+          "score": 27.8
+        },
+        {
+          "name": "gpt-5-2025-08-07",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 25.3
+        }
+      ]
+    },
+    {
+      "code": "frontiermath",
+      "name": "FrontierMath",
+      "cn_name": "前沿研究数学",
+      "category": "前沿数学",
+      "unit": "%",
+      "desc": "Epoch AI 联合顶尖数学家打造的研究级数学难题",
+      "count": 101,
+      "top_score": 52.4,
+      "top_model": "GPT-5.5 Pro (high)",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT-5.5 Pro (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-04-23",
+          "score": 52.4
+        },
+        {
+          "name": "GPT-5.5 (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-04-23",
+          "score": 51.7
+        },
+        {
+          "name": "GPT-5.5 Pro (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-04-23",
+          "score": 51.0
+        },
+        {
+          "name": "GPT-5.4 Pro (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 50.0
+        },
+        {
+          "name": "GPT-5.4 (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 47.6
+        },
+        {
+          "name": "Claude Opus 4.8",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-05-28",
+          "score": 47.2
+        },
+        {
+          "name": "Claude Opus 4.7 (xhigh)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-04-16",
+          "score": 43.8
+        },
+        {
+          "name": "Claude Opus 4.6 (max)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 40.7
+        },
+        {
+          "name": "GPT-5.2 (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-12-11",
+          "score": 40.7
+        },
+        {
+          "name": "GPT-5.2 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-12-11",
+          "score": 40.3
+        },
+        {
+          "name": "Claude Opus 4.6 (32k thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 40.0
+        },
+        {
+          "name": "Claude Opus 4.6 (64k thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 39.7
+        },
+        {
+          "name": "Muse Spark",
+          "org": "Meta",
+          "open_status": "闭源/API",
+          "date": "2026-04-08",
+          "score": 39.0
+        },
+        {
+          "name": "Kimi K2.6",
+          "org": "Moonshot (Kimi)",
+          "open_status": "开源权重",
+          "date": "2026-04-20",
+          "score": 39.0
+        },
+        {
+          "name": "Gemini 3.5 Flash",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-05-19",
+          "score": 39.0
+        }
+      ]
+    },
+    {
+      "code": "metr_time_horizons",
+      "name": "METR Time Horizon",
+      "cn_name": "自主任务时长极限",
+      "category": "自主智能体",
+      "unit": "minutes",
+      "desc": "AI 以 50% 成功率独立完成软件工程任务对应的人类耗时（分钟）",
+      "count": 46,
+      "top_score": 1044.8,
+      "top_model": "Claude Mythos Preview (Early)",
+      "top_org": "Anthropic",
+      "leaders": [
+        {
+          "name": "Claude Mythos Preview (Early)",
+          "org": "Anthropic",
+          "open_status": "未披露",
+          "date": "2026-04-07",
+          "score": 1044.8
+        },
+        {
+          "name": "Claude Opus 4.6 (unknown thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 718.8
+        },
+        {
+          "name": "Gemini 3.1 Pro Preview",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2026-02-19",
+          "score": 384.1
+        },
+        {
+          "name": "GPT-5.2 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-12-11",
+          "score": 352.2
+        },
+        {
+          "name": "GPT-5.3 Codex",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-02-05",
+          "score": 349.5
+        },
+        {
+          "name": "GPT-5.4 (xhigh)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2026-03-05",
+          "score": 341.7
+        },
+        {
+          "name": "Claude Opus 4.5 (no thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-11-24",
+          "score": 293.0
+        },
+        {
+          "name": "Claude Opus 4.5 (16k thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-11-24",
+          "score": 288.9
+        },
+        {
+          "name": "Gemini 3 Pro Preview",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2025-11-18",
+          "score": 224.3
+        },
+        {
+          "name": "GPT-5.1-Codex-Max",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-11-19",
+          "score": 223.7
+        },
+        {
+          "name": "GPT-5 (high)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 203.0
+        },
+        {
+          "name": "GPT-5 (medium)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-08-07",
+          "score": 137.3
+        },
+        {
+          "name": "Claude Sonnet 4.5 (16k thinking)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-09-29",
+          "score": 121.9
+        },
+        {
+          "name": "o3 (unknown thinking)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2025-04-16",
+          "score": 119.7
+        },
+        {
+          "name": "claude-opus-4-1-20250805_16K",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2025-08-05",
+          "score": 113.7
+        }
+      ]
+    },
+    {
+      "code": "gsm8k",
+      "name": "GSM8K",
+      "cn_name": "基础数学推理",
+      "category": "前沿数学",
+      "unit": "%",
+      "desc": "小学至初中应用题推理基准（早期里程碑）",
+      "count": 93,
+      "top_score": 94.5,
+      "top_model": "DS-Coder-V2-Instruct",
+      "top_org": "DeepSeek",
+      "leaders": [
+        {
+          "name": "DS-Coder-V2-Instruct",
+          "org": "DeepSeek",
+          "open_status": "开源权重",
+          "date": "2024-06-17",
+          "score": 94.5
+        },
+        {
+          "name": "Qwen2.5-Coder-14B-Instruct",
+          "org": "Other",
+          "open_status": "未披露",
+          "date": "2024-11-06",
+          "score": 94.2
+        },
+        {
+          "name": "Qwen2.5-Coder-32B-Instruct",
+          "org": "Alibaba (Qwen)",
+          "open_status": "开源权重",
+          "date": "2024-11-21",
+          "score": 93.0
+        },
+        {
+          "name": "GPT-4",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2023-03-14",
+          "score": 92.0
+        },
+        {
+          "name": "GPT-4o-mini",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2024-07-18",
+          "score": 91.3
+        },
+        {
+          "name": "Qwen2.5-Coder-32B",
+          "org": "Alibaba (Qwen)",
+          "open_status": "开源权重",
+          "date": "2024-09-18",
+          "score": 91.1
+        },
+        {
+          "name": "GPT-4",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2023-06-13",
+          "score": 90.0
+        },
+        {
+          "name": "Qwen2.5-Coder-14B",
+          "org": "Other",
+          "open_status": "未披露",
+          "date": "2024-09-18",
+          "score": 88.7
+        },
+        {
+          "name": "Phi-3.5-MoE",
+          "org": "Microsoft",
+          "open_status": "开源权重",
+          "date": "2024-08-17",
+          "score": 88.7
+        },
+        {
+          "name": "DS-Coder-V2-Lite-Instruct",
+          "org": "Other",
+          "open_status": "未披露",
+          "date": "2024-06-13",
+          "score": 87.6
+        },
+        {
+          "name": "Claude Instant 1.2",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2023-08-09",
+          "score": 86.7
+        },
+        {
+          "name": "Qwen2.5-Coder-7B-Instruct",
+          "org": "Alibaba (Qwen)",
+          "open_status": "开源权重",
+          "date": "2024-09-17",
+          "score": 86.7
+        },
+        {
+          "name": "Phi-3.5-mini",
+          "org": "Microsoft",
+          "open_status": "开源权重",
+          "date": "2024-08-16",
+          "score": 86.2
+        },
+        {
+          "name": "DS-Coder-V2-Base",
+          "org": "DeepSeek",
+          "open_status": "开源权重",
+          "date": "2024-06-17",
+          "score": 85.8
+        },
+        {
+          "name": "Gemma-2 9B",
+          "org": "Google DeepMind",
+          "open_status": "开源权重",
+          "date": "2024-06-24",
+          "score": 84.9
+        }
+      ]
+    },
+    {
+      "code": "mmlu",
+      "name": "MMLU",
+      "cn_name": "大规模多任务理解",
+      "category": "知识问答",
+      "unit": "%",
+      "desc": "经典 57 学科通识与专业知识基准（历史基线）",
+      "count": 136,
+      "top_score": 88.1,
+      "top_model": "GPT-4o",
+      "top_org": "OpenAI",
+      "leaders": [
+        {
+          "name": "GPT-4o",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2024-11-20",
+          "score": 88.1
+        },
+        {
+          "name": "Claude 3.5 Sonnet (20241022)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2024-10-22",
+          "score": 87.3
+        },
+        {
+          "name": "DeepSeek v3",
+          "org": "DeepSeek",
+          "open_status": "开源权重",
+          "date": "2024-12-26",
+          "score": 87.2
+        },
+        {
+          "name": "Gemini 1.5 Pro (002)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2024-09-24",
+          "score": 86.9
+        },
+        {
+          "name": "Claude 3.5 Sonnet (20240620)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2024-06-20",
+          "score": 86.5
+        },
+        {
+          "name": "GPT-4 (initial release)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2023-03-14",
+          "score": 86.4
+        },
+        {
+          "name": "Llama3.3 70b instruct",
+          "org": "Meta",
+          "open_status": "开源权重",
+          "date": "2024-12-06",
+          "score": 86.3
+        },
+        {
+          "name": "Gemini 1.5 Pro (May 2024)",
+          "org": "Google DeepMind",
+          "open_status": "闭源/API",
+          "date": "2024-05-14",
+          "score": 85.9
+        },
+        {
+          "name": "Qwen2.5 72b instruct",
+          "org": "Alibaba (Qwen)",
+          "open_status": "开源权重",
+          "date": "2024-09-19",
+          "score": 85.3
+        },
+        {
+          "name": "Qwen2.5 72B Base",
+          "org": "Alibaba (Qwen)",
+          "open_status": "开源权重",
+          "date": "2024-09-19",
+          "score": 85.0
+        },
+        {
+          "name": "Phi-4 14b",
+          "org": "Microsoft",
+          "open_status": "开源权重",
+          "date": "2024-12-12",
+          "score": 84.8
+        },
+        {
+          "name": "Claude 3 Opus (20240229)",
+          "org": "Anthropic",
+          "open_status": "闭源/API",
+          "date": "2024-02-29",
+          "score": 84.6
+        },
+        {
+          "name": "Llama 3.1 Instruct Turbo (405B)",
+          "org": "Meta",
+          "open_status": "开源权重",
+          "date": "2024-07-23",
+          "score": 84.5
+        },
+        {
+          "name": "LLaMA-3.1 405B Base",
+          "org": "Meta",
+          "open_status": "开源权重",
+          "date": "2024-07-23",
+          "score": 84.4
+        },
+        {
+          "name": "GPT-4o (2024-08-06)",
+          "org": "OpenAI",
+          "open_status": "闭源/API",
+          "date": "2024-08-06",
+          "score": 84.3
+        }
+      ]
+    }
+  ],
+  "api_org_pricing": [
+    {
+      "org": "OpenAI",
+      "count": 97,
+      "avg_in": 3.26,
+      "avg_out": 18.62,
+      "avg_blend": 7.1,
+      "max_ctx": 1050000
+    },
+    {
+      "org": "Google",
+      "count": 58,
+      "avg_in": 1.14,
+      "avg_out": 6.05,
+      "avg_blend": 2.36,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "Alibaba (Qwen)",
+      "count": 48,
+      "avg_in": 0.43,
+      "avg_out": 1.69,
+      "avg_blend": 0.74,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "Anthropic",
+      "count": 38,
+      "avg_in": 4.35,
+      "avg_out": 21.74,
+      "avg_blend": 8.7,
+      "max_ctx": 1000000
+    },
+    {
+      "org": "DeepSeek",
+      "count": 24,
+      "avg_in": 0.29,
+      "avg_out": 0.93,
+      "avg_blend": 0.45,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "z-ai",
+      "count": 23,
+      "avg_in": 0.61,
+      "avg_out": 2.13,
+      "avg_blend": 0.99,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "Mistral AI",
+      "count": 19,
+      "avg_in": 0.4,
+      "avg_out": 1.34,
+      "avg_blend": 0.63,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "Meta",
+      "count": 18,
+      "avg_in": 0.65,
+      "avg_out": 2.42,
+      "avg_blend": 1.1,
+      "max_ctx": 1310720
+    },
+    {
+      "org": "NVIDIA",
+      "count": 10,
+      "avg_in": 0.16,
+      "avg_out": 0.69,
+      "avg_blend": 0.3,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "Moonshot (Kimi)",
+      "count": 9,
+      "avg_in": 0.58,
+      "avg_out": 8.27,
+      "avg_blend": 2.5,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "x-ai",
+      "count": 9,
+      "avg_in": 1.55,
+      "avg_out": 4.12,
+      "avg_blend": 2.19,
+      "max_ctx": 2000000
+    },
+    {
+      "org": "MiniMax",
+      "count": 6,
+      "avg_in": 0.4,
+      "avg_out": 1.46,
+      "avg_blend": 0.66,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "aion-labs",
+      "count": 6,
+      "avg_in": 1.5,
+      "avg_out": 3.0,
+      "avg_blend": 1.88,
+      "max_ctx": 262144
+    },
+    {
+      "org": "Amazon",
+      "count": 6,
+      "avg_in": 0.48,
+      "avg_out": 1.89,
+      "avg_blend": 0.83,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "thinkingmachines",
+      "count": 6,
+      "avg_in": 0.38,
+      "avg_out": 1.34,
+      "avg_blend": 0.62,
+      "max_ctx": 1048576
+    },
+    {
+      "org": "Cohere",
+      "count": 5,
+      "avg_in": 1.1,
+      "avg_out": 4.45,
+      "avg_blend": 1.94,
+      "max_ctx": 256000
+    }
+  ],
+  "api_models": [
+    {
+      "name": "Google: Lyria 4",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-12-15",
+      "ctx": 1048576,
+      "modality": "text+audio->text+audio",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "ScaleDown: Toolcall Fast (free)",
+      "org": "scaledown",
+      "open_status": "闭源/API",
+      "date": "2026-12-15",
+      "ctx": 100000,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "Qwen: Qwen3.8 Flash Next",
+      "org": "Alibaba (Qwen)",
+      "open_status": "开源权重",
+      "date": "2026-12-15",
+      "ctx": 262144,
+      "modality": "text+image+video->text",
+      "in_1m": 0.15,
+      "out_1m": 0.5,
+      "blend_1m": 0.237,
+      "is_free": 0
+    },
+    {
+      "name": "MagicPath: Juice 1",
+      "org": "juice",
+      "open_status": "闭源/API",
+      "date": "2026-12-15",
+      "ctx": 32000,
+      "modality": "text+image->text",
+      "in_1m": 3.2,
+      "out_1m": 17.6,
+      "blend_1m": 6.8,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-12-14",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.05,
+      "out_1m": 0.15,
+      "blend_1m": 0.075,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-12-14",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.034,
+      "out_1m": 0.46,
+      "blend_1m": 0.141,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.3 Astra (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-12-11",
+      "ctx": 1050000,
+      "modality": "text+image+file+audio->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.3 Astra",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-12-11",
+      "ctx": 1050000,
+      "modality": "text+image+file+audio->text",
+      "in_1m": 8.0,
+      "out_1m": 40.0,
+      "blend_1m": 16.0,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Ember 1.1",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-12-08",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.07,
+      "out_1m": 0.35,
+      "blend_1m": 0.14,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Nano Banana 3",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-12-08",
+      "ctx": 131072,
+      "modality": "text+image->text+image",
+      "in_1m": 1.5,
+      "out_1m": 7.5,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen4 35B A3B",
+      "org": "Alibaba (Qwen)",
+      "open_status": "开源权重",
+      "date": "2026-12-04",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.024,
+      "out_1m": 0.144,
+      "blend_1m": 0.054,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen4 35B A3B (TEE)",
+      "org": "Alibaba (Qwen)",
+      "open_status": "开源权重",
+      "date": "2026-12-04",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.029,
+      "out_1m": 0.175,
+      "blend_1m": 0.066,
+      "is_free": 0
+    },
+    {
+      "name": "MiniMax: MiniMax M4",
+      "org": "MiniMax",
+      "open_status": "闭源/API",
+      "date": "2026-12-03",
+      "ctx": 1000000,
+      "modality": "text+image+video->text",
+      "in_1m": 0.8,
+      "out_1m": 3.1,
+      "blend_1m": 1.375,
+      "is_free": 0
+    },
+    {
+      "name": "Recursive: Flint Latest (free)",
+      "org": "~recursive",
+      "open_status": "闭源/API",
+      "date": "2026-12-02",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "Recursive: Flint 1.1 (free)",
+      "org": "recursive",
+      "open_status": "开源权重",
+      "date": "2026-12-02",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "Z.ai: GLM 5.4",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-12-02",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 1.4,
+      "out_1m": 4.4,
+      "blend_1m": 2.15,
+      "is_free": 0
+    },
+    {
+      "name": "ScaleDown: Toolcall (free)",
+      "org": "scaledown",
+      "open_status": "闭源/API",
+      "date": "2026-12-01",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "Amazon Ergo (TEE)",
+      "org": "Amazon",
+      "open_status": "开源权重",
+      "date": "2026-12-01",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.637,
+      "out_1m": 1.988,
+      "blend_1m": 0.975,
+      "is_free": 0
+    },
+    {
+      "name": "Amazon Ergo",
+      "org": "Amazon",
+      "open_status": "开源权重",
+      "date": "2026-12-01",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 1.0,
+      "out_1m": 3.0,
+      "blend_1m": 1.5,
+      "is_free": 0
+    },
+    {
+      "name": "StepFun: Step 5",
+      "org": "StepFun",
+      "open_status": "开源权重",
+      "date": "2026-11-30",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 1.0,
+      "out_1m": 2.7,
+      "blend_1m": 1.425,
+      "is_free": 0
+    },
+    {
+      "name": "MoonshotAI: Kimi Pro Latest",
+      "org": "Moonshot (Kimi)",
+      "open_status": "闭源/API",
+      "date": "2026-11-30",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.21,
+      "out_1m": 8.1,
+      "blend_1m": 2.183,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini Hydrogen Latest",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-30",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 1.5,
+      "out_1m": 7.5,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini Neon Latest",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-30",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 3.0,
+      "out_1m": 15.0,
+      "blend_1m": 6.0,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini Carbon Latest",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-30",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "inclusionAI: LingSante 3.1 Air VL",
+      "org": "inclusionai",
+      "open_status": "开源权重",
+      "date": "2026-11-26",
+      "ctx": 131072,
+      "modality": "text+image->text",
+      "in_1m": 0.12,
+      "out_1m": 0.36,
+      "blend_1m": 0.18,
+      "is_free": 0
+    },
+    {
+      "name": "inclusionAI: Ling 3.2 Air",
+      "org": "inclusionai",
+      "open_status": "开源权重",
+      "date": "2026-11-25",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.5,
+      "out_1m": 1.0,
+      "blend_1m": 0.625,
+      "is_free": 0
+    },
+    {
+      "name": "Upstage: Solar Mini 4.5",
+      "org": "upstage",
+      "open_status": "闭源/API",
+      "date": "2026-11-24",
+      "ctx": 524288,
+      "modality": "text->text",
+      "in_1m": 0.03,
+      "out_1m": 0.12,
+      "blend_1m": 0.052,
+      "is_free": 0
+    },
+    {
+      "name": "Upstage: Solar Pro 4 Contributor",
+      "org": "upstage",
+      "open_status": "闭源/API",
+      "date": "2026-11-24",
+      "ctx": 524288,
+      "modality": "text->text",
+      "in_1m": 0.09,
+      "out_1m": 0.36,
+      "blend_1m": 0.158,
+      "is_free": 0
+    },
+    {
+      "name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
+      "org": "xiaomi",
+      "open_status": "开源权重",
+      "date": "2026-11-23",
+      "ctx": 1048576,
+      "modality": "text+image+audio+video->text",
+      "in_1m": 0.5,
+      "out_1m": 1.0,
+      "blend_1m": 0.625,
+      "is_free": 0
+    },
+    {
+      "name": "Thinking Machines: Inkling 2 Mini (TEE)",
+      "org": "thinkingmachines",
+      "open_status": "开源权重",
+      "date": "2026-11-21",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.024,
+      "out_1m": 0.097,
+      "blend_1m": 0.042,
+      "is_free": 0
+    },
+    {
+      "name": "Thinking Machines: Inkling 2 Mini",
+      "org": "thinkingmachines",
+      "open_status": "开源权重",
+      "date": "2026-11-21",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.075,
+      "out_1m": 0.3,
+      "blend_1m": 0.131,
+      "is_free": 0
+    },
+    {
+      "name": "RadixArk: DaisyRose 27B",
+      "org": "radixark",
+      "open_status": "开源权重",
+      "date": "2026-11-21",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.15,
+      "out_1m": 1.875,
+      "blend_1m": 0.581,
+      "is_free": 0
+    },
+    {
+      "name": "Mistral: Pixtral Large 2502",
+      "org": "Mistral AI",
+      "open_status": "闭源/API",
+      "date": "2026-11-20",
+      "ctx": 128000,
+      "modality": "text+image->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Neon (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-18",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 1.5,
+      "out_1m": 7.5,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Neon",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-18",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 3.0,
+      "out_1m": 15.0,
+      "blend_1m": 6.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Sol Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Sol (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Sol Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Sol",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Astra Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Astra (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Astra Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 8.0,
+      "out_1m": 40.0,
+      "blend_1m": 16.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.2 Astra",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-11-17",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 8.0,
+      "out_1m": 40.0,
+      "blend_1m": 16.0,
+      "is_free": 0
+    },
+    {
+      "name": "Tencent: Hy4 flash",
+      "org": "Tencent",
+      "open_status": "开源权重",
+      "date": "2026-11-16",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.07,
+      "out_1m": 0.281,
+      "blend_1m": 0.123,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen4 Max",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-11-16",
+      "ctx": 1000000,
+      "modality": "text+image+video->text",
+      "in_1m": 1.425,
+      "out_1m": 4.275,
+      "blend_1m": 2.138,
+      "is_free": 0
+    },
+    {
+      "name": "inclusionAI: Ling 3.2 Flash",
+      "org": "inclusionai",
+      "open_status": "开源权重",
+      "date": "2026-11-13",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.3,
+      "out_1m": 0.9,
+      "blend_1m": 0.45,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Hydrogen (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-12",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.75,
+      "out_1m": 3.75,
+      "blend_1m": 1.5,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Hydrogen",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-12",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 1.5,
+      "out_1m": 7.5,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "Baidu: ERNIE-5.5-Flash-Preview",
+      "org": "Baidu",
+      "open_status": "开源权重",
+      "date": "2026-11-10",
+      "ctx": 1024000,
+      "modality": "text->text",
+      "in_1m": 0.28,
+      "out_1m": 1.13,
+      "blend_1m": 0.492,
+      "is_free": 0
+    },
+    {
+      "name": "Baidu: ERNIE-Light-DT-1.0",
+      "org": "Baidu",
+      "open_status": "闭源/API",
+      "date": "2026-11-10",
+      "ctx": 1024000,
+      "modality": "text->text",
+      "in_1m": 1.13,
+      "out_1m": 3.94,
+      "blend_1m": 1.833,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Carbon (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-10",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Carbon",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-10",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Ember",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-11-09",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.1,
+      "out_1m": 0.5,
+      "blend_1m": 0.2,
+      "is_free": 0
+    },
+    {
+      "name": "Thinking Machines: Inkling 2 Small",
+      "org": "thinkingmachines",
+      "open_status": "开源权重",
+      "date": "2026-11-09",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.15,
+      "out_1m": 0.5,
+      "blend_1m": 0.237,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Fable 5.2 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-11-09",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Fable 5.2",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-11-09",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 8.0,
+      "out_1m": 40.0,
+      "blend_1m": 16.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Mythos 5.2",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-11-09",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 8.0,
+      "out_1m": 40.0,
+      "blend_1m": 16.0,
+      "is_free": 0
+    },
+    {
+      "name": "LiquidAI: LFM3-1.7B (free)",
+      "org": "liquid",
+      "open_status": "开源权重",
+      "date": "2026-11-06",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "LiquidAI: LFM3-1.7B",
+      "org": "liquid",
+      "open_status": "开源权重",
+      "date": "2026-11-06",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.08,
+      "out_1m": 0.2,
+      "blend_1m": 0.11,
+      "is_free": 0
+    },
+    {
+      "name": "Auto Router",
+      "org": "openrouter",
+      "open_status": "闭源/API",
+      "date": "2026-11-05",
+      "ctx": 2000000,
+      "modality": "text+image+file+audio+video->text+image",
+      "in_1m": null,
+      "out_1m": null,
+      "blend_1m": null,
+      "is_free": 0
+    },
+    {
+      "name": "Auto Code",
+      "org": "openrouter",
+      "open_status": "闭源/API",
+      "date": "2026-11-05",
+      "ctx": 2000000,
+      "modality": "text+image+file+audio+video->text+image",
+      "in_1m": null,
+      "out_1m": null,
+      "blend_1m": null,
+      "is_free": 0
+    },
+    {
+      "name": "KT: Mi:dm K 3.0 Pro",
+      "org": "kt",
+      "open_status": "闭源/API",
+      "date": "2026-11-05",
+      "ctx": 261795,
+      "modality": "text->text",
+      "in_1m": 0.2,
+      "out_1m": 0.8,
+      "blend_1m": 0.35,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini Omni 1.2 Flash",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-05",
+      "ctx": 131072,
+      "modality": "text+image+video->text+video",
+      "in_1m": 1.5,
+      "out_1m": 9.0,
+      "blend_1m": 3.375,
+      "is_free": 0
+    },
+    {
+      "name": "Ricursive: Ripple 65B Preview",
+      "org": "ricursiveai",
+      "open_status": "开源权重",
+      "date": "2026-11-04",
+      "ctx": 131072,
+      "modality": "text->text",
+      "in_1m": 0.2,
+      "out_1m": 0.6,
+      "blend_1m": 0.3,
+      "is_free": 0
+    },
+    {
+      "name": "Tencent: Hy4",
+      "org": "Tencent",
+      "open_status": "开源权重",
+      "date": "2026-11-04",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.417,
+      "out_1m": 1.25,
+      "blend_1m": 0.625,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini Omni 1.1 Flash",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-11-04",
+      "ctx": 131072,
+      "modality": "text+image+video->text+video",
+      "in_1m": 1.5,
+      "out_1m": 9.0,
+      "blend_1m": 3.375,
+      "is_free": 0
+    },
+    {
+      "name": "Motif Technologies: Motif 3",
+      "org": "motif-technologies",
+      "open_status": "开源权重",
+      "date": "2026-11-02",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.3,
+      "out_1m": 1.2,
+      "blend_1m": 0.525,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 FlashX Legal",
+      "org": "z-ai",
+      "open_status": "闭源/API",
+      "date": "2026-11-02",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.37,
+      "out_1m": 1.25,
+      "blend_1m": 0.59,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Mythos 5",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-10-29",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 10.0,
+      "out_1m": 50.0,
+      "blend_1m": 20.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Mythos 5.1",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-10-29",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 10.0,
+      "out_1m": 50.0,
+      "blend_1m": 20.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Cyber",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-10-29",
+      "ctx": 400000,
+      "modality": "text+image->text",
+      "in_1m": 12.5,
+      "out_1m": 75.0,
+      "blend_1m": 28.125,
+      "is_free": 0
+    },
+    {
+      "name": "Particle AI: Particle-1",
+      "org": "particle-ai",
+      "open_status": "闭源/API",
+      "date": "2026-10-28",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.07,
+      "out_1m": 0.5,
+      "blend_1m": 0.177,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Terra Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-10-26",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.5,
+      "out_1m": 2.5,
+      "blend_1m": 1.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Terra (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-10-26",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.5,
+      "out_1m": 2.5,
+      "blend_1m": 1.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Terra Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-10-26",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Terra",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-10-26",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "MoonshotAI: Kimi K3.1 Pro (batch)",
+      "org": "Moonshot (Kimi)",
+      "open_status": "开源权重",
+      "date": "2026-10-23",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.372,
+      "out_1m": 5.583,
+      "blend_1m": 1.675,
+      "is_free": 0
+    },
+    {
+      "name": "MoonshotAI: Kimi K3.1 Pro",
+      "org": "Moonshot (Kimi)",
+      "open_status": "开源权重",
+      "date": "2026-10-23",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.21,
+      "out_1m": 8.1,
+      "blend_1m": 2.183,
+      "is_free": 0
+    },
+    {
+      "name": "MiniMax: MiniMax M3.1 Flash",
+      "org": "MiniMax",
+      "open_status": "开源权重",
+      "date": "2026-10-19",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.15,
+      "out_1m": 0.6,
+      "blend_1m": 0.263,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-10-17",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.035,
+      "out_1m": 0.149,
+      "blend_1m": 0.064,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-10-17",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.045,
+      "out_1m": 0.25,
+      "blend_1m": 0.096,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-10-17",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.3,
+      "out_1m": 1.2,
+      "blend_1m": 0.525,
+      "is_free": 0
+    },
+    {
+      "name": "Elorian: Glimpse",
+      "org": "elorian",
+      "open_status": "闭源/API",
+      "date": "2026-10-17",
+      "ctx": 262144,
+      "modality": "text+image+video->text",
+      "in_1m": 0.6,
+      "out_1m": 3.0,
+      "blend_1m": 1.2,
+      "is_free": 0
+    },
+    {
+      "name": "PrismML: Ternary Bonsai 2 9B",
+      "org": "prism-ml",
+      "open_status": "开源权重",
+      "date": "2026-10-16",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.08,
+      "out_1m": 0.13,
+      "blend_1m": 0.092,
+      "is_free": 0
+    },
+    {
+      "name": "Reflection: Beam 1.0 501B A23B",
+      "org": "reflection",
+      "open_status": "开源权重",
+      "date": "2026-10-16",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.26,
+      "out_1m": 1.0,
+      "blend_1m": 0.445,
+      "is_free": 0
+    },
+    {
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "org": "NVIDIA",
+      "open_status": "开源权重",
+      "date": "2026-10-15",
+      "ctx": 1000000,
+      "modality": "text+image+video->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "NVIDIA: Nemotron 3.5 Super VL",
+      "org": "NVIDIA",
+      "open_status": "开源权重",
+      "date": "2026-10-15",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.15,
+      "out_1m": 0.47,
+      "blend_1m": 0.23,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Spark Open",
+      "org": "Meta",
+      "open_status": "开源权重",
+      "date": "2026-10-15",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 1.25,
+      "out_1m": 4.25,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "Pareto Latest",
+      "org": "~unbiased",
+      "open_status": "闭源/API",
+      "date": "2026-10-13",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": null,
+      "out_1m": null,
+      "blend_1m": null,
+      "is_free": 0
+    },
+    {
+      "name": "ScaleDown: Summarize",
+      "org": "scaledown",
+      "open_status": "闭源/API",
+      "date": "2026-10-13",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.04,
+      "out_1m": 0.0,
+      "blend_1m": 0.03,
+      "is_free": 0
+    },
+    {
+      "name": "ScaleDown: Extract",
+      "org": "scaledown",
+      "open_status": "闭源/API",
+      "date": "2026-10-13",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.04,
+      "out_1m": 0.0,
+      "blend_1m": 0.03,
+      "is_free": 0
+    },
+    {
+      "name": "LiquidAI: LFM2.5-24B-A2B",
+      "org": "liquid",
+      "open_status": "开源权重",
+      "date": "2026-10-13",
+      "ctx": 128000,
+      "modality": "text->text",
+      "in_1m": 0.05,
+      "out_1m": 0.7,
+      "blend_1m": 0.212,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Argon (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-10-13",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 4 Argon",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-10-13",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Wonder",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-10-12",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Haiku 5.5 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-10-07",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.05,
+      "out_1m": 0.25,
+      "blend_1m": 0.1,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Haiku 5.5",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-10-07",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.1,
+      "out_1m": 0.5,
+      "blend_1m": 0.2,
+      "is_free": 0
+    },
+    {
+      "name": "Mistral: Mistral Large 4",
+      "org": "Mistral AI",
+      "open_status": "开源权重",
+      "date": "2026-10-06",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.7,
+      "out_1m": 2.1,
+      "blend_1m": 1.05,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Nano Banana 2.1 (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-10-06",
+      "ctx": 65536,
+      "modality": "text+image->text+image",
+      "in_1m": 0.75,
+      "out_1m": 3.75,
+      "blend_1m": 1.5,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Nano Banana 2.1",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-10-06",
+      "ctx": 65536,
+      "modality": "text+image->text+image",
+      "in_1m": 1.5,
+      "out_1m": 7.5,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "inclusionAI: Ling 3.1 Flash",
+      "org": "inclusionai",
+      "open_status": "开源权重",
+      "date": "2026-10-02",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.075,
+      "out_1m": 0.225,
+      "blend_1m": 0.113,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Sol Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-29",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Sol (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-29",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Sol Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-29",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6.1 Sol",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-29",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Sonnet 5.5 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-09-28",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-09-28",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "TypeSafe: Jev Router",
+      "org": "typesafe",
+      "open_status": "闭源/API",
+      "date": "2026-09-25",
+      "ctx": 1000000,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": null,
+      "out_1m": null,
+      "blend_1m": null,
+      "is_free": 0
+    },
+    {
+      "name": "Perceptron: Perceptron Mk1.5",
+      "org": "perceptron",
+      "open_status": "闭源/API",
+      "date": "2026-09-25",
+      "ctx": 36864,
+      "modality": "text+image+audio+video->text",
+      "in_1m": 0.15,
+      "out_1m": 1.5,
+      "blend_1m": 0.487,
+      "is_free": 0
+    },
+    {
+      "name": "Fireworks: Ember-1",
+      "org": "fireworks",
+      "open_status": "闭源/API",
+      "date": "2026-09-24",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 3.0,
+      "out_1m": 15.0,
+      "blend_1m": 6.0,
+      "is_free": 0
+    },
+    {
+      "name": "AionLabs: Aion 3.5 Mini",
+      "org": "aion-labs",
+      "open_status": "闭源/API",
+      "date": "2026-09-23",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.7,
+      "out_1m": 1.4,
+      "blend_1m": 0.875,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 Prime",
+      "org": "z-ai",
+      "open_status": "闭源/API",
+      "date": "2026-09-23",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": 1.68,
+      "out_1m": 5.28,
+      "blend_1m": 2.58,
+      "is_free": 0
+    },
+    {
+      "name": "AionLabs: Aion 3.5",
+      "org": "aion-labs",
+      "open_status": "闭源/API",
+      "date": "2026-09-23",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 3.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.75,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 Max Prime",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-09-23",
+      "ctx": 1000000,
+      "modality": "text+image+video->text",
+      "in_1m": 4.0,
+      "out_1m": 12.0,
+      "blend_1m": 6.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Luna Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.05,
+      "out_1m": 0.25,
+      "blend_1m": 0.1,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Luna (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.05,
+      "out_1m": 0.25,
+      "blend_1m": 0.1,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Luna Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.1,
+      "out_1m": 0.5,
+      "blend_1m": 0.2,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Luna",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.1,
+      "out_1m": 0.5,
+      "blend_1m": 0.2,
+      "is_free": 0
+    },
+    {
+      "name": "Cohere: Command A+",
+      "org": "Cohere",
+      "open_status": "开源权重",
+      "date": "2026-09-22",
+      "ctx": 192000,
+      "modality": "text+image->text",
+      "in_1m": 0.3,
+      "out_1m": 1.5,
+      "blend_1m": 0.6,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Sol Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Sol (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Sol Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Sol",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Opus 5.5 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Opus 5.5",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-09-22",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 4.0,
+      "out_1m": 20.0,
+      "blend_1m": 8.0,
+      "is_free": 0
+    },
+    {
+      "name": "NVIDIA: Switchyard",
+      "org": "NVIDIA",
+      "open_status": "闭源/API",
+      "date": "2026-09-21",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": null,
+      "out_1m": null,
+      "blend_1m": null,
+      "is_free": 0
+    },
+    {
+      "name": "Xiaomi: MiMo-V2.6-Flash",
+      "org": "xiaomi",
+      "open_status": "开源权重",
+      "date": "2026-09-21",
+      "ctx": 1048576,
+      "modality": "text+image+audio+video->text",
+      "in_1m": 0.14,
+      "out_1m": 0.28,
+      "blend_1m": 0.175,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 Omni Flash",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-09-21",
+      "ctx": 1000000,
+      "modality": "text+image+audio+video->text",
+      "in_1m": 0.15,
+      "out_1m": 0.47,
+      "blend_1m": 0.23,
+      "is_free": 0
+    },
+    {
+      "name": "Xiaomi: MiMo-V2.6-Pro",
+      "org": "xiaomi",
+      "open_status": "开源权重",
+      "date": "2026-09-21",
+      "ctx": 1048576,
+      "modality": "text+image+audio+video->text",
+      "in_1m": 0.435,
+      "out_1m": 0.87,
+      "blend_1m": 0.544,
+      "is_free": 0
+    },
+    {
+      "name": "SpaceXSI: Grok 4.7 (batch)",
+      "org": "x-ai",
+      "open_status": "闭源/API",
+      "date": "2026-09-21",
+      "ctx": 500000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.6,
+      "out_1m": 4.8,
+      "blend_1m": 2.4,
+      "is_free": 0
+    },
+    {
+      "name": "SpaceXSI: Grok 4.7",
+      "org": "x-ai",
+      "open_status": "闭源/API",
+      "date": "2026-09-21",
+      "ctx": 500000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "Xiaomi: MiMo-V2.6-Pro-UltraSpeed",
+      "org": "xiaomi",
+      "open_status": "闭源/API",
+      "date": "2026-09-21",
+      "ctx": 1048576,
+      "modality": "text+image+audio+video->text",
+      "in_1m": 4.35,
+      "out_1m": 8.7,
+      "blend_1m": 5.438,
+      "is_free": 0
+    },
+    {
+      "name": "PrismML: Ternary Bonsai 2 27B",
+      "org": "prism-ml",
+      "open_status": "开源权重",
+      "date": "2026-09-18",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.075,
+      "out_1m": 0.5,
+      "blend_1m": 0.181,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 FlashX",
+      "org": "z-ai",
+      "open_status": "闭源/API",
+      "date": "2026-09-18",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.37,
+      "out_1m": 1.25,
+      "blend_1m": 0.59,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek Flash Latest",
+      "org": "DeepSeek",
+      "open_status": "闭源/API",
+      "date": "2026-09-14",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.034,
+      "out_1m": 0.46,
+      "blend_1m": 0.141,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek Flash Latest (TEE)",
+      "org": "DeepSeek",
+      "open_status": "闭源/API",
+      "date": "2026-09-14",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.3,
+      "out_1m": 1.2,
+      "blend_1m": 0.525,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek Pro Latest",
+      "org": "DeepSeek",
+      "open_status": "闭源/API",
+      "date": "2026-09-14",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 1.32,
+      "out_1m": 3.96,
+      "blend_1m": 1.98,
+      "is_free": 0
+    },
+    {
+      "name": "Inference.net: Schematron V2 Turbo",
+      "org": "inference-net",
+      "open_status": "开源权重",
+      "date": "2026-09-12",
+      "ctx": 128000,
+      "modality": "text->text",
+      "in_1m": 0.03,
+      "out_1m": 0.15,
+      "blend_1m": 0.06,
+      "is_free": 0
+    },
+    {
+      "name": "Inference.net: Schematron V2 Small",
+      "org": "inference-net",
+      "open_status": "开源权重",
+      "date": "2026-09-12",
+      "ctx": 128000,
+      "modality": "text->text",
+      "in_1m": 0.05,
+      "out_1m": 0.23,
+      "blend_1m": 0.095,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT Luna Latest",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-11",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.1,
+      "out_1m": 0.5,
+      "blend_1m": 0.2,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT Terra Latest",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-11",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "Sakana: Fugu Max",
+      "org": "sakana",
+      "open_status": "闭源/API",
+      "date": "2026-09-11",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT Sol Latest",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-11",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "Sakana: Fugu Ultra v2",
+      "org": "sakana",
+      "open_status": "闭源/API",
+      "date": "2026-09-11",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 30.0,
+      "blend_1m": 11.25,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT Astra Latest",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-11",
+      "ctx": 1050000,
+      "modality": "text+image+file+audio->text",
+      "in_1m": 8.0,
+      "out_1m": 40.0,
+      "blend_1m": 16.0,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4.1 Flash (batch)",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-09-10",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.05,
+      "out_1m": 0.15,
+      "blend_1m": 0.075,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-09-10",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.05,
+      "out_1m": 0.48,
+      "blend_1m": 0.158,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Astra (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-04",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 25.0,
+      "blend_1m": 10.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Astra Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-04",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 25.0,
+      "blend_1m": 10.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Astra",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-04",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 10.0,
+      "out_1m": 50.0,
+      "blend_1m": 20.0,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-6 Astra Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-09-04",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 10.0,
+      "out_1m": 50.0,
+      "blend_1m": 20.0,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 Max (0902) (batch)",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-09-03",
+      "ctx": 262144,
+      "modality": "text+image+video->text",
+      "in_1m": 1.15,
+      "out_1m": 3.45,
+      "blend_1m": 1.725,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 Max (0902)",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-09-03",
+      "ctx": 1000000,
+      "modality": "text+image+video->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Spark 1.3 Contributor",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-09-02",
+      "ctx": 1048576,
+      "modality": "text+image+file+video->text",
+      "in_1m": 0.1,
+      "out_1m": 0.2,
+      "blend_1m": 0.125,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.8 Flash (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-09-02",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.375,
+      "out_1m": 1.875,
+      "blend_1m": 0.75,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.8 Flash",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-09-02",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.825,
+      "out_1m": 4.125,
+      "blend_1m": 1.65,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Spark 1.3",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-09-02",
+      "ctx": 1048576,
+      "modality": "text+image+file+video->text",
+      "in_1m": 1.25,
+      "out_1m": 4.25,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Fable 5.1 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-09-01",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 25.0,
+      "blend_1m": 10.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Fable 5.1",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-09-01",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 10.0,
+      "out_1m": 50.0,
+      "blend_1m": 20.0,
+      "is_free": 0
+    },
+    {
+      "name": "IBM: Granite 4.2 8B",
+      "org": "IBM",
+      "open_status": "开源权重",
+      "date": "2026-08-31",
+      "ctx": 131072,
+      "modality": "text->text",
+      "in_1m": 0.06,
+      "out_1m": 0.15,
+      "blend_1m": 0.083,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM Flash Latest",
+      "org": "~z-ai",
+      "open_status": "闭源/API",
+      "date": "2026-08-27",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.074,
+      "out_1m": 0.24,
+      "blend_1m": 0.116,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM Flash Latest (TEE)",
+      "org": "~z-ai",
+      "open_status": "闭源/API",
+      "date": "2026-08-27",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.08,
+      "out_1m": 0.5,
+      "blend_1m": 0.185,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 Flash (batch)",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-08-26",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.023,
+      "out_1m": 0.068,
+      "blend_1m": 0.034,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 Flash",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-08-26",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.074,
+      "out_1m": 0.24,
+      "blend_1m": 0.116,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 Flash (TEE)",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-08-26",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.08,
+      "out_1m": 0.5,
+      "blend_1m": 0.185,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 Flash",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-08-26",
+      "ctx": 1000000,
+      "modality": "text+image+video->text",
+      "in_1m": 0.15,
+      "out_1m": 0.47,
+      "blend_1m": 0.23,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Spark 1.2 Contributor",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-08-21",
+      "ctx": 1048576,
+      "modality": "text+image+file+video->text",
+      "in_1m": 0.1,
+      "out_1m": 0.2,
+      "blend_1m": 0.125,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4 Flash Vision Exp",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-08-21",
+      "ctx": 1048576,
+      "modality": "text+image->text",
+      "in_1m": 0.216,
+      "out_1m": 0.647,
+      "blend_1m": 0.323,
+      "is_free": 0
+    },
+    {
+      "name": "Tencent: Hy-MT2-1.8B",
+      "org": "Tencent",
+      "open_status": "开源权重",
+      "date": "2026-08-20",
+      "ctx": 8192,
+      "modality": "text->text",
+      "in_1m": 0.044,
+      "out_1m": 0.177,
+      "blend_1m": 0.077,
+      "is_free": 0
+    },
+    {
+      "name": "Tencent: Hy-MT2-30B-A3B",
+      "org": "Tencent",
+      "open_status": "开源权重",
+      "date": "2026-08-20",
+      "ctx": 8192,
+      "modality": "text->text",
+      "in_1m": 0.074,
+      "out_1m": 0.295,
+      "blend_1m": 0.129,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM Latest (free)",
+      "org": "~z-ai",
+      "open_status": "闭源/API",
+      "date": "2026-08-19",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "Tencent: Hy-MT2-7B",
+      "org": "Tencent",
+      "open_status": "开源权重",
+      "date": "2026-08-19",
+      "ctx": 8192,
+      "modality": "text->text",
+      "in_1m": 0.074,
+      "out_1m": 0.295,
+      "blend_1m": 0.129,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM Latest",
+      "org": "~z-ai",
+      "open_status": "闭源/API",
+      "date": "2026-08-19",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 1.4,
+      "out_1m": 4.4,
+      "blend_1m": 2.15,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 (free)",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-08-18",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "Z.ai: GLM 5.3",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-08-18",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.07,
+      "out_1m": 1.4,
+      "blend_1m": 0.402,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.3 (batch)",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-08-18",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.28,
+      "out_1m": 1.249,
+      "blend_1m": 0.522,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 27B (TEE)",
+      "org": "Alibaba (Qwen)",
+      "open_status": "开源权重",
+      "date": "2026-08-14",
+      "ctx": 262144,
+      "modality": "text+image+video->text",
+      "in_1m": 0.06,
+      "out_1m": 1.25,
+      "blend_1m": 0.357,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 27B",
+      "org": "Alibaba (Qwen)",
+      "open_status": "开源权重",
+      "date": "2026-08-14",
+      "ctx": 1024000,
+      "modality": "text+image+video->text",
+      "in_1m": 0.035,
+      "out_1m": 1.5,
+      "blend_1m": 0.401,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 27B (batch)",
+      "org": "Alibaba (Qwen)",
+      "open_status": "开源权重",
+      "date": "2026-08-14",
+      "ctx": 262144,
+      "modality": "text+image+video->text",
+      "in_1m": 0.16,
+      "out_1m": 2.0,
+      "blend_1m": 0.62,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.7 Flash (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-08-13",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.375,
+      "out_1m": 1.875,
+      "blend_1m": 0.75,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.7 Flash",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-08-13",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.75,
+      "out_1m": 3.75,
+      "blend_1m": 1.5,
+      "is_free": 0
+    },
+    {
+      "name": "ByteDance Seed: Seed 2.1 Turbo",
+      "org": "ByteDance",
+      "open_status": "闭源/API",
+      "date": "2026-08-12",
+      "ctx": 262144,
+      "modality": "text+image+video->text",
+      "in_1m": 0.5,
+      "out_1m": 2.5,
+      "blend_1m": 1.0,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4 Pro 0813",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-08-12",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 1.32,
+      "out_1m": 3.96,
+      "blend_1m": 1.98,
+      "is_free": 0
+    },
+    {
+      "name": "SpaceXSI: Grok 4.6 (batch)",
+      "org": "x-ai",
+      "open_status": "闭源/API",
+      "date": "2026-08-12",
+      "ctx": 500000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.6,
+      "out_1m": 4.8,
+      "blend_1m": 2.4,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.8 2.4T A95B",
+      "org": "Alibaba (Qwen)",
+      "open_status": "开源权重",
+      "date": "2026-08-12",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "SpaceXSI: Grok 4.6",
+      "org": "x-ai",
+      "open_status": "闭源/API",
+      "date": "2026-08-12",
+      "ctx": 500000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "org": "NVIDIA",
+      "open_status": "开源权重",
+      "date": "2026-08-11",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "NVIDIA: Nemotron 3.5 Lightning",
+      "org": "NVIDIA",
+      "open_status": "开源权重",
+      "date": "2026-08-11",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.03,
+      "out_1m": 0.15,
+      "blend_1m": 0.06,
+      "is_free": 0
+    },
+    {
+      "name": "Sakana: Sakana Namazu",
+      "org": "sakana",
+      "open_status": "闭源/API",
+      "date": "2026-08-11",
+      "ctx": 262144,
+      "modality": "text+image+file->text",
+      "in_1m": 1.9,
+      "out_1m": 6.0,
+      "blend_1m": 2.925,
+      "is_free": 0
+    },
+    {
+      "name": "Upstage: Solar Pro 4",
+      "org": "upstage",
+      "open_status": "闭源/API",
+      "date": "2026-08-10",
+      "ctx": 524288,
+      "modality": "text->text",
+      "in_1m": 0.15,
+      "out_1m": 0.6,
+      "blend_1m": 0.263,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Glimmer 30B",
+      "org": "Meta",
+      "open_status": "开源权重",
+      "date": "2026-08-09",
+      "ctx": 131072,
+      "modality": "text+image->text",
+      "in_1m": 0.13,
+      "out_1m": 0.9,
+      "blend_1m": 0.323,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Glimmer 30B (batch)",
+      "org": "Meta",
+      "open_status": "开源权重",
+      "date": "2026-08-09",
+      "ctx": 131072,
+      "modality": "text+image->text",
+      "in_1m": 0.24,
+      "out_1m": 0.96,
+      "blend_1m": 0.42,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Spark 1.2",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-08-05",
+      "ctx": 1048576,
+      "modality": "text+image+file+video->text",
+      "in_1m": 1.25,
+      "out_1m": 4.25,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4 Flash Latest",
+      "org": "DeepSeek",
+      "open_status": "闭源/API",
+      "date": "2026-08-01",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.06,
+      "out_1m": 0.18,
+      "blend_1m": 0.09,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4 Flash 0731 (batch)",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-07-31",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.048,
+      "out_1m": 0.144,
+      "blend_1m": 0.072,
+      "is_free": 0
+    },
+    {
+      "name": "DeepSeek: DeepSeek V4 Flash 0731",
+      "org": "DeepSeek",
+      "open_status": "开源权重",
+      "date": "2026-07-31",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.06,
+      "out_1m": 0.18,
+      "blend_1m": 0.09,
+      "is_free": 0
+    },
+    {
+      "name": "Thinking Machines: Inkling Small (batch)",
+      "org": "thinkingmachines",
+      "open_status": "开源权重",
+      "date": "2026-07-30",
+      "ctx": 524288,
+      "modality": "text+image+audio->text",
+      "in_1m": 0.36,
+      "out_1m": 0.96,
+      "blend_1m": 0.51,
+      "is_free": 0
+    },
+    {
+      "name": "Thinking Machines: Inkling Small",
+      "org": "thinkingmachines",
+      "open_status": "开源权重",
+      "date": "2026-07-30",
+      "ctx": 524288,
+      "modality": "text+image+audio->text",
+      "in_1m": 0.45,
+      "out_1m": 1.2,
+      "blend_1m": 0.637,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.7 Flash",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-07-27",
+      "ctx": 1000000,
+      "modality": "text+image+video->text",
+      "in_1m": 0.03,
+      "out_1m": 0.13,
+      "blend_1m": 0.055,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Opus 5 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-07-24",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.5,
+      "out_1m": 12.5,
+      "blend_1m": 5.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Opus 5",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-07-24",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 25.0,
+      "blend_1m": 10.0,
+      "is_free": 0
+    },
+    {
+      "name": "inclusionAI: Ling 3.0 Flash",
+      "org": "inclusionai",
+      "open_status": "开源权重",
+      "date": "2026-07-23",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.021,
+      "out_1m": 0.063,
+      "blend_1m": 0.032,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.5 Flash Lite (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-07-21",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.15,
+      "out_1m": 1.25,
+      "blend_1m": 0.425,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.6 Flash (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-07-21",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.375,
+      "out_1m": 1.875,
+      "blend_1m": 0.75,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.5 Flash Lite",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-07-21",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.3,
+      "out_1m": 2.5,
+      "blend_1m": 0.85,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Gemini 3.6 Flash",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-07-21",
+      "ctx": 1048576,
+      "modality": "text+image+file+audio+video->text",
+      "in_1m": 0.75,
+      "out_1m": 3.75,
+      "blend_1m": 1.5,
+      "is_free": 0
+    },
+    {
+      "name": "Auto Router (Beta)",
+      "org": "openrouter",
+      "open_status": "闭源/API",
+      "date": "2026-07-17",
+      "ctx": 2000000,
+      "modality": "text+image+file+audio+video->text+image",
+      "in_1m": null,
+      "out_1m": null,
+      "blend_1m": null,
+      "is_free": 0
+    },
+    {
+      "name": "Thinking Machines: Inkling",
+      "org": "thinkingmachines",
+      "open_status": "开源权重",
+      "date": "2026-07-17",
+      "ctx": 1048576,
+      "modality": "text+image+audio->text",
+      "in_1m": 1.2,
+      "out_1m": 5.0,
+      "blend_1m": 2.15,
+      "is_free": 0
+    },
+    {
+      "name": "Meta: Muse Spark 1.1",
+      "org": "Meta",
+      "open_status": "闭源/API",
+      "date": "2026-07-16",
+      "ctx": 1048576,
+      "modality": "text+image+file+video->text",
+      "in_1m": 1.25,
+      "out_1m": 4.25,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "MoonshotAI: Kimi K3",
+      "org": "Moonshot (Kimi)",
+      "open_status": "开源权重",
+      "date": "2026-07-16",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.192,
+      "out_1m": 15.9,
+      "blend_1m": 4.119,
+      "is_free": 0
+    },
+    {
+      "name": "MoonshotAI: Kimi K3 (batch)",
+      "org": "Moonshot (Kimi)",
+      "open_status": "开源权重",
+      "date": "2026-07-16",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 2.28,
+      "out_1m": 11.4,
+      "blend_1m": 4.56,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Luna Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.1,
+      "out_1m": 0.6,
+      "blend_1m": 0.225,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Luna (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.1,
+      "out_1m": 0.6,
+      "blend_1m": 0.225,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Luna Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.2,
+      "out_1m": 1.2,
+      "blend_1m": 0.45,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Luna",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 0.2,
+      "out_1m": 1.2,
+      "blend_1m": 0.45,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Terra Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 6.0,
+      "blend_1m": 2.25,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Terra (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 6.0,
+      "blend_1m": 2.25,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Terra Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 12.0,
+      "blend_1m": 4.5,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Terra",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 12.0,
+      "blend_1m": 4.5,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Sol Pro (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.5,
+      "out_1m": 15.0,
+      "blend_1m": 5.625,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Sol (batch)",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.5,
+      "out_1m": 15.0,
+      "blend_1m": 5.625,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Sol Pro",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 30.0,
+      "blend_1m": 11.25,
+      "is_free": 0
+    },
+    {
+      "name": "OpenAI: GPT-5.6 Sol",
+      "org": "OpenAI",
+      "open_status": "闭源/API",
+      "date": "2026-07-09",
+      "ctx": 1050000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 30.0,
+      "blend_1m": 11.25,
+      "is_free": 0
+    },
+    {
+      "name": "SpaceXSI: Grok 4.5",
+      "org": "x-ai",
+      "open_status": "闭源/API",
+      "date": "2026-07-08",
+      "ctx": 500000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "xAI: Grok Latest",
+      "org": "~x-ai",
+      "open_status": "闭源/API",
+      "date": "2026-07-08",
+      "ctx": 500000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.0,
+      "is_free": 0
+    },
+    {
+      "name": "AionLabs: Aion-3.0-Mini",
+      "org": "aion-labs",
+      "open_status": "闭源/API",
+      "date": "2026-07-07",
+      "ctx": 131072,
+      "modality": "text->text",
+      "in_1m": 0.7,
+      "out_1m": 1.4,
+      "blend_1m": 0.875,
+      "is_free": 0
+    },
+    {
+      "name": "AionLabs: Aion-3.0",
+      "org": "aion-labs",
+      "open_status": "闭源/API",
+      "date": "2026-07-07",
+      "ctx": 131072,
+      "modality": "text->text",
+      "in_1m": 3.0,
+      "out_1m": 6.0,
+      "blend_1m": 3.75,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-06-30",
+      "ctx": 65536,
+      "modality": "text+image->text+image",
+      "in_1m": 0.125,
+      "out_1m": 0.75,
+      "blend_1m": 0.281,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-06-30",
+      "ctx": 65536,
+      "modality": "text+image->text+image",
+      "in_1m": 0.25,
+      "out_1m": 1.5,
+      "blend_1m": 0.562,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Sonnet 5 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-06-30",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 1.0,
+      "out_1m": 5.0,
+      "blend_1m": 2.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Sonnet 5",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-06-30",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.0,
+      "out_1m": 10.0,
+      "blend_1m": 4.0,
+      "is_free": 0
+    },
+    {
+      "name": "Sakana: Fugu Ultra",
+      "org": "sakana",
+      "open_status": "闭源/API",
+      "date": "2026-06-24",
+      "ctx": 1000000,
+      "modality": "text+image->text",
+      "in_1m": 5.0,
+      "out_1m": 30.0,
+      "blend_1m": 11.25,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-06-18",
+      "ctx": 131072,
+      "modality": "text+image->text+image",
+      "in_1m": 0.5,
+      "out_1m": 3.0,
+      "blend_1m": 1.125,
+      "is_free": 0
+    },
+    {
+      "name": "Google: Nano Banana Pro (Gemini 3 Pro Image)",
+      "org": "Google",
+      "open_status": "闭源/API",
+      "date": "2026-06-18",
+      "ctx": 131072,
+      "modality": "text+image->text+image",
+      "in_1m": 2.0,
+      "out_1m": 12.0,
+      "blend_1m": 4.5,
+      "is_free": 0
+    },
+    {
+      "name": "Z.ai: GLM 5.2",
+      "org": "z-ai",
+      "open_status": "开源权重",
+      "date": "2026-06-16",
+      "ctx": 1048576,
+      "modality": "text->text",
+      "in_1m": 0.62,
+      "out_1m": 2.42,
+      "blend_1m": 1.07,
+      "is_free": 0
+    },
+    {
+      "name": "OpenRouter: Fusion",
+      "org": "openrouter",
+      "open_status": "闭源/API",
+      "date": "2026-06-13",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": null,
+      "out_1m": null,
+      "blend_1m": null,
+      "is_free": 0
+    },
+    {
+      "name": "MoonshotAI: Kimi K2.7 Code",
+      "org": "Moonshot (Kimi)",
+      "open_status": "开源权重",
+      "date": "2026-06-12",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.63,
+      "out_1m": 3.5,
+      "blend_1m": 1.347,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Fable 5 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-06-09",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 25.0,
+      "blend_1m": 10.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Fable Latest",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-06-09",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 8.0,
+      "out_1m": 40.0,
+      "blend_1m": 16.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Fable 5",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-06-09",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 10.0,
+      "out_1m": 50.0,
+      "blend_1m": 20.0,
+      "is_free": 0
+    },
+    {
+      "name": "NVIDIA: Nemotron 3 Ultra (free)",
+      "org": "NVIDIA",
+      "open_status": "开源权重",
+      "date": "2026-06-04",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": 0.0,
+      "out_1m": 0.0,
+      "blend_1m": 0.0,
+      "is_free": 1
+    },
+    {
+      "name": "NVIDIA: Nemotron 3 Ultra",
+      "org": "NVIDIA",
+      "open_status": "开源权重",
+      "date": "2026-06-04",
+      "ctx": 262144,
+      "modality": "text->text",
+      "in_1m": 0.5,
+      "out_1m": 2.2,
+      "blend_1m": 0.925,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.7 Plus (batch)",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-06-03",
+      "ctx": 262144,
+      "modality": "text+image->text",
+      "in_1m": 0.23,
+      "out_1m": 0.92,
+      "blend_1m": 0.403,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.7 Plus",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-06-03",
+      "ctx": 1000000,
+      "modality": "text+image->text",
+      "in_1m": 0.32,
+      "out_1m": 1.28,
+      "blend_1m": 0.56,
+      "is_free": 0
+    },
+    {
+      "name": "MiniMax: MiniMax M3 (batch)",
+      "org": "MiniMax",
+      "open_status": "开源权重",
+      "date": "2026-05-31",
+      "ctx": 524288,
+      "modality": "text+image+video->text",
+      "in_1m": 0.224,
+      "out_1m": 0.88,
+      "blend_1m": 0.388,
+      "is_free": 0
+    },
+    {
+      "name": "MiniMax: MiniMax M3",
+      "org": "MiniMax",
+      "open_status": "开源权重",
+      "date": "2026-05-31",
+      "ctx": 1048576,
+      "modality": "text+image+video->text",
+      "in_1m": 0.3,
+      "out_1m": 1.2,
+      "blend_1m": 0.525,
+      "is_free": 0
+    },
+    {
+      "name": "StepFun: Step 3.7 Flash",
+      "org": "StepFun",
+      "open_status": "开源权重",
+      "date": "2026-05-28",
+      "ctx": 256000,
+      "modality": "text+image+video->text",
+      "in_1m": 0.2,
+      "out_1m": 1.15,
+      "blend_1m": 0.438,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Opus 4.8 (batch)",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-05-27",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 2.5,
+      "out_1m": 12.5,
+      "blend_1m": 5.0,
+      "is_free": 0
+    },
+    {
+      "name": "Anthropic: Claude Opus 4.8",
+      "org": "Anthropic",
+      "open_status": "闭源/API",
+      "date": "2026-05-27",
+      "ctx": 1000000,
+      "modality": "text+image+file->text",
+      "in_1m": 5.0,
+      "out_1m": 25.0,
+      "blend_1m": 10.0,
+      "is_free": 0
+    },
+    {
+      "name": "Qwen: Qwen3.7 Max",
+      "org": "Alibaba (Qwen)",
+      "open_status": "闭源/API",
+      "date": "2026-05-21",
+      "ctx": 1000000,
+      "modality": "text->text",
+      "in_1m": 1.475,
+      "out_1m": 4.425,
+      "blend_1m": 2.212,
+      "is_free": 0
+    }
+  ],
+  "country_dist": [
+    {
+      "country": "美国",
+      "total": 506,
+      "open": 178,
+      "closed": 302
+    },
+    {
+      "country": "中国",
+      "total": 172,
+      "open": 98,
+      "closed": 68
+    },
+    {
+      "country": "英国",
+      "total": 46,
+      "open": 6,
+      "closed": 38
+    },
+    {
+      "country": "韩国",
+      "total": 25,
+      "open": 19,
+      "closed": 5
+    },
+    {
+      "country": "德国",
+      "total": 11,
+      "open": 8,
+      "closed": 2
+    },
+    {
+      "country": "法国",
+      "total": 9,
+      "open": 6,
+      "closed": 3
+    },
+    {
+      "country": "加拿大",
+      "total": 9,
+      "open": 4,
+      "closed": 2
+    },
+    {
+      "country": "以色列",
+      "total": 5,
+      "open": 3,
+      "closed": 2
+    },
+    {
+      "country": "日本",
+      "total": 4,
+      "open": 3,
+      "closed": 1
+    },
+    {
+      "country": "Saudi Arabia",
+      "total": 4,
+      "open": 0,
+      "closed": 4
+    },
+    {
+      "country": "瑞士",
+      "total": 3,
+      "open": 1,
+      "closed": 2
+    },
+    {
+      "country": "新加坡",
+      "total": 3,
+      "open": 2,
+      "closed": 1
+    }
+  ],
+  "org_dist": [
+    {
+      "org": "Google",
+      "country": "美国",
+      "total": 78,
+      "open": 18,
+      "frontier": 13
+    },
+    {
+      "org": "OpenAI",
+      "country": "美国",
+      "total": 78,
+      "open": 8,
+      "frontier": 15
+    },
+    {
+      "org": "Google DeepMind",
+      "country": "英国",
+      "total": 76,
+      "open": 8,
+      "frontier": 5
+    },
+    {
+      "org": "Meta",
+      "country": "美国",
+      "total": 75,
+      "open": 56,
+      "frontier": 5
+    },
+    {
+      "org": "Alibaba (Qwen)",
+      "country": "中国",
+      "total": 38,
+      "open": 26,
+      "frontier": 0
+    },
+    {
+      "org": "NVIDIA",
+      "country": "美国",
+      "total": 26,
+      "open": 17,
+      "frontier": 3
+    },
+    {
+      "org": "Anthropic",
+      "country": "美国",
+      "total": 25,
+      "open": 0,
+      "frontier": 3
+    },
+    {
+      "org": "Microsoft",
+      "country": "美国",
+      "total": 23,
+      "open": 4,
+      "frontier": 1
+    },
+    {
+      "org": "Tsinghua University",
+      "country": "中国",
+      "total": 15,
+      "open": 10,
+      "frontier": 0
+    },
+    {
+      "org": "Baidu",
+      "country": "中国",
+      "total": 13,
+      "open": 5,
+      "frontier": 1
+    },
+    {
+      "org": "Carnegie Mellon University (CMU)",
+      "country": "美国",
+      "total": 13,
+      "open": 5,
+      "frontier": 2
+    },
+    {
+      "org": "ByteDance",
+      "country": "中国",
+      "total": 13,
+      "open": 2,
+      "frontier": 0
+    },
+    {
+      "org": "Stanford University",
+      "country": "美国",
+      "total": 12,
+      "open": 7,
+      "frontier": 0
+    },
+    {
+      "org": "DeepSeek",
+      "country": "中国",
+      "total": 11,
+      "open": 11,
+      "frontier": 0
+    },
+    {
+      "org": "xAI",
+      "country": "美国",
+      "total": 10,
+      "open": 1,
+      "frontier": 3
+    },
+    {
+      "org": "Zhipu AI (GLM)",
+      "country": "中国",
+      "total": 10,
+      "open": 8,
+      "frontier": 1
+    },
+    {
+      "org": "University of Washington",
+      "country": "美国",
+      "total": 9,
+      "open": 3,
+      "frontier": 0
+    },
+    {
+      "org": "Mistral AI",
+      "country": "法国",
+      "total": 8,
+      "open": 6,
+      "frontier": 0
+    }
+  ]
+}
