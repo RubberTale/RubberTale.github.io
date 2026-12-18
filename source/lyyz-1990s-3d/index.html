@@ -536,7 +536,12 @@ const LM = [
   {
     id: 'sandaomen', name: '三道门', major: true, x: 60, z: 84, y: 11,
     cam: [38, 11, 98], look: [62, 4, 84], walk: [44, 86, -1.5],
-    desc: '与电教楼东门齐平向东排开的三座独立平顶方柱门，自西向东依次为「奋斗之门」「智慧之门」「成功之门」。穿过三道门便通往男生宿舍楼与主教学楼。',
+    desc: '与电教楼东门齐平向东排开的三座独立平顶方柱门，自西向东依次为「奋斗之门」「智慧之门」「成功之门」。穿过三道门便通往男生宿舍楼与主教学楼，南侧绿荫中便是柏地亭。',
+  },
+  {
+    id: 'baiditing', name: '柏地亭', major: false, x: 63, z: 102, y: 10,
+    cam: [54, 8, 118], look: [63, 3.6, 102], walk: [56, 112, -0.5],
+    desc: '坐落在三道门南侧绿树掩映中的标志性现代风格白瓷砖圆亭——柏地亭。错落挺立的白色圆柱、弧形白顶、两侧外延方框门架与红褐色石凳，主柱顶端竖写金色「柏地亭」三字。',
   },
   {
     id: 'boys_dorm', name: '男生宿舍楼', major: true, x: 108, z: 76, y: 13,
@@ -611,7 +616,7 @@ const LM = [
 ];
 
 const TOUR_IDS = ['gate', 'birch', 'lab', 'gym_open', 'sandaomen', 'boys_dorm', 'toilet', 'teaching', 'old_class', 'girls_dorm', 'stadium', 'rostrum', 'watertower', 'city_gym', 'canteen'];
-const QUICK_VIEWS = ['gate', 'library', 'lab', 'dianjiaolou', 'dengzihui', 'gym_open', 'bio_garden', 'sandaomen', 'boys_dorm', 'toilet', 'teaching', 'bikes', 'old_class', 'girls_dorm', 'small_teaching', 'staff_dorm', 'stadium', 'rostrum', 'sw_banyan', 'old_camphor', 'watertower', 'city_gym', 'canteen', 'birch'];
+const QUICK_VIEWS = ['gate', 'library', 'lab', 'dianjiaolou', 'dengzihui', 'gym_open', 'bio_garden', 'sandaomen', 'baiditing', 'boys_dorm', 'toilet', 'teaching', 'bikes', 'old_class', 'girls_dorm', 'small_teaching', 'staff_dorm', 'stadium', 'rostrum', 'sw_banyan', 'old_camphor', 'watertower', 'city_gym', 'canteen', 'birch'];
 
 // ===== 01b_osm_data.js =====
 // 实测 OSM 校园轮廓（WAY 389536156）与周边主干道
@@ -1868,36 +1873,40 @@ function buildAllLandmarksLYYZ() {
   const cBrick = C('#9c5340'), cRed = C('#8a261e'), cRoof = C('#4c525a'), cDark = C('#2a3036');
   const cCream = C('#dcd4c2'), cGrey = C('#b8b3a8'), cWhite = C('#e8e4da');
 
-  // 1. 和平路正门（(48, 151)，面朝和平路：90年代普通敞开式大铁门 + 右侧传达室）
+  // 1. 和平路正门（(48, 151)，面朝和平路：普通四四方方带平顶门框 + 2.4m高敞开式大铁门 + 右侧传达室）
   {
     const gx = 48, gz = 151, gy = terrainH(gx, gz), rot = 0.11;
     const cIron = C('#273138');
     for (const b of [A, R, M, S, GL, GW]) b.push().translate(gx, gy, gz).rotY(rot);
     S.box(0, 0.05, 0, 24.0, 0.14, 10.5, C('#a8a399'));
-    // 左右细铁门立轴（无厚重砖石门柱）+ 敞开式对开大铁门扇（带竖向铁栅栏与斜拉筋）
+    // 四四方方的简洁平顶门框（总高约 3.2m，无厚重装饰柱头）
     for (const side of [-1, 1]) {
-      const hingeX = side * 6.4;
-      M.cyl(hingeX, 0.06, 0, 0.11, 0.11, 2.55, 8, cIron);
-      M.push().translate(hingeX, 0.06, 0).rotY(side * 1.15); // 门扇向内敞开
-      const leafW = 4.6, leafH = 2.35;
+      const px2 = side * 5.2;
+      M.box(px2, 1.38, 0, 0.68, 2.72, 0.78, cCream);
+      // 2.35m 高敞开式对开大铁门扇（竖向铁栅栏，向内敞开）
+      const hingeX = side * 4.82;
+      M.push().translate(hingeX, 0.06, 0).rotY(side * 1.15);
+      const leafW = 4.2, leafH = 2.35;
       const dx = -side * leafW * 0.5;
       M.box(dx, 0.25, 0, leafW, 0.10, 0.08, cIron);
       M.box(dx, leafH * 0.52, 0, leafW, 0.08, 0.07, cIron);
       M.box(dx, leafH - 0.12, 0, leafW, 0.10, 0.08, cIron);
       M.box(-side * leafW, leafH * 0.5, 0, 0.10, leafH, 0.08, cIron);
-      for (let k = 1; k <= 12; k++) {
-        M.box(-side * (k * leafW / 13), leafH * 0.5, 0, 0.045, leafH - 0.14, 0.045, cIron);
+      for (let k = 1; k <= 11; k++) {
+        M.box(-side * (k * leafW / 12), leafH * 0.5, 0, 0.045, leafH - 0.14, 0.045, cIron);
       }
       M.pop();
     }
+    // 四四方方的平顶门头横梁与薄压顶
+    M.box(0, 2.98, 0, 11.4, 0.58, 1.28, cCream);
+    S.box(0, 3.32, 0, 11.8, 0.14, 1.48, cGrey);
     // 右侧小传达室（门卫室）
-    M.box(10.8, 1.5, -0.5, 4.6, 3.0, 3.4, cCream);
-    GL.box(10.8, 1.7, 1.24, 2.8, 1.15, 0.1, C('#3a586b'));
-    GW.box(10.8, 1.7, 1.16, 2.4, 0.95, 0.08, _warmGlow);
-    R.box(10.8, 3.18, -0.5, 5.2, 0.32, 4.0, cRoof);
+    M.box(9.6, 1.45, -0.4, 4.4, 2.9, 3.2, cCream);
+    GL.box(9.6, 1.65, 1.24, 2.6, 1.1, 0.1, C('#3a586b'));
+    GW.box(9.6, 1.65, 1.16, 2.2, 0.92, 0.08, _warmGlow);
+    R.box(9.6, 3.05, -0.4, 4.8, 0.26, 3.6, cRoof);
     for (const b of [A, R, M, S, GL, GW]) b.pop();
-    // 校名牌匾挂在传达室临街一侧墙面
-    addPlaque('福建省龙岩第一中学', gx + Math.cos(rot) * 10.8 + Math.sin(rot) * 1.32, gy + 2.85, gz - Math.sin(rot) * 10.8 + Math.cos(rot) * 1.32, rot, 4.4, 0.72, { bg: '#f5f2ea', fg: '#8e1c16', border: '#8e1c16' });
+    addPlaque('福建省龙岩第一中学', gx + Math.sin(rot) * 0.72, gy + 2.98, gz + Math.cos(rot) * 0.72, rot, 6.2, 0.78, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
   }
 
   // 2. 教学楼与旧教学楼之间：长条形自行车停车棚（44m × 6.2m，内停成排90年代自行车）
@@ -2176,6 +2185,93 @@ function buildAllLandmarksLYYZ() {
     M.box(-1.05, 1.0, 0.15, 0.85, 1.85, 0.08, cDark);
     M.box(1.05, 1.0, 0.15, 0.85, 1.85, 0.08, cDark);
     for (const b of [A, M, S]) b.pop();
+  }
+
+  // 4e. 三道门南侧：柏地亭（标志性90年代白色马赛克圆柱 + 弧形白顶 + 两侧外延方框门架 + 红褐石凳）
+  {
+    const bx = 63, bz = 102, by = terrainH(bx, bz), rot = 0.11;
+    const cTile = C('#f1f2ee'), cTileShade = C('#e4e6e0'), cStoneRed = C('#7c4a38'), cStoneTop = C('#965c46');
+    for (const b of [A, M, S]) b.push().translate(bx, by, bz).rotY(rot);
+
+    // 两级红褐色花岗岩圆形台阶地基
+    S.cyl(0, 0, 0, 5.2, 5.2, 0.22, 24, cStoneRed);
+    S.cyl(0, 0.22, 0, 4.65, 4.65, 0.20, 24, cStoneTop);
+    S.cyl(0, 0.42, 0, 4.35, 4.35, 0.06, 24, C('#c6bfb4'));
+
+    // 围绕圆周的红褐色大理石长凳（分段排布在柱间）
+    for (let i = 0; i < 6; i++) {
+      const a0 = i * TAU / 6 + 0.28;
+      for (let s = 0; s < 3; s++) {
+        const a = a0 + s * 0.22;
+        const rx = Math.sin(a) * 3.85, rz = Math.cos(a) * 3.85;
+        A.push().translate(rx, 0.48, rz).rotY(a);
+        if (s === 1) A.box(0, 0.24, 0, 0.22, 0.46, 0.42, cStoneRed);
+        A.box(0, 0.52, 0, 0.92, 0.12, 0.48, cStoneTop);
+        A.pop();
+      }
+    }
+
+    // 6 根环形白色马赛克圆柱（高低错落，管风琴式现代韵律）
+    const ringCols = [
+      { a: 0.0,   r: 0.44, h: 6.25 }, // 正南主柱（最高，竖写「柏地亭」）
+      { a: 0.58,  r: 0.36, h: 5.35 }, // 东南前侧高柱
+      { a: 1.55,  r: 0.34, h: 4.55 }, // 东侧柱
+      { a: 2.65,  r: 0.34, h: 4.55 }, // 东北柱
+      { a: 3.65,  r: 0.34, h: 4.55 }, // 西北柱
+      { a: 5.55,  r: 0.38, h: 5.75 }, // 西南前侧高柱
+    ];
+    for (const c of ringCols) {
+      M.cyl(Math.sin(c.a) * 3.85, 0.42, Math.cos(c.a) * 3.85, c.r, c.r, c.h, 14, cTile);
+    }
+
+    // 白色弧形环状厚顶板与挑檐（主体圆亭顶盖 y = 3.75..4.85）
+    M.cyl(0, 3.72, 0, 4.15, 4.15, 0.22, 24, cTileShade);
+    for (let i = 0; i < 20; i++) {
+      const a = (i + 0.5) * TAU / 20;
+      const fx = Math.sin(a) * 4.02, fz = Math.cos(a) * 4.02;
+      const segH = (Math.cos(a) > 0.35 && Math.sin(a) < -0.15) ? 1.45 : 1.05;
+      M.push().translate(fx, 3.75 + segH * 0.5, fz).rotY(a);
+      M.box(0, 0, 0, 1.32, segH, 0.32, cTile);
+      M.pop();
+    }
+
+    // 左右两侧向外伸展的白色现代方框门架 + 外侧圆柱（照片标志性左右双翼！）
+    for (const side of [-1, 1]) {
+      const ox = side * 6.35;
+      // 外侧两根独立白柱 + 方柱框
+      M.box(ox, 2.38, 0.55, 0.46, 4.76, 0.46, cTile);
+      M.box(ox, 2.38, -1.65, 0.46, 4.76, 0.46, cTile);
+      M.cyl(side * 5.25, 0.0, 1.95, 0.36, 0.36, 5.15, 14, cTile);
+      // 横向贯通白梁（连接主圆亭与外侧门架）
+      M.box(side * 5.05, 4.55, 0.55, 3.1, 0.44, 0.42, cTile);
+      M.box(side * 5.05, 4.55, -1.65, 3.1, 0.44, 0.42, cTile);
+      M.box(ox, 4.55, -0.55, 0.42, 0.44, 2.6, cTile);
+    }
+
+    for (const b of [A, M, S]) b.pop();
+
+    // 正南最高主柱上的金色竖排「柏 地 亭」题字
+    const vTex = canvasTex(128, 360, (g, cw, ch) => {
+      g.fillStyle = '#f1f2ee';
+      g.fillRect(0, 0, cw, ch);
+      g.fillStyle = '#a87d2e';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = 'italic bold 78px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","SimSun",serif';
+      g.shadowColor = 'rgba(0,0,0,0.35)';
+      g.shadowBlur = 4;
+      g.fillText('柏', cw / 2, ch * 0.22);
+      g.fillText('地', cw / 2, ch * 0.52);
+      g.fillText('亭', cw / 2, ch * 0.82);
+    }, false);
+    const vMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.68, 1.88),
+      withClip(new THREE.MeshStandardMaterial({ map: vTex, roughness: 0.45, metalness: 0.22 }), 0)
+    );
+    const colDist = 3.85 + 0.455;
+    vMesh.position.set(bx + Math.sin(rot) * colDist, by + 5.25, bz + Math.cos(rot) * colDist);
+    vMesh.rotation.y = rot;
+    PLAQUES.push(vMesh);
   }
 
   // 5. 男生宿舍东南角：圆形厕所
@@ -2633,6 +2729,7 @@ function canPlantTree(x, z, allowOutside) {
   if (Math.hypot(x - 136, z - 88) < 7.5) return false;
   if (Math.hypot(x - 88, z + 158) < 7.0) return false;
   if (sdBoxRot(x, z, 60, 84, 14, 6.5, -0.11) < 1.5) return false;
+  if (Math.hypot(x - 63, z - 102) < 8.5) return false;
   if (Math.hypot(x - 34.8, z - 85.4) < 5.5) return false;
   if (sdBoxRot(x, z, 110, 53, 11, 5.5, -0.11) < 1.5) return false;
   if (sdBoxRot(x, z, 64, -13, 9.5, 4.5, -0.12) < 1.5) return false;
@@ -3874,6 +3971,8 @@ function makeMiniMap(onMove) {
     g.beginPath(); traceRing(g, [[79.8, 21.8], [123.5, 17.0], [124.2, 23.2], [80.5, 28.0]]); g.fill();
     g.fillStyle = 'rgba(235,228,210,.78)';
     g.beginPath(); g.arc(mx(136), my(88), Math.max(2.2, 4.8 * sc), 0, TAU); g.fill();
+    g.fillStyle = 'rgba(244,245,240,.85)';
+    g.beginPath(); g.arc(mx(63), my(102), Math.max(2.4, 5.2 * sc), 0, TAU); g.fill();
 
     hitList = [];
     for (const l of LM) {
