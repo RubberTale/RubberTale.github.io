@@ -93,16 +93,26 @@
   }
   #countText { color: var(--muted); font-size: 12px; white-space: nowrap; }
   .reset { font-size: 12px; }
-  .region-list { border-top: 1px solid var(--hair); max-height: 34%; overflow-y: auto; flex-shrink: 0; }
+  .region-list { border-top: 1px solid var(--hair); max-height: 44%; overflow-y: auto; flex-shrink: 0; }
   .region-head {
     display: flex; align-items: center; gap: 8px; width: 100%;
-    padding: 8px 14px; border: none; background: none; cursor: pointer;
+    padding: 6px 14px; border: none; background: none; cursor: pointer;
     font-size: 13px; color: var(--ink); font-family: inherit; text-align: left;
   }
   .region-head:hover { background: var(--panel-2); }
   .region-count { margin-left: auto; color: var(--muted); font-size: 12px; }
   .route-dot { width: 12px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+  .battle-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 1.5px rgba(0,0,0,.22); }
   .route-name { font-weight: 600; }
+  .route-label-row {
+    display: flex; align-items: center; padding: 7px 14px 4px;
+    font-size: 11.5px; color: var(--ink-2); font-weight: 600; letter-spacing: .04em;
+    border-top: 1px solid var(--hair);
+  }
+  .route-label-row:first-of-type { border-top: none; }
+  .cat-toggle {
+    margin-left: auto; padding: 2px 8px; font-size: 11px; border-radius: 6px;
+  }
   .route-label { padding: 8px 14px 3px; font-size: 11.5px; color: var(--ink-2); font-weight: 600; letter-spacing: .04em; }
   .route-panel-head { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
   .route-panel-arrow { width: 14px; font-size: 9px; color: var(--muted); flex-shrink: 0; }
@@ -176,12 +186,26 @@
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c), 0 1px 4px rgba(0,0,0,.45);
   }
   .battle-pin {
-    width: 32px; height: 32px; border-radius: 50%;
+    width: 30px; height: 30px; border-radius: 50%;
     background: radial-gradient(circle at 32% 28%, #ffd76b, #e0a418 72%);
-    color: #5a3d00; font-size: 15px; font-weight: 700; line-height: 1;
+    color: #5a3d00; font-size: 14px; font-weight: 700; line-height: 1;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(224,164,24,.6), 0 2px 6px rgba(0,0,0,.45);
   }
+  .leaflet-tooltip.battle-label {
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color: var(--ink);
+    border: 1px solid var(--hair-2);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    box-shadow: 0 1px 4px rgba(0,0,0,.18);
+    white-space: nowrap;
+  }
+  .leaflet-tooltip.battle-label::before { display: none; }
+  .battle-label .bl-year { color: var(--muted); font-weight: 500; margin-left: 3px; font-size: 10.5px; }
   .arrow-head {
     display: block; font-size: 17px; line-height: 1;
     filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
@@ -201,7 +225,7 @@
 <header>
   <h1>《罗马人的故事》地名地图</h1>
   <span class="sub">罗马帝国的兴亡地理 —— 对照盐野七生《罗马人的故事》阅读</span>
-  <span class="sub" style="font-size: 11.5px; opacity: 0.8;">| 更新时间: <span id="lastUpdate">2026-09-10 12:00:01 (CST)</span></span>
+  <span class="sub" style="font-size: 11.5px; opacity: 0.8;">| 更新时间: <span id="lastUpdate">2026-12-18 15:44:24 (CST)</span></span>
   <div class="spacer"></div>
   <button id="themeToggle" class="btn" type="button" aria-label="切换明暗主题">🌙 深色模式</button>
 </header>
@@ -216,7 +240,8 @@
       <button id="resetBtn" class="btn reset" type="button">重置</button>
     </div>
     <div id="regionList" class="region-list"></div>
-    <div id="routeList" class="region-list" style="max-height:none;"></div>
+    <div id="battleList" class="region-list"></div>
+    <div id="routeList" class="region-list"></div>
     <div id="countText" style="padding:6px 14px;"></div>
     <div id="placeList" class="place-list"></div>
   </aside>
@@ -238,9 +263,12 @@ const COLORS = {
   light: {城市:'#2a78d6',港口:'#1baf7a',要塞:'#4a3aa7',战场:'#e34948',河流:'#0097a7',湖泊:'#0097a7',海峡:'#0097a7',海洋:'#0097a7',岛屿:'#eb6834',山脉:'#2f7a00',山丘:'#2f7a00',行省:'#eda100',地区:'#eda100'},
   dark:  {城市:'#3f8fd9',港口:'#1faa75',要塞:'#9085e9',战场:'#d65757',河流:'#22a8b8',湖泊:'#22a8b8',海峡:'#22a8b8',海洋:'#22a8b8',岛屿:'#e08a3f',山脉:'#3d9a40',山丘:'#3d9a40',行省:'#d9a92b',地区:'#d9a92b'}
 };
-const SIDE_COLORS = {
-  rome:     { light: '#e34948', dark: '#d65757' },
-  carthage: { light: '#2a78d6', dark: '#3f8fd9' }
+const SIDE_META = {
+  rome:     { label: '罗马', sideLabel: '罗马一方', light: '#e34948', dark: '#d65757' },
+  carthage: { label: '迦太基', sideLabel: '迦太基一方', light: '#2a78d6', dark: '#3f8fd9' },
+  gaul:     { label: '高卢', sideLabel: '高卢一方', light: '#2a78d6', dark: '#3f8fd9' },
+  german:   { label: '日耳曼', sideLabel: '日耳曼一方', light: '#7b5ea7', dark: '#9c7ec9' },
+  briton:   { label: '不列颠', sideLabel: '不列颠一方', light: '#0f7a8c', dark: '#22a8b8' }
 };
 
 let places = [];
@@ -257,6 +285,10 @@ const routes = [];
 let routeLayer = null;
 const routePolylines = {};
 const routeEnabled = {};
+const battles = [];
+let battleLayer = null;
+const battleGroups = {};
+const battleEnabled = {};
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -369,6 +401,101 @@ function renderRegions() {
 }
 
 let routesOpen = false;
+let battlesOpen = false;
+
+function renderBattles() {
+  const box = document.getElementById('battleList');
+  if (!battles.length) { box.innerHTML = ''; return; }
+  battles.forEach(b => { if (battleEnabled[b.id] === undefined) battleEnabled[b.id] = false; });
+  const groups = {};
+  battles.forEach(b => { (groups[b.category || '战役'] ||= []).push(b); });
+  const allBattlesOn = battles.every(b => battleEnabled[b.id]);
+  const activeCount = battles.filter(b => battleEnabled[b.id]).length;
+  box.innerHTML =
+    `<button class="region-head route-panel-head" data-battle-panel aria-expanded="${battlesOpen}">
+       <span class="route-panel-arrow">${battlesOpen ? '▼' : '▶'}</span>
+       <span class="route-name">战役</span>
+       <span class="region-count">${activeCount > 0 ? `已选 ${activeCount}/${battles.length}` : `${battles.length} 场 · 点击展开`}</span>
+     </button>
+     <div id="battleGroups"${battlesOpen ? '' : ' hidden'}>
+       <div style="display:flex;align-items:center;padding:4px 14px;background:var(--panel-2);">
+         <span style="font-size:11.5px;color:var(--ink-2);">批量控制</span>
+         <button id="toggleAllBattles" class="btn reset" style="margin-left:auto;padding:2px 8px;font-size:11px;" type="button">${allBattlesOn ? '全不选' : '全选'}</button>
+       </div>` +
+    Object.keys(groups).map(cat => {
+      const catOn = groups[cat].every(b => battleEnabled[b.id]);
+      return `<div class="route-label-row">
+         <span>${esc(cat)}（${groups[cat].length}）</span>
+         <button class="btn reset cat-toggle" data-battle-cat="${esc(cat)}" type="button">${catOn ? '隐藏本组' : '显示本组'}</button>
+       </div>` + groups[cat].map(b =>
+        `<button class="region-head${battleEnabled[b.id] ? ' on' : ''}" data-battle="${esc(b.id)}" aria-pressed="${battleEnabled[b.id]}">
+           <span class="region-check">${battleEnabled[b.id] ? '✓' : ''}</span>
+           <span class="battle-dot" style="background:${b.color}"></span>
+           <span class="route-name">${esc(b.name_zh)}</span>
+           <span class="region-count">${esc(b.year_label || '')}</span>
+         </button>`).join('');
+    }).join('') +
+    '</div>';
+
+  box.querySelector('#toggleAllBattles').addEventListener('click', () => {
+    const nextState = !battles.every(b => battleEnabled[b.id]);
+    battles.forEach(b => battleEnabled[b.id] = nextState);
+    renderBattles();
+    applyBattleVisibility();
+    if (nextState) fitBattlesBounds(battles);
+  });
+
+  box.querySelector('.route-panel-head').addEventListener('click', () => {
+    battlesOpen = !battlesOpen;
+    document.getElementById('battleGroups').hidden = !battlesOpen;
+    const head = box.querySelector('.route-panel-head');
+    head.setAttribute('aria-expanded', battlesOpen);
+    head.querySelector('.route-panel-arrow').textContent = battlesOpen ? '▼' : '▶';
+  });
+
+  box.querySelectorAll('[data-battle-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.battleCat;
+      const items = groups[cat] || [];
+      const nextState = !items.every(b => battleEnabled[b.id]);
+      items.forEach(b => battleEnabled[b.id] = nextState);
+      renderBattles();
+      applyBattleVisibility();
+      if (nextState) fitBattlesBounds(items);
+    });
+  });
+
+  box.querySelectorAll('.region-head[data-battle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.battle;
+      battleEnabled[id] = !battleEnabled[id];
+      renderBattles();
+      applyBattleVisibility();
+      if (battleEnabled[id]) {
+        const b = battles.find(x => x.id === id);
+        if (b && b.battle_pos) {
+          map.flyTo(b.battle_pos, Math.min(12, Math.max(map.getZoom(), 10)), { duration: 0.8 });
+        }
+      }
+    });
+  });
+  applyBattleVisibility();
+}
+
+function fitBattlesBounds(items) {
+  const pts = (items || []).filter(b => b.battle_pos).map(b => b.battle_pos);
+  if (!pts.length || !map) return;
+  if (pts.length === 1) { map.flyTo(pts[0], 10, { duration: 0.8 }); return; }
+  map.flyToBounds(L.latLngBounds(pts), { padding: [52, 52], maxZoom: 7, duration: 0.85 });
+}
+
+function applyBattleVisibility() {
+  if (!battleLayer) return;
+  for (const [id, grp] of Object.entries(battleGroups)) {
+    if (battleEnabled[id]) { if (!battleLayer.hasLayer(grp)) battleLayer.addLayer(grp); }
+    else { if (battleLayer.hasLayer(grp)) battleLayer.removeLayer(grp); }
+  }
+}
 
 function renderRoutes() {
   const box = document.getElementById('routeList');
@@ -377,25 +504,31 @@ function renderRoutes() {
   const groups = {};
   routes.forEach(r => { (groups[r.category || '路线'] ||= []).push(r); });
   const allRoutesOn = routes.every(r => routeEnabled[r.id]);
+  const activeCount = routes.filter(r => routeEnabled[r.id]).length;
   box.innerHTML =
     `<button class="region-head route-panel-head" data-route-panel aria-expanded="${routesOpen}">
        <span class="route-panel-arrow">${routesOpen ? '▼' : '▶'}</span>
        <span class="route-name">路线</span>
-       <span class="region-count">${routes.length} 条 · 点击展开</span>
+       <span class="region-count">${activeCount > 0 ? `已选 ${activeCount}/${routes.length}` : `${routes.length} 条 · 点击展开`}</span>
      </button>
      <div id="routeGroups"${routesOpen ? '' : ' hidden'}>
        <div style="display:flex;align-items:center;padding:4px 14px;background:var(--panel-2);">
          <span style="font-size:11.5px;color:var(--ink-2);">批量控制</span>
          <button id="toggleAllRoutes" class="btn reset" style="margin-left:auto;padding:2px 8px;font-size:11px;" type="button">${allRoutesOn ? '全不选' : '全选'}</button>
        </div>` +
-    Object.keys(groups).map(cat =>
-      '<div class="route-label">' + esc(cat) + '</div>' + groups[cat].map(r =>
+    Object.keys(groups).map(cat => {
+      const catOn = groups[cat].every(r => routeEnabled[r.id]);
+      return `<div class="route-label-row">
+         <span>${esc(cat)}</span>
+         <button class="btn reset cat-toggle" data-route-cat="${esc(cat)}" type="button">${catOn ? '隐藏本组' : '显示本组'}</button>
+       </div>` + groups[cat].map(r =>
         `<button class="region-head${routeEnabled[r.id] ? ' on' : ''}" data-route="${esc(r.id)}" aria-pressed="${routeEnabled[r.id]}">
            <span class="region-check">${routeEnabled[r.id] ? '✓' : ''}</span>
            <span class="route-dot" style="background:${r.color}"></span>
            <span class="route-name">${esc(r.name_zh)}</span>
            <span class="region-count">${esc(r.year_label || '')}</span>
-         </button>`).join('')).join('') +
+         </button>`).join('');
+    }).join('') +
     '</div>';
 
   box.querySelector('#toggleAllRoutes').addEventListener('click', () => {
@@ -412,15 +545,23 @@ function renderRoutes() {
     head.setAttribute('aria-expanded', routesOpen);
     head.querySelector('.route-panel-arrow').textContent = routesOpen ? '▼' : '▶';
   });
+
+  box.querySelectorAll('[data-route-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.routeCat;
+      const items = groups[cat] || [];
+      const nextState = !items.every(r => routeEnabled[r.id]);
+      items.forEach(r => routeEnabled[r.id] = nextState);
+      renderRoutes();
+      applyRouteVisibility();
+    });
+  });
+
   box.querySelectorAll('.region-head[data-route]').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.route;
       routeEnabled[id] = !routeEnabled[id];
-      btn.classList.toggle('on', routeEnabled[id]);
-      btn.setAttribute('aria-pressed', routeEnabled[id]);
-      btn.querySelector('.region-check').textContent = routeEnabled[id] ? '✓' : '';
-      const toggleRoutesBtn = box.querySelector('#toggleAllRoutes');
-      if (toggleRoutesBtn) toggleRoutesBtn.textContent = routes.every(rt => routeEnabled[rt.id]) ? '全不选' : '全选';
+      renderRoutes();
       applyRouteVisibility();
     });
   });
@@ -428,9 +569,10 @@ function renderRoutes() {
 }
 
 function applyRouteVisibility() {
+  if (!routeLayer) return;
   for (const [id, line] of Object.entries(routePolylines)) {
-    if (routeEnabled[id]) { if (!map.hasLayer(line)) routeLayer.addLayer(line); }
-    else { if (map.hasLayer(line)) routeLayer.removeLayer(line); }
+    if (routeEnabled[id]) { if (!routeLayer.hasLayer(line)) routeLayer.addLayer(line); }
+    else { if (routeLayer.hasLayer(line)) routeLayer.removeLayer(line); }
   }
 }
 
@@ -442,9 +584,13 @@ function bearing(a, b) {
   return (toDeg(Math.atan2(y, x)) + 360) % 360;
 }
 
+function sideInfo(side) {
+  return SIDE_META[side] || { label: side || '未知', sideLabel: side || '未知', light: '#5a5f66', dark: '#898781' };
+}
+
 function battleColor(side) {
-  const c = SIDE_COLORS[side];
-  return (c && c[theme]) || '#5a5f66';
+  const info = sideInfo(side);
+  return info[theme] || '#5a5f66';
 }
 
 function createBattle(r) {
@@ -452,31 +598,45 @@ function createBattle(r) {
   const battleIcon = L.divIcon({
     className: '',
     html: '<span class="battle-pin">战</span>',
-    iconSize: [32, 32],
-    iconAnchor: [16, 16],
-    popupAnchor: [0, -18]
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    popupAnchor: [0, -17]
   });
-  const bm = L.marker(r.battle_pos, { icon: battleIcon, title: r.name_zh });
-  const sideTxt = (r.units || []).map(u =>
-    `<div class="popup-region"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${battleColor(u.side)};margin-right:6px"></span>${esc(u.side === 'rome' ? '罗马' : '迦太基')} · ${esc(u.name)}${u.count ? '（' + esc(u.count) + '）' : ''}</div>`).join('');
+  const bm = L.marker(r.battle_pos, { icon: battleIcon, title: r.name_zh, zIndexOffset: 500 });
+  const shortName = r.short_label || r.name_zh.replace(/(围城战|伏击战|登陆战|海战|会战|之战)$/, '');
+  const shortYear = (r.year_label || '').replace(/年.*/, '');
+  const dir = r.label_dir || 'top';
+  const offsetMap = { top: [0, -17], bottom: [0, 17], left: [-17, 0], right: [17, 0] };
+  bm.bindTooltip(`${esc(shortName)}<span class="bl-year">${esc(shortYear)}</span>`, {
+    permanent: true,
+    direction: dir,
+    offset: offsetMap[dir] || [0, -17],
+    className: 'battle-label'
+  });
+  const warName = r.war || (r.category || '').replace(/战役$/, '') || '战役';
+  const sideTxt = (r.units || []).map(u => {
+    const info = sideInfo(u.side);
+    return `<div class="popup-region"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${battleColor(u.side)};margin-right:6px"></span>${esc(info.label)} · ${esc(u.name)}${u.count ? '（' + esc(u.count) + '）' : ''}</div>`;
+  }).join('');
   bm.bindPopup(`<div class="popup">
     <div class="popup-title">${esc(r.name_zh)} <span class="popup-tag" style="background:${r.color}">战役</span></div>
-    <div class="popup-latin">${esc(r.year_label)} · 汉尼拔战争</div>
+    <div class="popup-latin">${esc(r.year_label)} · ${esc(warName)}</div>
     ${sideTxt}
     <p class="popup-note">${esc(r.note)}</p>
     <div class="popup-links">
       <a href="https://www.google.com/maps?q=${r.battle_pos[0]},${r.battle_pos[1]}" target="_blank" rel="noopener">Google Maps ↗</a>
       <a href="https://www.openstreetmap.org/?mlat=${r.battle_pos[0]}&mlon=${r.battle_pos[1]}#map=12/${r.battle_pos[0]}/${r.battle_pos[1]}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
     </div>
-  </div>`, { maxWidth: 320 });
+  </div>`, { maxWidth: 330 });
   g.addLayer(bm);
   for (const u of r.units || []) {
     const c = battleColor(u.side);
+    const info = sideInfo(u.side);
     const cm = L.circleMarker(u.pos, { radius: 8, color: '#fff', weight: 2, fillColor: c, fillOpacity: 0.95 })
       .bindPopup(`<div class="popup">
         <div class="popup-title"><span style="color:${c}">●</span> ${esc(u.name)}</div>
         ${u.count ? `<div class="popup-region">${esc(u.count)}</div>` : ''}
-        <div class="popup-region">${esc(u.side === 'rome' ? '罗马一方' : '迦太基一方')}</div>
+        <div class="popup-region">${esc(info.sideLabel)}</div>
       </div>`, { maxWidth: 280 });
     g.addLayer(cm);
   }
@@ -491,20 +651,27 @@ function createBattle(r) {
         interactive: false,
         icon: L.divIcon({
           className: '',
-          html: `<span class="arrow-head" style="color:${c};transform:rotate(${ang}deg)">➤</span>`,
+          html: `<span class="arrow-head" style="color:${c};transform:rotate(${ang - 90}deg)">➤</span>`,
           iconSize: [18, 18],
           iconAnchor: [9, 9]
         })
       }));
     }
   }
-  routePolylines[r.id] = g;
+  battleGroups[r.id] = g;
+}
+
+function createBattles() {
+  if (battleLayer) battleLayer.clearLayers();
+  else battleLayer = L.layerGroup().addTo(map);
+  for (const k of Object.keys(battleGroups)) delete battleGroups[k];
+  for (const b of battles) createBattle(b);
+  applyBattleVisibility();
 }
 
 function createRoutes() {
   routeLayer = L.layerGroup().addTo(map);
   for (const r of routes) {
-    if (r.type === 'battle') { createBattle(r); continue; }
     const opts = { color: r.color, weight: r.weight || 3.5, opacity: 0.9 };
     if (r.dashed) opts.dashArray = '7 8';
     const line = L.polyline(r.points, opts);
@@ -611,6 +778,7 @@ function rebuildTheme() {
   renderLegend();
   renderList();
   for (const [id, m] of Object.entries(markers)) m.setIcon(makeIcon(byId(id), id === selectedId));
+  if (battleLayer && battles.length) createBattles();
   try { localStorage.setItem('roman-theme', theme); } catch (e) {}
 }
 
@@ -624,7 +792,7 @@ async function init() {
   } catch (e) { /* 旧部署可能没有 routes.json */ }
   try {
     const bb = await fetch('battles.json');
-    if (bb.ok) routes.push(...(await bb.json()).map(b => ({ ...b, type: 'battle' })));
+    if (bb.ok) battles.push(...(await bb.json()));
   } catch (e) { /* 旧部署可能没有 battles.json */ }
 
   // theme init
@@ -633,9 +801,9 @@ async function init() {
   document.documentElement.dataset.theme = theme;
 
   const lightTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',
-    { attribution: 'Tiles &copy; Esri &mdash; USGS, Esri, DeLorme', maxZoom: 13 });
+    { attribution: 'Tiles &copy; Esri &mdash; USGS, Esri, DeLorme', maxNativeZoom: 9, maxZoom: 14 });
   const darkTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
-    { attribution: 'Tiles &copy; Esri', maxZoom: 13 });
+    { attribution: 'Tiles &copy; Esri', maxNativeZoom: 12, maxZoom: 14 });
   tileLayers.light = lightTiles;
   tileLayers.dark = darkTiles;
 
@@ -677,21 +845,50 @@ async function init() {
     rebuildTheme();
   });
 
-  createMarkers();
-  createRoutes();
   renderRegions();
+  createMarkers();
+  createBattles();
+  createRoutes();
+  renderBattles();
   renderRoutes();
   renderLegend();
   updateCount();
   rebuildTheme();
 
-  // deep link: #place=id
+  // deep links: #place=id, #war=gaul|hannibal, #battle=id
   try {
-    const m = /[?&]place=([^&]+)/.test(location.hash) ? location.hash.match(/place=([^&]+)/)[1]
-      : new URLSearchParams(location.search).get('place');
-    if (m && byId(m)) {
-      selectPlace(m, true);
-      map.setView([byId(m).lat, byId(m).lon], 7);
+    const hash = location.hash || '';
+    const qs = new URLSearchParams(location.search);
+    const placeMatch = /[?&#]place=([^&]+)/.exec(hash);
+    const placeId = (placeMatch && placeMatch[1]) || qs.get('place');
+    const warMatch = /[?&#]war=([^&]+)/.exec(hash);
+    const warKey = ((warMatch && warMatch[1]) || qs.get('war') || '').toLowerCase();
+    const battleMatch = /[?&#]battle=([^&]+)/.exec(hash);
+    const battleId = (battleMatch && battleMatch[1]) || qs.get('battle');
+
+    if (warKey) {
+      const warMap = { gaul: '高卢战争战役', gallic: '高卢战争战役', hannibal: '汉尼拔战争战役' };
+      const targetCat = warMap[warKey];
+      const matched = targetCat ? battles.filter(b => b.category === targetCat) : [];
+      if (matched.length) {
+        battlesOpen = true;
+        matched.forEach(b => battleEnabled[b.id] = true);
+        renderBattles();
+        fitBattlesBounds(matched);
+        const catBtn = document.querySelector(`[data-battle-cat="${targetCat}"]`);
+        if (catBtn) catBtn.scrollIntoView({ block: 'start' });
+      }
+    } else if (battleId) {
+      const b = battles.find(x => x.id === battleId);
+      if (b) {
+        battlesOpen = true;
+        battleEnabled[b.id] = true;
+        renderBattles();
+        map.setView(b.battle_pos, 11);
+      }
+    } else if (placeId && byId(placeId)) {
+      selectPlace(placeId, true);
+      map.setView([byId(placeId).lat, byId(placeId).lon], 7);
     }
   } catch (e) {
     console.error('深链处理失败:', e);
