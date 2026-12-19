@@ -88,7 +88,182 @@ input[type=range]{flex:1;accent-color:#e2b254;height:4px;cursor:pointer}
 #tourBar.show{display:block}
 #tourBar .tb-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 #tourBar .tb-tag{font-size:11px;padding:2px 7px;border-radius:4px;background:rgba(166,42,32,.75);color:#fae29e;letter-spacing:1px}
+#tourBar .tb-modes{display:flex;gap:4px}
+#tourBar .tb-modes button{padding:2px 8px;font-size:11px;border-radius:4px;background:rgba(28,34,44,.9);border:1px solid rgba(226,194,126,.34);color:rgba(243,235,217,.82);cursor:pointer}
+#tourBar .tb-modes button.on{background:rgba(166,42,32,.88);border-color:rgba(246,214,124,.78);color:#fff4c8;font-weight:bold}
 #tourBar .tb-title{font-size:14px;font-weight:bold;color:#f5db98;letter-spacing:1.5px;margin-right:auto}
+#toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:12;padding:8px 16px;border-radius:20px;
+  font-size:12.5px;letter-spacing:.6px;background:rgba(18,22,30,.88);backdrop-filter:blur(10px);
+  border:1px solid rgba(242,204,108,.55);color:#fae2a2;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .32s ease}
+#toast.show{opacity:1}
+#card .btns button.violin-btn{background:rgba(130,68,26,.82);border-color:rgba(246,210,120,.65);color:#fff2c6}
+#card .btns button.bc-btn{background:rgba(162,36,28,.85);border-color:rgba(246,210,120,.65);color:#fff2c6}
+#broadcastModal{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,rgba(42,24,18,.78),rgba(10,13,20,.90));backdrop-filter:blur(10px);padding:18px}
+#broadcastModal.show{display:flex}
+#bcPanel{width:min(760px,96vw);max-height:92vh;overflow-y:auto;border-radius:14px;
+  background:linear-gradient(165deg,#2b221c 0%,#1c1b1d 55%,#15171c 100%);
+  border:1.5px solid rgba(226,194,126,.52);box-shadow:0 24px 64px rgba(0,0,0,.72);color:#f2ead8;padding:18px 22px 20px}
+.bc-top{display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(226,194,126,.22);padding-bottom:12px;margin-bottom:14px}
+.bc-onair{padding:4px 10px;border-radius:5px;font-size:11.5px;font-weight:bold;letter-spacing:1.5px;
+  background:#421c18;border:1px solid #8a3a30;color:#b88078;transition:all .3s ease}
+.bc-onair.live{background:#d42a1e;border-color:#ff9c78;color:#fff8dc;box-shadow:0 0 18px rgba(232,58,42,.75);animation:bcPulse 1.4s infinite}
+@keyframes bcPulse{0%,100%{opacity:1}50%{opacity:.68}}
+.bc-title{font-size:18px;font-weight:bold;color:#f6db96;letter-spacing:2px;margin-right:auto}
+.bc-sub{font-size:11.5px;color:rgba(242,234,216,.65)}
+.bc-studio{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:14px;border-radius:10px;
+  background:linear-gradient(180deg,#30261e 0%,#211d1a 100%);border:1px solid rgba(226,194,126,.24);margin-bottom:14px}
+@media(max-width:640px){.bc-studio{grid-template-columns:1fr}}
+.bc-window{position:relative;height:142px;border-radius:8px;overflow:hidden;border:3px solid #594432;
+  background:linear-gradient(180deg,#5b82ad 0%,#9ec0d8 56%,#e6c79c 78%,#7c523c 100%);padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.bc-window .win-hill{position:absolute;left:-10%;right:-10%;bottom:24px;height:48px;background:rgba(48,86,62,.58);border-radius:50% 50% 0 0}
+.bc-window .win-track{position:absolute;left:0;right:0;bottom:0;height:26px;background:#9e533a;border-top:2px solid rgba(255,255,255,.35)}
+.bc-window .win-badge{position:relative;z-index:2;align-self:flex-start;padding:2px 8px;border-radius:4px;
+  background:rgba(22,26,34,.72);font-size:11px;color:#fae4a8;letter-spacing:1px}
+.bc-window .win-mic{position:relative;z-index:2;align-self:flex-end;font-size:32px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.bc-deck{background:#18191e;border:1px solid rgba(226,194,126,.28);border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.bc-reels{display:flex;align-items:center;justify-content:center;gap:26px;background:#101114;border:1px solid #3c3a36;border-radius:6px;padding:10px}
+.bc-reel{width:46px;height:46px;border-radius:50%;border:3px solid #d4b46c;position:relative;
+  background:repeating-conic-gradient(#26262a 0deg 30deg,#44423e 30deg 60deg)}
+.bc-reel::after{content:'';position:absolute;inset:15px;border-radius:50%;background:#e6c87a;border:2px solid #18181b}
+.bc-reel.spin{animation:bcSpin 2.6s linear infinite}
+@keyframes bcSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.bc-vu{display:flex;align-items:flex-end;gap:4px;height:28px;padding:2px 4px;background:#0e0f12;border-radius:4px}
+.bc-vu i{flex:1;height:22%;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#e04c36 0%,#f0c654 38%,#4aa85e 100%);transition:height .14s ease}
+.bc-tracks{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.bc-track{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid rgba(226,194,126,.22);transition:all .18s ease}
+.bc-track:hover{background:rgba(226,194,126,.12);border-color:rgba(242,204,108,.55)}
+.bc-track.active{background:rgba(166,42,32,.36);border-color:rgba(246,210,120,.78);box-shadow:0 0 12px rgba(220,140,60,.2)}
+.bc-track .t-ico{font-size:18px}
+.bc-track .t-info{flex:1;min-width:0}
+.bc-track .t-name{font-size:13.5px;font-weight:bold;color:#fae4a8}
+.bc-track .t-desc{font-size:11px;color:rgba(242,234,216,.66)}
+.bc-track .t-btn{padding:4px 10px;border-radius:5px;font-size:11.5px;background:rgba(166,42,32,.82);color:#fff2c6;border:1px solid rgba(242,204,108,.5)}
+.bc-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(12,14,18,.6);padding:10px 12px;border-radius:8px;margin-bottom:12px}
+.bc-controls button{padding:6px 12px;font-size:12px;border-radius:6px;background:rgba(166,42,32,.82);border:1px solid rgba(242,204,108,.55);color:#fff2c6;cursor:pointer}
+.bc-controls input[type=range]{flex:1;min-width:100px;accent-color:#e6bc5c}
+.bc-time{font-family:monospace;font-size:11.5px;color:rgba(242,234,216,.8);min-width:86px;text-align:center}
+.bc-dedicate{background:rgba(0,0,0,.28);border:1px solid rgba(226,194,126,.2);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.bc-ticker{font-size:12px;color:#f2d896;line-height:1.55;margin-bottom:8px;max-height:56px;overflow-y:auto}
+.bc-ded-form{display:flex;gap:8px}
+.bc-ded-form input{flex:1;padding:6px 10px;border-radius:5px;border:1px solid rgba(226,194,126,.34);background:rgba(20,22,28,.9);color:#f5ebd6;font-size:12px;outline:none}
+.bc-ded-form button{padding:6px 12px;border-radius:5px;background:rgba(166,42,32,.8);border:1px solid rgba(242,204,108,.5);color:#fff2c6;font-size:12px;cursor:pointer;white-space:nowrap}
+.bc-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.bc-foot button{padding:7px 14px;border-radius:6px;font-size:12px;cursor:pointer}
+.bc-foot .keep{background:rgba(48,96,68,.84);border:1px solid rgba(154,224,174,.55);color:#eafff0}
+.bc-foot .close{background:rgba(38,42,52,.9);border:1px solid rgba(226,194,126,.36);color:#f2ead8}
+#bcMini{position:fixed;right:18px;top:62px;z-index:11;display:none;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;
+  background:rgba(22,18,16,.88);border:1px solid rgba(242,204,108,.55);color:#fae4a8;font-size:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#bcMini.show{display:flex}
+#bcMini button{padding:2px 8px;font-size:11px;border-radius:10px;background:rgba(166,42,32,.78);border:1px solid rgba(242,204,108,.45);color:#fff2c6;cursor:pointer}
+#violinBar{position:fixed;right:18px;bottom:46px;width:min(360px,calc(100vw - 36px));z-index:11;display:none;
+  background:rgba(18,20,26,.90);backdrop-filter:blur(14px);border:1px solid rgba(226,194,126,.48);
+  border-radius:10px;padding:11px 13px 12px;color:#f3ebd9;box-shadow:0 16px 42px rgba(0,0,0,.62)}
+#violinBar.show{display:block}
+.vb-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vb-title{font-size:13px;font-weight:bold;color:#f6db96;letter-spacing:1.2px;margin-right:auto}
+.vb-head button{padding:2px 7px;font-size:11px;border-radius:5px;background:rgba(38,42,52,.9);border:1px solid rgba(226,194,126,.35);color:#f3ebd9;cursor:pointer}
+.vb-now{font-size:11.5px;color:#fae4a8;background:rgba(130,68,26,.38);border:1px solid rgba(242,204,108,.3);border-radius:6px;padding:5px 8px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb-ctrl{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.vb-ctrl button{flex:1;padding:5px 8px;font-size:12px;border-radius:6px;background:rgba(40,46,58,.9);border:1px solid rgba(226,194,126,.38);color:#fff2c6;cursor:pointer}
+.vb-ctrl button.play{flex:1.6;background:rgba(156,74,26,.88);border-color:rgba(246,214,124,.7);font-weight:bold}
+.vb-list{max-height:186px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding-right:2px}
+.vb-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:background .16s,border-color .16s}
+.vb-item:hover{background:rgba(130,68,26,.32);border-color:rgba(242,204,108,.36)}
+.vb-item.active{background:rgba(156,74,26,.48);border-color:rgba(246,214,124,.72)}
+.vb-item .v-idx{font-size:10.5px;color:rgba(246,219,150,.75);font-family:monospace;min-width:16px}
+.vb-item .v-meta{flex:1;min-width:0}
+.vb-item .v-name{font-size:12px;color:#fff4dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb-item .v-sub{font-size:10px;color:rgba(242,234,216,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb-item .v-dur{font-size:10.5px;color:rgba(246,219,150,.8);font-family:monospace}
+#classroomModal{position:fixed;inset:0;z-index:26;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 38%,rgba(44,36,28,.82),rgba(10,14,20,.92));backdrop-filter:blur(10px);padding:16px}
+#classroomModal.show{display:flex}
+#crPanel{width:min(880px,97vw);max-height:94vh;overflow-y:auto;border-radius:14px;
+  background:linear-gradient(180deg,#efe7d4 0%,#e0d5bc 60%,#b89c78 100%);
+  border:2px solid rgba(118,86,52,.78);box-shadow:0 26px 68px rgba(0,0,0,.74);color:#2b231c;padding:16px 22px 18px;position:relative}
+.cr-fans{display:flex;justify-content:space-around;margin-bottom:4px;opacity:.75}
+.cr-fan{font-size:20px;display:inline-block;animation:crSpin 3.4s linear infinite;color:#555a60}
+@keyframes crSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.cr-banner{text-align:center;margin:0 auto 10px;display:inline-block;padding:4px 18px;border-radius:4px;
+  background:#8f2119;color:#fae4a2;font-weight:bold;letter-spacing:4px;font-size:13px;box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.cr-board{position:relative;border-radius:8px;padding:14px 18px 16px;text-align:center;margin-bottom:14px;
+  background:linear-gradient(160deg,#1f4232 0%,#1a382b 65%,#162f24 100%);
+  border:7px solid #8a623c;border-bottom-width:11px;box-shadow:inset 0 2px 14px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.22)}
+.cr-board h2{margin:0 0 6px;font-size:20px;letter-spacing:3px;color:#f5f4ea;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cr-board p{margin:0;font-size:12.5px;letter-spacing:1.4px;color:rgba(245,244,234,.82)}
+.cr-chalk{position:absolute;right:18px;bottom:5px;font-size:11px;color:rgba(255,255,255,.58)}
+.cr-stage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:720px){.cr-stage{grid-template-columns:repeat(2,1fr)}}
+.cr-stu{position:relative;background:rgba(255,250,238,.9);border:2px solid rgba(130,98,64,.35);border-radius:10px;
+  padding:12px 10px 10px;text-align:center;cursor:pointer;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.cr-stu:hover{transform:translateY(-4px);border-color:rgba(166,42,32,.6)}
+.cr-stu.speaking{transform:translateY(-10px) scale(1.04);border-color:#c83c2b;
+  background:#fffaf0;box-shadow:0 12px 26px rgba(168,52,32,.32),0 0 0 3px rgba(244,200,98,.72)}
+.cr-stu.done{border-color:rgba(56,122,74,.55);background:rgba(244,252,245,.92)}
+.cr-avatar{width:76px;height:76px;margin:0 auto 6px}
+.cr-name{font-size:15px;font-weight:bold;color:#282019;letter-spacing:1.5px}
+.cr-origin{font-size:11px;color:#6c5742;margin-top:2px;margin-bottom:6px}
+.cr-quote{font-size:11.5px;line-height:1.48;color:#3c3026;background:rgba(232,222,202,.55);border-radius:6px;padding:6px 7px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.cr-stu.speaking .cr-quote{background:#fff0cc;color:#782418;font-weight:bold}
+.cr-sub{background:rgba(24,30,36,.88);color:#fff2c6;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6;
+  text-align:center;margin-bottom:12px;border:1px solid rgba(242,204,108,.42);min-height:46px;display:flex;align-items:center;justify-content:center}
+.cr-ctrl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cr-ctrl button{padding:7px 14px;border-radius:6px;font-size:12.5px;cursor:pointer;font-weight:bold}
+.cr-ctrl .play{background:#9c261c;border:1px solid #f0c86c;color:#fff4cc}
+.cr-ctrl .sec{background:#3f4d5e;border:1px solid rgba(255,255,255,.25);color:#f2f4f8}
+.cr-ctrl .exit{background:#2d2a26;border:1px solid rgba(226,194,126,.4);color:#f4e6c0}
+.cr-status{font-size:12px;color:#5a4632;width:100%;text-align:center;margin-top:6px}
+.cr-photo{position:relative;margin-bottom:12px;border-radius:8px;overflow:hidden;border:3px solid #7d5a38;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.cr-photo img{display:block;width:100%;max-height:240px;object-fit:cover}
+.cr-photo span{position:absolute;left:0;right:0;bottom:0;padding:5px 12px;font-size:11.5px;letter-spacing:.8px;
+  color:#fff6dc;background:linear-gradient(180deg,transparent,rgba(16,14,12,.78))}
+#libraryModal{position:fixed;inset:0;z-index:26;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,rgba(44,32,22,.82),rgba(10,12,18,.92));backdrop-filter:blur(10px);padding:16px}
+#libraryModal.show{display:flex}
+#libPanel{width:min(880px,97vw);max-height:94vh;overflow-y:auto;border-radius:14px;
+  background:linear-gradient(180deg,#f0e8d6 0%,#ded3ba 100%);border:2px solid rgba(118,86,52,.78);
+  box-shadow:0 26px 68px rgba(0,0,0,.74);color:#2b231c;padding:16px 22px 18px}
+.lib-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(118,86,52,.28);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.lib-head h2{margin:0;font-size:18px;letter-spacing:2px;color:#5a2418;margin-right:auto}
+.lib-tabs{display:flex;gap:6px}
+.lib-tabs button{padding:5px 12px;border-radius:6px;font-size:12.5px;cursor:pointer;font-weight:bold;
+  background:#dfd5bf;border:1px solid #9d8462;color:#4a3928}
+.lib-tabs button.on{background:#7e241b;border-color:#c99c4e;color:#fff4cc}
+.lib-plan{position:relative;border:3px solid #6e5238;border-radius:10px;background:#e8dec8;padding:14px;min-height:300px;margin-bottom:12px;box-shadow:inset 0 2px 12px rgba(0,0,0,.12)}
+.lib-dir{position:absolute;font-size:10.5px;font-weight:bold;color:#6e5238;background:rgba(255,250,238,.85);padding:1px 6px;border-radius:4px;border:1px solid rgba(110,82,56,.25)}
+.lib-dir.n{top:5px;left:50%;transform:translateX(-50%)}
+.lib-dir.s{bottom:5px;left:50%;transform:translateX(-50%)}
+.lib-dir.w{left:6px;top:50%;transform:translateY(-50%)}
+.lib-dir.e{right:6px;top:50%;transform:translateY(-50%)}
+.lib-f1-grid{display:grid;grid-template-columns:1fr 160px;grid-template-rows:auto 1fr;gap:12px;margin:18px 20px}
+@media(max-width:640px){.lib-f1-grid{grid-template-columns:1fr}}
+.lib-glass-wall{grid-column:1 / 2;background:linear-gradient(180deg,#d8e8ee 0%,#bfd6e0 100%);border:3px solid #6b482c;border-radius:8px;padding:10px 12px}
+.lib-glass-title{font-size:12px;font-weight:bold;color:#274454;margin-bottom:8px;text-align:center}
+.lib-books{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+@media(max-width:560px){.lib-books{grid-template-columns:repeat(2,1fr)}}
+.lib-book{background:rgba(255,252,244,.92);border:1.5px solid #8a6c4e;border-radius:5px;padding:6px 5px;text-align:center;cursor:pointer;font-size:11.5px;color:#382a1e;transition:transform .16s,border-color .16s}
+.lib-book:hover{transform:translateY(-2px);border-color:#9e2a1e;background:#fff8e6}
+.lib-book.picked{border-color:#9e2a1e;background:#ffecc2;font-weight:bold}
+.lib-east-room{grid-row:1 / 3;grid-column:2 / 3;background:#d2c4aa;border:2px dashed #7c5c3e;border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:#4a3622;font-size:12px}
+@media(max-width:640px){.lib-east-room{grid-row:auto;grid-column:1 / 2}}
+.lib-hall{grid-column:1 / 2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:8px;background:rgba(255,250,238,.55);border:1px solid rgba(110,82,56,.25);font-size:12px;color:#4d3b2b}
+.lib-f2-grid{display:grid;grid-template-columns:140px 1fr;gap:16px;margin:22px 20px;align-items:stretch;min-height:220px}
+@media(max-width:640px){.lib-f2-grid{grid-template-columns:1fr}}
+.lib-desk{background:#8c5a34;color:#fff2d4;border:3px solid #59381e;border-radius:8px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;font-size:12.5px;font-weight:bold}
+.lib-tables{display:flex;flex-direction:column;justify-content:space-around;align-items:stretch;gap:14px;padding:14px;background:rgba(255,250,238,.6);border:1px solid rgba(110,82,56,.25);border-radius:8px}
+.lib-long-table{position:relative;width:100%;height:52px;background:linear-gradient(180deg,#a67244,#bc8854,#a67244);border:2px solid #5c3c22;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;writing-mode:horizontal-tb;letter-spacing:3px;font-size:12.5px;font-weight:bold;color:#fff4dc;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.lib-photo{position:relative;margin-bottom:12px;border-radius:8px;overflow:hidden;border:3px solid #7d5a38;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.lib-photo img{display:block;width:100%;max-height:240px;object-fit:cover}
+.lib-photo span{position:absolute;left:0;right:0;bottom:0;padding:5px 12px;font-size:11.5px;letter-spacing:.8px;
+  color:#fff6dc;background:linear-gradient(180deg,transparent,rgba(16,14,12,.78))}
+.lib-msg{background:#222830;color:#fae4a8;border-radius:8px;padding:9px 14px;font-size:13px;line-height:1.55;border:1px solid rgba(242,204,108,.4);margin-bottom:10px;text-align:center}
+.lib-foot{display:flex;justify-content:flex-end}
+.lib-foot button{padding:7px 14px;border-radius:6px;background:#2d2a26;border:1px solid rgba(226,194,126,.4);color:#f4e6c0;cursor:pointer;font-size:12.5px}
 #tourBar .tb-prog{font-size:11px;color:rgba(243,235,217,.7);font-family:monospace}
 #tourBar .tb-text{font-size:13px;line-height:1.68;color:rgba(248,242,228,.95);margin-bottom:9px}
 #tourBar .tb-ctrl{display:flex;gap:6px;flex-wrap:wrap}
@@ -96,7 +271,7 @@ input[type=range]{flex:1;accent-color:#e2b254;height:4px;cursor:pointer}
 #tourBar .tb-ctrl button.hi{background:rgba(166,42,32,.78);border-color:rgba(242,204,108,.65);color:#fff2c6}
 #tourBar .tb-ctrl select{background:rgba(24,30,40,.92);color:#f5db98;border:1px solid rgba(226,194,126,.38);border-radius:4px;padding:4px 8px;font-size:11.5px;outline:none;cursor:pointer}
 #tourBar .tb-status{font-size:11px;color:rgba(243,235,217,.65);margin-left:auto;align-self:center}
-body.pure #panel,body.pure #panelToggle,body.pure #card,body.pure #hint,body.pure #tourBar,body.pure #title,body.pure #perf,body.pure #map,body.pure #mapShow{opacity:0!important;pointer-events:none!important}
+body.pure #panel,body.pure #panelToggle,body.pure #card,body.pure #hint,body.pure #tourBar,body.pure #title,body.pure #perf,body.pure #map,body.pure #mapShow,body.pure #violinBar{opacity:0!important;pointer-events:none!important}
 #pureExit{position:fixed;right:18px;top:18px;z-index:9;display:none;padding:7px 13px;font-size:12px;background:rgba(16,20,27,.8);border:1px solid rgba(226,194,126,.4);border-radius:6px}
 body.pure #pureExit{display:block}
 #loading{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -142,8 +317,9 @@ body.pure #pureExit{display:block}
   <div class="sec">
     <h3>游园</h3>
     <div class="grid">
-      <button id="btnOrbit" class="on">鸟瞰环视</button><button id="btnWalk">步入校园</button>
-      <button id="btnTour">校友导游</button><button id="btnHome">全校鸟瞰</button>
+      <button id="btnOrbit" class="on">鸟瞰环视</button><button id="btnPan">拖动平移</button>
+      <button id="btnWalk">步入校园</button><button id="btnHome">全校鸟瞰</button>
+      <button id="btnTour">校友导游</button><button id="btnHistoryTour">女声校史</button>
     </div>
   </div>
   <div class="sec">
@@ -167,7 +343,7 @@ body.pure #pureExit{display:block}
   <button class="close" id="cardClose">×</button>
   <h2 id="cardName"></h2>
   <p id="cardDesc"></p>
-  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button></div>
+  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button><button id="cardViolin" class="violin-btn" style="display:none">🎻 聆听小提琴</button><button id="cardBroadcast" class="bc-btn" style="display:none">📻 进入广播室点歌</button><button id="cardClassroom" class="bc-btn" style="display:none">🏫 进入3楼旁侧教室</button><button id="cardLibrary" class="violin-btn" style="display:none">📚 进入图书馆内景</button></div>
 </div>
 
 <div id="map" class="hidden">
@@ -177,9 +353,94 @@ body.pure #pureExit{display:block}
 </div>
 <button id="mapShow">图</button>
 <div id="hint"></div>
+<div id="toast"></div>
+<div id="bcMini"><span id="bcMiniTitle">📻 广播中：校歌</span><button id="bcMiniOpen">打开控制台</button><button id="bcMiniStop">停止</button></div>
+<div id="violinBar">
+  <div class="vb-head">
+    <span class="vb-title">🎻 柏地亭小提琴曲库</span>
+    <button id="vbClose" title="关闭并停止">✕</button>
+  </div>
+  <div class="vb-now" id="vbNow">当前曲目：点击任意曲目开始演奏</div>
+  <div class="vb-ctrl">
+    <button id="vbPrev">⏮ 上一首</button>
+    <button id="vbPlay" class="play">▶ 播放</button>
+    <button id="vbNext">下一首 ⏭</button>
+  </div>
+  <div class="vb-list" id="vbList"></div>
+</div>
+<div id="broadcastModal">
+  <div id="bcPanel">
+    <div class="bc-top">
+      <span class="bc-onair" id="bcOnAir">STANDBY</span>
+      <span class="bc-title">龙岩一中 · 校园广播室</span>
+      <span class="bc-sub">1994—1997 主席台右侧播音间</span>
+    </div>
+    <div class="bc-studio">
+      <div class="bc-window">
+        <span class="win-badge">窗外视角 · 慈勤体育场 / 虎岭山</span>
+        <div class="win-hill"></div>
+        <div class="win-track"></div>
+        <span class="win-mic">🎙️</span>
+      </div>
+      <div class="bc-deck">
+        <div class="bc-reels"><div class="bc-reel" id="bcReelL"></div><div class="bc-reel" id="bcReelR"></div></div>
+        <div class="bc-vu" id="bcVu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div style="font-size:11px;text-align:center;color:rgba(242,234,216,.72)" id="bcStatus">点击下方曲目，立即向全校播放</div>
+      </div>
+    </div>
+    <div class="bc-tracks">
+      <div class="bc-track active" data-bctrack="0">
+        <span class="t-ico">🎵</span>
+        <div class="t-info"><div class="t-name">《携一朵朝霞走进校园》</div><div class="t-desc">福建省龙岩第一中学官方校歌 · 百廿校庆 MV 音频（2:23）</div></div>
+        <span class="t-btn">点播校歌</span>
+      </div>
+      <div class="bc-track" data-bctrack="1">
+        <span class="t-ico">🤸</span>
+        <div class="t-info"><div class="t-name">《全国第七套广播体操》</div><div class="t-desc">1990年原版口令伴奏 · 课间操经典全套（4:34）</div></div>
+        <span class="t-btn">播广播操</span>
+      </div>
+      <div class="bc-track" data-bctrack="2">
+        <span class="t-ico">🎻</span>
+        <div class="t-info"><div class="t-name">《柏地亭午后小提琴独奏》</div><div class="t-desc">校园轻音乐 · D 大调舒缓独奏</div></div>
+        <span class="t-btn">播放</span>
+      </div>
+      <div class="bc-track" data-bctrack="3">
+        <span class="t-ico">🎙️</span>
+        <div class="t-info"><div class="t-name">《1903—1997 百年校史序章》</div><div class="t-desc">女声文化广播 · 创校缘起</div></div>
+        <span class="t-btn">播放</span>
+      </div>
+    </div>
+    <div class="bc-controls">
+      <button id="bcPlayBtn">▶ 播放校歌</button>
+      <input type="range" id="bcSeek" min="0" max="100" step="0.1" value="0">
+      <span class="bc-time" id="bcTime">00:00 / 00:00</span>
+      <span style="font-size:12px">🔊</span>
+      <input type="range" id="bcVol" min="0" max="1" step="0.02" value="0.88" style="max-width:90px">
+    </div>
+    <div class="bc-dedicate">
+      <div class="bc-ticker" id="bcTicker">
+        <div>💌 高三(2)班同学：点一首《携一朵朝霞走进校园》，祝大家高考顺利，前程似锦！</div>
+        <div>💌 1995级校友：课间操广播响起《全国第七套广播体操》，全校涌向慈勤体育场排队啦！</div>
+        <div>💌 1996届校友：又听见广播室的大喇叭响起校歌，仿佛回到那个傍晚的慈勤体育场。</div>
+      </div>
+      <div class="bc-ded-form">
+        <input type="text" id="bcMsgIn" placeholder="输入你的点歌寄语（例如：高二(1)班祝母校常青）…" maxlength="60">
+        <button id="bcDedBtn">发送并点播校歌</button>
+      </div>
+    </div>
+    <div class="bc-foot">
+      <button class="keep" id="bcKeepClose">🔊 退出内景（校园继续广播）</button>
+      <button class="close" id="bcStopClose">✕ 停止广播并退出</button>
+    </div>
+  </div>
+</div>
 <div id="tourBar">
   <div class="tb-head">
-    <span class="tb-tag">🎙️ 校友导游</span>
+    <span class="tb-tag" id="tbTag">🎙️ 校友导游</span>
+    <div class="tb-modes">
+      <button id="tbModeAlumni" class="on">男声回忆</button>
+      <button id="tbModeHistory">女声校史 · 边走边讲</button>
+    </div>
     <span class="tb-title" id="tbTitle">和平路正门</span>
     <span class="tb-prog" id="tbProg">1 / 17</span>
   </div>
@@ -196,6 +457,126 @@ body.pure #pureExit{display:block}
   </div>
 </div>
 <div id="perf"></div>
+<div id="classroomModal">
+  <div id="crPanel">
+    <div style="text-align:center">
+      <div class="cr-fans"><span class="cr-fan">✦</span><span class="cr-fan" style="animation-delay:.6s">✦</span></div>
+      <div class="cr-banner">团结 · 勤奋 · 求实 · 创新</div>
+    </div>
+    <div class="cr-board">
+      <h2>1994年9月 · 高一新生报到 · 自我介绍</h2>
+      <p>五层教学楼 · 3楼西侧旁侧教室 · 窗外是熟悉的桦树与红土操场方向</p>
+      <span class="cr-chalk">值日生：陈仙　值日擦黑板</span>
+    </div>
+    <div class="cr-photo">
+      <img src="img/classroom_1994_intro.jpg" alt="1994年9月龙岩一中高一新生教室自我介绍现场">
+      <span>📷 1994年9月 · 高一新生在教室里自我介绍的青春瞬间</span>
+    </div>
+    <div class="cr-stage" id="crStage">
+      <div class="cr-stu" data-cridx="0">
+        <svg class="cr-avatar" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#dceaf4" stroke="#8eb0c8" stroke-width="2"/><path d="M16 76 C18 55,62 55,64 76" fill="#244775"/><path d="M31 57 L40 67 L49 57" fill="#f4f6f9"/><ellipse cx="40" cy="36" rx="16" ry="18" fill="#f0c4a0"/><path d="M22 33 C22 13,58 13,58 33 C51 22,30 22,22 33 Z" fill="#1a1817"/><path d="M24 31 L27 24 L31 29 L36 22 L42 28 L48 23 L54 29 L57 32" fill="#1a1817"/><circle cx="34" cy="36" r="2.2" fill="#221c18"/><circle cx="46" cy="36" r="2.2" fill="#221c18"/><path d="M34 44 Q40 50 46 44" stroke="#a85648" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <div class="cr-name">陈仙</div>
+        <div class="cr-origin">男生 · 西陂中学</div>
+        <div class="cr-quote">“大家好，我叫陈仙，来自西陂中学。”</div>
+      </div>
+      <div class="cr-stu" data-cridx="1">
+        <svg class="cr-avatar" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#f4e6ea" stroke="#d4a4b2" stroke-width="2"/><path d="M18 76 C20 56,60 56,62 76" fill="#244775"/><path d="M31 58 L40 67 L49 58" fill="#f4f6f9"/><ellipse cx="40" cy="36" rx="16" ry="18" fill="#f5d0b5"/><path d="M23 32 C24 14,56 14,57 32 C50 24,30 24,23 32 Z" fill="#241e1a"/><path d="M55 24 Q68 32 62 48 Q56 40 54 28" fill="#241e1a"/><circle cx="55" cy="24" r="3.2" fill="#d84e48"/><circle cx="34" cy="36" r="2.2" fill="#221c18"/><circle cx="46" cy="36" r="2.2" fill="#221c18"/><path d="M35 44 Q40 49 45 44" stroke="#b65850" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="29" cy="41" r="3" fill="#e8a4a0" opacity=".48"/><circle cx="51" cy="41" r="3" fill="#e8a4a0" opacity=".48"/></svg>
+        <div class="cr-name">陈颖</div>
+        <div class="cr-origin">女生 · 原初中六班</div>
+        <div class="cr-quote">“大家好，我叫陈颖，来自原来的初中六班。”</div>
+      </div>
+      <div class="cr-stu" data-cridx="2">
+        <svg class="cr-avatar" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#dde8df" stroke="#92b09a" stroke-width="2"/><path d="M16 76 C18 55,62 55,64 76" fill="#244775"/><path d="M31 57 L40 67 L49 57" fill="#f4f6f9"/><ellipse cx="40" cy="36" rx="16" ry="18" fill="#f0c4a0"/><path d="M23 32 C23 13,57 13,57 32 C50 23,32 23,23 32 Z" fill="#1a1817"/><rect x="31" y="34" width="5" height="4" rx="2" fill="#221c18"/><rect x="44" y="34" width="5" height="4" rx="2" fill="#221c18"/><path d="M34 44 Q40 50 46 44" stroke="#a85648" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <div class="cr-name">蒋建平</div>
+        <div class="cr-origin">男生 · 原初中五班</div>
+        <div class="cr-quote">“大家好，我叫蒋建平，来自原来初中五班。”</div>
+      </div>
+      <div class="cr-stu" data-cridx="3">
+        <svg class="cr-avatar" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#f6ecd6" stroke="#d8be84" stroke-width="2"/><path d="M18 76 C20 56,60 56,62 76" fill="#244775"/><path d="M31 58 L40 67 L49 58" fill="#f4f6f9"/><ellipse cx="40" cy="36" rx="16" ry="18" fill="#f5d2b8"/><path d="M22 36 C21 13,59 13,58 36 L62 56 C56 48,54 31,46 25 C38 28,28 28,23 36 L19 56 Z" fill="#1f1916"/><circle cx="34" cy="36" r="2.2" fill="#221c18"/><circle cx="46" cy="36" r="2.2" fill="#221c18"/><path d="M34 44 Q40 50 46 44" stroke="#be5a52" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="29" cy="41" r="3.2" fill="#e8a4a0" opacity=".46"/><circle cx="51" cy="41" r="3.2" fill="#e8a4a0" opacity=".46"/></svg>
+        <div class="cr-name">翁彦雯</div>
+        <div class="cr-origin">女生 · 原初中四班</div>
+        <div class="cr-quote">“大家好，我是翁彦雯，来自原来初中四班，很高兴认识大家！”</div>
+      </div>
+    </div>
+    <div class="cr-sub" id="crSub">点击「播放全部自我介绍」或点击任意同学头像，聆听 1994 年开学第一天的声音。</div>
+    <div class="cr-ctrl">
+      <button class="play" id="crPlayAll">▶ 播放全部自我介绍</button>
+      <button class="sec" id="crPause">⏸ 暂停</button>
+      <button class="sec" id="crReplay">🔁 再听一遍</button>
+      <button class="exit" id="crClose">✕ 走出教室，回到校园</button>
+    </div>
+    <div class="cr-status" id="crStatus">提示：按顺序播放时，每位同学说完都会响起全班掌声。</div>
+  </div>
+</div>
+<div id="libraryModal">
+  <div id="libPanel">
+    <div class="lib-head">
+      <h2>📚 瑞南棠图书馆 · 内景记忆</h2>
+      <div class="lib-tabs">
+        <button id="libTab1" class="on">一楼 · 闭架借书处</button>
+        <button id="libTab2">二楼 · 阅览室</button>
+      </div>
+    </div>
+    <div class="lib-plan" id="libFloor1">
+      <div class="lib-photo">
+        <img src="img/library_1f_1994.jpg" alt="1994年瑞南棠图书馆一楼闭架借书处实景">
+        <span>1994 年瑞南棠图书馆一楼 · 闭架玻璃窗借书处与东侧小房间（怀旧复原场景）</span>
+      </div>
+      <span class="lib-dir n">北 · 闭架玻璃书橱窗（外侧为露天楼梯）</span>
+      <span class="lib-dir s">南 · 窗外院落</span>
+      <span class="lib-dir w">西 · 正门（四周均设4级台阶上平台）</span>
+      <span class="lib-dir e">东 · 小房间</span>
+      <div class="lib-f1-grid">
+        <div class="lib-glass-wall">
+          <div class="lib-glass-title">🔒 闭架借书玻璃窗（不能进去自由挑选 · 看中哪本请点一下跟管理员说）</div>
+          <div class="lib-books" id="libBooks">
+            <div class="lib-book" data-book="《数理化自学丛书》">📘<br>数理化自学丛书</div>
+            <div class="lib-book" data-book="《红楼梦》">📕<br>红楼梦</div>
+            <div class="lib-book" data-book="《平凡的世界》">📙<br>平凡的世界</div>
+            <div class="lib-book" data-book="《中学物理竞赛题典》">📗<br>中学物理竞赛题典</div>
+            <div class="lib-book" data-book="《古文观止》">📕<br>古文观止</div>
+            <div class="lib-book" data-book="《读者》合订本">📒<br>《读者》合订本</div>
+            <div class="lib-book" data-book="《少年科学画报》">📘<br>少年科学画报</div>
+            <div class="lib-book" data-book="《英语语法手册》">📗<br>英语语法手册</div>
+          </div>
+        </div>
+        <div class="lib-east-room">
+          <div style="font-size:24px">🚪</div>
+          <strong>东侧小房间</strong>
+          <span>书库编目与管理员值班间</span>
+        </div>
+        <div class="lib-hall">
+          <span>⬅️ <strong>西侧大门</strong>：图书馆四周均环绕 4 级台阶，登上抬高平台即可进一楼西门</span>
+          <span>🧑‍🏫 管理员就坐在玻璃窗后帮大家取书</span>
+        </div>
+      </div>
+    </div>
+    <div class="lib-plan" id="libFloor2" style="display:none">
+      <div class="lib-photo">
+        <img src="img/library_2f_1994.jpg" alt="1994年瑞南棠图书馆二楼阅览室实景">
+        <span>1994 年瑞南棠图书馆二楼 · 西侧服务台与南北各一张东西走向长阅览桌（怀旧复原场景）</span>
+      </div>
+      <span class="lib-dir n">北 · 门通往完全露天室外楼梯</span>
+      <span class="lib-dir s">南 · 采光窗</span>
+      <span class="lib-dir w">西 · 服务台</span>
+      <span class="lib-dir e">东 · 安静靠窗区</span>
+      <div class="lib-f2-grid">
+        <div class="lib-desk">
+          <div style="font-size:28px">🛎️</div>
+          <div>西侧服务台</div>
+          <div style="font-size:11px;font-weight:normal;opacity:.88">登记阅览 · 借还期刊<br>墙上挂着「静」字</div>
+        </div>
+        <div class="lib-tables">
+          <div class="lib-long-table">北侧长阅览桌（东西走向）</div>
+          <div style="text-align:center;font-size:12px;color:#5a4632">宽敞东西过道 · 桌旁排满木凳，课余静心自习</div>
+          <div class="lib-long-table">南侧长阅览桌（东西走向）</div>
+        </div>
+      </div>
+    </div>
+    <div class="lib-msg" id="libMsg">欢迎来到 1994—1997 年瑞南棠图书馆！一楼北边是闭架借书玻璃窗，点击任意一本书就能向管理员借阅。</div>
+    <div class="lib-foot"><button id="libClose">✕ 走出图书馆，回到校园</button></div>
+  </div>
+</div>
 <div id="loading"><h1>龙岩一中 · 1994—1997</h1><p>和平路40号 · 虎岭山下 3D 记忆校园营造中</p><div id="bar"><i id="barFill"></i></div><div id="step">初始化引擎…</div></div>
 <div id="err"></div>
 
@@ -491,7 +872,12 @@ const LM = [
   {
     id: 'gate', name: '和平路正门', major: true, x: 48, z: 151, y: 11,
     cam: [56, 15, 200], look: [48, 5, 142], walk: [50, 168, 0.11],
-    desc: '龙岩一中和平路 40 号老校门，坐北朝南面朝和平路。跨入大门，迎面便是两排高耸笔直的桦树大道，右侧是宽敞的自行车停车棚，正前方矗立着实验楼。',
+    desc: '龙岩一中和平路 40 号老校门，坐北朝南面朝和平路。跨入大门，迎面便是两排高耸笔直的桦树大道，大门东侧紧邻七层的岩中大厦（一楼临街书店与小店）。',
+  },
+  {
+    id: 'yanzhong_bldg', name: '岩中大厦', major: true, x: 74.5, z: 145.6, y: 27,
+    cam: [44, 17, 174], look: [68, 12, 146], walk: [56, 152, -1.2],
+    desc: '位于和平路正门东侧的七层综合楼——岩中大厦。西侧外墙自右向左竖写大字「今日我以一中为荣，明日一中以我为荣」；一楼临街开着岩中书店与文具复印等小店。',
   },
   {
     id: 'birch', name: '桦树大道', major: false, x: 47, z: 130, y: 12,
@@ -499,9 +885,9 @@ const LM = [
     desc: '进大门后校道两侧高耸入云的白桦/桉树，是 1994—1997 年每天上下学最熟悉的第一道风景。午后阳光穿过细长树影，洒在水泥校道上。',
   },
   {
-    id: 'library', name: '瑞南棠图书馆', major: true, x: 92, z: 132, y: 16,
-    cam: [62, 22, 166], look: [92, 8, 132], walk: [70, 140, -1.2],
-    desc: '坐落在老校门右侧（东侧）的瑞南棠图书馆，三层小楼静立在进校门后的南侧院落中，书香与树影相伴。',
+    id: 'library', name: '瑞南棠图书馆', major: true, x: 92, z: 127, y: 13,
+    cam: [60, 16, 124], look: [86, 6.0, 127], walk: [69, 128, -1.55],
+    desc: '坐落在岩中大厦北侧的两层瑞南棠图书馆，建在抬高平台上，建筑四周（东、西、南、北）均环绕四级台阶可登上平台；一楼西门为主入口，北侧外墙设有一座完全露天、无顶棚遮雨的室外楼梯直通二楼。点击图书馆门口或下方按钮可进入一二楼内景！',
   },
   {
     id: 'bikes', name: '自行车停车棚', major: false, x: 102, z: 22.5, y: 9,
@@ -509,14 +895,14 @@ const LM = [
     desc: '夹在五层教学楼与北侧旧教学楼之间的长条形敞开式自行车停车棚。每天清晨和放学铃响后，成排的自行车在这里进进出出。',
   },
   {
-    id: 'lab', name: '实验楼', major: true, x: 38, z: 48, y: 19,
-    cam: [12, 24, 90], look: [38, 9, 48], walk: [38, 68, 0.11],
-    desc: '在南北轴上与五层教学楼最南端大致平齐（略靠北）的四层实验楼，当年物理、化学、生物实验课都在这里进行。实验楼北面依次紧邻敞开式体操馆与生物园。',
+    id: 'lab', name: '实验楼', major: true, x: 38, z: 49.5, y: 19,
+    cam: [16, 26, 86], look: [41, 9, 46], walk: [38, 69.5, 0.11],
+    desc: '位于校园中部的四层实验楼，东北角向东凸出一座两层高的阶梯教室。北侧依次紧邻敞开式体操馆与生物园，当年物理、化学、生物实验课与专题讲座都在这里举行。',
   },
   {
-    id: 'dianjiaolou', name: '电教楼', major: true, x: 21, z: 87, y: 16,
+    id: 'dianjiaolou', name: '邓子恢楼（电教楼）', major: true, x: 21, z: 87, y: 16,
     cam: [52, 18, 96], look: [24, 7, 86], walk: [40, 88, 1.45],
-    desc: '位于校园南区西墙内角的三层电教楼，正门朝东，门口矗立着杰出校友邓子恢同志铜像，向东与三道门齐平相望。',
+    desc: '位于校园南区西墙内角的三层邓子恢楼（电教楼），东门左侧（南侧）外墙上竖写「邓子恢楼」四个大字。正门朝东，门口矗立着杰出校友邓子恢同志铜像，向东与三道门齐平相望。',
   },
   {
     id: 'dengzihui', name: '邓子恢铜像', major: false, x: 34.8, z: 85.4, y: 8,
@@ -524,24 +910,24 @@ const LM = [
     desc: '矗立在电教楼东门（正门）前的邓子恢同志铜像。邓子恢（1896—1972）曾就读于龙岩中学堂（龙岩一中前身），1996 年恰逢诞辰百年，校友们常在铜像前驻足瞻仰。',
   },
   {
-    id: 'gym_open', name: '体操馆（敞开式）', major: true, x: 28.5, z: 29.5, y: 14,
-    cam: [-2, 20, 50], look: [28.5, 7, 29.5], walk: [12, 35, -1.2],
+    id: 'gym_open', name: '体操馆（敞开式）', major: true, x: 28.5, z: 31.0, y: 14,
+    cam: [-2, 20, 51.5], look: [28.5, 7, 31.0], walk: [12, 36.5, -1.2],
     desc: '位于女生宿舍楼南侧、实验楼北面的经典敞开式体操馆——只有挑高屋顶与一圈立柱，东侧紧邻生物园，二者合宽与实验楼东西长度相当。',
   },
   {
-    id: 'bio_garden', name: '生物园', major: false, x: 48, z: 27.3, y: 11,
-    cam: [72, 18, 46], look: [48, 6, 27.3], walk: [62, 29, 1.4],
+    id: 'bio_garden', name: '生物园', major: false, x: 48, z: 28.8, y: 11,
+    cam: [72, 18, 47.5], look: [48, 6, 28.8], walk: [62, 30.5, 1.4],
     desc: '坐落在体操馆东侧、实验楼北侧与两层教学小楼南侧之间的校园生物园，红砖矮墙围合花坛与十字小径，种满教学用花草植物。',
   },
   {
     id: 'sandaomen', name: '三道门', major: true, x: 60, z: 84, y: 11,
-    cam: [38, 11, 98], look: [62, 4, 84], walk: [44, 86, -1.5],
-    desc: '与电教楼东门齐平向东排开的三座独立平顶方柱门，自西向东依次为「奋斗之门」「智慧之门」「成功之门」。穿过三道门便通往男生宿舍楼与主教学楼，南侧绿荫中便是柏地亭。',
+    cam: [84, 4.8, 81.2], look: [44, 3.2, 85.6], walk: [77, 82.1, 1.46],
+    desc: '按实景复原的三座淡灰花岗岩方柱石门，自东向西依次为「奋斗之门」（蓝天题）、「智慧之门」、「成功之门」。横梁与立柱直接阴刻朱红楷书题字与楹联，柱脚簇拥陶盆绿植、两侧连以修剪绿篱；从「奋斗之门」向西望去，正好框住远处的邓子恢同志铜像。',
   },
   {
     id: 'baiditing', name: '柏地亭', major: false, x: 63, z: 102, y: 10,
-    cam: [54, 8, 118], look: [63, 3.6, 102], walk: [56, 112, -0.5],
-    desc: '坐落在三道门南侧绿树掩映中的标志性现代风格白瓷砖圆亭——柏地亭。错落挺立的白色圆柱、弧形白顶、两侧外延方框门架与红褐色石凳，主柱顶端竖写金色「柏地亭」三字。',
+    cam: [54, 7, 117], look: [63, 2.8, 102], walk: [58, 111, -0.55],
+    desc: '坐落在三道门南侧绿树掩映中的标志性白瓷砖圆亭——柏地亭。亭中有一位穿曳地长裙拉小提琴的女生，点击她即可打开小提琴点歌曲库（含莫扎特/帕格尼尼 e 小调奏鸣曲、《爱的致意》、《四季·春》、《梁祝》、《思乡曲》等 7 首经典）。',
   },
   {
     id: 'boys_dorm', name: '男生宿舍楼', major: true, x: 108, z: 76, y: 13,
@@ -549,44 +935,59 @@ const LM = [
     desc: '现在学校图书馆所在的位置，1994—1997 年间这里是一座两层男生宿舍楼。晚自习后的卧谈会、走廊晾晒的衣服与水房里的水声，都是难以忘怀的青春片段。',
   },
   {
-    id: 'toilet', name: '圆形厕所', major: false, x: 136, z: 88, y: 8,
-    cam: [152, 14, 108], look: [136, 3, 88], walk: [128, 98, -0.7],
-    desc: '位于男生宿舍楼（现图书馆）东南角的一座极有辨识度的圆形老厕所，攒尖灰瓦小顶，是老校友提起 90 年代一中时常会会心一笑的记忆坐标。',
+    id: 'toilet', name: '圆形厕所（两层）', major: false, x: 164.5, z: 84.5, y: 11,
+    cam: [188, 14, 106], look: [164.5, 4.5, 84.5], walk: [152, 85, -1.55],
+    desc: '紧靠解放南路路边的标志性两层圆形老厕所：一层朝校园内部，供学校师生使用；二层临解放南路开设，为街头公共厕所，顶覆采光气窗圈与攒尖灰瓦圆锥顶。',
   },
   {
     id: 'teaching', name: '教学楼（五层）', major: true, x: 102, z: 38, y: 23,
     cam: [62, 28, 82], look: [102, 11, 42], walk: [92, 62, -0.5],
-    desc: '男生宿舍楼北面的 L 形五层主教学楼：东侧为敞开式楼梯，西侧 L 形底部内侧为楼梯间与教师休息室、旁侧为教室，每层 6 间教室南侧贯通长廊（每室两门），南侧院落中是一座大花坛。',
+    desc: '男生宿舍楼北面的 L 形五层主教学楼：东侧敞开式楼梯，西侧 L 形底部为内转角楼梯间与教师休息室、旁侧为教室。点击 3 楼旁侧教室（或下方按钮）可进入 1994 年高一新生报到自我介绍内景！',
+  },
+  {
+    id: 'classroom_3f', name: '3楼旁侧教室', major: false, x: 86, z: 54, y: 12.5,
+    cam: [64, 18, 72], look: [86, 10.5, 52], walk: [82, 64, -0.5],
+    desc: '五层教学楼西侧 L 形底部 3 楼的旁侧教室（1994级高一新生教室）。点击教室位置或下方按钮即可进入 1994 年秋季刚开学时的内景，重温陈仙、陈颖、蒋建平、翁彦雯等同学的自我介绍。',
   },
   {
     id: 'old_class', name: '旧教学楼（平房）', major: false, x: 91, z: 11, y: 10,
     cam: [64, 20, 26], look: [92, 7, 11], walk: [74, 18, -1.0],
-    desc: '教学楼北边斜坡上的一排红砖灰瓦一层老旧教学平房，东侧留有一道通往侧路的砖砌小门。',
+    desc: '教学楼北边斜坡上的一排红砖灰瓦一层老旧教学平房，沿东侧校道直通东面围墙上的东小门。',
+  },
+  {
+    id: 'east_gate', name: '东小门（东侧围墙）', major: false, x: 145.3, z: 10.5, y: 8.5,
+    cam: [127, 13, 15], look: [145.3, 4.5, 10.5], walk: [134, 13, -1.35],
+    desc: '嵌入校园东侧围墙上的敞开式双扇铁艺小门，顺着旧教学楼东侧校道即可直达解放南路，内外双面均挂「东小门」牌匾。',
   },
   {
     id: 'staff_dorm', name: '教工宿舍', major: false, x: 104, z: -52, y: 20,
     cam: [148, 36, -12], look: [102, 14, -52], walk: [84, -32, -1.2],
-    desc: '顺着旧教学楼北侧山坡拾级而上的几排教工宿舍楼，紧邻慈勤体育场东侧与虎岭山坡，安静而充满烟火气。',
+    desc: '顺着慈勤体育场东侧看台后高坡依次排开的五至六层白墙灰边教工宿舍楼，灰顶梯间突出于楼顶，背靠虎岭山坡，安静而充满烟火气。',
   },
   {
-    id: 'girls_dorm', name: '女生宿舍楼', major: true, x: 23, z: 12, y: 21,
-    cam: [-8, 24, 34], look: [23, 12, 12], walk: [4, 20, -1.2],
+    id: 'girls_dorm', name: '女生宿舍楼', major: true, x: 23, z: 13.5, y: 21,
+    cam: [-8, 24, 35.5], look: [23, 12, 13.5], walk: [4, 21.5, -1.2],
     desc: '坐落在实验楼西北侧、体操馆北侧的四层女生宿舍楼，东侧紧邻两层教学小楼，往北便是慈勤体育场。',
   },
   {
-    id: 'small_teaching', name: '两层教学小楼', major: false, x: 49, z: 9, y: 16,
-    cam: [76, 18, 26], look: [49, 10, 9], walk: [62, 16, 1.0],
+    id: 'small_teaching', name: '两层教学小楼', major: false, x: 49, z: 10.5, y: 16,
+    cam: [76, 18, 27.5], look: [49, 10, 10.5], walk: [62, 17.5, 1.0],
     desc: '坐落在女生宿舍楼东侧、生物园北侧、慈勤体育场大门西南侧的一座两层教学小楼，楼体东侧紧邻进入体育场的坡道大门。',
   },
   {
     id: 'stadium', name: '慈勤体育场', major: true, x: 18, z: -95, y: 18,
     cam: [-26, 48, 12], look: [20, 9, -95], walk: [18, -22, 0.12],
-    desc: '沿着斜坡爬上高台、穿过「慈勤体育场」大门便豁然开朗的标准 400 米红土煤渣跑道大操场。东侧司令台正前方跑道内侧矗立国旗杆，东北侧有单双杠，西南角有大榕树与臂力云梯，西北角有参天老樟树。',
+    desc: '沿着斜坡爬上高台、穿过「慈勤体育场」大门便豁然开朗的标准 400 米红土煤渣跑道大操场。东侧主席台前矗立国旗杆、两侧延伸灰阶看台，西南角有大榕树与臂力云梯，西北角有参天老樟树。',
   },
   {
-    id: 'rostrum', name: '司令台', major: false, x: 68, z: -88, y: 16,
-    cam: [36, 19, -76], look: [67, 11, -88], walk: [48, -86, -1.45],
-    desc: '矗立在慈勤体育场东侧的高台平台司令台，正前方跑道内侧矗立着国旗杆。每周全校大会与升旗仪式时，校领导便在平台讲台前讲话。',
+    id: 'rostrum', name: '主席台', major: false, x: 68, z: -88, y: 16,
+    cam: [26, 18, -76], look: [67, 11.5, -88], walk: [44, -86, -1.45],
+    desc: '矗立在慈勤体育场东侧的白墙主席台，两侧立柱竖写红字「增强人民体质 / 发展体育运动」，南北翼延伸出连续八级水泥看台与山坡绿篱；右侧（南翼）嵌入校园广播室，门前矗立国旗杆。',
+  },
+  {
+    id: 'broadcast_room', name: '校园广播室', major: false, x: 69.8, z: -77.0, y: 14,
+    cam: [50, 15, -72], look: [69.8, 11.0, -77.0], walk: [56, -77, -1.45],
+    desc: '嵌入主席台右侧（南翼）的校园广播室，屋顶架设双只高音大喇叭。点击门口按钮或下方按钮，即可进入播音间内景点播校歌《携一朵朝霞走进校园》与《全国第七套广播体操》。',
   },
   {
     id: 'sw_banyan', name: '西南大榕树', major: false, x: -18, z: -16, y: 19,
@@ -599,9 +1000,9 @@ const LM = [
     desc: '矗立在慈勤体育场西北角的参天老樟树，枝干苍劲、浓荫如盖，树下围着一圈石凳，是跑完步乘凉歇脚的好地方。',
   },
   {
-    id: 'watertower', name: '东北水塔', major: true, x: 88, z: -158, y: 30,
-    cam: [36, 44, -110], look: [88, 24, -158], walk: [62, -138, -0.8],
-    desc: '高耸于慈勤体育场东北方向山坡高地上的老式混凝土水塔，是整个老校区最醒目的制高点地标之一，远远就能望见。',
+    id: 'watertower', name: '龙岩一中水塔', major: true, x: 86, z: -106, y: 26,
+    cam: [46, 30, -82], look: [86, 18, -106], walk: [64, -100, -0.75],
+    desc: '耸立在主席台左后方（东北侧）的标志性白灰蘑菇状混凝土水塔，修长圆筒塔身竖写红字「龙岩一中」，顶部托起倒锥展开的扁圆水箱与深色环带，脚下紧邻两层白色平房。',
   },
   {
     id: 'city_gym', name: '龙岩市体育馆', major: true, x: -68, z: -79, y: 24,
@@ -616,11 +1017,11 @@ const LM = [
 ];
 
 const TOUR_IDS = ['gate', 'birch', 'lab', 'gym_open', 'sandaomen', 'boys_dorm', 'toilet', 'teaching', 'old_class', 'girls_dorm', 'stadium', 'rostrum', 'watertower', 'city_gym', 'canteen'];
-const QUICK_VIEWS = ['gate', 'library', 'lab', 'dianjiaolou', 'dengzihui', 'gym_open', 'bio_garden', 'sandaomen', 'baiditing', 'boys_dorm', 'toilet', 'teaching', 'bikes', 'old_class', 'girls_dorm', 'small_teaching', 'staff_dorm', 'stadium', 'rostrum', 'sw_banyan', 'old_camphor', 'watertower', 'city_gym', 'canteen', 'birch'];
+const QUICK_VIEWS = ['gate', 'yanzhong_bldg', 'library', 'lab', 'dianjiaolou', 'dengzihui', 'gym_open', 'bio_garden', 'sandaomen', 'baiditing', 'boys_dorm', 'toilet', 'teaching', 'classroom_3f', 'bikes', 'old_class', 'east_gate', 'girls_dorm', 'small_teaching', 'staff_dorm', 'stadium', 'rostrum', 'broadcast_room', 'sw_banyan', 'old_camphor', 'watertower', 'city_gym', 'canteen', 'birch'];
 
 // ===== 01b_osm_data.js =====
 // 实测 OSM 校园轮廓（WAY 389536156）与周边主干道
-const OSM_CAMPUS = [[-100.3,81.1],[9.6,73.4],[14.9,156.1],[131.5,143.6],[121.4,94.5],[157.6,82.5],[132.7,-40.0],[94.6,-165.2],[77.5,-183.5],[65.7,-191.3],[52.6,-190.0],[-42.8,-175.4],[-35.1,-117.2],[-118.8,-108.6],[-125.6,-103.8]];
+const OSM_CAMPUS = [[-100.3,81.1],[9.6,73.4],[14.9,156.1],[131.5,143.6],[121.4,94.5],[163.5,83.5],[132.7,-40.0],[94.6,-165.2],[77.5,-183.5],[65.7,-191.3],[52.6,-190.0],[-42.8,-175.4],[-35.1,-117.2],[-118.8,-108.6],[-125.6,-103.8]];
 const OSM_WATERS = [];
 const OSM_ROADS = [
   // 和平路（南侧主干道）
@@ -634,20 +1035,22 @@ const OSM_ROADS = [
   // 穿过三道门 -> 男生宿舍 -> 教学楼前
   {"w":6.0,"p":[[82,81],[76,56],[72,22]]},
   // 广场北行至实验楼与主斜坡
-  {"w":6.0,"p":[[45,86],[45,62],[65,48]]},
+  {"w":6.0,"p":[[45,86],[45,62],[67.5,48]]},
   // 主斜坡大道（沿教学楼西侧、女生宿舍/教学小楼东侧爬上慈勤体育场大门）
-  {"w":7.5,"p":[[65,48],[65,18],[64,-18]]},
+  {"w":7.5,"p":[[67.5,48],[65,18],[64,-18]]},
   // 坡中支路 -> 校食堂 & 篮球场
   {"w":5.0,"p":[[45,62],[10,48],[-42,38],[-66,42],[-82,12]]},
   // 体育馆与操场之间步道
   {"w":5.0,"p":[[-32,-4],[-36,-52],[-40,-108]]},
   // 体育场东侧通道 -> 教工宿舍 & 水塔
   {"w":4.5,"p":[[72,22],[78,-20],[78,-88],[78,-140],[86,-156]]},
-  // 教学楼北侧通往旧教学楼
-  {"w":4.0,"p":[[72,22],[102,22],[126,20]]},
+  // 教学楼北侧通往旧教学楼与东侧围墙东小门
+  {"w":4.0,"p":[[72,22],[102,20],[126,15],[145.3,10.5],[162.5,9.5]]},
+  // 男生宿舍东侧通往两层圆形厕所一层入口
+  {"w":3.8,"p":[[130,84],[148,84.2],[159.5,84.5]]},
 ];
 const OSM_PITCHES = [{"name": "慈勤体育场跑道", "k": "track", "p": [[65.7, -58.4], [65.9, -50.0], [64.4, -41.7], [61.4, -33.9], [56.9, -26.8], [51.0, -20.7], [44.1, -15.8], [36.4, -12.4], [28.2, -10.6], [19.7, -10.4], [11.4, -11.9], [3.6, -14.9], [-3.5, -19.5], [-9.6, -25.3], [-14.4, -32.2], [-17.8, -39.9], [-19.7, -48.2], [-29.9, -140.0], [-28.4, -148.3], [-25.4, -156.1], [-20.9, -163.2], [-15.0, -169.3], [-8.1, -174.2], [-0.4, -177.6], [7.8, -179.4], [16.3, -179.6], [24.6, -178.1], [32.4, -175.1], [39.5, -170.5], [45.6, -164.7], [50.4, -157.8], [53.8, -150.1]]}, {"name": "慈勤体育场草坪", "k": "soccer", "p": [[-14.9, -142.4], [38.7, -148.9], [50.9, -47.6], [-2.7, -41.1]]}, {"name": "", "k": "basketball", "p": [[-101.2, -34.0], [-97.6, -2.6], [-79.8, -4.5], [-83.4, -36.1]]}, {"name": "", "k": "basketball", "p": [[-79.8, -4.5], [-62.2, -6.5], [-65.9, -38.1], [-83.4, -36.1]]}, {"name": "", "k": "basketball", "p": [[-62.2, -6.5], [-44.5, -8.5], [-48.1, -40.1], [-65.9, -38.1]]}, {"name": "", "k": "basketball", "p": [[-44.5, -8.5], [-27.6, -10.4], [-31.3, -42.0], [-48.1, -40.1]]}];
-const OSM_BUILDINGS = [{"n": "瑞南棠图书馆", "s": "mod", "f": 3, "w": "#ded7c6", "o": [[76.1, 124.7], [105.9, 121.4], [107.9, 139.3], [78.1, 142.6]], "h": []}, {"n": "实验楼", "s": "mod", "f": 4, "w": "#d6cfc0", "o": [[18.5, 44.1], [56.2, 39.9], [57.5, 51.9], [19.8, 56.1]], "h": []}, {"n": "电教楼", "s": "mod", "f": 3, "w": "#d2cab9", "o": [[11.5, 78.5], [28.4, 76.6], [30.5, 95.5], [13.6, 97.4]], "h": []}, {"n": "男生宿舍楼", "s": "red", "f": 2, "w": "#a95c48", "o": [[85.3, 71.2], [129.1, 66.4], [130.7, 80.8], [86.9, 85.6]], "h": []}, {"n": "教学楼", "s": "mod", "f": 5, "w": "#dfd6c0", "o": [[77.3, 33.2], [125.0, 27.9], [126.7, 42.8], [92.9, 46.6], [94.1, 57.5], [80.2, 59.0]], "h": []}, {"n": "旧教学楼", "s": "red", "f": 1, "w": "#9c5340", "o": [[80.6, 7.9], [101.5, 5.6], [102.5, 14.4], [81.6, 16.7]], "h": []}, {"n": "教工宿舍1", "s": "red", "f": 3, "w": "#c7b89e", "o": [[89.5, -23.5], [125.3, -27.4], [126.5, -16.5], [90.7, -12.6]], "h": []}, {"n": "教工宿舍2", "s": "red", "f": 3, "w": "#c9b99f", "o": [[86.5, -45.5], [122.3, -49.4], [123.5, -38.5], [87.7, -34.6]], "h": []}, {"n": "教工宿舍3", "s": "red", "f": 4, "w": "#c4b49a", "o": [[84.5, -67.6], [118.3, -71.3], [119.5, -60.4], [85.7, -56.7]], "h": []}, {"n": "教工宿舍4", "s": "red", "f": 4, "w": "#c2b298", "o": [[82.5, -89.5], [114.3, -93.0], [115.5, -82.5], [83.7, -79.0]], "h": []}, {"n": "女生宿舍楼", "s": "red", "f": 4, "w": "#c89b84", "o": [[9.5, 8.5], [35.4, 5.6], [36.5, 15.5], [10.6, 18.4]], "h": []}, {"n": "教学小楼", "s": "red", "f": 2, "w": "#d6ccb8", "o": [[39.5, 5.0], [57.4, 3.0], [58.5, 13.0], [40.6, 15.0]], "h": []}, {"n": "校食堂", "s": "red", "f": 2, "w": "#cfc3ad", "o": [[-83.8, 19.4], [-50.0, 15.7], [-48.2, 32.6], [-82.0, 36.3]], "h": []}];
+const OSM_BUILDINGS = [{"n": "瑞南棠图书馆", "s": "mod", "f": 2, "w": "#ded7c6", "o": [[76.1, 119.7], [105.9, 116.4], [107.9, 134.3], [78.1, 137.6]], "h": []}, {"n": "实验楼", "s": "mod", "f": 4, "w": "#d6cfc0", "o": [[18.5, 45.6], [56.2, 41.4], [57.5, 53.4], [19.8, 57.6]], "h": []}, {"n": "电教楼", "s": "mod", "f": 3, "w": "#d2cab9", "o": [[11.5, 78.5], [28.4, 76.6], [30.5, 95.5], [13.6, 97.4]], "h": []}, {"n": "男生宿舍楼", "s": "red", "f": 2, "w": "#a95c48", "o": [[85.3, 71.2], [129.1, 66.4], [130.7, 80.8], [86.9, 85.6]], "h": []}, {"n": "教学楼", "s": "mod", "f": 5, "w": "#dfd6c0", "o": [[77.3, 33.2], [125.0, 27.9], [126.7, 42.8], [92.9, 46.6], [94.1, 57.5], [80.2, 59.0]], "h": []}, {"n": "旧教学楼", "s": "red", "f": 1, "w": "#9c5340", "o": [[80.6, 7.9], [101.5, 5.6], [102.5, 14.4], [81.6, 16.7]], "h": []}, {"n": "教工宿舍1", "s": "mod", "f": 5, "w": "#e3e7eb", "o": [[89.5, -23.5], [125.3, -27.4], [126.5, -16.5], [90.7, -12.6]], "h": []}, {"n": "教工宿舍2", "s": "mod", "f": 5, "w": "#e5e9ed", "o": [[86.5, -45.5], [122.3, -49.4], [123.5, -38.5], [87.7, -34.6]], "h": []}, {"n": "教工宿舍3", "s": "mod", "f": 6, "w": "#e2e6ea", "o": [[84.5, -67.6], [118.3, -71.3], [119.5, -60.4], [85.7, -56.7]], "h": []}, {"n": "教工宿舍4", "s": "mod", "f": 6, "w": "#e4e8ec", "o": [[82.5, -89.5], [114.3, -93.0], [115.5, -82.5], [83.7, -79.0]], "h": []}, {"n": "女生宿舍楼", "s": "red", "f": 4, "w": "#c89b84", "o": [[9.5, 10.0], [35.4, 7.1], [36.5, 17.0], [10.6, 19.9]], "h": []}, {"n": "教学小楼", "s": "red", "f": 2, "w": "#d6ccb8", "o": [[39.5, 6.5], [57.4, 4.5], [58.5, 14.5], [40.6, 16.5]], "h": []}, {"n": "校食堂", "s": "red", "f": 2, "w": "#cfc3ad", "o": [[-83.8, 19.4], [-50.0, 15.7], [-48.2, 32.6], [-82.0, 36.3]], "h": []}];
 // ===== 02_geo.js =====
 // ---------------------------------------------------------------------------
 // 02 几何构建器 MB：将数万个建筑构件合并成极少 Draw Call 的高性能大网格
@@ -1089,18 +1492,20 @@ function roadSD(x, z) {
 
 // 建筑/操场整平台地，保证山坡上每栋楼四角严丝合缝贴地
 const PADS = [
-  // 南侧低区：大门、桦树大道、自行车棚、实验楼、体操馆、三道门、男生宿舍、圆形厕所
+  // 南侧低区：大门、岩中大厦、桦树大道、自行车棚、实验楼、体操馆、三道门、男生宿舍
   { cx: 74, cz: 112, hw: 76, hd: 48, rot: 0.11, y: 1.2, blend: 12 },
+  // 东侧临解放南路圆形厕所台地（两层：一层学校，二层公共）
+  { cx: 164.5, cz: 84.5, hw: 11, hd: 10, rot: 0.11, y: 1.2, blend: 6 },
   // 5层 L 形教学楼与南侧花坛台地
   { cx: 102, cz: 42, hw: 30, hd: 17.5, rot: 0.11, y: 1.8, blend: 8 },
   // 旧教学楼（一层平房）半坡台地（东侧缩短一半）
   { cx: 92, cz: 11, hw: 14, hd: 7.5, rot: 0.11, y: 5.0, blend: 6 },
-  // 实验楼台地（与教学楼最南端大致平齐略靠北）
-  { cx: 38, cz: 48, hw: 22, hd: 8.5, rot: 0.11, y: 2.0, blend: 7 },
-  // 体操馆 + 生物园半坡台地
-  { cx: 38, cz: 28.5, hw: 22, hd: 8, rot: 0.11, y: 4.2, blend: 6 },
-  // 女生宿舍楼 + 两层教学小楼半坡台地
-  { cx: 36, cz: 10.5, hw: 27, hd: 7.5, rot: 0.11, y: 6.4, blend: 5.5 },
+  // 实验楼台地（向南移 1.5m）
+  { cx: 38, cz: 49.5, hw: 22, hd: 10.5, rot: 0.11, y: 2.0, blend: 7 },
+  // 体操馆 + 生物园半坡台地（跟随向南移 1.5m）
+  { cx: 38, cz: 30.0, hw: 22, hd: 8, rot: 0.11, y: 4.2, blend: 6 },
+  // 女生宿舍楼 + 两层教学小楼半坡台地（跟随向南移 1.5m）
+  { cx: 36, cz: 12.0, hw: 27, hd: 7.5, rot: 0.11, y: 6.4, blend: 5.5 },
   // 教学楼与旧教学楼间自行车棚台地
   { cx: 102, cz: 22.5, hw: 24, hd: 4.5, rot: 0.11, y: 3.4, blend: 4.5 },
   // 校食堂台地（篮球场南侧）
@@ -1110,7 +1515,7 @@ const PADS = [
   { cx: 105, cz: -42, hw: 21, hd: 7.5, rot: 0.11, y: 8.6, blend: 5.5 },
   { cx: 102, cz: -64, hw: 20, hd: 7.5, rot: 0.11, y: 9.4, blend: 5.5 },
   { cx: 99, cz: -86, hw: 19, hd: 7.5, rot: 0.11, y: 10.2, blend: 5.5 },
-  // 慈勤体育场 + 司令台大高台
+  // 慈勤体育场 + 主席台大高台
   { cx: 18, cz: -95, hw: 58, hd: 92, rot: 0.12, y: 7.8, blend: 10 },
   // 龙岩市体育馆 + 4片篮球场高台
   { cx: -66, cz: -52, hw: 44, hd: 62, rot: 0.11, y: 7.8, blend: 10 },
@@ -1122,10 +1527,10 @@ function terrainH(x, z) {
   // 基础地形：从南向北由 1.2m 缓升至 7.8m
   let h = 1.2 + 6.6 * smooth(56, -8, sZ);
 
-  // 东北方向水塔小山包（(88, -158) 附近隆起至 ~12.4m）
-  const dWT = Math.hypot((x - 90) / 34, (z + 158) / 32);
-  if (dWT < 1.8) {
-    h += 5.2 * Math.pow(Math.max(0, 1 - dWT / 1.8), 1.6);
+  // 主席台东北侧（左后方）水塔台地小包（(86, -106) 附近微隆 +2.6m，不抬升操场跑道）
+  const dWT = Math.hypot((x - 86) / 22, (z + 106) / 22);
+  if (dWT < 1.5) {
+    h += 3.2 * Math.pow(Math.max(0, 1 - dWT / 1.5), 1.6);
   }
 
   // 轻微自然起伏（仅限非核心区）
@@ -1338,8 +1743,34 @@ function modernTexture() {
   });
 }
 
-// 高清中文匾额（支持雕金回纹宽框、深蓝底金字、以及西校门标志性向前微倾角）
+// 高清中文匾额（支持雕金回纹宽框、深蓝底金字、以及直接写在墙面上的 wallText 大字）
 function addPlaque(text, x, y, z, rotY, w, h, style) {
+  if (style && style.wallText) {
+    const tex = canvasTex(768, 192, (g, cw, ch) => {
+      g.clearRect(0, 0, cw, ch);
+      const fg = style.fg || '#8f1e18';
+      g.fillStyle = fg;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const fs = text.length <= 4 ? 128 : text.length <= 7 ? 104 : 82;
+      g.font = `bold ${fs}px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","SimSun",serif`;
+      g.shadowColor = 'rgba(0,0,0,0.28)';
+      g.shadowBlur = 4;
+      g.shadowOffsetX = 2;
+      g.shadowOffsetY = 2;
+      g.fillText(text, cw / 2, ch / 2 + 4);
+    }, false);
+    const mat = withClip(new THREE.MeshStandardMaterial({
+      map: tex, transparent: true, alphaTest: 0.06, roughness: 0.65, metalness: 0.06,
+      polygonOffset: true, polygonOffsetFactor: -2,
+    }), 0);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    mesh.rotation.order = 'YXZ';
+    mesh.rotation.y = rotY;
+    PLAQUES.push(mesh);
+    return;
+  }
   const tex = canvasTex(512, 192, (g, cw, ch) => {
     const bg = (style && style.bg) || '#6e1612';
     const border = (style && style.border) || '#e2be62';
@@ -1385,7 +1816,85 @@ function addPlaque(text, x, y, z, rotY, w, h, style) {
   PLAQUES.push(mesh);
 }
 
-// 独立高清纹理装饰面板（用于西校门苏式彩画横梁、朱漆铜钉大门、红漆菱格槛窗）
+// 竖排墙面题字（支持多列自右向左排列，每列自上而下直接书写于墙面）
+function addVerticalWallText(columns, x, y, z, rotY, w, h, style) {
+  const cols = Array.isArray(columns) ? columns : [String(columns)];
+  const nCols = cols.length;
+  const maxChars = Math.max(...cols.map((s) => s.length), 1);
+  const cw = Math.max(256, nCols * 220);
+  const ch = Math.max(512, maxChars * 140);
+  const tex = canvasTex(cw, ch, (g) => {
+    g.clearRect(0, 0, cw, ch);
+    const fg = (style && style.fg) || '#8f1e18';
+    const colW = cw / nCols;
+    const cellH = (ch - 32) / maxChars;
+    const fs = Math.min(colW * 0.72, cellH * 0.84);
+    g.fillStyle = fg;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = `bold ${Math.round(fs)}px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","SimSun",serif`;
+    g.shadowColor = (style && style.shadow) || 'rgba(0,0,0,0.30)';
+    g.shadowBlur = 4;
+    g.shadowOffsetX = 2;
+    g.shadowOffsetY = 2;
+    // 从右向左排列：columns[0] 位于最右列
+    for (let ci = 0; ci < nCols; ci++) {
+      const str = cols[ci];
+      const cx = cw - (ci + 0.5) * colW;
+      for (let ri = 0; ri < str.length; ri++) {
+        const cy = 16 + (ri + 0.5) * cellH;
+        g.fillText(str[ri], cx, cy);
+      }
+    }
+  }, false);
+  const mat = withClip(new THREE.MeshStandardMaterial({
+    map: tex, transparent: true, alphaTest: 0.06, roughness: 0.62, metalness: 0.08,
+    polygonOffset: true, polygonOffsetFactor: -2,
+  }), 0);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  mesh.position.set(x, y, z);
+  mesh.rotation.order = 'YXZ';
+  mesh.rotation.y = rotY;
+  PLAQUES.push(mesh);
+  return mesh;
+}
+function addStoneLintelText(text, subText, x, y, z, rotY, w, h, style) {
+  const cw = 1024, ch = 192;
+  const tex = canvasTex(cw, ch, (g) => {
+    g.clearRect(0, 0, cw, ch);
+    const fg = (style && style.fg) || '#961c18';
+    g.fillStyle = fg;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = `bold 112px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","SimSun",serif`;
+    g.shadowColor = 'rgba(0,0,0,0.22)';
+    g.shadowBlur = 3;
+    g.shadowOffsetX = 1;
+    g.shadowOffsetY = 2;
+    const chars = String(text).split('');
+    const span = Math.min(cw * 0.68, chars.length * 168);
+    const x0 = (cw - span) * 0.5;
+    chars.forEach((chStr, idx) => {
+      const tx = x0 + (idx + 0.5) * (span / chars.length);
+      g.fillText(chStr, tx, ch * 0.48);
+    });
+    if (subText) {
+      g.font = `bold 44px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","SimSun",serif`;
+      g.textAlign = 'left';
+      g.fillText(subText, x0 + span + 26, ch * 0.72);
+    }
+  }, false);
+  const mat = withClip(new THREE.MeshStandardMaterial({
+    map: tex, transparent: true, alphaTest: 0.06, roughness: 0.72, metalness: 0.04,
+    polygonOffset: true, polygonOffsetFactor: -2,
+  }), 0);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  mesh.position.set(x, y, z);
+  mesh.rotation.order = 'YXZ';
+  mesh.rotation.y = rotY;
+  PLAQUES.push(mesh);
+  return mesh;
+}
 function addDecorPanel(tex, x, y, z, rotY, w, h, d) {
   const mat = withClip(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62, metalness: 0.08 }), 0);
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d || 0.14), mat);
@@ -1813,14 +2322,27 @@ function buildAllOsmBuildings() {
       buildPolyPitchedRoof(outer, yTop, floors === 1 ? 2.1 : Math.min(2.8, 1.8 + floors * 0.25), 0.72, cRoofGrey);
     } else {
       addCapPoly(G.modern, outer, [], yTop + 0.15, cRoofFlat, false);
-      // 90年代女儿墙压顶
-      const orient = ringOrientation(outer);
+      // 90年代女儿墙压顶（教工宿舍按实景照片配冷灰边带、底层灰裙、竖向角柱与梯间突出屋面）
+      const isStaff = (B.n || '').startsWith('教工宿舍');
+      const parapetCol = isStaff ? C('#8c96a0') : C('#c8c2b6');
       for (let i = 0; i < outer.length; i++) {
         const a = outer[i], b = outer[(i + 1) % outer.length];
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
         G.modern.push().translate((a[0] + b[0]) * 0.5, yTop + 0.55, (a[1] + b[1]) * 0.5).rotY(-ang);
-        G.modern.box(0, 0, 0, len + 0.2, 0.85, 0.35, C('#c8c2b6'));
+        G.modern.box(0, 0, 0, len + 0.2, 0.85, 0.35, parapetCol);
+        if (isStaff) {
+          G.modern.box(0, -(H + 0.65) + 1.9, 0, len + 0.14, 3.2, 0.30, C('#8b96a0'));
+        }
+        G.modern.pop();
+        if (isStaff) {
+          G.modern.box(a[0], y0 + 0.65 + H * 0.5, a[1], 0.58, H + 0.2, 0.58, C('#9aa4ae'));
+        }
+      }
+      if (isStaff) {
+        G.modern.push().translate(cx, yTop + 1.4, cz).rotY(0.11);
+        G.modern.box(-3.2, 0, 0, 5.6, 2.5, 4.2, C('#9aa4ae'));
+        G.modern.box(-3.2, 1.32, 0, 5.9, 0.22, 4.5, C('#7e8892'));
         G.modern.pop();
       }
     }
@@ -1851,7 +2373,6 @@ function buildAllOsmBuildings() {
     const stRed = { bg: '#7c221a', fg: '#fae49c', border: '#e0bc62' };
     const n = B.n || '';
     if (n === '实验楼') mountPlaque('S', '实验楼', yTop - 1.4, 5.2, 1.3, stBlue);
-    else if (n === '电教楼') mountPlaque('E', '电教楼', yTop - 1.2, 4.6, 1.15, stBlue);
     else if (n === '瑞南棠图书馆') mountPlaque('S', '瑞南棠图书馆', yTop - 1.3, 6.4, 1.3, stRed);
     else if (n === '男生宿舍楼') mountPlaque('S', '男生宿舍楼', yTop - 1.1, 6.0, 1.25, stRed);
     else if (n === '教学楼') mountPlaque('S', '教  学  楼', yTop - 1.5, 6.8, 1.45, stBlue);
@@ -1909,6 +2430,181 @@ function buildAllLandmarksLYYZ() {
     addPlaque('福建省龙岩第一中学', gx + Math.sin(rot) * 0.72, gy + 2.98, gz + Math.cos(rot) * 0.72, rot, 6.2, 0.78, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
   }
 
+  // 1b. 南大门东侧：七层「岩中大厦」（一楼临和平路书店与文具复印等店面）
+  {
+    const cx = 74.5, cz = 145.6, cy = terrainH(cx, cz), rot = 0.11;
+    const W = 25.0, D = 9.6, H = 24.5;
+    const cTileWall = C('#e2dcd0'), cBand = C('#8e9ca8'), cShopFrame = C('#556270');
+    const cAwningRed = C('#9c3228'), cAwningBlue = C('#2e587a'), cAwningGreen = C('#2d6448');
+    for (const b of [A, R, M, S, GL, GW]) b.push().translate(cx, cy, cz).rotY(rot);
+
+    // 地面人行道台基
+    S.box(0, 0.12, 0.8, W + 1.8, 0.24, D + 2.4, C('#b4afa3'));
+
+    // 一楼临街店面裙房（高 4.2m，面向和平路 +Z）
+    M.box(0, 2.1, -0.3, W, 4.2, D - 0.6, C('#cfc7b8'));
+    // 前排柱廊与门头挑檐
+    for (const px2 of [-12.0, -4.0, 4.0, 12.0]) {
+      M.box(px2, 2.1, D * 0.5 - 0.3, 0.75, 4.2, 0.75, C('#d8d2c4'));
+    }
+    M.box(0, 4.25, D * 0.5 + 0.1, W + 0.6, 0.42, 1.4, C('#c6bfb0'));
+
+    // 三间临街店面：左「岩中书店」、中「文具百货」、右「学生用品 · 复印」
+    const shops = [
+      { x: -8.0, w: 6.8, aw: cAwningRed, interior: C('#f2d79c') },
+      { x:  0.0, w: 6.8, aw: cAwningBlue, interior: C('#dbe9f5') },
+      { x:  8.0, w: 6.8, aw: cAwningGreen, interior: C('#e4eed8') },
+    ];
+    for (const sh of shops) {
+      // 玻璃橱窗 + 暖光内景
+      GL.box(sh.x, 1.75, D * 0.5 - 0.42, sh.w, 2.8, 0.12, C('#426880'));
+      GW.box(sh.x, 1.72, D * 0.5 - 0.58, sh.w - 0.35, 2.5, 0.08, sh.interior);
+      // 窗框竖梃
+      M.box(sh.x, 1.75, D * 0.5 - 0.34, 0.12, 2.9, 0.18, cShopFrame);
+      M.box(sh.x, 0.45, D * 0.5 - 0.34, sh.w + 0.1, 0.32, 0.22, cShopFrame);
+      // 书店橱窗内部简单书架剪影
+      if (sh.x < 0) {
+        for (const bx2 of [-2.0, -0.6, 0.8, 2.1]) {
+          A.box(sh.x + bx2, 1.35, D * 0.5 - 0.9, 0.85, 1.85, 0.35, C('#7e4b2e'));
+        }
+      }
+      // 倾斜彩色遮阳雨棚
+      M.push().translate(sh.x, 3.25, D * 0.5 + 0.42).rotX(0.32);
+      M.box(0, 0, 0, sh.w + 0.35, 0.12, 1.45, sh.aw);
+      M.pop();
+    }
+
+    // 二至七层主体塔楼（90年代浅米白外墙瓷砖 + 蓝灰窗带 + 小阳台）
+    M.box(0, 4.2 + (H - 4.2) * 0.5, 0, W, H - 4.2, D, cTileWall);
+    for (let f = 0; f < 6; f++) {
+      const yF = 4.2 + f * 3.35;
+      // 层间蓝灰瓷砖水平饰带
+      M.box(0, yF + 0.15, D * 0.5 + 0.08, W + 0.18, 0.42, 0.18, cBand);
+      M.box(0, yF + 0.15, -D * 0.5 - 0.08, W + 0.18, 0.42, 0.18, cBand);
+      // 南北立面窗洞阵列
+      for (let ci = -4; ci <= 4; ci++) {
+        const wx = ci * 2.55;
+        const litS = hash2(ci * 17 + 5, f * 23 + 9) < 0.62;
+        const litN = hash2(ci * 13 + 11, f * 19 + 4) < 0.52;
+        (litS ? GW : GL).box(wx, yF + 1.85, D * 0.5 + 0.08, 1.65, 1.55, 0.1, litS ? _warmGlow : C('#3f647a'));
+        (litN ? GW : GL).box(wx, yF + 1.85, -D * 0.5 - 0.08, 1.65, 1.55, 0.1, litN ? _coolGlow : C('#3f647a'));
+      }
+      // 东山墙侧窗（西山墙保持整洁实墙，用于竖写校训）
+      for (const wz of [-2.2, 2.2]) {
+        GL.box(W * 0.5 + 0.08, yF + 1.85, wz, 0.1, 1.45, 1.4, C('#3f647a'));
+      }
+      // 南侧挑出阳台护栏（左右各两组）
+      for (const bx2 of [-6.4, 6.4]) {
+        S.box(bx2, yF + 0.18, D * 0.5 + 0.58, 5.4, 0.18, 1.05, C('#c8c2b6'));
+        M.box(bx2, yF + 0.72, D * 0.5 + 1.06, 5.4, 0.92, 0.12, C('#b6c2cc'));
+      }
+    }
+
+    // 顶层女儿墙压顶与电梯机房
+    M.box(0, H + 0.55, 0, W + 0.35, 1.1, D + 0.35, C('#cfc8b8'));
+    S.box(0, H + 1.15, 0, W + 0.55, 0.18, D + 0.55, cGrey);
+    M.box(-5.5, H + 2.2, -1.0, 5.2, 2.8, 4.4, C('#d4cdc0'));
+    R.box(-5.5, H + 3.68, -1.0, 5.6, 0.24, 4.8, cRoof);
+
+    for (const b of [A, R, M, S, GL, GW]) b.pop();
+
+    // 辅助函数：将大厦局部坐标转换为世界坐标挂匾
+    const yzPt = (lx, ly, lz) => [
+      cx + lx * Math.cos(rot) + lz * Math.sin(rot),
+      cy + ly,
+      cz - lx * Math.sin(rot) + lz * Math.cos(rot),
+    ];
+    // 顶部醒目「岩中大厦」主招牌（面朝和平路）
+    const [p1x, p1y, p1z] = yzPt(0, H - 0.5, D * 0.5 + 0.35);
+    addPlaque('岩中大厦', p1x, p1y, p1z, rot, 9.6, 1.95, { bg: '#7c2018', fg: '#fae39a', border: '#e2bd62' });
+    // 北面（校内可见）小字牌匾
+    const [p2x, p2y, p2z] = yzPt(0, H - 1.2, -D * 0.5 - 0.35);
+    addPlaque('岩中大厦', p2x, p2y, p2z, rot + Math.PI, 7.2, 1.45, { bg: '#1d324d', fg: '#f6e29c', border: '#c9a652' });
+    // 一楼三间店面门头招牌
+    const shopSigns = [
+      { lx: -8.0, txt: '岩中书店', bg: '#7d2218', fg: '#fae49e' },
+      { lx:  0.0, txt: '文具百货', bg: '#1e4266', fg: '#f2f6fb' },
+      { lx:  8.0, txt: '打字 · 复印', bg: '#22523a', fg: '#f4f0d8' },
+    ];
+    for (const ss of shopSigns) {
+      const [sx2, sy2, sz2] = yzPt(ss.lx, 3.85, D * 0.5 + 0.58);
+      addPlaque(ss.txt, sx2, sy2, sz2, rot, 5.2, 0.86, { bg: ss.bg, fg: ss.fg, border: '#e2c26e' });
+    }
+    // 岩中大厦西侧外墙竖排校训（从右向左排：右列「今日我以一中为荣」，左列「明日一中以我为荣」）
+    const [mtx, mty, mtz] = yzPt(-W * 0.5 - 0.24, 13.7, 0);
+    addVerticalWallText(['今日我以一中为荣', '明日一中以我为荣'], mtx, mty, mtz, -Math.PI / 2 + rot, 4.4, 16.8, { fg: '#9c1e18' });
+    // 碰撞箱（供漫步模式防穿模）
+    WALK.walls.push({ cx, cz, hw: W * 0.5 + 0.5, hd: D * 0.5 + 0.5, rot: -rot });
+  }
+
+  // 1c. 瑞南棠图书馆（两层）：建在抬高平台上，四周均环绕 4 级台阶 + 北侧两层完全露天室外楼梯
+  {
+    const lx0 = 92.0, lz0 = 127.0, ly0 = terrainH(lx0, lz0), rot = 0.11;
+    const cDoor = C('#6b4528'), cFrame = C('#ece8de'), cRail = C('#dcd6ca'), cStep = C('#c6c0b4');
+    const platY = 0.72;
+    for (const b of [A, M, S]) b.push().translate(lx0, ly0, lz0).rotY(rot);
+
+    // ① 建筑四周（东、西、南、北）环绕 4 级同心台阶并抬高平台（顶层 y=0.72）
+    S.box(-1.0, platY * 0.5, 0, 34.4, platY, 20.8, C('#bdb7aa'));
+    S.box(-1.0, platY + 0.04, 0, 34.6, 0.08, 21.0, C('#d4cec2'));
+    const tierCols = [null, C('#c6c0b4'), C('#bab4a8'), C('#cbc5b8')];
+    for (let st = 1; st <= 3; st++) {
+      const topH = platY * (4 - st) / 4;
+      const w = 34.6 + st * 0.84;
+      const d = 21.0 + st * 0.84;
+      S.box(-1.0, topH * 0.5, 0, w, topH, d, tierCols[st]);
+    }
+
+    // ② 西侧一楼正门（lx = -15.0，直接开在抬高平台上）
+    M.box(-15.04, platY + 1.25, 0, 0.18, 2.45, 2.8, cFrame);
+    A.box(-15.10, platY + 1.18, -0.64, 0.12, 2.28, 1.18, cDoor);
+    A.box(-15.10, platY + 1.18, 0.64, 0.12, 2.28, 1.18, cDoor);
+
+    // ③ 北侧完全露天两层外置楼梯（无任何雨棚或顶盖！）
+    const sxC = 1.0;
+    // 外立柱仅支承到二楼平台 y=4.20，上方完全露天无顶
+    for (const px2 of [sxC - 5.2, sxC, sxC + 5.2]) {
+      M.box(px2, 2.1, -12.75, 0.30, 4.2, 0.30, cCream);
+    }
+    const addOpenLanding = (xc, y, zc, w, d) => {
+      S.box(xc, y - 0.11, zc, w, 0.22, d, cStep);
+      M.box(xc, y + 0.90, zc - d * 0.5 + 0.08, w, 0.12, 0.12, cRail);
+      M.box(xc, y + 0.46, zc - d * 0.5 + 0.08, w, 0.08, 0.08, cRail);
+      for (const side of [-1, 1]) {
+        M.box(xc + side * (w * 0.5 - 0.08), y + 0.90, zc, 0.12, 0.12, d, cRail);
+        M.box(xc + side * (w * 0.5 - 0.08), y + 0.46, zc, 0.08, 0.08, d, cRail);
+      }
+      for (let ri = -2; ri <= 2; ri++) {
+        M.box(xc + ri * (w / 5), y + 0.45, zc - d * 0.5 + 0.08, 0.08, 0.9, 0.08, cRail);
+      }
+    };
+    // 2F 门前露天平台 & 半层折返休息平台
+    addOpenLanding(sxC + 2.6, 4.20, -10.9, 5.4, 3.8);
+    addOpenLanding(sxC - 3.6, 2.46, -11.4, 3.4, 2.8);
+
+    // 两段露天斜梯（平台 y=0.72 → 半层 y=2.46 → 二楼平台 y=4.20）
+    const addOpenFlight = (xA, yA, xB, yB, zC) => {
+      const stepsN = 8;
+      for (let k = 0; k < stepsN; k++) {
+        const t = (k + 0.5) / stepsN;
+        const x = lerp(xA, xB, t), y = lerp(yA, yB, t);
+        S.box(x, y - 0.09, zC, Math.abs(xB - xA) / stepsN + 0.16, 0.18, 1.55, C('#cbc5b8'));
+      }
+      const dx = xB - xA, dy = yB - yA, len = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx);
+      M.push().translate((xA + xB) * 0.5, (yA + yB) * 0.5 + 0.88, zC - 0.72).rotZ(ang);
+      M.box(0, 0, 0, len, 0.10, 0.10, cRail);
+      M.pop();
+    };
+    addOpenFlight(sxC + 1.8, 0.10, sxC - 2.2, 2.46, -12.05);
+    addOpenFlight(sxC - 2.2, 2.46, sxC + 1.8, 4.20, -10.35);
+
+    // 北墙 2F 通往露天楼梯间的木门
+    M.box(sxC + 2.8, 4.20 + 1.15, -9.04, 1.55, 2.25, 0.14, cFrame);
+    A.box(sxC + 2.8, 4.20 + 1.08, -9.10, 1.32, 2.08, 0.10, cDoor);
+    for (const b of [A, M, S]) b.pop();
+  }
+
   // 2. 教学楼与旧教学楼之间：长条形自行车停车棚（44m × 6.2m，内停成排90年代自行车）
   {
     const bx = 102, bz = 22.5, by = terrainH(bx, bz), rot = 0.11;
@@ -1940,9 +2636,9 @@ function buildAllLandmarksLYYZ() {
     addPlaque('自行车停车棚', bx + Math.sin(rot) * (D * 0.55), by + H + 0.1, bz + Math.cos(rot) * (D * 0.55), rot, 4.8, 0.82, { bg: '#2f4558', fg: '#f2e8cc', border: '#9fb2c2' });
   }
 
-  // 3. 女生宿舍南侧、实验楼北面西半侧：体操馆（只有顶、四面完全敞开！）
+  // 3. 女生宿舍南侧、实验楼北面西半侧：体操馆（只有顶、四面完全敞开！跟随实验楼南移 1.5m）
   {
-    const gx = 28.5, gz = 29.5, gy = terrainH(gx, gz), rot = 0.11;
+    const gx = 28.5, gz = 31.0, gy = terrainH(gx, gz), rot = 0.11;
     const W = 19, D = 11.5, H = 6.8;
     for (const b of [A, R, M, S, GW]) b.push().translate(gx, gy, gz).rotY(rot);
     // 抬高水泥地坪
@@ -1981,9 +2677,9 @@ function buildAllLandmarksLYYZ() {
     addPlaque('体 操 馆', gx + Math.sin(rot) * (D * 0.52), gy + H + 0.1, gz + Math.cos(rot) * (D * 0.52), rot, 4.4, 0.95, { bg: '#1d324d', fg: '#f6e29c', border: '#c9a652' });
   }
 
-  // 3b. 体操馆东侧、实验楼北面东半侧：生物园（与体操馆合宽约与实验楼等长）
+  // 3b. 体操馆东侧、实验楼北面东半侧：生物园（跟随实验楼南移 1.5m）
   {
-    const bx = 48.0, bz = 27.3, by = terrainH(bx, bz), rot = 0.11;
+    const bx = 48.0, bz = 28.8, by = terrainH(bx, bz), rot = 0.11;
     const W = 18, D = 11.5;
     for (const b of [A, R, M, S]) b.push().translate(bx, by, bz).rotY(rot);
     // 园内绿地与十字石板小径
@@ -2017,32 +2713,101 @@ function buildAllLandmarksLYYZ() {
     addPlaque('生 物 园', bx + Math.sin(rot) * (D * 0.52), by + 2.35, bz + Math.cos(rot) * (D * 0.52), rot, 3.6, 0.78, { bg: '#2b5434', fg: '#f4e6b2', border: '#a4c496' });
   }
 
-  // 4. 三道门（与电教楼东门完全齐平，沿 rot=0.11 校园轴线自西向东三座独立平顶方柱门）
+  // 3c. 实验楼东北角拐角向东凸出：阶梯教室（两层高挑大厅）
+  {
+    const lx = 59.2, lz = 44.9, ly = terrainH(lx, lz), rot = 0.11;
+    const W = 5.4, D = 7.6, H = 7.8;
+    for (const b of [A, R, M, S, GL, GW]) b.push().translate(lx, ly, lz).rotY(rot);
+    // 台基与主体墙（与实验楼同色系米灰瓷砖）
+    S.box(0, 0.35, 0, W + 0.4, 0.7, D + 0.4, _stone);
+    M.box(0, 0.65 + H * 0.5, 0, W, H, D, C('#d6cfc0'));
+    // 平屋顶女儿墙压顶
+    M.box(0, 0.65 + H + 0.45, 0, W + 0.2, 0.9, D + 0.2, C('#c8c2b6'));
+    S.box(0, 0.65 + H + 0.95, 0, W + 0.35, 0.16, D + 0.35, cGrey);
+    // 东面与北面高大阶梯教室采光窗（呈阶梯式微升高）
+    for (let i = -1; i <= 1; i++) {
+      const wy = 2.65 + (i + 1) * 0.32;
+      const isLit = (i % 2 === 0);
+      (isLit ? GW : GL).box(W * 0.5 + 0.08, wy + 1.4, i * 2.2, 0.1, 2.5, 1.5, isLit ? _warmGlow : C('#3b647d'));
+    }
+    for (let i = -1; i <= 1; i += 2) {
+      const isLit = (i > 0);
+      (isLit ? GW : GL).box(i * 1.35, 4.4, -D * 0.5 - 0.08, 1.55, 2.6, 0.1, isLit ? _warmGlow : C('#3b647d'));
+    }
+    // 层间水泥腰线
+    M.box(W * 0.5 + 0.08, 4.5, 0, 0.16, 0.24, D + 0.15, C('#b8b0a0'));
+    M.box(0, 4.5, -D * 0.5 - 0.08, W + 0.15, 0.24, 0.16, C('#b8b0a0'));
+    M.box(0, 4.5, D * 0.5 + 0.08, W + 0.15, 0.24, 0.16, C('#b8b0a0'));
+    for (const b of [A, R, M, S, GL, GW]) b.pop();
+    addPlaque('阶梯教室', lx + Math.cos(rot) * (W * 0.5 + 0.24), ly + 6.9, lz - Math.sin(rot) * (W * 0.5 + 0.24), Math.PI / 2 + rot, 4.0, 0.9, { bg: '#1d324d', fg: '#f6e29c', border: '#c9a652' });
+    addPlaque('阶梯教室', lx + Math.sin(rot) * (D * 0.5 + 0.24), ly + 6.9, lz + Math.cos(rot) * (D * 0.5 + 0.24), rot, 3.6, 0.88, { bg: '#1d324d', fg: '#f6e29c', border: '#c9a652' });
+    WALK.walls.push({ cx: lx, cz: lz, hw: W * 0.5 + 0.3, hd: D * 0.5 + 0.3, rot: -rot });
+  }
+
+  // 4. 三道门（按实景照片重塑：淡灰花岗岩石门，横梁直刻红字与「蓝天」落款 + 立柱竖刻红字楹联 + 柱脚陶盆绿植 + 两侧绿篱与石板通道）
   {
     const rot = -Math.PI / 2 + 0.11;
+    const cStoneMain = C('#d5d1c7'), cStoneRelief = C('#c4bfb4'), cStoneBase = C('#b8b3a8');
+    const cPot = C('#8a543c'), cLeaf1 = C('#2e682a'), cLeaf2 = C('#3e7d34');
+    const cHedge1 = C('#2f662b'), cHedge2 = C('#3c7834');
     const gates = [
-      { label: '奋斗之门', x: 50 },
-      { label: '智慧之门', x: 60 },
-      { label: '成功之门', x: 70 },
+      { label: '奋斗之门', sub: '蓝天', x: 70, r: '奋宏志千帆竞发谁先登', l: '斗文光百卉争荣浓淡同' },
+      { label: '智慧之门', sub: '',     x: 60, r: '智启群峰揽胜千重秀',   l: '慧润书田育才万木春' },
+      { label: '成功之门', sub: '',     x: 50, r: '成大器砥砺青春凌云志', l: '功千秋薪火相传报国心' },
     ];
-    const plaqueStyle = { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' };
+    // 三道门下连续花岗岩大石板大道 + 两侧修剪整齐的低矮绿篱
+    {
+      const cx0 = 60, cz0 = 84.0, cy0 = terrainH(cx0, cz0);
+      for (const b of [M, S, A]) b.push().translate(cx0, cy0, cz0).rotY(rot);
+      S.box(0, 0.03, 0, 6.2, 0.08, 32.0, C('#ccc8be'));
+      for (let j = -7; j <= 7; j++) {
+        S.box(0, 0.075, j * 2.0, 6.1, 0.02, 0.08, C('#b4afa4'));
+      }
+      for (const sz of [-3.95, 3.95]) {
+        for (const zc of [-5.0, 5.0]) {
+          A.box(sz, 0.36, zc, 1.05, 0.72, 8.2, sz < 0 ? cHedge1 : cHedge2);
+          A.box(sz, 0.70, zc, 0.96, 0.14, 8.1, cHedge2);
+        }
+      }
+      for (const b of [M, S, A]) b.pop();
+    }
+    const sinR = Math.sin(rot), cosR = Math.cos(rot);
     for (const g of gates) {
       const gx = g.x, gz = 84.0 - (g.x - 60) * Math.tan(0.11), gy = terrainH(gx, gz);
-      for (const b of [M, S]) b.push().translate(gx, gy, gz).rotY(rot);
-      // 左右两根方柱（跨路南北两侧）
-      for (const sx of [-3.75, 3.75]) {
-        S.box(sx, 0.35, 0, 1.35, 0.7, 1.35, cGrey);
-        M.box(sx, 2.75, 0, 1.05, 4.1, 1.05, cWhite);
-        S.box(sx, 4.9, 0, 1.25, 0.24, 1.25, cGrey);
+      for (const b of [M, S, A]) b.push().translate(gx, gy, gz).rotY(rot);
+      // 左右花岗岩方柱（sx = -2.95 为北柱 / 面向西侧时右手上联，sx = +2.95 为南柱 / 左手下联）
+      for (const sx of [-2.95, 2.95]) {
+        const sgn = Math.sign(sx);
+        S.box(sx, 0.18, 0, 1.04, 0.36, 1.04, cStoneBase);
+        M.box(sx, 2.325, 0, 0.84, 4.65, 0.84, cStoneMain);
+        // 柱身外侧浮雕边条（还原照片柱侧纹饰层次）
+        S.box(sx + sgn * 0.43, 2.325, 0, 0.08, 4.2, 0.78, cStoneRelief);
+        // 柱顶颈圈过渡线脚
+        S.box(sx, 4.58, 0, 0.96, 0.18, 0.96, cStoneRelief);
+        // 柱脚 4 盆陶盆绿植
+        for (const [px2, pz2, sc] of [[-0.64, -0.44, 1.0], [0.64, -0.44, 0.92], [-0.58, 0.48, 0.95], [0.58, 0.48, 0.88]]) {
+          A.cyl(sx + px2, 0.05, pz2, 0.18 * sc, 0.22 * sc, 0.28 * sc, 8, cPot);
+          A.sphere(sx + px2, 0.38 * sc, pz2, 0.30 * sc, 0.24 * sc, 0.30 * sc, 7, 5, (px2 + pz2 > 0) ? cLeaf1 : cLeaf2);
+        }
       }
-      // 四四方方的平顶横梁与压顶
-      M.box(0, 5.42, 0, 9.2, 0.92, 1.15, cCream);
-      S.box(0, 5.96, 0, 9.6, 0.22, 1.4, cGrey);
-      for (const b of [M, S]) b.pop();
-      // 东西双面挂匾，来回通行皆可见
-      const off = 0.62;
-      addPlaque(g.label, gx + Math.sin(rot) * off, gy + 5.42, gz + Math.cos(rot) * off, rot, 4.4, 0.82, plaqueStyle);
-      addPlaque(g.label, gx - Math.sin(rot) * off, gy + 5.42, gz - Math.cos(rot) * off, rot + Math.PI, 4.4, 0.82, plaqueStyle);
+      // 平顶厚实花岗岩横梁与薄压顶
+      M.box(0, 5.08, 0, 7.2, 0.88, 0.86, cStoneMain);
+      S.box(0, 5.58, 0, 7.36, 0.12, 0.94, cStoneBase);
+      for (const b of [M, S, A]) b.pop();
+      // 东西双面直接阴刻朱红门名（「奋斗之门」附「蓝天」小款）
+      const off = 0.45;
+      addStoneLintelText(g.label, g.sub, gx - sinR * off, gy + 5.08, gz - cosR * off, rot + Math.PI, 6.2, 0.82, { fg: '#961c18' });
+      addStoneLintelText(g.label, g.sub, gx + sinR * off, gy + 5.08, gz + cosR * off, rot, 6.2, 0.82, { fg: '#961c18' });
+      // 东西双面立柱直接竖刻朱红楹联（东面向西看：北柱 sx=-2.95 右上联 / 南柱 sx=+2.95 左下联；西面反向保持右读上联）
+      const pOff = 0.44;
+      for (const sx of [-2.95, 2.95]) {
+        const pxW = gx + sx * cosR;
+        const pzW = gz - sx * sinR;
+        const txtEast = sx < 0 ? g.r : g.l;
+        const txtWest = sx > 0 ? g.r : g.l;
+        addVerticalWallText([txtEast], pxW - sinR * pOff, gy + 2.38, pzW - cosR * pOff, rot + Math.PI, 0.56, 3.55, { fg: '#961c18' });
+        addVerticalWallText([txtWest], pxW + sinR * pOff, gy + 2.38, pzW + cosR * pOff, rot, 0.56, 3.55, { fg: '#961c18' });
+      }
     }
   }
 
@@ -2057,6 +2822,9 @@ function buildAllLandmarksLYYZ() {
     M.cyl(1.9, 0.36, -1.9, 0.12, 0.12, 2.74, 8, cCream);
     M.cyl(1.9, 0.36, 1.9, 0.12, 0.12, 2.74, 8, cCream);
     for (const b of [M, S]) b.pop();
+
+    // 东门左侧（面向东墙时左手边 = 南侧）竖写红色大字「邓子恢楼」
+    addVerticalWallText(['邓子恢楼'], 30.22, dy + 6.0, 90.65, Math.PI / 2 + rot, 1.55, 6.4, { fg: '#8f1e18' });
 
     // 邓子恢铜像（面朝东侧校道，位于电教楼东门正前方 5m）
     const sx = 34.8, sz = 85.4, sy = terrainH(sx, sz);
@@ -2172,19 +2940,52 @@ function buildAllLandmarksLYYZ() {
     for (const b of [A, R, M, S, GL]) b.pop();
   }
 
-  // 4d. 旧教学楼东侧小门（紧邻缩短后的旧教学楼东端）
+  // 4d. 东小门（嵌入东侧围墙，无缝衔接左右两段校园围墙，直通解放南路）
   {
-    const gx = 107.5, gz = 9.5, gy = terrainH(gx, gz), rot = 0.11;
-    for (const b of [A, M, S]) b.push().translate(gx, gy, gz).rotY(rot);
-    for (const sx of [-1.6, 1.6]) {
-      A.box(sx, 1.15, 0, 0.65, 2.3, 0.65, cBrick);
-      S.box(sx, 2.38, 0, 0.78, 0.16, 0.78, cGrey);
+    const cIron = C('#273138');
+    const gx = 145.30, gz = 10.52, gy = terrainH(gx, gz);
+    const rot = -Math.atan2(-40.0 - 83.5, 132.7 - 163.5);
+    const wallC = C('#8e887d');
+    for (const b of [A, R, M, S]) b.push().translate(gx, gy, gz).rotY(rot);
+    S.box(0, 0.06, 0, 5.4, 0.14, 2.2, C('#a8a399'));
+    for (const sx of [-2.15, 2.15]) {
+      A.box(sx, 1.4, 0, 0.74, 2.8, 0.74, cBrick);
+      S.box(sx, 2.88, 0, 0.88, 0.18, 0.88, cGrey);
+      // 敞开式铁栅栏门扇（向校内 -z 方向旋转敞开）
+      const side = Math.sign(sx);
+      const hingeX = side * 1.78;
+      M.push().translate(hingeX, 0.08, 0).rotY(-side * 1.25);
+      const leafW = 1.68, leafH = 2.05;
+      const dx = -side * leafW * 0.5;
+      M.box(dx, 0.22, 0, leafW, 0.08, 0.06, cIron);
+      M.box(dx, leafH * 0.52, 0, leafW, 0.07, 0.05, cIron);
+      M.box(dx, leafH - 0.1, 0, leafW, 0.08, 0.06, cIron);
+      M.box(-side * leafW, leafH * 0.5, 0, 0.08, leafH, 0.06, cIron);
+      for (let k = 1; k <= 5; k++) {
+        M.box(-side * (k * leafW / 6), leafH * 0.5, 0, 0.04, leafH - 0.14, 0.04, cIron);
+      }
+      M.pop();
     }
-    M.box(0, 2.48, 0, 4.0, 0.32, 0.52, cCream);
-    // 敞开式小铁门扇
-    M.box(-1.05, 1.0, 0.15, 0.85, 1.85, 0.08, cDark);
-    M.box(1.05, 1.0, 0.15, 0.85, 1.85, 0.08, cDark);
-    for (const b of [A, M, S]) b.pop();
+    M.box(0, 2.98, 0, 5.2, 0.44, 0.64, cCream);
+    S.box(0, 3.26, 0, 5.4, 0.14, 0.78, cGrey);
+    for (const b of [A, R, M, S]) b.pop();
+    // 与第12步东侧围墙无缝衔接的左右接墙段（随地形高度铺设，保留门洞可通行）
+    const stubLen = 3.56;
+    for (const side of [-1, 1]) {
+      const lx = side * 4.26;
+      const wx = gx + Math.cos(rot) * lx;
+      const wz = gz - Math.sin(rot) * lx;
+      const wy = terrainH(wx, wz);
+      A.push().translate(wx, wy, wz).rotY(rot);
+      A.box(0, 1.3, 0, stubLen, 2.7, 0.45, wallC);
+      R.push().translate(wx, wy, wz).rotY(rot);
+      R.box(0, 2.72, 0, stubLen + 0.1, 0.24, 0.68, cRoof);
+      A.pop(); R.pop();
+      WALK.walls.push({ cx: wx, cz: wz, hw: stubLen * 0.5, hd: 0.35, rot: -rot });
+    }
+    // 东（校外）西（校内）双面挂「东小门」牌匾
+    addPlaque('东小门', gx + Math.sin(rot) * 0.38, gy + 2.98, gz + Math.cos(rot) * 0.38, rot, 2.6, 0.56, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
+    addPlaque('东小门', gx - Math.sin(rot) * 0.38, gy + 2.98, gz - Math.cos(rot) * 0.38, rot + Math.PI, 2.6, 0.56, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
   }
 
   // 4e. 三道门南侧：柏地亭（标志性90年代白色马赛克圆柱 + 弧形白顶 + 两侧外延方框门架 + 红褐石凳）
@@ -2274,21 +3075,61 @@ function buildAllLandmarksLYYZ() {
     PLAQUES.push(vMesh);
   }
 
-  // 5. 男生宿舍东南角：圆形厕所
+  // 5. 紧靠解放南路路边：两层圆形厕所（一层朝校内供学校使用，二层临解放南路为公共厕所）
   {
-    const cx = 136, cz = 88, cy = terrainH(cx, cz);
-    S.cyl(cx, cy, cz, 5.4, 5.4, 0.45, 18, cGrey);
-    M.cyl(cx, cy + 0.45, cz, 4.7, 4.7, 3.1, 18, cWhite);
+    const cx = 164.5, cz = 84.5, cy = terrainH(cx, cz), rot = 0.11;
+    // 地面底座与石阶
+    S.cyl(cx, cy, cz, 5.55, 5.55, 0.38, 22, cGrey);
+    // 一层（学校厕所，面向西侧校内与男生宿舍）
+    M.cyl(cx, cy + 0.38, cz, 4.8, 4.8, 2.85, 22, C('#dfd9cc'));
+    // 校园西侧一层入口门洞与影壁小墙
+    for (const b of [A, M, S, GL, R]) b.push().translate(cx, cy, cz).rotY(rot);
+    M.box(-4.72, 1.5, 0, 0.55, 2.25, 2.1, cCream);
+    A.box(-4.95, 1.4, 0, 0.14, 2.05, 1.35, C('#5e412c'));
+    M.box(-6.1, 1.35, 0, 0.35, 2.25, 2.8, cCream);
+    S.box(-6.1, 2.52, 0, 0.45, 0.14, 2.95, cGrey);
+
+    // 二层悬挑环廊楼板与围栏（划分一层校内 / 二层公厕）
+    S.cyl(0, 3.22, 0, 5.45, 5.45, 0.28, 24, C('#c6c0b4'));
+    // 环廊外缘护栏环
+    for (let i = 0; i < 20; i++) {
+      const a = i * TAU / 20;
+      const rx = Math.cos(a) * 5.25, rz = Math.sin(a) * 5.25;
+      M.box(rx, 3.85, rz, 0.12, 0.85, 0.12, C('#d6d1c6'));
+    }
+    M.cyl(0, 4.25, 0, 5.32, 5.32, 0.10, 24, C('#b8b3a6'));
+
+    // 二层（公共厕所，面向东侧解放南路）
+    M.cyl(0, 3.5, 0, 4.7, 4.7, 2.75, 22, cWhite);
+    // 东侧临解放南路：二层公厕入口平台 + 外部步梯下至人行道 + 影壁
+    S.box(5.9, 3.22, 0, 2.4, 0.28, 2.8, cGrey);
+    M.box(4.72, 4.65, 0, 0.52, 2.25, 2.0, cCream);
+    A.box(4.94, 4.55, 0, 0.14, 2.05, 1.32, C('#3a5c78'));
+    // 东侧外置直跑楼梯（自二层平台 y=3.36 向南下行至解放南路边 y=0.18）
+    for (let st = 0; st < 11; st++) {
+      const sy = 3.22 - st * 0.28;
+      const sz = 1.55 + st * 0.42;
+      S.box(6.15, sy * 0.5, sz, 1.55, Math.max(0.28, sy), 0.46, C('#beb8ac'));
+    }
+    // 楼梯外侧扶手斜梁
+    M.push().translate(6.88, 2.25, 3.7).rotX(0.58);
+    M.box(0, 0, 0, 0.1, 0.1, 5.5, C('#3c4a58'));
+    M.pop();
     // 顶部采光百叶/气窗圈
-    GL.cyl(cx, cy + 3.55, cz, 4.5, 4.5, 0.55, 18, C('#4a6878'));
+    GL.cyl(0, 6.25, 0, 4.55, 4.55, 0.58, 22, C('#4a6878'));
     // 攒尖圆锥灰瓦顶
-    R.cyl(cx, cy + 4.05, cz, 5.5, 0.15, 2.1, 18, cRoof);
-    // 入口遮挡影壁小墙
-    M.box(cx - 5.1, cy + 1.5, cz + 1.2, 0.45, 2.5, 3.2, cCream);
-    addPlaque('圆形厕所', cx, cy + 3.3, cz + 4.9, 0, 3.2, 0.72, { bg: '#4e555e', fg: '#f2e8cc', border: '#b8b3a8' });
+    R.cyl(0, 6.78, 0, 5.6, 0.16, 2.25, 22, cRoof);
+    for (const b of [A, M, S, GL, R]) b.pop();
+
+    // 西侧（朝校园）一层牌匾
+    addPlaque('一层 · 学校厕所', cx - Math.cos(rot) * 6.32, cy + 2.1, cz + Math.sin(rot) * 6.32, -Math.PI / 2 + rot, 3.2, 0.68, { bg: '#2f4b66', fg: '#f4e6b2', border: '#a8b8c8' });
+    // 东侧（临解放南路）二层公厕牌匾
+    addPlaque('二层 · 公共厕所', cx + Math.cos(rot) * 5.08, cy + 5.95, cz - Math.sin(rot) * 5.08, Math.PI / 2 + rot, 3.6, 0.72, { bg: '#4e555e', fg: '#fae6a8', border: '#c9a652' });
+    // 碰撞箱
+    WALK.walls.push({ cx, cz, hw: 5.5, hd: 5.5, rot: -rot });
   }
 
-  // 6. 慈勤体育场：南入口大门（女生宿舍东侧坡道顶端）+ 东侧司令台 + 升旗台 + 足球球门
+  // 6. 慈勤体育场：南入口大门（女生宿舍东侧坡道顶端）+ 东侧主席台 + 升旗台 + 足球球门
   {
     // 6a. 慈勤体育场大门（位于教学小楼东北侧、主斜坡进入体育场入口处）
     const gx = 64, gz = -13, gy = terrainH(gx, gz), rot = 0.12;
@@ -2318,51 +3159,102 @@ function buildAllLandmarksLYYZ() {
     addPlaque('慈勤体育场', gx + Math.sin(rot) * off, gy + 5.45, gz + Math.cos(rot) * off, rot, 6.8, 1.25, gatePlaque);
     addPlaque('慈勤体育场', gx - Math.sin(rot) * off, gy + 5.45, gz - Math.cos(rot) * off, rot + Math.PI, 6.8, 1.25, gatePlaque);
 
-    // 6b. 东侧司令台（宽敞平坦主席台平台 + 前后阶梯 + 红布会议桌与演讲台）
+    // 6b. 东侧主席台（按实景照片重塑：白墙平顶挑檐 + 两侧竖写红字联柱 + 南北8级灰阶看台与山坡绿篱）
     const px = 68, pz = -88, py = terrainH(px, pz);
-    for (const b of [A, R, M, S, GW]) b.push().translate(px, py, pz).rotY(rot);
-    // 主平台底座（高 2.0m、深 7.2m、宽 28m 的平整混凝土大平台）
-    S.box(0.8, 1.0, 0, 7.2, 2.0, 28.0, C('#cbc5b8'));
-    S.box(0.8, 2.04, 0, 7.5, 0.12, 28.4, C('#dbd6ca'));
-    // 左右翼阶梯看台 + 登台台阶
-    for (let st = 0; st < 5; st++) {
-      const sy = (st + 1) * 0.36;
-      S.box(-2.8 - (4 - st) * 0.42, sy * 0.5, -11.5, 0.48, sy, 4.2, C('#bab4a7'));
-      S.box(-2.8 - (4 - st) * 0.42, sy * 0.5, 11.5, 0.48, sy, 4.2, C('#bab4a7'));
-      // 中央面向操场的宽阶梯
-      S.box(-2.8 - (4 - st) * 0.45, sy * 0.5, 0, 0.52, sy, 10.0, st % 2 === 0 ? C('#c8c2b4') : C('#b8b2a5'));
-    }
-    // 平台前缘护栏矮墙（左右两段，中间留演讲台口）
-    for (const sz of [-8.8, 8.8]) {
-      M.box(-2.65, 2.52, sz, 0.28, 0.92, 9.6, cWhite);
-      S.box(-2.65, 3.02, sz, 0.38, 0.12, 9.8, cGrey);
-    }
-    // 平台侧边护栏
-    for (const sz of [-13.8, 13.8]) {
-      M.box(0.8, 2.52, sz, 7.0, 0.92, 0.28, cWhite);
-      S.box(0.8, 3.02, sz, 7.2, 0.12, 0.38, cGrey);
-    }
-    // 主席台红绒布长条会议桌 + 演讲台（讲台与话筒）
-    A.box(0.4, 2.48, 0, 1.15, 0.85, 8.6, C('#9c1e1a'));
-    M.box(0.4, 2.92, 0, 1.22, 0.08, 8.75, C('#b32420'));
-    // 讲台木质发言台（平台前部中央）
-    M.box(-1.75, 2.58, 0, 0.65, 1.12, 0.92, C('#6b4226'));
-    M.box(-1.75, 3.16, 0, 0.72, 0.08, 1.0, C('#7e4f2f'));
-    M.cyl(-1.92, 3.18, 0, 0.025, 0.02, 0.38, 6, cDark);
-    M.sphere(-1.92, 3.58, 0, 0.06, 0.07, 0.06, 6, 5, cDark);
-    // 遮雨挑檐棚 + 立柱 + 后背墙
-    M.box(1.5, 6.1, 0, 8.2, 0.42, 18.0, cWhite);
-    for (const cz2 of [-7.5, -2.5, 2.5, 7.5]) M.cyl(-1.8, 2.04, cz2, 0.22, 0.22, 4.06, 8, cGrey);
-    M.box(4.5, 4.0, 0, 0.65, 4.2, 28.0, C('#b6b0a2'));
-    for (const b of [A, R, M, S, GW]) b.pop();
-    addPlaque('发展体育运动 · 增强人民体质', px - 2.75 * Math.cos(rot), py + 6.1, pz + 2.75 * Math.sin(rot), -Math.PI / 2 + rot, 10.6, 0.95, { bg: '#8a1e18', fg: '#fae49c', border: '#e0bc62' });
+    const cPodium = C('#ece8de'), cTrim = C('#dbd5c8'), cShadeWall = C('#efede6');
+    const cB1 = C('#c5c0b5'), cB2 = C('#b6b1a6'), cHedge1 = C('#2f5e2c'), cHedge2 = C('#3e7434');
+    for (const b of [A, R, M, S, GL, GW]) b.push().translate(px, py, pz).rotY(rot);
 
-    // 6c. 正对司令台、位于400米跑道内侧的国旗杆（沿司令台正前方轴线 23.5m 落于跑道内侧草坪边缘）
-    const flx = px - 23.5 * Math.cos(rot), flz = pz + 23.5 * Math.sin(rot), fly = terrainH(flx, flz);
-    S.prism(flx, fly, flz, 2.4, 0.32, 8, cGrey);
-    S.prism(flx, fly + 0.32, flz, 1.65, 0.36, 8, cWhite);
-    M.cyl(flx, fly + 0.68, flz, 0.11, 0.055, 13.8, 10, C('#e2e6eb'));
-    S.sphere(flx, fly + 14.56, flz, 0.16, 0.16, 0.16, 8, 6, C('#e2bd56'));
+    // 两侧连续八级水泥看台（北翼 z=-40..-14.2，南翼 z=14.2..44）+ 后侧挡土坡墙与深绿灌木篱
+    for (const wing of [{ zc: -27.1, len: 25.8 }, { zc: 29.1, len: 29.8 }]) {
+      for (let st = 0; st < 8; st++) {
+        const sy = (st + 1) * 0.32;
+        const sx = -4.2 + st * 0.78;
+        S.box(sx, sy * 0.5, wing.zc, 0.80, sy, wing.len, st % 2 === 0 ? cB1 : cB2);
+      }
+      S.box(3.5, 1.6, wing.zc, 1.2, 3.2, wing.len, C('#9e9a8f'));
+      A.box(3.3, 3.7, wing.zc, 2.2, 1.25, wing.len, wing.zc < 0 ? cHedge1 : cHedge2);
+    }
+
+    // 中央白墙主席台主台基（y = 1.15m）与前缘宽踏步
+    S.box(0.6, 0.575, 0, 7.6, 1.15, 28.0, cPodium);
+    S.box(0.6, 1.17, 0, 7.9, 0.08, 28.3, C('#f2efe6'));
+    for (let st = 0; st < 3; st++) {
+      const sy = 1.15 * (3 - st) / 3;
+      S.box(-3.35 - st * 0.38, sy * 0.5, 0, 0.42, sy, 14.0, st % 2 === 0 ? cTrim : cPodium);
+    }
+    // 凹入式中央舞台后背墙与侧壁
+    M.box(3.2, 3.4, 0, 0.65, 4.5, 14.6, cShadeWall);
+    M.box(0.8, 3.4, -7.1, 5.2, 4.5, 0.45, cPodium);
+    M.box(0.8, 3.4, 7.1, 5.2, 4.5, 0.45, cPodium);
+    // 洁白平顶挑檐棚与简洁双层檐线（按照片去掉原横向红牌匾）
+    M.box(0.7, 5.65, 0, 6.2, 0.44, 17.2, cPodium);
+    S.box(0.7, 5.95, 0, 6.5, 0.22, 17.6, C('#f5f2ea'));
+    M.box(0.7, 5.42, 0, 5.9, 0.14, 16.8, cTrim);
+    // 两根醒目的矩形联柱（北柱 z=-7.5，南柱 z=+7.5）配凹框白底联面
+    for (const cz2 of [-7.5, 7.5]) {
+      M.box(-1.68, 3.4, cz2, 1.45, 4.5, 1.45, cPodium);
+      S.box(-2.42, 3.4, cz2, 0.08, 3.8, 1.05, C('#faf8f2'));
+      M.box(-2.36, 1.38, cz2, 0.14, 0.18, 1.52, cTrim);
+      M.box(-2.36, 5.38, cz2, 0.14, 0.18, 1.52, cTrim);
+    }
+    // 北翼白墙侧翼装饰面（z = -13.8..-8.2）
+    M.box(1.0, 2.65, -11.0, 5.4, 3.0, 5.6, cPodium);
+    S.box(1.0, 4.22, -11.0, 5.7, 0.22, 5.9, cTrim);
+    S.box(-1.72, 2.65, -11.0, 0.10, 2.1, 4.4, cShadeWall);
+    // 主席台红绒布长条会议桌 + 木质发言讲台（y=1.15m 台面）
+    A.box(0.65, 1.59, 0, 1.15, 0.85, 8.6, C('#9c1e1a'));
+    M.box(0.65, 2.03, 0, 1.22, 0.08, 8.75, C('#b32420'));
+    M.box(-1.45, 1.69, 0, 0.65, 1.12, 0.92, C('#6b4226'));
+    M.box(-1.45, 2.27, 0, 0.72, 0.08, 1.0, C('#7e4f2f'));
+    M.cyl(-1.62, 2.29, 0, 0.025, 0.02, 0.38, 6, cDark);
+    M.sphere(-1.62, 2.69, 0, 0.06, 0.07, 0.06, 6, 5, cDark);
+    for (const b of [A, R, M, S, GL, GW]) b.pop();
+    // 两侧立柱竖写红字对联：北柱「增强人民体质」 / 南柱「发展体育运动」
+    for (const [cz2, txt] of [[-7.5, '增强人民体质'], [7.5, '发展体育运动']]) {
+      const lxC = -2.49;
+      const wxC = px + lxC * Math.cos(rot) + cz2 * Math.sin(rot);
+      const wzC = pz - lxC * Math.sin(rot) + cz2 * Math.cos(rot);
+      addVerticalWallText([txt], wxC, py + 3.4, wzC, -Math.PI / 2 + rot, 0.92, 3.45, { fg: '#9e1e18' });
+    }
+
+    // 6b2. 主席台右侧（南翼一体嵌入）：校园广播室（米白混凝土配灰檐，与照片右翼完全一致）
+    {
+      const bcLx = 1.0, bcLz = 11.1, baseY = 1.15;
+      const bcWx = px + bcLx * Math.cos(rot) + bcLz * Math.sin(rot);
+      const bcWz = pz - bcLx * Math.sin(rot) + bcLz * Math.cos(rot);
+      const bcWy = terrainH(bcWx, bcWz);
+      for (const b of [A, R, M, S, GL, GW]) b.push().translate(bcWx, bcWy, bcWz).rotY(rot);
+      // 广播室主体（z = 8.4..13.8，高 3.1m 至 y = 4.25m）
+      M.box(0, baseY + 1.55, 0, 5.4, 3.1, 5.4, cPodium);
+      S.box(0, baseY + 3.16, 0, 5.7, 0.24, 5.7, cTrim);
+      M.box(0, baseY + 3.36, 0, 5.5, 0.16, 5.5, C('#b6b2a8'));
+      // 面向操场的深色玻璃播音观察窗（透出暖黄灯光）
+      GL.box(-2.72, baseY + 1.72, -1.0, 0.12, 1.42, 2.2, C('#3a5c72'));
+      GW.box(-2.58, baseY + 1.72, -1.0, 0.08, 1.24, 1.92, _warmGlow);
+      // 西侧正门（木门）
+      M.box(-2.72, baseY + 1.12, 1.25, 0.14, 2.18, 1.18, cWhite);
+      A.box(-2.76, baseY + 1.06, 1.25, 0.10, 2.04, 0.96, C('#6b4528'));
+      // 屋顶铁杆 + 两只朝向操场的白色高音大喇叭
+      M.cyl(-1.4, baseY + 3.44, 0, 0.06, 0.045, 2.3, 6, cDark);
+      for (const angZ of [-0.55, 0.55]) {
+        M.push().translate(-1.55, baseY + 5.55, angZ * 0.45).rotZ(Math.PI / 2 - 0.18).rotY(angZ * 0.45);
+        M.cyl(0, 0, 0, 0.12, 0.42, 0.65, 10, C('#dfe3e6'));
+        M.pop();
+      }
+      for (const b of [A, R, M, S, GL, GW]) b.pop();
+      addPlaque('校园广播室', bcWx - 2.84 * Math.cos(rot), bcWy + baseY + 2.75, bcWz + 2.84 * Math.sin(rot), -Math.PI / 2 + rot, 3.2, 0.58, { bg: '#7c2018', fg: '#fae49e', border: '#e2be62' });
+      WALK.walls.push({ cx: bcWx, cz: bcWz, hw: 2.8, hd: 2.8, rot: -rot });
+    }
+
+    // 6c. 主席台右侧前缘（南联柱正前方）国旗杆，与照片实景位置一致
+    const flx = px - 3.6 * Math.cos(rot) + 8.4 * Math.sin(rot);
+    const flz = pz + 3.6 * Math.sin(rot) + 8.4 * Math.cos(rot);
+    const fly = terrainH(flx, flz);
+    S.prism(flx, fly, flz, 1.4, 0.28, 8, cGrey);
+    S.prism(flx, fly + 0.28, flz, 0.95, 0.26, 8, cWhite);
+    M.cyl(flx, fly + 0.54, flz, 0.09, 0.048, 12.6, 10, C('#e2e6eb'));
+    S.sphere(flx, fly + 13.22, flz, 0.14, 0.14, 0.14, 8, 6, C('#e2bd56'));
 
     // 6d. 足球球门（南北两端，沿 rot=0.12，带后支撑框架与球网）
     const fx = 18, fz = -95, fy = 7.8;
@@ -2524,23 +3416,43 @@ function buildAllLandmarksLYYZ() {
     }
   }
 
-  // 7. 慈勤体育场东北方向：高耸水塔
+  // 7. 主席台左后方（东北侧）：标志性白灰蘑菇状「龙岩一中」水塔 + 脚下两层白色平房
   {
-    const wx = 88, wz = -158, wy = terrainH(wx, wz);
-    // 底座
-    S.cyl(wx, wy - 0.5, wz, 4.2, 3.8, 1.8, 12, cGrey);
-    // 细长筒身
-    M.cyl(wx, wy + 1.3, wz, 2.1, 1.75, 14.5, 14, cCream);
-    // 四条混凝土扶壁筋
-    for (let i = 0; i < 4; i++) {
-      const a = i * Math.PI * 0.5;
-      M.box(wx + Math.cos(a) * 2.1, wy + 8.5, wz + Math.sin(a) * 2.1, 0.55, 14.5, 0.55, cGrey);
+    const wx = 86, wz = -106, wy = terrainH(wx, wz);
+    // 阶梯圆形底座
+    S.cyl(wx, wy - 0.8, wz, 2.8, 2.3, 1.2, 18, C('#c8ced4'));
+    // 光滑修长的白灰圆筒塔身（按实景照片去掉扶壁筋）
+    M.cyl(wx, wy + 0.4, wz, 1.68, 1.52, 13.8, 24, C('#e8ecef'));
+    // 西面竖写红字「龙岩一中」
+    addVerticalWallText(['龙岩一中'], wx - 1.65, wy + 7.6, wz, -Math.PI / 2 + 0.12, 1.85, 8.2, { fg: '#a61c18' });
+    // 倒锥平滑展开的扁圆蘑菇水箱底壳 + 白圈外壁 + 深色环带 + 浅灰微拱顶盖
+    M.cyl(wx, wy + 14.2, wz, 1.52, 4.35, 3.4, 28, C('#dce2e6'));
+    M.cyl(wx, wy + 17.6, wz, 4.38, 4.38, 0.92, 28, C('#eef2f5'));
+    M.cyl(wx, wy + 18.52, wz, 4.42, 4.42, 0.24, 28, C('#36404a'));
+    R.cyl(wx, wy + 18.76, wz, 4.35, 0.95, 0.92, 26, C('#b9c2c9'));
+    // 水箱顶部细栏杆圈
+    for (let i = 0; i < 16; i++) {
+      const a = i * TAU / 16;
+      M.cyl(wx + Math.cos(a) * 4.22, wy + 18.8, wz + Math.sin(a) * 4.22, 0.04, 0.04, 0.95, 6, C('#68727c'));
     }
-    // 倒锥形托座 + 圆柱形储水箱 + 锥顶
-    M.cyl(wx, wy + 15.8, wz, 1.8, 3.9, 2.6, 16, cGrey);
-    M.cyl(wx, wy + 18.4, wz, 4.0, 4.0, 4.2, 16, cWhite);
-    R.cyl(wx, wy + 22.6, wz, 4.4, 0.2, 1.6, 16, cRoof);
-    GW.sphere(wx, wy + 24.6, wz, 0.28, 0.28, 0.28, 6, 4, C('#ff4a3d'));
+
+    // 7b. 水塔脚下北看台后方的两层白色平房（按照片比例复原）
+    const bx = 89.5, bz = -113.5, by = terrainH(bx, bz), brot = 0.12;
+    const W = 15.0, D = 7.0, H = 6.6;
+    for (const b of [A, R, M, S, GL, GW]) b.push().translate(bx, by, bz).rotY(brot);
+    S.box(0, 0.3, 0, W + 0.4, 1.6, D + 0.4, C('#a4acb4'));
+    M.box(0, H * 0.5 + 0.5, 0, W, H, D, C('#e6eaee'));
+    M.box(0, H + 0.85, 0, W + 0.3, 0.72, D + 0.3, C('#b4bcc4'));
+    for (let f = 0; f < 2; f++) {
+      const wy0 = 2.2 + f * 3.1;
+      for (let c = -2; c <= 2; c++) {
+        GL.box(-W * 0.5 - 0.08, wy0, c * 1.15, 0.1, 1.35, 0.82, C('#3a4a58'));
+        GL.box(c * 2.5, wy0, D * 0.5 + 0.08, 1.7, 1.25, 0.1, C('#3a4a58'));
+      }
+      M.box(-W * 0.5 - 0.06, wy0 - 0.85, 0, 0.12, 0.18, D + 0.1, C('#c8ced4'));
+    }
+    for (const b of [A, R, M, S, GL, GW]) b.pop();
+    WALK.walls.push({ cx: bx, cz: bz, hw: W * 0.5 + 0.3, hd: D * 0.5 + 0.3, rot: -brot });
   }
 
   // 8. 龙岩市体育馆（OSM W 397781239，体育场西侧）
@@ -2607,8 +3519,13 @@ function buildAllLandmarksLYYZ() {
     }
   }
 
-  // 12. 校园围墙（留出和平路正门缺口）
-  const gateGaps = [[48, 151, 14]];
+  // 12. 校园围墙（留出和平路正门、岩中大厦、路边圆形厕所与东侧围墙东小门缺口）
+  const gateGaps = [
+    [48, 151, 14],      // 和平路正门
+    [74.5, 149.7, 13.8],// 岩中大厦临街位置
+    [164.5, 84.5, 6.8], // 紧靠解放南路的两层圆形厕所
+    [145.30, 10.52, 5.5], // 东侧围墙上的东小门
+  ];
   const wallC = C('#8e887d');
   for (let i = 0; i < OSM_CAMPUS.length; i++) {
     const a = OSM_CAMPUS[i], b = OSM_CAMPUS[(i + 1) % OSM_CAMPUS.length];
@@ -2719,15 +3636,20 @@ function makeTreePrototypes() {
 function canPlantTree(x, z, allowOutside) {
   if (!allowOutside && !pointInPoly(x, z, OSM_CAMPUS)) return false;
   if (roadSD(x, z) < 2.2) return false;
-  // 避开大门、体操馆、自行车棚、体育馆、司令台、圆形厕所、水塔
+  // 避开大门、岩中大厦、体操馆、自行车棚、体育馆、主席台、圆形厕所、水塔、东小门
   if (Math.hypot(x - 48, z - 151) < 12) return false;
+  if (sdBoxRot(x, z, 74.5, 145.6, 15.0, 7.5, -0.11) < 1.5) return false;
   if (sdBoxRot(x, z, 102, 22.5, 24, 4.5, -0.11) < 1.5) return false;
-  if (sdBoxRot(x, z, 28.5, 29.5, 11.5, 7.5, -0.11) < 2.0) return false;
-  if (sdBoxRot(x, z, 48.0, 27.3, 10.5, 7.5, -0.11) < 1.5) return false;
+  if (sdBoxRot(x, z, 28.5, 31.0, 11.5, 7.5, -0.11) < 2.0) return false;
+  if (sdBoxRot(x, z, 48.0, 28.8, 10.5, 7.5, -0.11) < 1.5) return false;
+  if (sdBoxRot(x, z, 59.2, 44.9, 3.8, 4.8, -0.11) < 1.5) return false;
   if (sdBoxRot(x, z, -68, -79, 34, 27, -0.11) < 2.5) return false;
   if (Math.hypot(x - 68, z + 88) < 16) return false;
-  if (Math.hypot(x - 136, z - 88) < 7.5) return false;
-  if (Math.hypot(x - 88, z + 158) < 7.0) return false;
+  if (Math.hypot(x - 69.8, z + 77.0) < 7.5) return false;
+  if (Math.hypot(x - 164.5, z - 84.5) < 8.5) return false;
+  if (Math.hypot(x - 145.3, z - 10.5) < 11.0) return false;
+  if (Math.hypot(x - 86, z + 106) < 9.5) return false;
+  if (sdBoxRot(x, z, 89.5, -113.5, 8.5, 4.5, -0.12) < 2.0) return false;
   if (sdBoxRot(x, z, 60, 84, 14, 6.5, -0.11) < 1.5) return false;
   if (Math.hypot(x - 63, z - 102) < 8.5) return false;
   if (Math.hypot(x - 34.8, z - 85.4) < 5.5) return false;
@@ -2965,6 +3887,8 @@ async function main() {
   scene.add(flora.group);
   const stadiumLife = makeStadiumLife();
   scene.add(stadiumLife.group);
+  const campusLife = makeCampusLife();
+  scene.add(campusLife.group);
   const tourGuide = makeTourGuide();
   scene.add(tourGuide.group);
 
@@ -3060,12 +3984,16 @@ async function main() {
   function setMode(m) {
     if (mode === 'tour' && m !== 'tour') tourGuide.stop();
     mode = m; fly = null;
-    $('btnOrbit').classList.toggle('on', m === 'orbit');
+    if (m !== 'orbit') panTool = false;
+    $('btnOrbit').classList.toggle('on', m === 'orbit' && !panTool);
+    $('btnPan').classList.toggle('on', m === 'orbit' && panTool);
     $('btnWalk').classList.toggle('on', m === 'walk');
     $('btnTour').classList.toggle('on', m === 'tour');
+    canvas.style.cursor = (m === 'orbit' && panTool) ? 'grab' : '';
     $('hint').innerHTML = m === 'walk'
       ? '<b>W A S D</b> 漫步 龙岩一中校园 · <b>拖动</b>环顾四周 · <b>Shift</b> 疾行'
-      : (m === 'tour' ? '正在自动巡礼 龙岩一中校园 · <b>任意拖动</b>退出' : '<b>左键拖动</b>旋转 · <b>右键/Shift</b> 平移 · <b>滚轮</b>缩放 · <b>双击地面</b>飞临');
+      : (m === 'tour' ? '正在自动巡礼 龙岩一中校园 · <b>任意拖动</b>退出'
+        : `<b>左键拖动</b>${panTool ? '平移' : '旋转'} · <b>右键/中键/Shift/WASD</b> 平移 · <b>Q/E</b> 升降 · <b>滚轮</b>缩放`);
   }
 
   const labelsEl = $('labels'), cardEl = $('card'), labelNodes = [];
@@ -3081,6 +4009,14 @@ async function main() {
     activeLM = l;
     $('cardName').textContent = l.name;
     $('cardDesc').textContent = l.desc;
+    const cv = $('cardViolin');
+    if (cv) cv.style.display = (l.id === 'baiditing') ? '' : 'none';
+    const cb = $('cardBroadcast');
+    if (cb) cb.style.display = (l.id === 'broadcast_room' || l.id === 'rostrum') ? '' : 'none';
+    const cc = $('cardClassroom');
+    if (cc) cc.style.display = (l.id === 'teaching' || l.id === 'classroom_3f') ? '' : 'none';
+    const cl = $('cardLibrary');
+    if (cl) cl.style.display = (l.id === 'library') ? '' : 'none';
     cardEl.classList.add('show');
     for (const n of labelNodes) n.el.classList.toggle('active', n.l === l);
   }
@@ -3143,30 +4079,110 @@ async function main() {
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
 
-  let drag = 0, lx = 0, ly = 0;
+  let drag = 0, lx = 0, ly = 0, downX = 0, downY = 0, panTool = false;
+  const activePtrs = new Map();
+  let lastPinchDist = 0, lastMidX = 0, lastMidY = 0;
+  let toastTimer = 0;
+  function showToast(msg, ms = 3600) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+  }
+  const raycaster = new THREE.Raycaster();
+  const pointerNDC = new THREE.Vector2();
+  function pickInteractive(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNDC, camera);
+    return raycaster.intersectObjects(campusLife.hitTargets, false);
+  }
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('auxclick', (e) => { if (e.button === 1) e.preventDefault(); });
   canvas.addEventListener('pointerdown', (e) => {
+    downX = e.clientX; downY = e.clientY;
+    activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (mode === 'tour') return;
-    drag = (e.button === 2 || e.shiftKey) ? 2 : 1;
+    if (activePtrs.size === 2) {
+      const pts = Array.from(activePtrs.values());
+      lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      lastMidX = (pts[0].x + pts[1].x) * 0.5;
+      lastMidY = (pts[0].y + pts[1].y) * 0.5;
+      drag = 2; fly = null;
+      return;
+    }
+    drag = (e.button === 1 || e.button === 2 || e.shiftKey || (panTool && mode === 'orbit')) ? 2 : 1;
     lx = e.clientX; ly = e.clientY;
     fly = null;
+    if (drag === 2 && mode === 'orbit') canvas.style.cursor = 'grabbing';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (!drag) return;
+    if (activePtrs.has(e.pointerId)) activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePtrs.size === 2 && mode === 'orbit') {
+      const pts = Array.from(activePtrs.values());
+      const pd = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const mx = (pts[0].x + pts[1].x) * 0.5, my = (pts[0].y + pts[1].y) * 0.5;
+      const dx = mx - lastMidX, dy = my - lastMidY;
+      lastMidX = mx; lastMidY = my;
+      const k = orb.dist * 0.0012;
+      const rx = Math.cos(orb.yaw), rz = -Math.sin(orb.yaw), fx = -Math.sin(orb.yaw), fz = -Math.cos(orb.yaw);
+      orb.tx = clamp(orb.tx - (rx * dx - fx * dy) * k, -260, 280);
+      orb.tz = clamp(orb.tz - (rz * dx - fz * dy) * k, -290, 260);
+      if (lastPinchDist > 10 && pd > 10) orb.dist = clamp(orb.dist * (lastPinchDist / pd), 16, 880);
+      lastPinchDist = pd;
+      return;
+    }
+    if (!drag) {
+      if (mode !== 'tour') {
+        const hits = pickInteractive(e.clientX, e.clientY);
+        canvas.style.cursor = hits.length ? 'pointer' : ((panTool && mode === 'orbit') ? 'grab' : '');
+      }
+      return;
+    }
     const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
     if (mode === 'walk') {
       walk.yaw -= dx * 0.004; walk.pitch = clamp(walk.pitch - dy * 0.0032, -0.75, 0.88);
     } else if (drag === 1) {
       orb.yaw -= dx * 0.0046; orb.pitch = clamp(orb.pitch + dy * 0.0042, 0.06, 1.38);
     } else {
-      const k = orb.dist * 0.0011;
+      const k = orb.dist * 0.0012;
       const rx = Math.cos(orb.yaw), rz = -Math.sin(orb.yaw), fx = -Math.sin(orb.yaw), fz = -Math.cos(orb.yaw);
-      orb.tx = clamp(orb.tx - (rx * dx - fx * dy) * k, -220, 240);
-      orb.tz = clamp(orb.tz - (rz * dx - fz * dy) * k, -250, 230);
+      orb.tx = clamp(orb.tx - (rx * dx - fx * dy) * k, -260, 280);
+      orb.tz = clamp(orb.tz - (rz * dx - fz * dy) * k, -290, 260);
     }
   });
-  canvas.addEventListener('pointerup', () => { drag = 0; });
+  canvas.addEventListener('pointerup', (e) => {
+    activePtrs.delete(e.pointerId);
+    const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+    drag = 0;
+    canvas.style.cursor = (panTool && mode === 'orbit') ? 'grab' : '';
+    if (moved < 6) {
+      const hits = pickInteractive(e.clientX, e.clientY);
+      if (hits.length) {
+        const tag = hits[0].object.userData.interactive;
+        if (tag === 'violinist') {
+          if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
+          if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+          const vb = $('violinBar');
+          if (vb) vb.classList.add('show');
+          const playingV = campusLife.toggleViolin();
+          const tr = campusLife.getViolinState().track;
+          showToast(playingV ? `🎻 正在演奏：${tr.title} · 可在右下角切曲` : '🎻 已暂停小提琴演奏');
+        } else if (tag === 'broadcast_room') {
+          openBroadcastRoom();
+        } else if (tag === 'classroom_3f') {
+          openClassroom3F();
+        } else if (tag === 'library_inside') {
+          openLibraryModal();
+        }
+      }
+    }
+  });
+  canvas.addEventListener('pointercancel', (e) => { activePtrs.delete(e.pointerId); drag = 0; });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); fly = null;
     if (mode === 'walk') { walk.x -= Math.sin(walk.yaw) * e.deltaY * 0.02; walk.z -= Math.cos(walk.yaw) * e.deltaY * 0.02; }
@@ -3180,9 +4196,13 @@ async function main() {
   $('btnPlay').addEventListener('click', () => { playing = !playing; $('btnPlay').classList.toggle('on', playing); });
   $('btnPlay').classList.toggle('on', playing);
   document.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => { hour = parseFloat(b.dataset.t); slider.value = hour; playing = false; $('btnPlay').classList.remove('on'); }));
-  $('btnOrbit').addEventListener('click', () => setMode('orbit'));
+  $('btnOrbit').addEventListener('click', () => { panTool = false; setMode('orbit'); });
+  $('btnPan').addEventListener('click', () => { panTool = !panTool; setMode('orbit'); if (panTool) showToast('✋ 平移模式已开启：左键拖动即可平移镜头（也可随时用 WASD / 方向键）', 3200); });
   $('btnWalk').addEventListener('click', () => { const l = activeLM || LM[0]; walkToSpot(l.walk[0], l.walk[1], l.walk[2]); });
-  $('btnTour').addEventListener('click', () => { cardEl.classList.remove('show'); fly = null; setMode('tour'); tourGuide.start(0); });
+  $('btnTour').addEventListener('click', () => { cardEl.classList.remove('show'); fly = null; setMode('tour'); tourGuide.start('alumni', 0); });
+  $('btnHistoryTour').addEventListener('click', () => { cardEl.classList.remove('show'); fly = null; setMode('tour'); tourGuide.start('history', 0); });
+  $('tbModeAlumni').addEventListener('click', () => tourGuide.setMode('alumni'));
+  $('tbModeHistory').addEventListener('click', () => tourGuide.setMode('history'));
   $('tbPrev').addEventListener('click', () => tourGuide.prev());
   $('tbPause').addEventListener('click', () => tourGuide.togglePause());
   $('tbNext').addEventListener('click', () => tourGuide.next());
@@ -3190,6 +4210,301 @@ async function main() {
   $('tbReplay').addEventListener('click', () => tourGuide.replay());
   $('tbMute').addEventListener('click', () => tourGuide.toggleMute());
   $('tbExit').addEventListener('click', () => { syncOrbitFromCamera(new THREE.Vector3(tourGuide.pos.x, terrainH(tourGuide.pos.x, tourGuide.pos.z) + 2, tourGuide.pos.z)); setMode('orbit'); });
+  // 1b. 主席台右侧（南翼）按钮与交互区 + 柏地亭 7 首小提琴曲库交互
+  const vbEl = $('violinBar');
+  const vbListEl = $('vbList');
+  let vbItems = [];
+  function syncViolinUI(st) {
+    const cv = $('cardViolin');
+    if (cv) cv.textContent = st.playing ? '⏸ 暂停小提琴' : '🎻 聆听小提琴';
+    const vbPlay = $('vbPlay');
+    if (vbPlay) vbPlay.textContent = st.playing ? '⏸ 暂停' : '▶ 播放';
+    const vbNow = $('vbNow');
+    if (vbNow) vbNow.textContent = (st.playing ? '正在演奏：' : '已暂停：') + st.track.title;
+    vbItems.forEach((el, i) => el.classList.toggle('active', i === st.index));
+  }
+  if (vbListEl) {
+    vbListEl.innerHTML = '';
+    vbItems = campusLife.VIOLIN_TRACKS.map((tr, i) => {
+      const row = document.createElement('div');
+      row.className = 'vb-item' + (i === 0 ? ' active' : '');
+      row.innerHTML = `<span class="v-idx">${String(i + 1).padStart(2, '0')}</span><div class="v-meta"><div class="v-name">${tr.title}</div><div class="v-sub">${tr.sub}</div></div><span class="v-dur">${tr.dur}</span>`;
+      row.addEventListener('click', () => {
+        if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
+        if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+        campusLife.playViolinTrack(i);
+        vbEl.classList.add('show');
+      });
+      vbListEl.appendChild(row);
+      return row;
+    });
+    campusLife.onViolinStateChange(syncViolinUI);
+    syncViolinUI(campusLife.getViolinState());
+  }
+  $('vbPrev').addEventListener('click', () => {
+    if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
+    if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    campusLife.prevViolinTrack();
+  });
+  $('vbNext').addEventListener('click', () => {
+    if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
+    if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    campusLife.nextViolinTrack();
+  });
+  $('vbPlay').addEventListener('click', () => {
+    if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
+    if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    campusLife.toggleViolin();
+  });
+  $('vbClose').addEventListener('click', () => {
+    campusLife.stopViolin();
+    vbEl.classList.remove('show');
+  });
+  $('cardViolin').addEventListener('click', () => {
+    if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
+    if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    vbEl.classList.add('show');
+    const st = campusLife.getViolinState();
+    const playingV = st.playing ? campusLife.toggleViolin() : (campusLife.playViolinTrack(st.index), true);
+    showToast(playingV ? `🎻 正在演奏：${campusLife.getViolinState().track.title}` : '🎻 已暂停小提琴演奏');
+  });
+  $('cardBroadcast').addEventListener('click', () => openBroadcastRoom());
+  $('cardClassroom').addEventListener('click', () => openClassroom3F());
+  $('cardLibrary').addEventListener('click', () => openLibraryModal());
+
+  // 瑞南棠图书馆两层内景控制器（一楼闭架玻璃窗借书 + 东侧小房间；二楼西侧服务台 + 南北各一张东西走向长阅览桌）
+  function openLibraryModal() {
+    $('libraryModal').classList.add('show');
+    switchLibFloor(1);
+  }
+  function switchLibFloor(f) {
+    $('libTab1').classList.toggle('on', f === 1);
+    $('libTab2').classList.toggle('on', f === 2);
+    $('libFloor1').style.display = (f === 1) ? '' : 'none';
+    $('libFloor2').style.display = (f === 2) ? '' : 'none';
+    $('libMsg').textContent = (f === 1)
+      ? '一楼借书处：北边是闭架玻璃窗，不能进去自由挑选；看中哪本书请点击告诉管理员。'
+      : '二楼阅览室：西侧是服务台，南北各摆一张东西走向的长阅览桌，北门直通楼外完全露天的楼梯。';
+  }
+  $('libTab1').addEventListener('click', () => switchLibFloor(1));
+  $('libTab2').addEventListener('click', () => switchLibFloor(2));
+  $('libClose').addEventListener('click', () => $('libraryModal').classList.remove('show'));
+  document.querySelectorAll('.lib-book').forEach((el) => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.lib-book').forEach((b) => b.classList.remove('picked'));
+      el.classList.add('picked');
+      const bk = el.dataset.book;
+      $('libMsg').textContent = `“管理员老师，我想借${bk}！” —— 管理员接过你的借书证，核对编号后转身走进书架，盖好两周归还日期章从玻璃窗口递了出来。`;
+    });
+  });
+
+  // 1994年 5楼旁侧教室内景 · 新生自我介绍剧场控制器
+  const CR_STUDENTS = [
+    { name: '陈仙', origin: '西陂中学', src: 'audio/classroom/01_chenxian.mp3', text: '大家好，我叫陈仙，来自西陂中学。' },
+    { name: '陈颖', origin: '原初中六班', src: 'audio/classroom/02_chenying.mp3', text: '大家好，我叫陈颖，来自原来的初中六班。' },
+    { name: '蒋建平', origin: '原初中五班', src: 'audio/classroom/03_jiangjianping.mp3', text: '大家好，我叫蒋建平，来自原来初中五班。' },
+    { name: '翁彦雯', origin: '原初中四班', src: 'audio/classroom/04_wengyanwen.mp3', text: '大家好，我是翁彦雯，来自原来初中四班，很高兴认识大家！' },
+  ];
+  const crAudio = new Audio();
+  crAudio.preload = 'auto';
+  let crIdx = -1, crPlayingAll = false, crPaused = false, crGapTimer = 0;
+  function playSoftApplause() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      for (let i = 0; i < 14; i++) {
+        const t0 = ctx.currentTime + i * 0.065 + Math.random() * 0.03;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.045), ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let k = 0; k < data.length; k++) data[k] = (Math.random() * 2 - 1) * Math.exp(-k / (data.length * 0.25));
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100 + Math.random() * 800; bp.Q.value = 1.4;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.08, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.045);
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t0);
+      }
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1300);
+    } catch (e) {}
+  }
+  function stopClassroomForOther() {
+    clearTimeout(crGapTimer);
+    crAudio.pause();
+    crPlayingAll = false; crPaused = false;
+  }
+  function syncCrCards(activeI, doneBefore) {
+    document.querySelectorAll('.cr-stu').forEach((el) => {
+      const i = Number(el.dataset.cridx);
+      el.classList.toggle('speaking', i === activeI);
+      el.classList.toggle('done', doneBefore && i < activeI);
+    });
+  }
+  function speakClassmate(idx, autoChain) {
+    clearTimeout(crGapTimer);
+    stopViolinIfPlaying();
+    stopBroadcastForOther();
+    crIdx = idx;
+    crPlayingAll = !!autoChain;
+    crPaused = false;
+    const s = CR_STUDENTS[idx];
+    syncCrCards(idx, autoChain);
+    $('crSub').textContent = `${s.name}（${s.origin}）：“${s.text}”`;
+    $('crPause').textContent = '⏸ 暂停';
+    $('crStatus').textContent = `🎤 ${s.name} 正在讲台旁起身做自我介绍…`;
+    crAudio.pause();
+    crAudio.src = s.src;
+    crAudio.currentTime = 0;
+    crAudio.onended = () => {
+      if (!$('classroomModal').classList.contains('show')) return;
+      $('crStatus').textContent = `👏 全班响起热烈的掌声，欢迎${s.name}！`;
+      playSoftApplause();
+      if (crPlayingAll && idx + 1 < CR_STUDENTS.length) {
+        crGapTimer = setTimeout(() => { if (!crPaused && $('classroomModal').classList.contains('show')) speakClassmate(idx + 1, true); }, 1050);
+      } else if (crPlayingAll) {
+        crPlayingAll = false;
+        document.querySelectorAll('.cr-stu').forEach((el) => { el.classList.remove('speaking'); el.classList.add('done'); });
+        $('crStatus').textContent = '🎉 自我介绍环节结束！点击任意同学可重听，或点击「再听一遍」';
+      }
+    };
+    const pr = crAudio.play();
+    if (pr && pr.catch) pr.catch(() => {
+      $('crStatus').textContent = '⚠️ 请再点击一次「播放全部自我介绍」或同学头像以播放语音';
+    });
+  }
+  function openClassroom3F() {
+    stopViolinIfPlaying();
+    stopBroadcastForOther();
+    $('classroomModal').classList.add('show');
+    speakClassmate(0, true);
+  }
+  document.querySelectorAll('.cr-stu').forEach((el) => {
+    el.addEventListener('click', () => speakClassmate(Number(el.dataset.cridx), false));
+  });
+  $('crPlayAll').addEventListener('click', () => speakClassmate(0, true));
+  $('crReplay').addEventListener('click', () => speakClassmate(Math.max(0, crIdx), crPlayingAll));
+  $('crPause').addEventListener('click', () => {
+    if (!crAudio.src) return;
+    if (!crPaused) { crPaused = true; clearTimeout(crGapTimer); crAudio.pause(); $('crPause').textContent = '▶ 继续'; }
+    else { crPaused = false; crAudio.play().catch(() => {}); $('crPause').textContent = '⏸ 暂停'; }
+  });
+  $('crClose').addEventListener('click', () => {
+    stopClassroomForOther();
+    $('classroomModal').classList.remove('show');
+  });
+
+  // 校园广播室内景与点歌台控制器（默认可点播官方校歌《携一朵朝霞走进校园》）
+  const BC_TRACKS = [
+    { src: 'audio/school_song.mp3', name: '《携一朵朝霞走进校园》', mini: '校歌《携一朵朝霞走进校园》' },
+    { src: 'audio/broadcast_exercise_7.mp3', name: '《全国第七套广播体操》', mini: '全国第七套广播体操' },
+    { src: 'audio/violin_baiditing.mp3', name: '《柏地亭午后小提琴独奏》', mini: '柏地亭小提琴独奏' },
+    { src: 'audio/history/h01_gate_origin.mp3', name: '《1903—1997 百年校史序章》', mini: '百年校史序章' },
+  ];
+  const bcAudio = new Audio();
+  bcAudio.preload = 'metadata';
+  bcAudio.volume = 0.88;
+  let bcTrackIdx = 0, bcPlaying = false;
+  const bcVuBars = Array.from($('bcVu').querySelectorAll('i'));
+  const fmtTime = (s) => {
+    if (!isFinite(s) || s < 0) return '00:00';
+    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  };
+  function syncBcUI() {
+    $('bcOnAir').textContent = bcPlaying ? 'ON AIR · 广播中' : 'STANDBY';
+    $('bcOnAir').classList.toggle('live', bcPlaying);
+    $('bcReelL').classList.toggle('spin', bcPlaying);
+    $('bcReelR').classList.toggle('spin', bcPlaying);
+    $('bcPlayBtn').textContent = bcPlaying ? '⏸ 暂停广播' : (bcTrackIdx === 0 ? '▶ 播放校歌' : bcTrackIdx === 1 ? '▶ 播广播操' : '▶ 播放');
+    $('bcStatus').textContent = bcPlaying
+      ? `正在向全校播送：${BC_TRACKS[bcTrackIdx].name}`
+      : '点击下方曲目，立即向全校播放';
+    document.querySelectorAll('.bc-track').forEach((el) => {
+      el.classList.toggle('active', Number(el.dataset.bctrack) === bcTrackIdx);
+    });
+    $('bcMiniTitle').textContent = `📻 广播中：${BC_TRACKS[bcTrackIdx].mini}`;
+    $('bcMini').classList.toggle('show', bcPlaying && !$('broadcastModal').classList.contains('show'));
+  }
+  function stopViolinIfPlaying() {
+    if (campusLife.isViolinPlaying()) {
+      campusLife.stopViolin();
+    }
+  }
+  function stopBroadcastForOther() {
+    if (bcPlaying) { bcAudio.pause(); bcPlaying = false; syncBcUI(); }
+  }
+  function loadAndPlayBc(idx) {
+    bcTrackIdx = idx;
+    stopViolinIfPlaying();
+    const tr = BC_TRACKS[bcTrackIdx];
+    if (!bcAudio.src.endsWith(tr.src)) bcAudio.src = tr.src;
+    bcAudio.currentTime = 0;
+    const pr = bcAudio.play();
+    bcPlaying = true;
+    syncBcUI();
+    if (pr && pr.catch) pr.catch(() => {
+      bcPlaying = false; syncBcUI();
+      $('bcStatus').textContent = '⚠️ 浏览器拦截了自动播放，请再点一次播放按钮';
+    });
+  }
+  function openBroadcastRoom() {
+    if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    $('broadcastModal').classList.add('show');
+    syncBcUI();
+  }
+  document.querySelectorAll('.bc-track').forEach((el) => {
+    el.addEventListener('click', () => loadAndPlayBc(Number(el.dataset.bctrack)));
+  });
+  $('bcPlayBtn').addEventListener('click', () => {
+    if (bcPlaying) { bcAudio.pause(); bcPlaying = false; syncBcUI(); }
+    else {
+      stopViolinIfPlaying();
+      const tr = BC_TRACKS[bcTrackIdx];
+      if (!bcAudio.src || !bcAudio.src.endsWith(tr.src)) bcAudio.src = tr.src;
+      bcAudio.play().then(() => { bcPlaying = true; syncBcUI(); }).catch(() => {
+        $('bcStatus').textContent = '⚠️ 无法播放音频，请确认通过本地服务预览';
+      });
+    }
+  });
+  $('bcVol').addEventListener('input', (e) => { bcAudio.volume = parseFloat(e.target.value); });
+  $('bcSeek').addEventListener('input', (e) => {
+    if (isFinite(bcAudio.duration) && bcAudio.duration > 0) {
+      bcAudio.currentTime = (parseFloat(e.target.value) / 100) * bcAudio.duration;
+    }
+  });
+  bcAudio.addEventListener('timeupdate', () => {
+    const dur = isFinite(bcAudio.duration) && bcAudio.duration > 0 ? bcAudio.duration : 0;
+    $('bcTime').textContent = `${fmtTime(bcAudio.currentTime)} / ${fmtTime(dur)}`;
+    if (dur) $('bcSeek').value = String((bcAudio.currentTime / dur) * 100);
+  });
+  bcAudio.addEventListener('ended', () => { bcPlaying = false; syncBcUI(); });
+  $('bcDedBtn').addEventListener('click', () => {
+    const msg = $('bcMsgIn').value.trim();
+    if (msg) {
+      const div = document.createElement('div');
+      div.textContent = `💌 校园点歌：${msg}（点播《携一朵朝霞走进校园》）`;
+      $('bcTicker').prepend(div);
+      $('bcMsgIn').value = '';
+    }
+    loadAndPlayBc(0);
+    showToast('📻 校歌《携一朵朝霞走进校园》已通过广播室向全校播放！');
+  });
+  $('bcKeepClose').addEventListener('click', () => {
+    $('broadcastModal').classList.remove('show');
+    syncBcUI();
+    if (bcPlaying) showToast('📻 广播室正在背景持续播放，右上角可随时打开控制台');
+  });
+  $('bcStopClose').addEventListener('click', () => {
+    bcAudio.pause(); bcPlaying = false;
+    $('broadcastModal').classList.remove('show');
+    syncBcUI();
+  });
+  $('bcMiniOpen').addEventListener('click', () => openBroadcastRoom());
+  $('bcMiniStop').addEventListener('click', () => { bcAudio.pause(); bcPlaying = false; syncBcUI(); });
+  setInterval(() => {
+    for (let i = 0; i < bcVuBars.length; i++) {
+      const h = bcPlaying ? (22 + Math.random() * 72) : 14;
+      bcVuBars[i].style.height = h.toFixed(0) + '%';
+    }
+  }, 140);
   $('btnHome').addEventListener('click', () => { activeLM = null; cardEl.classList.remove('show'); setMode('orbit'); startFly([148, 168, 290], [22, 8, -10], 1.3); });
   $('btnLabels').addEventListener('click', () => { showLabels = !showLabels; $('btnLabels').classList.toggle('on', showLabels); labelsEl.style.display = showLabels ? '' : 'none'; });
   $('btnPure').addEventListener('click', () => document.body.classList.add('pure'));
@@ -3274,6 +4589,18 @@ async function main() {
       const cp = Math.cos(walk.pitch), sp = Math.sin(walk.pitch);
       camera.lookAt(walk.x - Math.sin(walk.yaw) * cp * 10, walk.y + sp * 10, walk.z - Math.cos(walk.yaw) * cp * 10);
     } else {
+      const spd = orb.dist * 0.65 * ((keys.has('ShiftLeft') || keys.has('ShiftRight')) ? 2.2 : 1.0);
+      const fwd = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
+      const str = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
+      const elev = (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0);
+      if (fwd || str) {
+        const len = Math.hypot(fwd, str);
+        const fx = -Math.sin(orb.yaw), fz = -Math.cos(orb.yaw);
+        const rx = Math.cos(orb.yaw), rz = -Math.sin(orb.yaw);
+        orb.tx = clamp(orb.tx + (fx * fwd + rx * str) / len * spd * dt, -260, 280);
+        orb.tz = clamp(orb.tz + (fz * fwd + rz * str) / len * spd * dt, -290, 260);
+      }
+      if (elev) orb.ty = clamp(orb.ty + elev * spd * 0.45 * dt, 1, 90);
       orbitCamPos(orb, camera.position); camera.lookAt(orb.tx, orb.ty, orb.tz);
     }
     camera.updateMatrixWorld();
@@ -3285,6 +4612,7 @@ async function main() {
     skyApply(sky, S, simT, sObj.cloudCover);
     flora.update(dt, simT, wind);
     stadiumLife.update(dt, simT);
+    campusLife.update(dt, simT);
 
 
 
@@ -3344,70 +4672,283 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 // ===== 09b_stadium_life.js =====
-// 慈勤体育场生动校园场景：飘动国旗 + 司令台周会校领导讲话 + 3名跑步同学(两男一女) + 足球赛与滚动足球
+// 共享精细 3D 人物构建器（立体五官、分层发型/长发/马尾、校服翻领、关节弯曲四肢、裙摆/曳地长裙、书包、书本、眼镜）
+const _PERSON_SHARED = (() => {
+  const mSkin = new THREE.MeshStandardMaterial({ color: '#f2c8a8', roughness: 0.68 });
+  const mSkinWarm = new THREE.MeshStandardMaterial({ color: '#f5d0b5', roughness: 0.66 });
+  const mHair = new THREE.MeshStandardMaterial({ color: '#1a1816', roughness: 0.78 });
+  const mHairSoft = new THREE.MeshStandardMaterial({ color: '#26201c', roughness: 0.74 });
+  const mShoeW = new THREE.MeshStandardMaterial({ color: '#eceef2', roughness: 0.72 });
+  const mShoeD = new THREE.MeshStandardMaterial({ color: '#2c3038', roughness: 0.62 });
+  const mSole = new THREE.MeshStandardMaterial({ color: '#d8d2c6', roughness: 0.85 });
+  const mGlasses = new THREE.MeshStandardMaterial({ color: '#2a2d32', metalness: 0.6, roughness: 0.3 });
+  const mBag = new THREE.MeshStandardMaterial({ color: '#475948', roughness: 0.88 });
+  const mBook = new THREE.MeshStandardMaterial({ color: '#c84b3e', roughness: 0.7 });
+  const mPaper = new THREE.MeshStandardMaterial({ color: '#f4efe2', roughness: 0.88 });
+
+  const makeFaceTex = (blush) => canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#f2c8a8';
+    g.fillRect(0, 0, w, h);
+    if (blush) {
+      g.fillStyle = 'rgba(232,140,140,0.34)';
+      g.beginPath(); g.ellipse(34, 76, 13, 8, 0, 0, TAU); g.fill();
+      g.beginPath(); g.ellipse(94, 76, 13, 8, 0, 0, TAU); g.fill();
+    }
+    // 眉毛
+    g.strokeStyle = '#2a221d'; g.lineWidth = 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(30, 48); g.quadraticCurveTo(44, 42, 54, 47); g.stroke();
+    g.beginPath(); g.moveTo(74, 47); g.quadraticCurveTo(84, 42, 98, 48); g.stroke();
+    // 眼睛与高光
+    for (const ex of [42, 86]) {
+      g.fillStyle = '#fff';
+      g.beginPath(); g.ellipse(ex, 61, 8, 6.2, 0, 0, TAU); g.fill();
+      g.fillStyle = '#1e1917';
+      g.beginPath(); g.arc(ex, 61.5, 4.6, 0, TAU); g.fill();
+      g.fillStyle = '#fff';
+      g.beginPath(); g.arc(ex - 1.6, 59.5, 1.7, 0, TAU); g.fill();
+    }
+    // 轻巧鼻影与微笑
+    g.strokeStyle = 'rgba(176,120,96,0.55)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(64, 62); g.lineTo(62, 76); g.lineTo(66, 78); g.stroke();
+    g.strokeStyle = '#b45c58'; g.lineWidth = 3.2;
+    g.beginPath(); g.moveTo(52, 90); g.quadraticCurveTo(64, 99, 76, 90); g.stroke();
+  }, false);
+
+  return {
+    mSkin, mSkinWarm, mHair, mHairSoft, mShoeW, mShoeD, mSole, mGlasses, mBag, mBook, mPaper,
+    mFaceM: new THREE.MeshStandardMaterial({ map: makeFaceTex(false), roughness: 0.68 }),
+    mFaceF: new THREE.MeshStandardMaterial({ map: makeFaceTex(true), roughness: 0.64 }),
+    gHead: new THREE.SphereGeometry(0.155, 16, 12),
+    gNeck: new THREE.CylinderGeometry(0.056, 0.064, 0.11, 10),
+    gEar: new THREE.SphereGeometry(0.032, 8, 6),
+    gUpperArm: new THREE.CylinderGeometry(0.056, 0.048, 0.28, 10),
+    gForeArm: new THREE.CylinderGeometry(0.046, 0.038, 0.26, 10),
+    gHand: new THREE.SphereGeometry(0.042, 8, 6),
+    gThigh: new THREE.CylinderGeometry(0.074, 0.062, 0.34, 10),
+    gShin: new THREE.CylinderGeometry(0.058, 0.046, 0.34, 10),
+    gShoulder: new THREE.SphereGeometry(0.058, 8, 6),
+    gKnee: new THREE.SphereGeometry(0.056, 8, 6),
+    gShoe: new THREE.BoxGeometry(0.11, 0.072, 0.22),
+    gSole: new THREE.BoxGeometry(0.114, 0.024, 0.228),
+  };
+})();
+
+function buildDetailedPerson(opts) {
+  const S = _PERSON_SHARED;
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  body.scale.setScalar(opts.scale || 1.0);
+  root.add(body);
+
+  const isFem = !!opts.female;
+  const hairStyle = opts.hairStyle || (opts.ponytail ? 'ponytail' : (isFem ? 'long' : 'short'));
+  const mTop = new THREE.MeshStandardMaterial({ color: opts.top || '#244775', roughness: 0.72 });
+  const mBot = new THREE.MeshStandardMaterial({ color: opts.bot || '#1f2836', roughness: 0.78 });
+  const mTrim = opts.stripe ? new THREE.MeshStandardMaterial({ color: opts.stripe, roughness: 0.72 }) : null;
+  const mCollar = new THREE.MeshStandardMaterial({ color: opts.collar || '#f2f4f7', roughness: 0.72 });
+  const mHairUse = isFem ? S.mHairSoft : S.mHair;
+  const mSkinUse = isFem ? S.mSkinWarm : S.mSkin;
+
+  // 躯干（更自然的圆润肩胸腰比例）
+  const torsoW = isFem ? 0.32 : 0.38;
+  const torsoD = isFem ? 0.20 : 0.22;
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(torsoW * 0.52, isFem ? 0.125 : 0.165, 0.52, 12), mTop);
+  torso.scale.set(1.0, 1.0, torsoD / torsoW + 0.12);
+  torso.position.y = 1.06; torso.castShadow = true; body.add(torso);
+
+  // 校服横向装饰条与白色翻领
+  if (mTrim) {
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(torsoW * 0.535, torsoW * 0.515, 0.085, 12), mTrim);
+    stripe.scale.set(1.0, 1.0, torsoD / torsoW + 0.13);
+    stripe.position.y = 1.15; body.add(stripe);
+  }
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.024, 6, 12), mCollar);
+  collar.rotation.x = Math.PI / 2 + 0.16;
+  collar.position.set(0, 1.31, 0.01); body.add(collar);
+
+  // 脖颈
+  const neck = new THREE.Mesh(S.gNeck, mSkinUse);
+  neck.position.set(0, 1.34, 0); body.add(neck);
+
+  // 头部组（含五官、耳朵、分层刘海、发型、可选眼镜）
+  const head = new THREE.Group();
+  head.position.set(0, 1.49, 0.008);
+  body.add(head);
+  const headSphere = new THREE.Mesh(S.gHead, isFem ? S.mFaceF : S.mFaceM);
+  headSphere.rotation.y = -Math.PI / 2; // 让 Canvas 正脸朝向 +Z
+  headSphere.castShadow = true;
+  head.add(headSphere);
+  for (const sx of [-1, 1]) {
+    const ear = new THREE.Mesh(S.gEar, mSkinUse);
+    ear.position.set(sx * 0.15, -0.01, -0.01);
+    head.add(ear);
+  }
+  // 顶部发盖
+  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.166, 14, 10, 0, TAU, 0, Math.PI * 0.62), mHairUse);
+  hairCap.position.set(0, 0.02, -0.012);
+  hairCap.rotation.x = -0.18;
+  hairCap.castShadow = true;
+  head.add(hairCap);
+  // 前额分层刘海
+  for (let i = -2; i <= 2; i++) {
+    const bang = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.072, 0.045), mHairUse);
+    bang.position.set(i * 0.048, 0.092 - Math.abs(i) * 0.012, 0.125 - Math.abs(i) * 0.014);
+    bang.rotation.z = i * 0.14;
+    bang.rotation.x = -0.25;
+    head.add(bang);
+  }
+  // 两侧鬓角碎发
+  for (const sx of [-1, 1]) {
+    const sideLock = new THREE.Mesh(new THREE.BoxGeometry(0.04, isFem ? 0.24 : 0.11, 0.09), mHairUse);
+    sideLock.position.set(sx * 0.138, isFem ? -0.05 : 0.01, 0.03);
+    sideLock.rotation.z = sx * -0.08;
+    head.add(sideLock);
+  }
+
+  let hairTail = null;
+  if (hairStyle === 'ponytail') {
+    hairTail = new THREE.Group();
+    hairTail.position.set(0, 0.05, -0.145);
+    const ribbon = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 6, 10), new THREE.MeshStandardMaterial({ color: opts.ribbon || '#d64c46', roughness: 0.5 }));
+    hairTail.add(ribbon);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.38, 9), mHairUse);
+    tail.position.set(0, -0.17, -0.09);
+    tail.rotation.x = -0.52;
+    tail.castShadow = true;
+    hairTail.add(tail);
+    head.add(hairTail);
+  } else if (hairStyle === 'long') {
+    hairTail = new THREE.Group();
+    hairTail.position.set(0, 0.0, -0.085);
+    const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.185, 0.56, 12, 1, false, Math.PI * 0.12, Math.PI * 0.76), mHairUse);
+    backHair.position.set(0, -0.24, -0.045);
+    backHair.rotation.y = Math.PI / 2;
+    backHair.castShadow = true;
+    hairTail.add(backHair);
+    head.add(hairTail);
+  }
+
+  // 可选教师眼镜
+  if (opts.glasses) {
+    for (const sx of [-1, 1]) {
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.0055, 6, 12), S.mGlasses);
+      rim.position.set(sx * 0.052, 0.01, 0.145);
+      head.add(rim);
+    }
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.008, 0.008), S.mGlasses);
+    bridge.position.set(0, 0.012, 0.147);
+    head.add(bridge);
+  }
+
+  // 关节化双臂（肩 → 上臂 → 肘 → 前臂 → 手）
+  const mkArm = (side) => {
+    const sh = new THREE.Group();
+    sh.position.set(side * (torsoW * 0.56 + 0.025), 1.24, 0);
+    const cap = new THREE.Mesh(S.gShoulder, mTop);
+    sh.add(cap);
+    const up = new THREE.Mesh(S.gUpperArm, mTop);
+    up.position.y = -0.14; up.castShadow = true; sh.add(up);
+    const elb = new THREE.Group();
+    elb.position.y = -0.28; sh.add(elb);
+    const foreMat = opts.shortSleeve ? mSkinUse : mTop;
+    const fore = new THREE.Mesh(S.gForeArm, foreMat);
+    fore.position.y = -0.13; fore.castShadow = true; elb.add(fore);
+    const hand = new THREE.Mesh(S.gHand, mSkinUse);
+    hand.position.y = -0.28; elb.add(hand);
+    body.add(sh);
+    return { arm: sh, fore: elb, hand };
+  };
+  const aL = mkArm(-1);
+  const aR = mkArm(1);
+
+  // 裙摆（百褶短裙 or 曳地长裙）
+  let skirtMesh = null;
+  if (opts.skirt === 'longGown') {
+    skirtMesh = new THREE.Group();
+    skirtMesh.position.y = 0.88;
+    const mGown = new THREE.MeshStandardMaterial({ color: opts.gownCol || '#f7f1e3', roughness: 0.58, side: THREE.DoubleSide });
+    const mSash = new THREE.MeshStandardMaterial({ color: opts.sashCol || '#d8b674', roughness: 0.45, metalness: 0.18 });
+    const sash = new THREE.Mesh(new THREE.CylinderGeometry(0.142, 0.155, 0.075, 16), mSash);
+    sash.position.y = 0.02; skirtMesh.add(sash);
+    // 多层优雅垂坠曳地长裙（裙摆直垂地面并微向外曳开）
+    const upperSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.152, 0.34, 0.44, 18, 1, true), mGown);
+    upperSkirt.position.y = -0.22; upperSkirt.castShadow = true; skirtMesh.add(upperSkirt);
+    const lowerSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.58, 0.48, 22, 1, true), mGown);
+    lowerSkirt.position.set(0, -0.64, -0.04); lowerSkirt.castShadow = true; skirtMesh.add(lowerSkirt);
+    // 细腻后拖曳裙褶皱层
+    const train = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.38, 18, 1, true), new THREE.MeshStandardMaterial({ color: '#fbf7ec', roughness: 0.62, side: THREE.DoubleSide }));
+    train.position.set(0, -0.78, -0.10); train.scale.set(1.0, 0.55, 1.28); skirtMesh.add(train);
+    body.add(skirtMesh);
+  } else if (opts.skirt === 'pleated') {
+    skirtMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.255, 0.36, 16), mBot);
+    skirtMesh.position.y = 0.68; skirtMesh.castShadow = true; body.add(skirtMesh);
+  }
+
+  // 关节化双腿（髋 → 大腿 → 膝 → 小腿 → 运动鞋/皮鞋）
+  const mShoeUse = opts.dressShoe ? S.mShoeD : S.mShoeW;
+  const mkLeg = (side) => {
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.088, 0.78, 0);
+    const legMat = opts.skirt === 'pleated' ? mSkinUse : mBot;
+    const thigh = new THREE.Mesh(S.gThigh, opts.skirt === 'pleated' ? mBot : mBot);
+    thigh.position.y = -0.17; thigh.castShadow = true; hip.add(thigh);
+    const knee = new THREE.Group();
+    knee.position.y = -0.34; hip.add(knee);
+    const kneeCap = new THREE.Mesh(S.gKnee, legMat);
+    knee.add(kneeCap);
+    const shin = new THREE.Mesh(S.gShin, legMat);
+    shin.position.y = -0.17; shin.castShadow = true; knee.add(shin);
+    const shoe = new THREE.Mesh(S.gShoe, mShoeUse);
+    shoe.position.set(0, -0.365, 0.045); shoe.castShadow = true; knee.add(shoe);
+    const sole = new THREE.Mesh(S.gSole, S.mSole);
+    sole.position.set(0, -0.40, 0.045); knee.add(sole);
+    if (opts.skirt === 'longGown') hip.visible = false;
+    body.add(hip);
+    return { leg: hip, shin: knee };
+  };
+  const lL = mkLeg(-1);
+  const lR = mkLeg(1);
+
+  // 可选 90 年代帆布斜挎书包
+  if (opts.bag) {
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.56, 0.032), S.mBag);
+    strap.position.set(0.02, 1.05, 0.115); strap.rotation.z = 0.58; body.add(strap);
+    const bag = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.24, 0.28), S.mBag);
+    bag.position.set(-0.20, 0.80, -0.02); bag.castShadow = true; body.add(bag);
+  }
+  // 可选怀抱课本/教案
+  if (opts.book) {
+    const bk = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.045), S.mBook);
+    bk.position.set(0.04, -0.22, 0.10); bk.rotation.x = 0.5; bk.rotation.z = -0.25;
+    aL.fore.add(bk);
+    const pg = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.26, 0.032), S.mPaper);
+    pg.position.set(0.04, -0.22, 0.11); pg.rotation.x = 0.5; pg.rotation.z = -0.25;
+    aL.fore.add(pg);
+  }
+
+  return {
+    root, body, head,
+    armL: aL.arm, armR: aR.arm, foreL: aL.fore, foreR: aR.fore, handL: aL.hand, handR: aR.hand,
+    legL: lL.leg, legR: lR.leg, shinL: lL.shin, shinR: lR.shin,
+    hairTail, skirtMesh, opts,
+  };
+}
+
+// 慈勤体育场生动校园场景：飘动国旗 + 主席台周会校领导讲话 + 3名跑步同学(两男一女) + 足球赛与滚动足球
 function makeStadiumLife() {
   const group = new THREE.Group();
   const rot = 0.12, cosR = Math.cos(rot), sinR = Math.sin(rot);
   const stX = 18, stZ = -95, stY = 7.8;
 
-  // 共享材质与基础几何体
-  const mSkin = new THREE.MeshStandardMaterial({ color: '#f0c4a0', roughness: 0.72 });
-  const mHair = new THREE.MeshStandardMaterial({ color: '#1b1a18', roughness: 0.85 });
-  const mShoe = new THREE.MeshStandardMaterial({ color: '#e6e8ec', roughness: 0.75 });
-  const gHead = new THREE.SphereGeometry(0.16, 10, 8);
-  const gTorso = new THREE.BoxGeometry(0.38, 0.54, 0.22);
-  const gLimb = new THREE.BoxGeometry(0.12, 0.48, 0.12);
-  const gLeg = new THREE.BoxGeometry(0.14, 0.62, 0.14);
-
   function makePerson(opts) {
-    const root = new THREE.Group();
-    const mTop = new THREE.MeshStandardMaterial({ color: opts.top, roughness: 0.78 });
-    const mBot = new THREE.MeshStandardMaterial({ color: opts.bot, roughness: 0.82 });
-    const sc = opts.scale || 1.0;
-    const body = new THREE.Group();
-    body.scale.setScalar(sc);
-    root.add(body);
-
-    const torso = new THREE.Mesh(gTorso, mTop);
-    torso.position.y = 1.02; torso.castShadow = true;
-    body.add(torso);
-
-    const head = new THREE.Mesh(gHead, mSkin);
-    head.position.y = 1.44; head.castShadow = true;
-    body.add(head);
-
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.168, 10, 7, 0, TAU, 0, Math.PI * 0.62), mHair);
-    hair.position.set(0, 1.46, -0.01);
-    body.add(hair);
-
-    let ponytail = null;
-    if (opts.ponytail) {
-      ponytail = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.34, 7), mHair);
-      ponytail.position.set(0, 1.36, -0.18);
-      ponytail.rotation.x = -0.55;
-      body.add(ponytail);
-    }
-
-    const mkPivot = (x, y, geo, mat, dy) => {
-      const p = new THREE.Group(); p.position.set(x, y, 0);
-      const mesh = new THREE.Mesh(geo, mat); mesh.position.y = dy; mesh.castShadow = true;
-      p.add(mesh); body.add(p); return p;
-    };
-    const armL = mkPivot(-0.25, 1.24, gLimb, mTop, -0.22);
-    const armR = mkPivot(0.25, 1.24, gLimb, mTop, -0.22);
-    const legL = mkPivot(-0.10, 0.74, gLeg, mBot, -0.31);
-    const legR = mkPivot(0.10, 0.74, gLeg, mBot, -0.31);
-    const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.22), mShoe);
-    shoeL.position.set(0, -0.64, 0.04); legL.add(shoeL);
-    const shoeR = shoeL.clone(); legR.add(shoeR);
-
-    group.add(root);
-    return { root, body, armL, armR, legL, legR, ponytail, opts };
+    const p = buildDetailedPerson(opts);
+    group.add(p.root);
+    return p;
   }
 
-  // 1. 正对司令台、位于跑道内侧的飘动五星红旗
+  // 1. 主席台右侧前缘（南联柱前）飘动五星红旗
   const px = 68, pz = -88, py = terrainH(px, pz);
-  const flx = px - 23.5 * cosR, flz = pz + 23.5 * sinR, fly = terrainH(flx, flz);
+  const flx = px - 3.6 * cosR + 8.4 * sinR, flz = pz + 3.6 * sinR + 8.4 * cosR, fly = terrainH(flx, flz);
   const flagTex = canvasTex(256, 170, (g, w, h) => {
     g.fillStyle = '#de241c'; g.fillRect(0, 0, w, h);
     const drawStar = (cx, cy, r, ang) => {
@@ -3428,39 +4969,41 @@ function makeStadiumLife() {
   flagGeo.translate(1.5, 0, 0);
   const flagPos0 = new Float32Array(flagGeo.attributes.position.array);
   const flagMesh = new THREE.Mesh(flagGeo, new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.6, side: THREE.DoubleSide }));
-  flagMesh.position.set(flx, fly + 13.3, flz);
+  flagMesh.position.set(flx, fly + 12.1, flz);
   flagMesh.rotation.y = Math.PI + rot;
   flagMesh.castShadow = true;
   group.add(flagMesh);
 
-  // 2. 司令台平台上：周度会议校领导讲话（1位主讲领导 + 2位陪会校领导）
+  // 2. 主席台平台上：周度会议校领导讲话（1位主讲领导 + 2位陪会校领导，适配 y=1.15m 新台面）
   const rostrumLocalToWorld = (lx, ly, lz) => [
     px + lx * cosR + lz * sinR,
     py + ly,
     pz - lx * sinR + lz * cosR,
   ];
-  const speaker = makePerson({ top: '#f0f2f5', bot: '#26303d', scale: 1.04 });
+  const speaker = makePerson({ top: '#f0f2f5', bot: '#26303d', scale: 1.05, glasses: true, dressShoe: true });
   {
-    const [wx, wy, wz] = rostrumLocalToWorld(-1.15, 2.1, 0);
+    const [wx, wy, wz] = rostrumLocalToWorld(-0.85, 1.21, 0);
     speaker.root.position.set(wx, wy, wz);
     speaker.root.rotation.y = -Math.PI / 2 + rot; // 面向西侧操场讲话
   }
   const seatedLeaders = [];
   for (const lz of [-2.4, 2.4]) {
-    const ld = makePerson({ top: lz < 0 ? '#3a4a5e' : '#d8dce2', bot: '#242b36', scale: 1.0 });
-    const [wx, wy, wz] = rostrumLocalToWorld(1.25, 1.72, lz);
+    const ld = makePerson({ top: lz < 0 ? '#3a4a5e' : '#d8dce2', bot: '#242b36', scale: 1.0, dressShoe: true, glasses: lz > 0 });
+    const [wx, wy, wz] = rostrumLocalToWorld(1.5, 0.89, lz);
     ld.root.position.set(wx, wy, wz);
     ld.root.rotation.y = -Math.PI / 2 + rot;
     ld.legL.rotation.x = -1.25; ld.legR.rotation.x = -1.25;
+    ld.shinL.rotation.x = 1.2; ld.shinR.rotation.x = 1.2;
     ld.armL.rotation.x = -0.65; ld.armR.rotation.x = -0.65;
+    ld.foreL.rotation.x = -0.5; ld.foreR.rotation.x = -0.5;
     seatedLeaders.push(ld);
   }
 
   // 3. 跑道上跑步的 3 个人：两男一女（沿煤渣跑道逆时针慢跑）
   const runners = [
-    { p: makePerson({ top: '#f2f4f7', bot: '#1f3b64', scale: 1.02 }), laneR: 31.4, phase: 0.0, spd: 3.7 },  // 男生1
-    { p: makePerson({ top: '#e25c6b', bot: '#26364d', scale: 0.94, ponytail: true }), laneR: 32.7, phase: 0.04, spd: 3.45 }, // 女生1（马尾辫）
-    { p: makePerson({ top: '#4f86c6', bot: '#252a32', scale: 1.0 }), laneR: 34.0, phase: 0.085, spd: 3.55 }, // 男生2
+    { p: makePerson({ top: '#f2f4f7', bot: '#1f3b64', stripe: '#2f65a6', scale: 1.02 }), laneR: 31.4, phase: 0.0, spd: 3.7 },
+    { p: makePerson({ top: '#e25c6b', bot: '#26364d', stripe: '#fff1f2', scale: 0.96, female: true, ponytail: true }), laneR: 32.7, phase: 0.04, spd: 3.45 },
+    { p: makePerson({ top: '#4f86c6', bot: '#252a32', stripe: '#f2f5f9', scale: 1.0 }), laneR: 34.0, phase: 0.085, spd: 3.55 },
   ];
   const straightL = 46;
   function ovalPos(u, R) {
@@ -3468,18 +5011,14 @@ function makeStadiumLife() {
     let s = ((u % 1) + 1) % 1 * perim;
     let lx, lz, tx, tz;
     if (s < 2 * straightL) {
-      // 东直道：自南向北跑（逆时针）
       lx = R; lz = straightL - s; tx = 0; tz = -1;
     } else if ((s -= 2 * straightL) < Math.PI * R) {
-      // 北弯道
       const a = s / R;
       lx = R * Math.cos(a); lz = -straightL - R * Math.sin(a);
       tx = -Math.sin(a); tz = -Math.cos(a);
     } else if ((s -= Math.PI * R) < 2 * straightL) {
-      // 西直道：自北向南跑
       lx = -R; lz = -straightL + s; tx = 0; tz = 1;
     } else {
-      // 南弯道
       s -= 2 * straightL;
       const a = s / R;
       lx = -R * Math.cos(a); lz = straightL + R * Math.sin(a);
@@ -3494,17 +5033,14 @@ function makeStadiumLife() {
 
   // 4. 操场草坪上踢球的学生（8人分两队 + 1个足球）
   const players = [
-    // 两名守门员（南北球门前）
-    { p: makePerson({ top: '#e8c438', bot: '#222830', scale: 1.0 }), role: 'gk', bx: 0, bz: -47, ampX: 3.2, ampZ: 0.6, ph: 0.2 },
-    { p: makePerson({ top: '#43a047', bot: '#222830', scale: 1.0 }), role: 'gk', bx: 0, bz: 47, ampX: 3.2, ampZ: 0.6, ph: 2.1 },
-    // 蓝白队（3人）
-    { p: makePerson({ top: '#eef2f7', bot: '#1e3c68', scale: 0.99 }), role: 'f', bx: -8, bz: -14, ampX: 9, ampZ: 14, ph: 0.0, fr: 0.38 },
-    { p: makePerson({ top: '#eef2f7', bot: '#1e3c68', scale: 1.01 }), role: 'f', bx: 9, bz: 4, ampX: 10, ampZ: 16, ph: 1.7, fr: 0.34 },
-    { p: makePerson({ top: '#eef2f7', bot: '#1e3c68', scale: 0.98 }), role: 'f', bx: -3, bz: 22, ampX: 11, ampZ: 12, ph: 3.1, fr: 0.41 },
-    // 红队（3人）
-    { p: makePerson({ top: '#c9382e', bot: '#262c34', scale: 1.01 }), role: 'f', bx: 7, bz: -18, ampX: 9, ampZ: 15, ph: 0.9, fr: 0.36 },
-    { p: makePerson({ top: '#c9382e', bot: '#262c34', scale: 0.98 }), role: 'f', bx: -9, bz: 6, ampX: 10, ampZ: 15, ph: 2.5, fr: 0.40 },
-    { p: makePerson({ top: '#c9382e', bot: '#262c34', scale: 1.0 }), role: 'f', bx: 4, bz: 20, ampX: 10, ampZ: 12, ph: 4.2, fr: 0.35 },
+    { p: makePerson({ top: '#e8c438', bot: '#222830', shortSleeve: true, scale: 1.0 }), role: 'gk', bx: 0, bz: -47, ampX: 3.2, ampZ: 0.6, ph: 0.2 },
+    { p: makePerson({ top: '#43a047', bot: '#222830', shortSleeve: true, scale: 1.0 }), role: 'gk', bx: 0, bz: 47, ampX: 3.2, ampZ: 0.6, ph: 2.1 },
+    { p: makePerson({ top: '#eef2f7', bot: '#1e3c68', stripe: '#2f62a4', shortSleeve: true, scale: 0.99 }), role: 'f', bx: -8, bz: -14, ampX: 9, ampZ: 14, ph: 0.0, fr: 0.38 },
+    { p: makePerson({ top: '#eef2f7', bot: '#1e3c68', stripe: '#2f62a4', shortSleeve: true, scale: 1.01 }), role: 'f', bx: 9, bz: 4, ampX: 10, ampZ: 16, ph: 1.7, fr: 0.34 },
+    { p: makePerson({ top: '#eef2f7', bot: '#1e3c68', stripe: '#2f62a4', shortSleeve: true, scale: 0.98 }), role: 'f', bx: -3, bz: 22, ampX: 11, ampZ: 12, ph: 3.1, fr: 0.41 },
+    { p: makePerson({ top: '#c9382e', bot: '#262c34', stripe: '#f7d8a8', shortSleeve: true, scale: 1.01 }), role: 'f', bx: 7, bz: -18, ampX: 9, ampZ: 15, ph: 0.9, fr: 0.36 },
+    { p: makePerson({ top: '#c9382e', bot: '#262c34', stripe: '#f7d8a8', shortSleeve: true, scale: 0.98 }), role: 'f', bx: -9, bz: 6, ampX: 10, ampZ: 15, ph: 2.5, fr: 0.40 },
+    { p: makePerson({ top: '#c9382e', bot: '#262c34', stripe: '#f7d8a8', shortSleeve: true, scale: 1.0 }), role: 'f', bx: 4, bz: 20, ampX: 10, ampZ: 12, ph: 4.2, fr: 0.35 },
   ];
   const ballTex = canvasTex(64, 64, (g, w, h) => {
     g.fillStyle = '#f4f4f2'; g.fillRect(0, 0, w, h);
@@ -3522,7 +5058,6 @@ function makeStadiumLife() {
   return {
     group,
     update(dt, t) {
-      // 国旗随风波浪飘动
       const pos = flagGeo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         const x0 = flagPos0[i * 3], y0 = flagPos0[i * 3 + 1];
@@ -3533,28 +5068,28 @@ function makeStadiumLife() {
       pos.needsUpdate = true;
       flagGeo.computeVertexNormals();
 
-      // 司令台主讲校领导讲话手势动画
       speaker.armR.rotation.x = -0.75 + Math.sin(t * 3.2) * 0.28;
+      speaker.foreR.rotation.x = -0.55 + Math.sin(t * 3.2) * 0.16;
       speaker.armL.rotation.x = -0.35 + Math.sin(t * 2.1 + 1.2) * 0.14;
       speaker.body.rotation.y = Math.sin(t * 0.85) * 0.18;
 
-      // 3名跑步同学（两男一女）绕煤渣跑道慢跑
       for (let i = 0; i < runners.length; i++) {
         const r = runners[i];
         const perim = 4 * straightL + TAU * r.laneR;
         const u = r.phase + (t * r.spd) / perim;
         const [wx, wz, yaw] = ovalPos(u, r.laneR);
         const stride = t * 9.5 + i * 1.7;
-        const bounce = Math.abs(Math.sin(stride)) * 0.11;
+        const bounce = Math.abs(Math.sin(stride)) * 0.10;
         r.p.root.position.set(wx, stY + bounce, wz);
         r.p.root.rotation.y = yaw;
         const sw = Math.sin(stride);
-        r.p.legL.rotation.x = sw * 0.78; r.p.legR.rotation.x = -sw * 0.78;
-        r.p.armL.rotation.x = -sw * 0.72; r.p.armR.rotation.x = sw * 0.72;
-        if (r.p.ponytail) r.p.ponytail.rotation.z = sw * 0.22;
+        r.p.legL.rotation.x = sw * 0.72; r.p.legR.rotation.x = -sw * 0.72;
+        r.p.shinL.rotation.x = Math.max(0, -sw) * 0.65; r.p.shinR.rotation.x = Math.max(0, sw) * 0.65;
+        r.p.armL.rotation.x = -sw * 0.68; r.p.armR.rotation.x = sw * 0.68;
+        r.p.foreL.rotation.x = -0.85; r.p.foreR.rotation.x = -0.85;
+        if (r.p.hairTail) r.p.hairTail.rotation.z = sw * 0.20;
       }
 
-      // 足球在球员间流畅传球滚动
       const segT = t * 0.42;
       const k0 = Math.floor(segT) % 6 + 2;
       const k1 = (Math.floor(segT) + 1) % 6 + 2;
@@ -3571,7 +5106,6 @@ function makeStadiumLife() {
       ball.position.set(bwx, stY + 0.24 + Math.sin(frac * Math.PI) * 1.15, bwz);
       ball.rotation.x += dt * 7; ball.rotation.z += dt * 5;
 
-      // 8名踢球学生动态跑动
       for (let i = 0; i < players.length; i++) {
         const pl = players[i];
         const [lx, lz] = getPlayerLocal(pl, t);
@@ -3584,33 +5118,494 @@ function makeStadiumLife() {
         const sw = moving ? Math.sin(stride) : 0;
         pl.p.root.position.set(wx, stY + Math.abs(sw) * 0.08, wz);
         pl.p.root.rotation.y = yaw;
-        pl.p.legL.rotation.x = sw * 0.68; pl.p.legR.rotation.x = -sw * 0.68;
-        pl.p.armL.rotation.x = -sw * 0.55; pl.p.armR.rotation.x = sw * 0.55;
+        pl.p.legL.rotation.x = sw * 0.66; pl.p.legR.rotation.x = -sw * 0.66;
+        pl.p.shinL.rotation.x = Math.max(0, -sw) * 0.52; pl.p.shinR.rotation.x = Math.max(0, sw) * 0.52;
+        pl.p.armL.rotation.x = -sw * 0.52; pl.p.armR.rotation.x = sw * 0.52;
+        pl.p.foreL.rotation.x = -0.45; pl.p.foreR.rotation.x = -0.45;
+      }
+    },
+  };
+}
+
+// 校园人文活力：柏地亭曳地长裙小提琴女生（可点击播放小提琴独奏）+ 全校新增师生漫步与读书交流
+function makeCampusLife() {
+  const group = new THREE.Group();
+  const hitTargets = [];
+
+  // 1. 柏地亭：穿曳地长裙拉小提琴的女生（点击触发小提琴音频）
+  const bx = 63, bz = 102, by = terrainH(bx, bz), brot = 0.11;
+  const vx = bx + 0.25 * Math.cos(brot) + 0.85 * Math.sin(brot);
+  const vz = bz - 0.25 * Math.sin(brot) + 0.85 * Math.cos(brot);
+  const vy = by + 0.48; // 站在柏地亭第二级石台面上
+  const violinist = buildDetailedPerson({
+    female: true, hairStyle: 'long', skirt: 'longGown',
+    top: '#f7f1e3', collar: '#e9d8b4', gownCol: '#faf4e6', sashCol: '#cfa95d',
+    scale: 1.06,
+  });
+  violinist.root.position.set(vx, vy, vz);
+  violinist.root.rotation.y = -0.35; // 面向西南校道与游人
+  violinist.head.rotation.z = -0.18;
+  violinist.head.rotation.x = 0.14;
+  violinist.head.rotation.y = 0.24;
+  group.add(violinist.root);
+
+  // 精细 3D 小提琴模型（琴箱、腮托、指板、琴头、琴码、弦轴）
+  const vGroup = new THREE.Group();
+  const mWood = new THREE.MeshStandardMaterial({ color: '#8f4720', roughness: 0.34, metalness: 0.12 });
+  const mWoodDark = new THREE.MeshStandardMaterial({ color: '#1e1917', roughness: 0.55 });
+  const mBrass = new THREE.MeshStandardMaterial({ color: '#e6c56e', metalness: 0.65, roughness: 0.32 });
+  const boutLow = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.048, 14), mWood);
+  boutLow.scale.set(1.0, 1.0, 1.15);
+  const boutUp = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.046, 14), mWood);
+  boutUp.position.set(0, 0, 0.16);
+  const waist = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.044, 0.12), mWood);
+  waist.position.set(0, 0, 0.08);
+  const fboard = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.018, 0.36), mWoodDark);
+  fboard.position.set(0, 0.028, 0.27);
+  const neckV = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, 0.22), mWood);
+  neckV.position.set(0, 0.0, 0.35);
+  const scroll = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 6), mWood);
+  scroll.position.set(0, 0.01, 0.48);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.028, 0.01), mBrass);
+  bridge.position.set(0, 0.035, 0.02);
+  const chinrest = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.02, 10), mWoodDark);
+  chinrest.position.set(0.048, 0.03, -0.05);
+  vGroup.add(boutLow, boutUp, waist, fboard, neckV, scroll, bridge, chinrest);
+  vGroup.position.set(-0.18, 1.33, 0.16);
+  vGroup.rotation.set(-0.14, 0.38, -0.22);
+  violinist.body.add(vGroup);
+
+  // 琴弓（挂在右手腕上随演奏节奏往复拉动）
+  const bow = new THREE.Group();
+  const bowStick = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.007, 0.68, 6), new THREE.MeshStandardMaterial({ color: '#6f3618', roughness: 0.4 }));
+  bowStick.rotation.x = Math.PI / 2;
+  bowStick.position.z = 0.18;
+  const bowHair = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.006, 0.60), new THREE.MeshStandardMaterial({ color: '#f5f2e8', roughness: 0.5 }));
+  bowHair.position.set(0, -0.012, 0.18);
+  bow.add(bowStick, bowHair);
+  bow.position.set(-0.02, -0.25, 0.02);
+  bow.rotation.set(-0.32, -1.15, 0.25);
+  violinist.foreR.add(bow);
+
+  // 飘散的金色音符粒子精灵（播放时更加明亮灵动）
+  const noteTex = canvasTex(64, 64, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#ffe590';
+    g.shadowColor = '#f2b844';
+    g.shadowBlur = 10;
+    g.font = 'bold 46px serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('♪', w / 2, h / 2 + 2);
+  }, false);
+  const noteTex2 = canvasTex(64, 64, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#ffe8a8';
+    g.shadowColor = '#f2b844';
+    g.shadowBlur = 10;
+    g.font = 'bold 44px serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('♫', w / 2, h / 2 + 2);
+  }, false);
+  const notes = [];
+  for (let i = 0; i < 6; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: i % 2 === 0 ? noteTex : noteTex2, transparent: true, opacity: 0.55, depthWrite: false,
+    }));
+    sp.scale.set(0.38, 0.38, 0.38);
+    group.add(sp);
+    notes.push({ sp, ph: i * 1.05, rad: 0.45 + (i % 3) * 0.22 });
+  }
+
+  // 柔和透明的点击提示光圈与隐形碰撞圆柱（方便用户轻松点中她）
+  const haloRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.68, 0.86, 28),
+    new THREE.MeshBasicMaterial({ color: '#f6d67a', transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })
+  );
+  haloRing.rotation.x = -Math.PI / 2;
+  haloRing.position.set(vx, vy + 0.03, vz);
+  group.add(haloRing);
+
+  const hitbox = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.35, 1.35, 2.35, 12),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  hitbox.position.set(vx, vy + 1.18, vz);
+  hitbox.userData.interactive = 'violinist';
+  group.add(hitbox);
+  hitTargets.push(hitbox);
+
+  // 1b. 主席台右侧（南翼）「校园广播室」门口可点击按钮（同步嵌入 y=1.15m 新台面）
+  const bcRot = 0.12, bcLx = 1.0, bcLz = 11.1, bcBaseY = 1.15;
+  const bcWx = 68 + bcLx * Math.cos(bcRot) + bcLz * Math.sin(bcRot);
+  const bcWz = -88 - bcLx * Math.sin(bcRot) + bcLz * Math.cos(bcRot);
+  const bcWy = terrainH(bcWx, bcWz);
+  const bcBtnTex = canvasTex(320, 112, (g, w, h) => {
+    g.fillStyle = '#8c2218';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f8d878';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff3c4';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 28px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('📻 进入广播室', w / 2, h * 0.36);
+    g.fillStyle = '#fae08a';
+    g.font = 'bold 21px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('点击点播校歌', w / 2, h * 0.72);
+  }, false);
+  const bcBtnMat = new THREE.MeshBasicMaterial({ map: bcBtnTex, side: THREE.DoubleSide });
+  const bcBtnMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.84), bcBtnMat);
+  const btnX = bcWx - 3.65 * Math.cos(bcRot) + 1.05 * Math.sin(bcRot);
+  const btnZ = bcWz + 3.65 * Math.sin(bcRot) + 1.05 * Math.cos(bcRot);
+  bcBtnMesh.position.set(btnX, bcWy + bcBaseY + 2.55, btnZ);
+  bcBtnMesh.rotation.y = -Math.PI / 2 + bcRot;
+  group.add(bcBtnMesh);
+  const bcHit = new THREE.Mesh(
+    new THREE.BoxGeometry(3.4, 3.8, 3.6),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  bcHit.position.set(bcWx - 3.1 * Math.cos(bcRot) + 1.05 * Math.sin(bcRot), bcWy + bcBaseY + 1.9, bcWz + 3.1 * Math.sin(bcRot) + 1.05 * Math.cos(bcRot));
+  bcHit.rotation.y = bcRot;
+  bcHit.userData.interactive = 'broadcast_room';
+  group.add(bcHit);
+  hitTargets.push(bcHit);
+
+  // 1c. 五层教学楼西侧 L 形底部「3楼旁侧教室」可点击按钮（高一新生 1994 年自我介绍内景）
+  const tbX = 102, tbZ = 38, tbY = terrainH(tbX, tbZ), tbRot = 0.11;
+  const crLx = -17.0, crLz = 16.5;
+  const crBtnX = tbX + crLx * Math.cos(tbRot) + (crLz + 4.2) * Math.sin(tbRot);
+  const crBtnZ = tbZ - crLx * Math.sin(tbRot) + (crLz + 4.2) * Math.cos(tbRot);
+  const crHitX = tbX + crLx * Math.cos(tbRot) + crLz * Math.sin(tbRot);
+  const crHitZ = tbZ - crLx * Math.sin(tbRot) + crLz * Math.cos(tbRot);
+  const crBtnTex = canvasTex(360, 118, (g, w, h) => {
+    g.fillStyle = '#1f4232';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f6d67a';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff5cf';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 27px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('🏫 3楼旁侧教室', w / 2, h * 0.35);
+    g.fillStyle = '#ffe082';
+    g.font = 'bold 21px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('点击进入 · 高一自我介绍', w / 2, h * 0.72);
+  }, false);
+  const crBtnMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.6, 1.85),
+    new THREE.MeshBasicMaterial({ map: crBtnTex, side: THREE.DoubleSide })
+  );
+  crBtnMesh.position.set(crBtnX, tbY + 10.6, crBtnZ);
+  crBtnMesh.rotation.y = tbRot;
+  group.add(crBtnMesh);
+  const crHit = new THREE.Mesh(
+    new THREE.BoxGeometry(15.0, 5.2, 13.5),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  crHit.position.set(crHitX, tbY + 9.6, crHitZ);
+  crHit.rotation.y = tbRot;
+  crHit.userData.interactive = 'classroom_3f';
+  group.add(crHit);
+  hitTargets.push(crHit);
+
+  // 1d. 瑞南棠图书馆西门可点击按钮（点击进入一楼闭架借书处 & 二楼阅览室内景）
+  const libX = 92.0, libZ = 127.0, libY = terrainH(libX, libZ), libRot = 0.11;
+  const lbBtnX = libX - 16.4 * Math.cos(libRot);
+  const lbBtnZ = libZ + 16.4 * Math.sin(libRot);
+  const libBtnTex = canvasTex(340, 112, (g, w, h) => {
+    g.fillStyle = '#5c281c';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f6d67a';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff5cf';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('📚 瑞南棠图书馆', w / 2, h * 0.36);
+    g.fillStyle = '#ffe082';
+    g.font = 'bold 20px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('点击进入 · 一二楼内景', w / 2, h * 0.72);
+  }, false);
+  const libBtnMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 1.08),
+    new THREE.MeshBasicMaterial({ map: libBtnTex, side: THREE.DoubleSide })
+  );
+  libBtnMesh.position.set(lbBtnX, libY + 4.1, lbBtnZ);
+  libBtnMesh.rotation.y = -Math.PI / 2 + libRot;
+  group.add(libBtnMesh);
+  const libHit = new THREE.Mesh(
+    new THREE.BoxGeometry(4.2, 4.4, 5.2),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  libHit.position.set(lbBtnX, libY + 2.8, lbBtnZ);
+  libHit.rotation.y = libRot;
+  libHit.userData.interactive = 'library_inside';
+  group.add(libHit);
+  hitTargets.push(libHit);
+
+  // 柏地亭 7 首小提琴曲库播放器（6 首实演录音 + 1 首原创 D 大调独奏，播完自动连播下一首）
+  const VIOLIN_TRACKS = [
+    { src: 'audio/violin/v01_mozart_k304.mp3', title: '莫扎特《e小调第21号小提琴奏鸣曲》K.304', sub: 'e小调 · 葛罗米欧经典演录', dur: '6:22' },
+    { src: 'audio/violin/v02_paganini_op3_6.mp3', title: '帕格尼尼《e小调第6号小提琴奏鸣曲》Op.3 No.6', sub: 'e小调 · 轻盈灵动', dur: '5:00' },
+    { src: 'audio/violin/v03_elgar_salut.mp3', title: '埃尔加《爱的致意》Salut d\'Amour', sub: 'E大调 · 帕尔曼演绎', dur: '3:03' },
+    { src: 'audio/violin/v04_vivaldi_spring.mp3', title: '维瓦尔第《四季·春》小提琴协奏曲', sub: 'E大调 · 明快经典', dur: '3:31' },
+    { src: 'audio/violin/v05_liangzhu.mp3', title: '何占豪/陈钢《梁祝》爱情主题选段', sub: '俞丽拿 1959 经典版', dur: '4:35' },
+    { src: 'audio/violin/v06_masicong_nostalgia.mp3', title: '马思聪《思乡曲》', sub: '吕思清 · 孔祥东演绎', dur: '5:04' },
+    { src: 'audio/violin_baiditing.mp3', title: '《柏地亭午后小提琴独奏》', sub: '原创 D 大调舒缓独奏', dur: '0:37' },
+  ];
+  const violinAudio = new Audio(VIOLIN_TRACKS[0].src);
+  violinAudio.loop = false;
+  violinAudio.volume = 0.88;
+  let violinIdx = 0;
+  let violinPlaying = false;
+  let violinStateListeners = [];
+  let fallbackOscCtx = null, fallbackTimer = null;
+
+  function emitViolinState() {
+    const st = { playing: violinPlaying, index: violinIdx, track: VIOLIN_TRACKS[violinIdx] };
+    for (const fn of violinStateListeners) { try { fn(st); } catch (e) {} }
+  }
+  function stopFallbackSynth() {
+    if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
+    if (fallbackOscCtx) { try { fallbackOscCtx.close(); } catch (e) {} fallbackOscCtx = null; }
+  }
+  function startFallbackSynth() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      fallbackOscCtx = new AC();
+      const notesHz = [369.99, 440, 587.33, 554.37, 493.88, 440, 392, 440, 493.88, 587.33, 554.37, 493.88];
+      let ni = 0;
+      const playOne = () => {
+        if (!fallbackOscCtx || !violinPlaying) return;
+        const osc = fallbackOscCtx.createOscillator();
+        const gain = fallbackOscCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = notesHz[ni++ % notesHz.length];
+        gain.gain.setValueAtTime(0.001, fallbackOscCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.11, fallbackOscCtx.currentTime + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, fallbackOscCtx.currentTime + 0.85);
+        osc.connect(gain); gain.connect(fallbackOscCtx.destination);
+        osc.start(); osc.stop(fallbackOscCtx.currentTime + 0.9);
+      };
+      playOne();
+      fallbackTimer = setInterval(playOne, 760);
+    } catch (e) {}
+  }
+  function playViolinTrack(idx) {
+    stopFallbackSynth();
+    violinIdx = ((idx % VIOLIN_TRACKS.length) + VIOLIN_TRACKS.length) % VIOLIN_TRACKS.length;
+    const tr = VIOLIN_TRACKS[violinIdx];
+    if (!violinAudio.src.endsWith(tr.src)) violinAudio.src = tr.src;
+    violinAudio.currentTime = 0;
+    violinPlaying = true;
+    emitViolinState();
+    const p = violinAudio.play();
+    if (p && p.catch) p.catch(() => { if (violinPlaying) startFallbackSynth(); });
+    return true;
+  }
+  function nextViolinTrack() { return playViolinTrack(violinIdx + 1); }
+  function prevViolinTrack() { return playViolinTrack(violinIdx - 1); }
+  function stopViolin() {
+    violinPlaying = false;
+    violinAudio.pause();
+    stopFallbackSynth();
+    emitViolinState();
+    return false;
+  }
+  function toggleViolin() {
+    if (violinPlaying) return stopViolin();
+    stopFallbackSynth();
+    violinPlaying = true;
+    emitViolinState();
+    const p = violinAudio.play();
+    if (p && p.catch) p.catch(() => { if (violinPlaying) startFallbackSynth(); });
+    return true;
+  }
+  violinAudio.addEventListener('ended', () => nextViolinTrack());
+
+  // 2. 全校新增老师与学生（漫步、书店浏览、图书馆交谈、邓子恢铜像前听讲、三道门通行、花坛晨读、生物园观察）
+  const walkers = [];
+  const standers = [];
+  const addWalker = (x0, z0, x1, z1, spd, ph, opts) => {
+    const p = buildDetailedPerson(opts);
+    group.add(p.root);
+    walkers.push({ p, x0, z0, x1, z1, spd, ph });
+  };
+  const addStander = (x, z, yaw, role, ph, opts) => {
+    const p = buildDetailedPerson(opts);
+    p.root.position.set(x, terrainH(x, z), z);
+    p.root.rotation.y = yaw;
+    group.add(p.root);
+    standers.push({ p, role, ph });
+  };
+
+  // 桦树大道两对散步同学
+  addWalker(46.2, 145, 44.8, 120, 1.55, 0.0, { top: '#244775', stripe: '#f2f4f7', bot: '#1e2736', bag: true });
+  addWalker(47.4, 145, 46.0, 120, 1.55, 0.02, { female: true, ponytail: true, top: '#eef2f7', stripe: '#2f62a4', bot: '#24354c', skirt: 'pleated', bag: true });
+  addWalker(49.2, 122, 50.6, 146, 1.45, 1.4, { top: '#2e6b5e', stripe: '#f4f0d8', bot: '#232830', bag: true });
+  addWalker(48.0, 122, 49.4, 146, 1.45, 1.42, { female: true, hairStyle: 'long', top: '#d66872', bot: '#263242', book: true });
+
+  // 岩中大厦「岩中书店」门口驻足看书的同学
+  addStander(67.2, 152.2, Math.PI - 0.15, 'read', 0.3, { top: '#2b4f7c', stripe: '#f0f4f8', bot: '#1f2836', book: true, bag: true });
+  addStander(68.4, 152.1, Math.PI + 0.2, 'chat', 1.1, { female: true, ponytail: true, top: '#f0d8dc', bot: '#2d3b4e', skirt: 'pleated', bag: true });
+
+  // 瑞南棠图书馆门口捧书交谈的学生（退至南侧四周台阶外侧地面）
+  addStander(90.6, 139.9, 0.4, 'read', 0.7, { female: true, hairStyle: 'long', top: '#3c5a7e', stripe: '#f4f6f8', bot: '#242c38', book: true });
+  addStander(91.9, 139.7, -1.1, 'chat', 1.8, { top: '#eef2f7', stripe: '#244775', bot: '#1e2736', bag: true });
+
+  // 邓子恢楼前与邓子恢铜像下：戴眼镜历史老师给两名同学讲解
+  addStander(37.6, 85.4, -1.6, 'teach', 0.2, { top: '#4a5562', collar: '#f2f4f7', bot: '#242830', glasses: true, dressShoe: true, book: true, scale: 1.05 });
+  addStander(35.8, 84.3, 1.1, 'chat', 0.9, { top: '#244775', stripe: '#f2f4f7', bot: '#1f2836', bag: true });
+  addStander(35.7, 86.7, 2.0, 'chat', 1.5, { female: true, ponytail: true, top: '#e4f0e8', stripe: '#2e6b54', bot: '#24354c', skirt: 'pleated' });
+
+  // 穿过三道门前往教学楼的同学
+  addWalker(53, 84.8, 76, 82.0, 1.65, 0.5, { top: '#244775', stripe: '#f2f4f7', bot: '#1f2836', bag: true });
+  addWalker(74, 81.8, 52, 84.6, 1.5, 2.2, { female: true, ponytail: true, top: '#f5e8c8', bot: '#2c3d52', book: true });
+
+  // 主教学楼南侧花坛边晨读的学生与路过的老师
+  addStander(104.5, 55.2, -0.3, 'read', 0.4, { female: true, hairStyle: 'long', top: '#e85a64', bot: '#263242', book: true });
+  addStander(106.0, 55.0, 0.5, 'read', 1.3, { top: '#eef2f7', stripe: '#244775', bot: '#1e2736', book: true });
+  addWalker(88, 58, 120, 54, 1.3, 0.8, { top: '#6d5e4e', collar: '#f4f0e8', bot: '#26282c', glasses: true, dressShoe: true, book: true, scale: 1.04 });
+
+  // 生物园里观察植物的生物老师和学生（跟随生物园南移 1.5m）
+  addStander(46.5, 28.7, 0.7, 'teach', 0.6, { female: true, hairStyle: 'long', top: '#4f745c', collar: '#f2f4f2', bot: '#28302c', glasses: true, book: true, scale: 1.02 });
+  addStander(48.0, 28.3, -1.8, 'chat', 1.9, { top: '#244775', stripe: '#f2f4f7', bot: '#1f2836', bag: true });
+
+  return {
+    group,
+    hitTargets,
+    VIOLIN_TRACKS,
+    playViolinTrack,
+    nextViolinTrack,
+    prevViolinTrack,
+    toggleViolin,
+    stopViolin,
+    getViolinState: () => ({ playing: violinPlaying, index: violinIdx, track: VIOLIN_TRACKS[violinIdx] }),
+    onViolinStateChange: (fn) => { if (typeof fn === 'function') violinStateListeners.push(fn); },
+    isViolinPlaying: () => violinPlaying,
+    update(dt, t) {
+      // 小提琴女生演奏动作（左手按弦轻颤、右手拉弓流畅往复、长裙随微风轻摆）
+      const playSpd = violinPlaying ? 2.4 : 1.05;
+      const bowOsc = Math.sin(t * playSpd);
+      violinist.armL.rotation.set(-1.32, 0.42, 0.25);
+      violinist.foreL.rotation.set(-0.95 + Math.sin(t * 7.2) * (violinPlaying ? 0.035 : 0.01), 0.15, 0.1);
+      violinist.armR.rotation.set(-0.92 + bowOsc * 0.18, -0.35, -0.38);
+      violinist.foreR.rotation.set(-0.48 + bowOsc * 0.36, 0.22, 0.12);
+      violinist.body.rotation.y = Math.sin(t * 0.7) * (violinPlaying ? 0.12 : 0.05);
+      if (violinist.hairTail) violinist.hairTail.rotation.z = Math.sin(t * 1.3) * 0.055;
+      if (violinist.skirtMesh) violinist.skirtMesh.rotation.z = Math.sin(t * 1.1) * 0.025;
+
+      // 光圈呼吸提示与飘散音符
+      const ringPulse = violinPlaying ? (0.45 + 0.28 * Math.sin(t * 4.2)) : (0.20 + 0.12 * Math.sin(t * 2.0));
+      haloRing.material.opacity = ringPulse;
+      haloRing.scale.setScalar(violinPlaying ? (1.0 + 0.12 * Math.sin(t * 3.0)) : 1.0);
+      for (const n of notes) {
+        const u = ((t * (violinPlaying ? 0.42 : 0.16) + n.ph) % 1);
+        const a = n.ph * 2.3 + t * 0.6;
+        n.sp.position.set(
+          vx + Math.cos(a) * (n.rad + u * 0.38),
+          vy + 1.55 + u * (violinPlaying ? 2.1 : 1.15),
+          vz + Math.sin(a) * (n.rad + u * 0.38)
+        );
+        const fade = Math.sin(u * Math.PI);
+        n.sp.material.opacity = fade * (violinPlaying ? 0.92 : 0.38);
+        const sc = (violinPlaying ? 0.44 : 0.28) * (0.7 + 0.5 * fade);
+        n.sp.scale.set(sc, sc, sc);
+      }
+
+      // 广播室门口按钮、3 楼旁侧教室按钮与图书馆门口按钮柔和呼吸悬浮
+      bcBtnMesh.position.y = bcWy + bcBaseY + 2.55 + Math.sin(t * 2.4) * 0.12;
+      const bcSc = 1.0 + Math.sin(t * 3.0) * 0.04;
+      bcBtnMesh.scale.set(bcSc, bcSc, 1);
+      crBtnMesh.position.y = tbY + 10.6 + Math.sin(t * 2.1 + 1.0) * 0.20;
+      const crSc = 1.0 + Math.sin(t * 2.6) * 0.035;
+      crBtnMesh.scale.set(crSc, crSc, 1);
+      libBtnMesh.position.y = libY + 4.1 + Math.sin(t * 2.2 + 0.5) * 0.14;
+      const lbSc = 1.0 + Math.sin(t * 2.7) * 0.035;
+      libBtnMesh.scale.set(lbSc, lbSc, 1);
+
+      // 校道漫步学生与老师（往返平滑转身）
+      for (const w of walkers) {
+        const dist = Math.hypot(w.x1 - w.x0, w.z1 - w.z0) || 1;
+        const cycle = (t * w.spd / dist + w.ph) % 2;
+        const u = cycle <= 1 ? cycle : 2 - cycle;
+        const dir = cycle <= 1 ? 1 : -1;
+        const wx = lerp(w.x0, w.x1, u), wz = lerp(w.z0, w.z1, u);
+        const wy = terrainH(wx, wz);
+        const stride = t * (4.8 * w.spd) + w.ph * 3;
+        const sw = Math.sin(stride);
+        w.p.root.position.set(wx, wy + Math.abs(sw) * 0.045, wz);
+        w.p.root.rotation.y = Math.atan2((w.x1 - w.x0) * dir, (w.z1 - w.z0) * dir);
+        w.p.legL.rotation.x = sw * 0.48; w.p.legR.rotation.x = -sw * 0.48;
+        w.p.shinL.rotation.x = Math.max(0, -sw) * 0.32; w.p.shinR.rotation.x = Math.max(0, sw) * 0.32;
+        w.p.armL.rotation.x = w.p.opts.book ? -0.55 : -sw * 0.38;
+        w.p.armR.rotation.x = sw * 0.38;
+        w.p.foreL.rotation.x = w.p.opts.book ? -0.65 : -0.25;
+        w.p.foreR.rotation.x = -0.25;
+        if (w.p.hairTail) w.p.hairTail.rotation.z = sw * 0.14;
+      }
+
+      // 驻足交谈/讲解/捧书阅读
+      for (const s of standers) {
+        const ph = t + s.ph * 3.1;
+        if (s.role === 'teach') {
+          s.p.armR.rotation.x = -0.65 + Math.sin(ph * 2.3) * 0.24;
+          s.p.foreR.rotation.x = -0.45 + Math.sin(ph * 2.3) * 0.15;
+          s.p.armL.rotation.x = -0.52;
+          s.p.foreL.rotation.x = -0.62;
+          s.p.body.rotation.y = Math.sin(ph * 0.7) * 0.12;
+        } else if (s.role === 'read') {
+          s.p.armL.rotation.x = -0.62; s.p.foreL.rotation.x = -0.78;
+          s.p.armR.rotation.x = -0.55; s.p.foreR.rotation.x = -0.65;
+          s.p.head.rotation.x = 0.24 + Math.sin(ph * 0.8) * 0.04;
+        } else {
+          s.p.armR.rotation.x = -0.22 + Math.sin(ph * 1.9) * 0.12;
+          s.p.head.rotation.y = Math.sin(ph * 0.9) * 0.14;
+        }
+        if (s.p.hairTail) s.p.hairTail.rotation.z = Math.sin(ph * 1.2) * 0.04;
       }
     },
   };
 }
 
 // ===== 09c_tour_guide.js =====
-// 3D 校园校友导游系统：实体小导游沿校园步行带路 + Fish Audio MP3 语音播报 + 自动镜头跟随
+// 3D 双模式校园导游系统：
+//   1) alumni（男声回忆）：沿校道带路停靠讲解（17站，audio/XX.mp3）
+//   2) history（女声校史 · 边走边讲）：毕业季温情女学生音色，随脚步同步讲述龙岩一中百年校史（12章，audio/history/hXX.mp3）
 const GUIDE_STOPS = [
-  { id: '01_gate', lm: 'gate', title: '和平路正门', pos: [49, 158], path: [], lookAt: [48, 3, 146], camOff: [8, 6.0, 16], text: '欢迎回到 1994 到 1997 年的龙岩一中！这里是和平路 40 号老校门，坐北朝南。当年每天清晨，大家都是推着自行车、背着书包，从这座敞开的大铁门走进校园的。' },
+  { id: '01_gate', lm: 'gate', title: '和平路正门与岩中大厦', pos: [49, 158], path: [], lookAt: [60, 6, 146], camOff: [8, 7.0, 20], text: '欢迎回到 1994 到 1997 年的龙岩一中！这里是和平路 40 号老校门，坐北朝南。当年每天清晨，大家都是推着自行车、背着书包，从这座敞开的大铁门走进校园的。' },
   { id: '02_birch', lm: 'birch', title: '桦树大道', pos: [47, 132], path: [[48, 148], [47, 132]], lookAt: [46, 5, 114], camOff: [9, 6.0, 15], text: '一进老校门，迎面就是两排笔直高耸的桦树大道。午后的阳光穿过细长的树影洒在水泥校道上，风一吹，树叶沙沙作响，是咱们每天上下学最熟悉的第一道风景。' },
-  { id: '03_library', lm: 'library', title: '瑞南棠图书馆', pos: [70, 134], path: [[54, 132], [70, 134]], lookAt: [92, 6, 132], camOff: [-14, 9.0, 16], text: '大道东侧这座三层小楼，就是瑞南棠图书馆。课余和周末，总有不少同学来这里借书、翻杂志、找个安静角落自习，满屋子都是淡淡的油墨和纸张香气。' },
-  { id: '04_dianjiaolou', lm: 'dengzihui', title: '电教楼与邓子恢铜像', pos: [42, 88], path: [[50, 126], [46, 106], [45, 92], [42, 88]], lookAt: [28, 4.5, 86], camOff: [14, 7.5, 10], text: '往西看，正门朝东的三层小楼是电教楼，当年语音课和电化教学都在里头。东门正前方矗立着杰出校友邓子恢同志的半身铜像，1996 年正好是老校友诞辰一百周年，大家路过时总会抬头看一眼。' },
-  { id: '05_sandaomen', lm: 'sandaomen', title: '三道门', pos: [45, 85], path: [[45, 85]], lookAt: [62, 4.5, 84], camOff: [-10, 6.5, 12], text: '沿着横校道往东走，依次矗立着三座方方正正的平顶方柱门——奋斗之门、智慧之门、成功之门。每天从三道门下面穿过去，感觉自己离理想又近了一步。' },
-  { id: '06_boys_dorm', lm: 'boys_dorm', title: '男生宿舍楼与圆形厕所', pos: [81, 82], path: [[55, 84.5], [65, 83.5], [75, 82.5], [81, 82]], lookAt: [112, 6, 78], camOff: [-14, 11.0, 18], text: '穿过三道门往北，这座两层红砖楼就是当年的男生宿舍楼，晚自习后的卧谈会、走廊晾的衣裳和水房里的水声都在这里。东南角那座攒尖灰瓦顶的圆形老厕所，也是老校友提起一中一定会心一笑的记忆坐标。' },
+  { id: '03_library', lm: 'library', title: '瑞南棠图书馆', pos: [70, 130], path: [[54, 128], [70, 130]], lookAt: [92, 5.5, 127], camOff: [-14, 9.0, 16], text: '大道东侧这座建在台基平台上的两层小楼，就是瑞南棠图书馆。西侧走上四级台阶就能进门，北侧还有一座完全露天的室外楼梯直通二楼，满屋子都是淡淡的油墨和纸张香气。' },
+  { id: '04_dianjiaolou', lm: 'dengzihui', title: '邓子恢楼（电教楼）与铜像', pos: [42, 88], path: [[50, 124], [46, 106], [45, 92], [42, 88]], lookAt: [28, 5.5, 86], camOff: [14, 7.5, 10], text: '往西看，正门朝东、东墙上写着「邓子恢楼」的三层小楼就是电教楼，当年语音课和电化教学都在里头。东门正前方矗立着杰出校友邓子恢同志的半身铜像，1996 年正好是老校友诞辰一百周年，大家路过时总会抬头看一眼。' },
+  { id: '05_sandaomen', lm: 'sandaomen', title: '三道门与柏地亭', pos: [45, 85], path: [[45, 85]], lookAt: [62, 4.5, 84], camOff: [-10, 6.5, 12], text: '沿着横校道往东走，依次矗立着三座方方正正的平顶方柱门——奋斗之门、智慧之门、成功之门。每天从三道门下面穿过去，感觉自己离理想又近了一步。' },
+  { id: '06_boys_dorm', lm: 'boys_dorm', title: '男生宿舍楼与两层圆形厕所', pos: [81, 82], path: [[55, 84.5], [65, 83.5], [75, 82.5], [81, 82]], lookAt: [120, 6, 80], camOff: [-14, 11.0, 18], text: '穿过三道门往北，这座两层红砖楼就是当年的男生宿舍楼，晚自习后的卧谈会、走廊晾的衣裳和水房里的水声都在这里。再往东靠解放南路路边，那座两层圆形老厕所也是老校友提起一中一定会心一笑的记忆坐标。' },
   { id: '07_teaching', lm: 'teaching', title: '五层 L 形教学楼与南侧花坛', pos: [76, 62], path: [[79, 72], [76, 62]], lookAt: [104, 10, 42], camOff: [-16, 13.0, 18], text: '再往北就是我们的五层主教学楼，西侧伸出一个 L 形底部，楼梯藏在内侧转角，东侧也有楼梯直通各层。楼南边院子里是绿意盎然的大花坛，清晨的早读声和夏夜的晚自习灯光，至今让人难忘。' },
-  { id: '08_bikes_old', lm: 'bikes', title: '自行车停车棚与旧教学楼', pos: [74, 22], path: [[72, 50], [72, 34], [74, 22]], lookAt: [104, 5, 16], camOff: [-12, 9.5, 12], text: '绕到教学楼北面，夹在主教学楼和旧教学楼之间的这条长条形棚子，就是停满永久、凤凰牌单车的自行车停车棚。再往北斜坡上那排一层红砖平房，则是朴素的老旧教学楼。' },
+  { id: '08_bikes_old', lm: 'bikes', title: '自行车停车棚与旧教学楼', pos: [74, 22], path: [[72, 50], [72, 34], [74, 22]], lookAt: [104, 5, 16], camOff: [-12, 9.5, 12], text: '绕到教学楼北面，夹在主教学楼和旧教学楼之间的这条长条形棚子，就是停满永久、凤凰牌单车的自行车停车棚。再往北斜坡上那排一层红砖平房，则是朴素的老旧教学楼，东侧留着一道敞开的小门通往解放南路。' },
   { id: '09_lab', lm: 'lab', title: '实验楼', pos: [44, 65], path: [[66, 26], [66, 52], [62, 64], [44, 65]], lookAt: [38, 8, 48], camOff: [-12, 10.5, 18], text: '往西走，在南北轴上跟主教学楼大致平行的，是四层实验楼。物理电路、化学试管、生物显微镜，当年最让人既紧张又兴奋的实验课，全都在这栋楼里上。' },
   { id: '10_gym_bio', lm: 'gym_open', title: '体操馆与生物园', pos: [63, 30], path: [[62, 62], [65, 46], [63, 30]], lookAt: [38, 5, 28], camOff: [12, 11.0, 14], text: '实验楼北面并排挨着两个宝藏去处：西边是只有屋顶、四面完全敞开的体操馆，下雨天上体育课、课间练单双杠最热闹；东边是红砖矮墙围起来的生物园，两块加起来正好跟实验楼一样宽。' },
   { id: '11_girls_small', lm: 'girls_dorm', title: '女生宿舍楼与两层教学小楼', pos: [64, 12], path: [[64, 20], [64, 12]], lookAt: [34, 8, 10], camOff: [14, 10.0, 16], text: '再往北半坡上，实验楼西北侧是四层女生宿舍楼，它东侧紧挨着一座安静朴素的两层教学小楼。沿着楼东边这条斜坡校道继续往上爬，就快到全校最开阔的地方了。' },
   { id: '12_stadium_gate', lm: 'stadium', title: '慈勤体育场大门', pos: [64, -4], path: [[64, 4], [64, -4]], lookAt: [64, 11, -15], camOff: [8, 6.5, 14], text: '爬完大坡，抬头就能看见这座红梁金字的慈勤体育场大门。跨过这道大门，眼前瞬间豁然开朗！' },
   { id: '13_stadium', lm: 'stadium', title: '慈勤体育场', pos: [56, -42], path: [[64, -13], [63, -24], [58, -36], [56, -42]], lookAt: [18, 9, -95], camOff: [16, 16.0, 24], text: '这就是咱们的慈勤体育场！九十年代还是标志性的红土煤渣跑道，跑完步鞋面总沾着一层细红土。你看，跑道上还有同学在挥汗慢跑，绿茵场上大家正踢着热火朝天的足球赛呢。' },
-  { id: '14_rostrum', lm: 'rostrum', title: '司令台与国旗杆', pos: [55, -86], path: [[58, -62], [56, -76], [55, -86]], lookAt: [66, 11, -88], camOff: [-14, 8.5, 12], text: '体育场东侧是高台平台的司令台，正前方矗立着五星红旗迎风飘扬的国旗杆。每周全校大会和升旗仪式，校领导就是站在平台讲台前，对着全校师生讲话。' },
-  { id: '15_camphor_tower', lm: 'old_camphor', title: '西北老樟树与东北水塔', pos: [-16, -158], path: [[58, -120], [54, -152], [38, -174], [10, -182], [-16, -172], [-16, -158]], lookAt: [-32, 13, -160], camOff: [18, 12.0, 18], text: '往北眺望，体育场西北角那棵枝繁叶茂的参天老樟树，树下围着一圈石凳，是跑完步乘凉歇脚的好去处；东北山坡高地上高耸的老式水塔，则是整个老校区远远就能望见的制高点。' },
+  { id: '14_rostrum', lm: 'rostrum', title: '主席台与国旗杆', pos: [55, -86], path: [[58, -62], [56, -76], [55, -86]], lookAt: [66, 11, -88], camOff: [-14, 8.5, 12], text: '体育场东侧是洁白平顶的主席台，两侧立柱竖写「增强人民体质 / 发展体育运动」，右侧嵌入广播室，门前矗立着五星红旗迎风飘扬的国旗杆。' },
+  { id: '15_camphor_tower', lm: 'old_camphor', title: '西北老樟树与龙岩一中水塔', pos: [-16, -158], path: [[58, -120], [54, -152], [38, -174], [10, -182], [-16, -172], [-16, -158]], lookAt: [-32, 13, -160], camOff: [18, 12.0, 18], text: '往北眺望，体育场西北角那棵枝繁叶茂的参天老樟树，树下围着一圈石凳，是跑完步乘凉歇脚的好去处；主席台左后方高耸着竖写「龙岩一中」的白灰蘑菇状水塔，是整个老校区远远就能望见的标志性建筑。' },
   { id: '16_city_gym', lm: 'city_gym', title: '龙岩市体育馆与篮球场', pos: [-34, -56], path: [[-28, -132], [-34, -98], [-34, -56]], lookAt: [-68, 14, -76], camOff: [18, 14.0, 22], text: '体育场西侧紧邻着白色大屋顶的龙岩市体育馆，往南则是四片露天篮球场。每天下午放学后，篮球砸地的声音和喝彩声总要响到天黑。' },
   { id: '17_canteen', lm: 'canteen', title: '校食堂', pos: [-41, 24], path: [[-26, -30], [-24, -4], [-28, 18], [-41, 24]], lookAt: [-64, 7, 25], camOff: [16, 9.0, 14], text: '最后一站，我们来到篮球场南边的两层校食堂。下课铃一响，端着铝饭盒、攥着饭票一路小跑过来打菜的烟火气，就是 1994 到 1997 年龙岩一中最温暖的青春味道。感谢你跟我一起重走母校，祝你一切安好！' },
+];
+
+const HISTORY_STOPS = [
+  { id: 'h01_gate_origin', title: '创校缘起 · 1903年龙岩州中学堂', dur: 36.31, path: [[51, 166], [49, 156], [48, 146]], lookAt: [62, 7.5, 146], text: '你好，欢迎跟着我，一边漫步在 1994 到 1997 年的老校园里，一边听我讲讲龙岩一中的百年历史。我们脚下是和平路 40 号老校门。龙岩一中的故事要从清光绪二十九年，也就是 1903 年说起。那一年，龙岩知州在州城创办了龙岩州中学堂，开启了闽西现代中学教育的先河。大门东侧这座七层的岩中大厦，一楼开着书店和文具小店，当年多少同学放学后都要先绕进去翻翻新书、买几支笔，再一路笑着回家。' },
+  { id: 'h02_birch_early', title: '桦树大道 · 烽火初年的弦歌不辍', dur: 29.26, path: [[48, 146], [47.5, 134], [46.5, 122]], lookAt: [46, 5.5, 114], text: '跨过敞开的大铁门，我们正走在笔直的桦树大道上。民国建立后，学校几度更名，先后叫过福建省立第九中学、福建省立龙岩中学。在那个风云激荡的年代，虽然时局动荡、经费艰难，但龙岩一中的师生始终秉持严谨求实的学风，把新文化、新思想的火种悄悄播撒进闽西山水之间。午后风吹过白桦树叶，仿佛还能听见当年琅琅的书声。' },
+  { id: 'h03_library_philanthropy', title: '瑞南棠图书馆 · 侨乡兴学与书香传承', dur: 25.70, path: [[46.5, 122], [58, 126], [70, 129]], lookAt: [92, 7.0, 127], text: '往东边看，这座三层小楼就是瑞南棠图书馆。龙岩是著名的侨乡，学校发展史上留下了许多热心教育的先贤与侨胞的名字。他们慷慨捐资建校舍、添图书，希望山里的孩子能看见更广阔的世界。当年一到课余，不少同学就会抱着笔记本坐在窗边自习，泛黄的书页里藏着好几代一中人的求知梦。' },
+  { id: 'h04_baiditing_culture', title: '柏地亭 · 青春弦音与校园文脉', dur: 25.42, path: [[70, 129], [60, 118], [55, 108], [56, 102]], lookAt: [63, 3.2, 102], text: '我们沿着校道慢慢往北，东边绿荫掩映着这座白瓷砖圆亭——柏地亭。它错落的白色圆柱和弧形顶盖，在九十年代的校园里格外清新雅致。平时课间总有同学坐在红褐色石凳上看书聊天，偶尔还能听见悠扬的小提琴声从亭子里飘出来。如果你在校园里停下来，点击亭子里那位穿着长裙的女生，就能听见她的琴声。' },
+  { id: 'h05_dengzihui_red', title: '邓子恢楼 · 红色校友与革命火种', dur: 32.23, path: [[56, 102], [48, 94], [45, 88], [41, 86]], lookAt: [28, 6.2, 86], text: '现在往西边看，东面墙上写着邓子恢楼四个大字的三层小楼，正是当年的电教楼，楼前矗立着邓子恢同志的半身铜像。龙岩一中是一所具有光荣革命传统的学校。早在二十世纪初，邓子恢、郭滴人、张鼎丞、林海云等一批杰出校友就曾在这里求学，追寻救国救民的真理。1996 年恰逢邓子恢老校友诞辰一百周年，每次路过铜像前，大家都会放慢脚步，心里多一份敬意。' },
+  { id: 'h06_sandaomen_spirit', title: '三道门 · 奋斗、智慧与成功', dur: 29.10, path: [[41, 86], [52, 85], [64, 83.6], [76, 82.2]], lookAt: [60, 4.8, 84], text: '继续沿着横校道向东走，迎面就是一中人最熟悉的三道门：奋斗之门、智慧之门、成功之门。新中国成立后，学校正式定名为福建省龙岩第一中学，并于五十年代就被确定为福建省首批重点中学。这三座平顶方柱门，就像默默伫立的校训碑，提醒着一代又一代学子：唯有踏实奋斗、涵养智慧，才能一步步走向属于自己的成功。' },
+  { id: 'h07_boys_dorm_toilet', title: '宿舍与街角 · 校园与城市的烟火日常', dur: 26.10, path: [[76, 82.2], [96, 84], [126, 84.2], [150, 84.5]], lookAt: [164.5, 5.5, 84.5], text: '穿过三道门往北，红砖两层楼是当年的男生宿舍楼。往东一直走到紧靠解放南路的路边，还有那座很有趣的两层圆形厕所——一层供学校师生使用，二层面向马路作为公共厕所。其实这也正是老校区的一大特色：虎岭山下、和平路与解放南路交汇处，校园和龙岩老城的市井烟火紧紧依偎在一起。' },
+  { id: 'h08_teaching_growth', title: '五层教学楼 · 改革开放与教育腾飞', dur: 27.95, path: [[150, 84.5], [136, 70], [116, 62], [86, 58], [76, 48]], lookAt: [104, 10, 40], text: '顺着校道继续往北，高耸的五层 L 形主教学楼映入眼帘。改革开放以后，恢复高考的消息唤醒了无数青年的梦想，龙岩一中迎来了办学的新高峰。教学条件不断改善，主楼南侧的大花坛四季有花，每层长廊里都是匆匆赶课的身影。早读时洪亮的朗诵声和夏夜明亮的教室灯光，是一中教育质量稳居全省前列最生动的注脚。' },
+  { id: 'h09_old_class_east_gate', title: '旧教学楼与东小门 · 岁月的年轮', dur: 24.58, path: [[76, 48], [73, 32], [76, 22], [104, 19], [128, 14]], lookAt: [145.3, 4.5, 10.5], text: '绕到教学楼北侧，穿过停满永久和凤凰牌单车的长条车棚，就能看见斜坡上的旧教学楼。那排朴素的一层红砖平房，保留着早期校园的记忆与质感。它东侧这道敞开的小门，直通东面围墙外的小通道和解放南路，当年走读的同学和老师，常从这扇安静的小门进出，省下不少路程。' },
+  { id: 'h10_lab_gym_bio', title: '实验楼、体操馆与生物园 · 全面育人', dur: 24.97, path: [[128, 14], [88, 22], [66, 24], [64, 46], [56, 60]], lookAt: [38, 7.5, 36], text: '回到主轴西侧，我们经过实验楼，北面并排着四面敞开的体操馆和红砖围合的生物园。龙岩一中向来不止看重书本成绩，也重视科学实验、艺术修养和强健体魄。从物理实验室的示波器，到生物园里的标本花草，再到下雨天也能挥汗的体操馆，多少同学的兴趣和理想就是从这里生根发芽的。' },
+  { id: 'h11_stadium_horizon', title: '慈勤体育场 · 攀登虎岭山的高台', dur: 25.50, path: [[56, 60], [65, 42], [65, 16], [64, -12], [58, -38], [56, -72]], lookAt: [22, 10, -94], text: '从女生宿舍东边的斜坡一路往上爬，穿过慈勤体育场红梁金字的大门，眼前瞬间开阔。高台上的 400 米红土煤渣跑道、东侧主席台、迎风飘扬的五星红旗，还有西北角的参天老樟树与西南角的大榕树，共同构成了几代校友最骄傲的操场记忆。每当秋季校运会响起发令枪，整座虎岭山脚下都会沸腾起来。' },
+  { id: 'h12_canteen_epilogue', title: '校食堂 · 百年弦歌，青春未散', dur: 31.76, path: [[56, -72], [38, -142], [-22, -138], [-32, -62], [-28, -4], [-38, 24]], lookAt: [-64, 7.0, 26], text: '走过龙岩市体育馆和四片露天篮球场，我们来到旅途的最后一站——校食堂。从 1903 年到 1997 年，再到今天的新世纪，龙岩一中走过了一个多世纪的风雨与荣光。校舍会更新，城市在变迁，但和平路上的桦树影、三道门前的朝阳、柏地亭的琴声，还有食堂饭盒里的热气，早已刻进每一个一中人的青春里。谢谢你陪我走完这段百年校史之旅，愿你此去前程似锦，常回母校看看。' },
 ];
 
 function makeTourGuide() {
@@ -3618,49 +5613,38 @@ function makeTourGuide() {
   const group = new THREE.Group();
   group.visible = false;
 
-  // 3D 校友导游模型（90年代蓝白校服外套 + 手持红金导游小旗）
-  const body = new THREE.Group();
-  body.scale.setScalar(1.18);
-  group.add(body);
-  const mSkin = new THREE.MeshStandardMaterial({ color: '#f2c6a2', roughness: 0.72 });
-  const mHair = new THREE.MeshStandardMaterial({ color: '#1a1918', roughness: 0.85 });
-  const mJacket = new THREE.MeshStandardMaterial({ color: '#244775', roughness: 0.75 });
-  const mTrim = new THREE.MeshStandardMaterial({ color: '#f2f4f7', roughness: 0.75 });
-  const mPants = new THREE.MeshStandardMaterial({ color: '#1f2836', roughness: 0.82 });
-  const mFlag = new THREE.MeshStandardMaterial({ color: '#d42c24', roughness: 0.55, side: THREE.DoubleSide });
-  const mPole = new THREE.MeshStandardMaterial({ color: '#e6c25a', metalness: 0.4, roughness: 0.4 });
-
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.24), mJacket);
-  torso.position.y = 1.04; torso.castShadow = true; body.add(torso);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.10, 0.25), mTrim);
-  stripe.position.y = 1.16; body.add(stripe);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), mSkin);
-  head.position.y = 1.48; head.castShadow = true; body.add(head);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.178, 12, 8, 0, TAU, 0, Math.PI * 0.62), mHair);
-  hair.position.set(0, 1.50, -0.01); body.add(hair);
-
-  const mkLimb = (x, y, w, h, d, mat, dy) => {
-    const p = new THREE.Group(); p.position.set(x, y, 0);
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    m.position.y = dy; m.castShadow = true; p.add(m); body.add(p); return p;
+  const mFlag = new THREE.MeshStandardMaterial({ color: '#d42c24', roughness: 0.52, side: THREE.DoubleSide });
+  const mPole = new THREE.MeshStandardMaterial({ color: '#e6c25a', metalness: 0.45, roughness: 0.35 });
+  const attachFlag = (avatar) => {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.42, 6), mPole);
+    pole.position.set(0.02, -0.22, 0.22); pole.rotation.x = 0.62;
+    avatar.foreR.add(pole);
+    const pennant = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.46, 3), mFlag);
+    pennant.position.set(0, 0.54, 0.16); pennant.rotation.z = -Math.PI / 2; pennant.rotation.x = Math.PI / 2;
+    pole.add(pennant);
   };
-  const armL = mkLimb(-0.27, 1.26, 0.13, 0.50, 0.13, mJacket, -0.23);
-  const armR = mkLimb(0.27, 1.26, 0.13, 0.50, 0.13, mJacket, -0.23);
-  const legL = mkLimb(-0.11, 0.75, 0.15, 0.64, 0.15, mPants, -0.32);
-  const legR = mkLimb(0.11, 0.75, 0.15, 0.64, 0.15, mPants, -0.32);
 
-  // 导游右手小旗
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.45, 6), mPole);
-  pole.position.set(0, -0.42, 0.24); pole.rotation.x = 0.55; armR.add(pole);
-  const pennant = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.48, 3), mFlag);
-  pennant.position.set(0, 0.55, 0.16); pennant.rotation.z = -Math.PI / 2; pennant.rotation.x = Math.PI / 2;
-  pole.add(pennant);
+  // 两套精细 3D 导游形象（男声校友导游 + 女声校史导游）
+  const maleGuide = buildDetailedPerson({
+    top: '#244775', stripe: '#f2f4f7', collar: '#f2f4f7', bot: '#1f2836', scale: 1.15, bag: true,
+  });
+  attachFlag(maleGuide);
+  group.add(maleGuide.root);
+
+  const femaleGuide = buildDetailedPerson({
+    female: true, hairStyle: 'ponytail', ribbon: '#d94842',
+    top: '#f4f6f9', stripe: '#244775', collar: '#244775', bot: '#24354c', skirt: 'pleated',
+    scale: 1.12, bag: true, book: true,
+  });
+  attachFlag(femaleGuide);
+  femaleGuide.root.visible = false;
+  group.add(femaleGuide.root);
 
   const audio = new Audio();
   audio.preload = 'auto';
 
   const st = {
-    active: false, paused: false, muted: false, idx: 0,
+    active: false, paused: false, muted: false, mode: 'alumni', idx: 0,
     phase: 'walk',
     x: 49, z: 158, yaw: Math.PI,
     waypoints: [], segLengths: [], totalLen: 0, walkDist: 0, walkSpd: 18,
@@ -3669,35 +5653,77 @@ function makeTourGuide() {
     camLook: new THREE.Vector3(48, 4, 146),
   };
 
+  const getStops = () => (st.mode === 'history' ? HISTORY_STOPS : GUIDE_STOPS);
+  const getAvatar = () => (st.mode === 'history' ? femaleGuide : maleGuide);
+  const getAudioUrl = (stop) => (st.mode === 'history' ? `audio/history/${stop.id}.mp3` : `audio/${stop.id}.mp3`);
   function setStatus(msg) { const el = $('tbStatus'); if (el) el.textContent = msg; }
 
-  function playStopAudio(stop) {
-    audio.pause();
-    audio.currentTime = 0;
-    st.audioReady = false;
-    st.talkT = 0;
-    st.talkFallbackDur = Math.max(6.5, stop.text.length * 0.16);
-    audio.muted = st.muted;
-    audio.src = `audio/${stop.id}.mp3`;
-    audio.onplaying = () => { st.audioReady = true; setStatus('🔊 语音讲解中…'); };
-    audio.onended = () => {
-      if (st.active && !st.paused && st.phase === 'talk') nextStop();
-    };
-    audio.onerror = () => {
-      st.audioReady = false;
-      setStatus('📝 字幕导览（生成 MP3 后自动播音）');
-    };
-    const pr = audio.play();
-    if (pr && pr.catch) pr.catch(() => {
-      st.audioReady = false;
-      setStatus('📝 字幕导览（生成 MP3 后自动播音）');
+  function buildPolyline(pts) {
+    st.waypoints = pts;
+    st.segLengths = [];
+    st.totalLen = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+      st.segLengths.push(d);
+      st.totalLen += d;
+    }
+  }
+
+  function samplePolyline(dist, dt) {
+    if (!st.waypoints.length) return;
+    if (st.waypoints.length === 1 || dist <= 0) {
+      st.x = st.waypoints[0][0]; st.z = st.waypoints[0][1];
+      if (st.waypoints.length > 1) {
+        const dx = st.waypoints[1][0] - st.waypoints[0][0], dz = st.waypoints[1][1] - st.waypoints[0][1];
+        if (Math.hypot(dx, dz) > 0.05) st.yaw = Math.atan2(dx, dz);
+      }
+      return;
+    }
+    if (dist >= st.totalLen) {
+      const last = st.waypoints[st.waypoints.length - 1];
+      st.x = last[0]; st.z = last[1];
+      return;
+    }
+    let rem = dist;
+    for (let i = 0; i < st.segLengths.length; i++) {
+      const sl = st.segLengths[i];
+      if (rem <= sl || i === st.segLengths.length - 1) {
+        const a = st.waypoints[i], b = st.waypoints[i + 1];
+        const f = sl > 0.001 ? clamp(rem / sl, 0, 1) : 1;
+        st.x = lerp(a[0], b[0], f);
+        st.z = lerp(a[1], b[1], f);
+        const dx = b[0] - a[0], dz = b[1] - a[1];
+        if (Math.hypot(dx, dz) > 0.05) {
+          const tyaw = Math.atan2(dx, dz);
+          let diff = ((tyaw - st.yaw + Math.PI * 3) % TAU) - Math.PI;
+          st.yaw += diff * (1 - Math.exp(-dt * 8));
+        }
+        break;
+      }
+      rem -= sl;
+    }
+  }
+
+  function refillSelect() {
+    const sel = $('tbSelect');
+    if (!sel) return;
+    sel.innerHTML = '';
+    getStops().forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = `${String(i + 1).padStart(2, '0')} ${s.title}`;
+      sel.appendChild(opt);
     });
   }
 
   function updateBarUI() {
-    const stop = GUIDE_STOPS[st.idx];
+    const stops = getStops();
+    const stop = stops[st.idx];
+    $('tbTag').textContent = st.mode === 'history' ? '🎙️ 女声校史' : '🎙️ 校友导游';
+    $('tbModeAlumni').classList.toggle('on', st.mode === 'alumni');
+    $('tbModeHistory').classList.toggle('on', st.mode === 'history');
     $('tbTitle').textContent = stop.title;
-    $('tbProg').textContent = `${st.idx + 1} / ${GUIDE_STOPS.length}`;
+    $('tbProg').textContent = `${st.idx + 1} / ${stops.length}`;
     $('tbText').textContent = stop.text;
     $('tbPause').textContent = st.paused ? '▶ 继续' : '⏸ 暂停';
     $('tbMute').textContent = st.muted ? '🔇 已静音' : '🔊 声音开';
@@ -3705,23 +5731,57 @@ function makeTourGuide() {
     if (sel) sel.value = String(st.idx);
   }
 
-  // 填充站点快速下拉选单
-  const selEl = $('tbSelect');
-  if (selEl && !selEl.options.length) {
-    GUIDE_STOPS.forEach((s, i) => {
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = `${String(i + 1).padStart(2, '0')} ${s.title}`;
-      selEl.appendChild(opt);
+  function playStopAudio(stop) {
+    audio.pause();
+    audio.currentTime = 0;
+    st.audioReady = false;
+    st.talkT = 0;
+    st.talkFallbackDur = stop.dur || Math.max(6.5, stop.text.length * 0.16);
+    audio.muted = st.muted;
+    audio.src = getAudioUrl(stop);
+    audio.onplaying = () => {
+      st.audioReady = true;
+      setStatus(st.mode === 'history' ? '🚶‍♀️ 边走边讲百年校史…' : '🔊 语音讲解中…');
+    };
+    audio.onended = () => {
+      if (st.active && !st.paused && (st.mode === 'history' || st.phase === 'talk')) nextStop();
+    };
+    audio.onerror = () => {
+      st.audioReady = false;
+      setStatus(st.mode === 'history' ? '📝 字幕随步导览（音频未加载）' : '📝 字幕导览（生成 MP3 后自动播音）');
+    };
+    const pr = audio.play();
+    if (pr && pr.catch) pr.catch(() => {
+      st.audioReady = false;
+      setStatus(st.mode === 'history' ? '📝 字幕随步导览（音频未加载）' : '📝 字幕导览（生成 MP3 后自动播音）');
     });
   }
 
   function goToStop(newIdx, teleport) {
+    const stops = getStops();
     const prevIdx = st.idx;
-    st.idx = ((newIdx % GUIDE_STOPS.length) + GUIDE_STOPS.length) % GUIDE_STOPS.length;
-    const stop = GUIDE_STOPS[st.idx];
+    st.idx = ((newIdx % stops.length) + stops.length) % stops.length;
+    const stop = stops[st.idx];
     audio.pause();
+    maleGuide.root.visible = st.mode === 'alumni';
+    femaleGuide.root.visible = st.mode === 'history';
     updateBarUI();
+
+    if (st.mode === 'history') {
+      // 边走边讲模式：一启动就沿整段校园路线边走边播放语音！
+      buildPolyline(stop.path);
+      st.walkDist = 0;
+      samplePolyline(0, 1);
+      st.phase = 'walk';
+      const y = terrainH(st.x, st.z);
+      if (teleport) {
+        st.camPos.set(st.x - Math.sin(st.yaw) * 11, y + 6.8, st.z - Math.cos(st.yaw) * 11);
+        st.camLook.set(stop.lookAt[0], stop.lookAt[1], stop.lookAt[2]);
+      }
+      playStopAudio(stop);
+      return;
+    }
+
     if (teleport) {
       st.x = stop.pos[0]; st.z = stop.pos[1];
       st.phase = 'talk';
@@ -3730,12 +5790,11 @@ function makeTourGuide() {
       st.camLook.set(stop.lookAt[0], stop.lookAt[1], stop.lookAt[2]);
       playStopAudio(stop);
     } else {
-      // 顺行相邻站使用预设沿路不穿墙路径点；非相邻跳转则直接直达该站
       const pts = [[st.x, st.z]];
       if (st.idx === prevIdx + 1 && stop.path && stop.path.length) {
         for (const p of stop.path) pts.push(p);
-      } else if (st.idx === prevIdx - 1 && GUIDE_STOPS[prevIdx].path && GUIDE_STOPS[prevIdx].path.length) {
-        const rev = [...GUIDE_STOPS[prevIdx].path].reverse();
+      } else if (st.idx === prevIdx - 1 && stops[prevIdx].path && stops[prevIdx].path.length) {
+        const rev = [...stops[prevIdx].path].reverse();
         for (const p of rev.slice(1)) pts.push(p);
         pts.push(stop.pos);
       } else {
@@ -3744,14 +5803,7 @@ function makeTourGuide() {
         playStopAudio(stop);
         return;
       }
-      st.waypoints = pts;
-      st.segLengths = [];
-      st.totalLen = 0;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
-        st.segLengths.push(d);
-        st.totalLen += d;
-      }
+      buildPolyline(pts);
       st.walkDist = 0;
       st.walkSpd = clamp(st.totalLen / 3.8, 14, 28);
       st.phase = st.totalLen > 0.2 ? 'walk' : 'talk';
@@ -3761,25 +5813,37 @@ function makeTourGuide() {
   }
 
   function nextStop() {
-    if (st.idx + 1 >= GUIDE_STOPS.length) {
+    const stops = getStops();
+    if (st.idx + 1 >= stops.length) {
       st.paused = true;
       updateBarUI();
-      setStatus('🎉 全校导览已圆满结束');
+      setStatus(st.mode === 'history' ? '🎉 百年校史漫步之旅已圆满结束' : '🎉 全校导览已圆满结束');
       return;
     }
     goToStop(st.idx + 1, false);
   }
 
+  refillSelect();
+
   return {
     group,
     get active() { return st.active; },
     get pos() { return { x: st.x, z: st.z }; },
-    start(startIdx = 0) {
+    start(tourMode = 'alumni', startIdx = 0) {
+      st.mode = (tourMode === 'history') ? 'history' : 'alumni';
       st.active = true; st.paused = false;
       group.visible = true;
       $('tourBar').classList.add('show');
       $('hint').style.display = 'none';
+      refillSelect();
       goToStop(startIdx, true);
+    },
+    setMode(newMode) {
+      const m = (newMode === 'history') ? 'history' : 'alumni';
+      if (st.mode === m && st.active) return;
+      st.mode = m; st.paused = false;
+      refillSelect();
+      if (st.active) goToStop(0, true);
     },
     stop() {
       st.active = false; st.paused = false;
@@ -3792,7 +5856,7 @@ function makeTourGuide() {
       if (!st.active) return;
       st.paused = !st.paused;
       if (st.paused) audio.pause();
-      else if (st.phase === 'talk' && st.audioReady) audio.play().catch(() => {});
+      else if ((st.mode === 'history' || st.phase === 'talk') && st.audioReady) audio.play().catch(() => {});
       updateBarUI();
     },
     toggleMute() {
@@ -3803,10 +5867,75 @@ function makeTourGuide() {
     prev() { if (st.active) goToStop(st.idx - 1, false); },
     next() { if (st.active) goToStop(st.idx + 1, false); },
     jump(i) { if (st.active) goToStop(i, false); },
-    replay() { if (st.active) { st.paused = false; st.phase = 'talk'; updateBarUI(); playStopAudio(GUIDE_STOPS[st.idx]); } },
+    replay() {
+      if (!st.active) return;
+      st.paused = false;
+      if (st.mode === 'history') goToStop(st.idx, true);
+      else { st.phase = 'talk'; updateBarUI(); playStopAudio(getStops()[st.idx]); }
+    },
     update(dt, t, camera) {
       if (!st.active) return;
-      const stop = GUIDE_STOPS[st.idx];
+      const stop = getStops()[st.idx];
+      const av = getAvatar();
+      let walking = false;
+
+      if (st.mode === 'history') {
+        let p = 0;
+        if (!st.paused) {
+          const dur = (st.audioReady && isFinite(audio.duration) && audio.duration > 0) ? audio.duration : st.talkFallbackDur;
+          if (st.audioReady) {
+            p = clamp(audio.currentTime / Math.max(1, dur * 0.94), 0, 1);
+            if (audio.ended || (isFinite(audio.duration) && audio.duration > 0 && audio.currentTime >= audio.duration - 0.06)) {
+              nextStop(); return;
+            }
+          } else {
+            st.talkT += dt;
+            p = clamp(st.talkT / Math.max(1, dur * 0.94), 0, 1);
+            if (st.talkT >= dur) { nextStop(); return; }
+          }
+          samplePolyline(p * st.totalLen, dt);
+        } else {
+          const dur = (st.audioReady && isFinite(audio.duration) && audio.duration > 0) ? audio.duration : st.talkFallbackDur;
+          p = st.audioReady ? clamp(audio.currentTime / Math.max(1, dur * 0.94), 0, 1) : clamp(st.talkT / Math.max(1, dur * 0.94), 0, 1);
+        }
+        walking = !st.paused && p < 0.97 && st.totalLen > 0.5;
+        if (!walking && !st.paused) {
+          // 最后驻足微笑朝向镜头与地标
+          const tyaw = Math.atan2(camera.position.x - st.x, camera.position.z - st.z);
+          let diff = ((tyaw - st.yaw + Math.PI * 3) % TAU) - Math.PI;
+          st.yaw += diff * (1 - Math.exp(-dt * 4));
+        }
+
+        const gy = terrainH(st.x, st.z);
+        const stride = t * 6.8;
+        const sw = walking ? Math.sin(stride) : 0;
+        group.position.set(st.x, gy + Math.abs(sw) * 0.065, st.z);
+        group.rotation.y = st.yaw;
+        av.legL.rotation.x = sw * 0.56; av.legR.rotation.x = -sw * 0.56;
+        av.shinL.rotation.x = Math.max(0, -sw) * 0.36; av.shinR.rotation.x = Math.max(0, sw) * 0.36;
+        av.armL.rotation.x = av.opts.book ? -0.52 : (walking ? -sw * 0.45 : -0.22);
+        av.foreL.rotation.x = av.opts.book ? -0.68 : -0.28;
+        av.armR.rotation.x = walking ? (-0.42 + Math.sin(t * 2.2) * 0.14) : (-0.75 + Math.sin(t * 2.6) * 0.18);
+        av.foreR.rotation.x = -0.35 + Math.sin(t * 2.2) * 0.1;
+        if (av.hairTail) av.hairTail.rotation.z = walking ? sw * 0.16 : Math.sin(t * 1.4) * 0.05;
+
+        // 边走边讲电影感跟随镜头：前段贴近跟随人物脚步，后段优雅摇向本章历史地标
+        const backX = -Math.sin(st.yaw) * 10.5, backZ = -Math.cos(st.yaw) * 10.5;
+        const sideX = Math.cos(st.yaw) * 3.8, sideZ = -Math.sin(st.yaw) * 3.8;
+        const desiredPos = new THREE.Vector3(st.x + backX + sideX, gy + 5.8, st.z + backZ + sideZ);
+        const fwdLook = new THREE.Vector3(st.x + Math.sin(st.yaw) * 7, gy + 2.6, st.z + Math.cos(st.yaw) * 7);
+        const lmLook = new THREE.Vector3(stop.lookAt[0], stop.lookAt[1], stop.lookAt[2]);
+        const blend = smooth(0.18, 0.82, p);
+        const desiredLook = fwdLook.lerp(lmLook, 0.32 + blend * 0.58);
+        const sm = 1 - Math.exp(-dt * 2.4);
+        st.camPos.lerp(desiredPos, sm);
+        st.camLook.lerp(desiredLook, sm);
+        camera.position.copy(st.camPos);
+        camera.lookAt(st.camLook);
+        return;
+      }
+
+      // 原版校友导游模式（走到站再停下播讲）
       if (!st.paused) {
         if (st.phase === 'walk') {
           st.walkDist += dt * st.walkSpd;
@@ -3816,24 +5945,7 @@ function makeTourGuide() {
             st.phase = 'talk';
             playStopAudio(stop);
           } else {
-            let rem = st.walkDist;
-            for (let i = 0; i < st.segLengths.length; i++) {
-              const sl = st.segLengths[i];
-              if (rem <= sl || i === st.segLengths.length - 1) {
-                const a = st.waypoints[i], b = st.waypoints[i + 1];
-                const f = sl > 0.001 ? clamp(rem / sl, 0, 1) : 1;
-                st.x = lerp(a[0], b[0], f);
-                st.z = lerp(a[1], b[1], f);
-                const dx = b[0] - a[0], dz = b[1] - a[1];
-                if (Math.hypot(dx, dz) > 0.05) {
-                  const tyaw = Math.atan2(dx, dz);
-                  let diff = ((tyaw - st.yaw + Math.PI * 3) % TAU) - Math.PI;
-                  st.yaw += diff * (1 - Math.exp(-dt * 8));
-                }
-                break;
-              }
-              rem -= sl;
-            }
+            samplePolyline(st.walkDist, dt);
           }
         } else {
           st.yaw = Math.atan2(camera.position.x - st.x, camera.position.z - st.z);
@@ -3847,14 +5959,17 @@ function makeTourGuide() {
       }
 
       const gy = terrainH(st.x, st.z);
-      const walking = st.phase === 'walk' && !st.paused;
-      const stride = t * 9.5;
+      walking = st.phase === 'walk' && !st.paused;
+      const stride = t * 9.2;
       const sw = walking ? Math.sin(stride) : 0;
       group.position.set(st.x, gy + Math.abs(sw) * 0.08, st.z);
       group.rotation.y = st.yaw;
-      legL.rotation.x = sw * 0.72; legR.rotation.x = -sw * 0.72;
-      armL.rotation.x = walking ? -sw * 0.65 : (-0.25 + Math.sin(t * 2.4) * 0.16);
-      armR.rotation.x = walking ? (-0.55 + sw * 0.25) : (-0.85 + Math.sin(t * 3.1) * 0.22);
+      av.legL.rotation.x = sw * 0.68; av.legR.rotation.x = -sw * 0.68;
+      av.shinL.rotation.x = Math.max(0, -sw) * 0.45; av.shinR.rotation.x = Math.max(0, sw) * 0.45;
+      av.armL.rotation.x = walking ? -sw * 0.60 : (-0.25 + Math.sin(t * 2.4) * 0.16);
+      av.foreL.rotation.x = -0.35;
+      av.armR.rotation.x = walking ? (-0.52 + sw * 0.22) : (-0.82 + Math.sin(t * 3.1) * 0.22);
+      av.foreR.rotation.x = -0.35;
 
       const desiredPos = new THREE.Vector3();
       const desiredLook = new THREE.Vector3();
@@ -3964,15 +6079,21 @@ function makeMiniMap(onMove) {
     g.fillStyle = 'rgba(220,232,240,.72)';
     g.beginPath(); traceRing(g, [[-103.5,-100.2],[-96.8,-49.5],[-33.0,-57.9],[-39.8,-108.5]]); g.fill();
     g.fillStyle = 'rgba(130,170,190,.55)';
-    g.beginPath(); traceRing(g, [[18.4, 24.8], [37.3, 22.7], [38.6, 34.2], [19.7, 36.3]]); g.fill();
+    g.beginPath(); traceRing(g, [[18.4, 26.3], [37.3, 24.2], [38.6, 35.7], [19.7, 37.8]]); g.fill();
     g.fillStyle = 'rgba(84,158,76,.62)';
-    g.beginPath(); traceRing(g, [[38.4, 22.6], [56.3, 20.6], [57.6, 32.0], [39.7, 34.0]]); g.fill();
+    g.beginPath(); traceRing(g, [[38.4, 24.1], [56.3, 22.1], [57.6, 33.5], [39.7, 35.5]]); g.fill();
+    g.fillStyle = 'rgba(196,204,214,.72)';
+    g.beginPath(); traceRing(g, [[56.2, 41.4], [61.6, 40.8], [62.4, 48.3], [57.0, 48.9]]); g.fill();
     g.fillStyle = 'rgba(150,160,168,.50)';
     g.beginPath(); traceRing(g, [[79.8, 21.8], [123.5, 17.0], [124.2, 23.2], [80.5, 28.0]]); g.fill();
     g.fillStyle = 'rgba(235,228,210,.78)';
-    g.beginPath(); g.arc(mx(136), my(88), Math.max(2.2, 4.8 * sc), 0, TAU); g.fill();
+    g.beginPath(); g.arc(mx(164.5), my(84.5), Math.max(2.4, 5.2 * sc), 0, TAU); g.fill();
+    g.fillStyle = 'rgba(226,184,112,.82)';
+    g.beginPath(); traceRing(g, [[61.5, 142.2], [86.4, 139.5], [87.5, 149.0], [62.6, 151.7]]); g.fill();
     g.fillStyle = 'rgba(244,245,240,.85)';
     g.beginPath(); g.arc(mx(63), my(102), Math.max(2.4, 5.2 * sc), 0, TAU); g.fill();
+    g.fillStyle = 'rgba(220,76,62,.88)';
+    g.fillRect(mx(71.2) - 3, my(-70.0) - 3, 6, 6);
 
     hitList = [];
     for (const l of LM) {
