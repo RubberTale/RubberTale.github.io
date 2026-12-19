@@ -1487,6 +1487,842 @@ function makeCampusCyclist() {
   return { group, applySeason, update, getState, resetToHall };
 }
 
+// ---- 共享可关节化校园人物构建器（支持日常步行、背书包自习、干饭及足球/篮球运动服造型）----
+function _makeContactShadowTex() {
+  if (_makeContactShadowTex._tex) return _makeContactShadowTex._tex;
+  _makeContactShadowTex._tex = canvasTex(64, 64, (g, w, h) => {
+    const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(12,16,24,0.42)');
+    gr.addColorStop(0.55, 'rgba(12,16,24,0.16)');
+    gr.addColorStop(1, 'rgba(12,16,24,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, false);
+  return _makeContactShadowTex._tex;
+}
+
+function _buildStudentRig(opts) {
+  const o = opts || {};
+  const scale = o.scale || 1.0;
+  const isSports = !!o.sports;
+  const mats = {
+    skin: new THREE.MeshStandardMaterial({ color: o.skin || '#efc8aa', roughness: 0.72, metalness: 0.02 }),
+    hair: new THREE.MeshStandardMaterial({ color: o.hair || '#221b18', roughness: 0.48, metalness: 0.06 }),
+    top: new THREE.MeshStandardMaterial({ color: o.top || '#3d5a7c', roughness: 0.82, metalness: 0.02 }),
+    trim: new THREE.MeshStandardMaterial({ color: o.trim || '#f2efe8', roughness: 0.80 }),
+    pants: new THREE.MeshStandardMaterial({ color: o.pants || '#2e3542', roughness: 0.85 }),
+    sock: new THREE.MeshStandardMaterial({ color: o.sock || '#f2efe8', roughness: 0.84 }),
+    shoe: new THREE.MeshStandardMaterial({ color: o.shoe || '#eae7df', roughness: 0.72 }),
+    sole: new THREE.MeshStandardMaterial({ color: o.sole || '#30343a', roughness: 0.88 }),
+    pack: new THREE.MeshStandardMaterial({ color: o.pack || '#3a4a5c', roughness: 0.82 }),
+    packTrim: new THREE.MeshStandardMaterial({ color: o.packTrim || '#242e3a', roughness: 0.78 }),
+    accent: new THREE.MeshStandardMaterial({ color: o.accent || '#c44536', roughness: 0.65 }),
+  };
+  const allMats = Object.values(mats);
+  function mk(geo, mat, cast) {
+    const m = new THREE.Mesh(geo, mat);
+    m.castShadow = cast !== false;
+    m.receiveShadow = true;
+    return m;
+  }
+
+  const root = new THREE.Group();
+  root.scale.setScalar(scale);
+
+  const shadowMat = new THREE.MeshBasicMaterial({
+    map: _makeContactShadowTex(), transparent: true, opacity: 0.82, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2,
+  });
+  const shadowDisc = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.84), shadowMat);
+  shadowDisc.rotation.x = -Math.PI / 2;
+  shadowDisc.position.y = 0.025;
+  root.add(shadowDisc);
+
+  const body = new THREE.Group();
+  body.position.y = 0.88;
+  root.add(body);
+
+  // 骨盆/裤腰
+  const pelvis = mk(new THREE.CylinderGeometry(0.135, 0.142, 0.14, 10), mats.pants);
+  pelvis.scale.set(1.08, 1.0, 0.82);
+  pelvis.position.y = -0.02;
+  body.add(pelvis);
+
+  // 关节化双腿（总长 0.88m 精准贴地）
+  function buildLeg(sideX) {
+    const hip = new THREE.Group();
+    hip.position.set(sideX, -0.04, 0);
+    const thigh = mk(new THREE.CylinderGeometry(0.064, 0.052, 0.40, 8), mats.pants);
+    thigh.position.y = -0.20;
+    hip.add(thigh);
+
+    const knee = new THREE.Group();
+    knee.position.y = -0.40;
+    hip.add(knee);
+
+    const calfMat = isSports ? mats.skin : mats.pants;
+    const calf = mk(new THREE.CylinderGeometry(0.048, 0.036, 0.34, 8), calfMat);
+    calf.position.y = -0.17;
+    knee.add(calf);
+
+    const sock = mk(new THREE.CylinderGeometry(0.039, 0.037, isSports ? 0.16 : 0.08, 8), mats.sock);
+    sock.position.y = isSports ? -0.32 : -0.35;
+    knee.add(sock);
+
+    const shoe = mk(new THREE.BoxGeometry(0.088, 0.062, 0.21), mats.shoe);
+    shoe.position.set(0, -0.405, 0.042);
+    knee.add(shoe);
+
+    const sole = mk(new THREE.BoxGeometry(0.092, 0.022, 0.22), mats.sole);
+    sole.position.set(0, -0.432, 0.042);
+    knee.add(sole);
+
+    body.add(hip);
+    return { hip, knee };
+  }
+  const legL = buildLeg(0.092);
+  const legR = buildLeg(-0.092);
+
+  // 上身躯干
+  const torso = new THREE.Group();
+  torso.position.y = 0.04;
+  body.add(torso);
+
+  const chest = mk(new THREE.CylinderGeometry(0.152, 0.132, 0.46, 12), mats.top);
+  chest.scale.set(1.12, 1.0, 0.78);
+  chest.position.y = 0.23;
+  torso.add(chest);
+
+  // 球衣胸前号码条/领口或日常内搭领口
+  const collar = mk(new THREE.CylinderGeometry(0.072, 0.082, 0.05, 10), mats.trim);
+  collar.position.y = 0.46;
+  torso.add(collar);
+  if (isSports) {
+    const stripe = mk(new THREE.BoxGeometry(0.24, 0.08, 0.245), mats.trim);
+    stripe.position.set(0, 0.26, 0);
+    torso.add(stripe);
+  }
+
+  // 关节化双臂
+  function buildArm(sideX) {
+    const sh = new THREE.Group();
+    sh.position.set(sideX, 0.41, 0);
+    const sleeve = mk(new THREE.CylinderGeometry(0.052, 0.046, isSports ? 0.14 : 0.26, 8), mats.top);
+    sleeve.position.y = isSports ? -0.07 : -0.13;
+    sh.add(sleeve);
+    if (isSports) {
+      const upperArm = mk(new THREE.CylinderGeometry(0.044, 0.038, 0.16, 8), mats.skin);
+      upperArm.position.y = -0.19;
+      sh.add(upperArm);
+    }
+    const el = new THREE.Group();
+    el.position.y = -0.26;
+    sh.add(el);
+    const fore = mk(new THREE.CylinderGeometry(0.040, 0.032, 0.24, 8), isSports ? mats.skin : mats.top);
+    fore.position.y = -0.12;
+    el.add(fore);
+    const hand = mk(new THREE.SphereGeometry(0.038, 7, 6), mats.skin);
+    hand.position.y = -0.255;
+    el.add(hand);
+    torso.add(sh);
+    return { sh, el, hand };
+  }
+  const armL = buildArm(0.205);
+  const armR = buildArm(-0.205);
+
+  // 头部与发型
+  const headGroup = new THREE.Group();
+  headGroup.position.y = 0.49;
+  torso.add(headGroup);
+
+  const neck = mk(new THREE.CylinderGeometry(0.046, 0.052, 0.09, 8), mats.skin);
+  neck.position.y = 0.035;
+  headGroup.add(neck);
+
+  const head = mk(new THREE.SphereGeometry(0.112, 12, 10), mats.skin);
+  head.scale.set(0.95, 1.06, 0.98);
+  head.position.y = 0.165;
+  headGroup.add(head);
+
+  const hairCap = mk(new THREE.SphereGeometry(0.118, 12, 10, 0, TAU, 0, Math.PI * 0.62), mats.hair);
+  hairCap.scale.set(0.97, 1.06, 1.02);
+  hairCap.position.set(0, 0.175, -0.012);
+  headGroup.add(hairCap);
+
+  if (o.ponytail) {
+    const pony = mk(new THREE.ConeGeometry(0.045, 0.22, 8), mats.hair);
+    pony.position.set(0, 0.11, -0.145);
+    pony.rotation.x = -0.35;
+    headGroup.add(pony);
+  }
+  if (o.glasses) {
+    const gMat = mats.packTrim;
+    const gL = mk(new THREE.BoxGeometry(0.046, 0.032, 0.012), gMat, false);
+    gL.position.set(0.038, 0.172, 0.108);
+    const gR = mk(new THREE.BoxGeometry(0.046, 0.032, 0.012), gMat, false);
+    gR.position.set(-0.038, 0.172, 0.108);
+    const gB = mk(new THREE.BoxGeometry(0.026, 0.008, 0.012), gMat, false);
+    gB.position.set(0, 0.176, 0.110);
+    headGroup.add(gL, gR, gB);
+  }
+
+  // 可选：双肩书包（教室自习生标配）
+  if (o.backpack) {
+    const bp = new THREE.Group();
+    bp.position.set(0, 0.25, -0.175);
+    const mainBag = mk(new THREE.BoxGeometry(0.28, 0.37, 0.15), mats.pack);
+    bp.add(mainBag);
+    const topCap = mk(new THREE.CylinderGeometry(0.135, 0.14, 0.07, 10), mats.pack);
+    topCap.scale.set(1.0, 1.0, 0.54);
+    topCap.position.set(0, 0.19, 0);
+    bp.add(topCap);
+    const pocket = mk(new THREE.BoxGeometry(0.23, 0.16, 0.055), mats.packTrim);
+    pocket.position.set(0, -0.06, -0.092);
+    bp.add(pocket);
+    const bottle = mk(new THREE.CylinderGeometry(0.028, 0.028, 0.16, 8), mats.trim);
+    bottle.position.set(0.155, -0.05, 0);
+    bp.add(bottle);
+    // 前肩双背带
+    for (const sx of [-0.115, 0.115]) {
+      const strap = mk(new THREE.BoxGeometry(0.042, 0.32, 0.23), mats.packTrim);
+      strap.position.set(sx, 0.03, 0.155);
+      bp.add(strap);
+    }
+    torso.add(bp);
+  }
+
+  // 可选：胸前校园一卡通挂绳（干饭学生标配）
+  if (o.lanyardCard) {
+    const cord = mk(new THREE.BoxGeometry(0.11, 0.20, 0.015), mats.accent, false);
+    cord.position.set(0, 0.33, 0.125);
+    const card = mk(new THREE.BoxGeometry(0.068, 0.095, 0.016), mats.trim, false);
+    card.position.set(0, 0.21, 0.132);
+    const cardStripe = mk(new THREE.BoxGeometry(0.068, 0.024, 0.018), mats.accent, false);
+    cardStripe.position.set(0, 0.24, 0.134);
+    torso.add(cord, card, cardStripe);
+  }
+
+  // 可选：手提帆布饭袋/保温杯
+  if (o.toteBag) {
+    const bag = mk(new THREE.BoxGeometry(0.11, 0.25, 0.22), mats.trim);
+    bag.position.set(0.02, -0.37, 0.02);
+    armL.el.add(bag);
+  }
+  if (o.thermos) {
+    const cup = mk(new THREE.CylinderGeometry(0.032, 0.029, 0.17, 8), mats.accent);
+    cup.position.set(0, -0.27, 0.035);
+    cup.rotation.x = 0.25;
+    armR.el.add(cup);
+  }
+  if (o.bookBundle) {
+    const b1 = mk(new THREE.BoxGeometry(0.055, 0.25, 0.185), mats.accent);
+    b1.position.set(0.035, -0.21, 0.05);
+    const b2 = mk(new THREE.BoxGeometry(0.045, 0.24, 0.175), mats.trim);
+    b2.position.set(0.075, -0.21, 0.045);
+    armL.el.add(b1, b2);
+  }
+
+  function setOpacity(a) {
+    const trans = a < 0.995;
+    for (const m of allMats) {
+      if (m.transparent !== trans) { m.transparent = trans; m.needsUpdate = true; }
+      m.opacity = a;
+    }
+    shadowMat.opacity = 0.82 * a;
+    root.visible = a > 0.01;
+  }
+
+  return { root, body, torso, legL, legR, armL, armR, headGroup, mats, setOpacity };
+}
+
+// ---- 校园人物原型三：下课直奔农园食堂吃饭的北大干饭学生 ----
+function makeCampusDiner() {
+  const group = new THREE.Group();
+  group.name = 'campusDiner';
+
+  // 实测零穿模路线：百讲南/新太阳三角地 → 农园北路（OSM #37）→ 农园食堂北主入口
+  const rawPts = [
+    [143.5, 586.0],
+    [166.0, 584.5],
+    [192.0, 583.0],
+    [216.5, 582.0],
+    [217.5, 594.2],
+  ];
+  const curve = new THREE.CatmullRomCurve3(rawPts.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal', 0.4);
+  const SAMPLES = 220;
+  const pathPts = [], cumLen = [0];
+  let totalLen = 0;
+  for (let i = 0; i <= SAMPLES; i++) {
+    const p = curve.getPoint(i / SAMPLES);
+    pathPts.push(p);
+    if (i > 0) {
+      totalLen += Math.hypot(p.x - pathPts[i - 1].x, p.z - pathPts[i - 1].z);
+      cumLen.push(totalLen);
+    }
+  }
+  function samplePath(s) {
+    const sc = clamp(s, 0, totalLen);
+    let lo = 0, hi = SAMPLES;
+    while (lo < hi - 1) { const mid = (lo + hi) >> 1; if (cumLen[mid] <= sc) lo = mid; else hi = mid; }
+    const t = (sc - cumLen[lo]) / Math.max(1e-5, cumLen[hi] - cumLen[lo]);
+    const a = pathPts[lo], b = pathPts[hi];
+    const a0 = pathPts[Math.max(0, lo - 2)], b0 = pathPts[Math.min(SAMPLES, hi + 2)];
+    return { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), yaw: Math.atan2(b0.x - a0.x, b0.z - a0.z) };
+  }
+
+  const rig = _buildStudentRig({
+    scale: 1.02,
+    top: '#c96f4b',
+    pants: '#2c3645',
+    trim: '#f4efe4',
+    accent: '#b8322a',
+    lanyardCard: true,
+    toteBag: true,
+    thermos: true,
+  });
+  group.add(rig.root);
+
+  function applySeason(s) {
+    const k = s.key;
+    if (k === 'spring') { rig.mats.top.color.set('#d4845a'); rig.mats.pants.color.set('#313d4f'); }
+    else if (k === 'summer') { rig.mats.top.color.set('#e8c87a'); rig.mats.pants.color.set('#3a4a5e'); }
+    else if (k === 'autumn') { rig.mats.top.color.set('#b85d3c'); rig.mats.pants.color.set('#2c3440'); }
+    else { rig.mats.top.color.set('#3d5266'); rig.mats.pants.color.set('#232832'); }
+  }
+
+  const WALK_SPEED = 1.66;
+  const PAUSE_END = 1.3;
+  const RESPAWN_GAP = 1.6;
+  let sDist = 18.0, phase = 'walk', phaseT = 0, stridePhase = 0;
+  let curYaw = samplePath(sDist).yaw;
+  const curPos = new THREE.Vector3();
+
+  function resetToHall() {
+    sDist = 4.0; phase = 'walk'; phaseT = 0; curYaw = samplePath(sDist).yaw;
+  }
+
+  function update(dt, time) {
+    let moveFactor = 1.0, alpha = 1.0;
+    if (phase === 'walk') {
+      sDist += WALK_SPEED * dt;
+      alpha = smooth(0, 2.5, sDist);
+      if (sDist >= totalLen) { sDist = totalLen; phase = 'arrive'; phaseT = 0; }
+      stridePhase += dt * 7.2;
+    } else if (phase === 'arrive') {
+      phaseT += dt;
+      moveFactor = Math.max(0, 1 - phaseT * 2.2);
+      alpha = 1 - smooth(0.35, PAUSE_END, phaseT);
+      if (phaseT >= PAUSE_END) { phase = 'respawn'; phaseT = 0; }
+    } else {
+      phaseT += dt; moveFactor = 0; alpha = 0;
+      if (phaseT >= RESPAWN_GAP) { sDist = 0; phase = 'walk'; phaseT = 0; curYaw = samplePath(0).yaw; }
+    }
+    const pt = samplePath(sDist);
+    let dyaw = pt.yaw - curYaw;
+    while (dyaw > Math.PI) dyaw -= TAU;
+    while (dyaw < -Math.PI) dyaw += TAU;
+    curYaw += dyaw * (1 - Math.exp(-dt * 8.5));
+    const gy = terrainH(pt.x, pt.z);
+    curPos.set(pt.x, gy, pt.z);
+    rig.root.position.copy(curPos);
+    rig.root.rotation.y = curYaw;
+    rig.setOpacity(alpha);
+
+    const ph = stridePhase;
+    const swL = Math.sin(ph) * moveFactor, swR = Math.sin(ph + Math.PI) * moveFactor;
+    rig.body.position.y = 0.88 + Math.abs(Math.sin(ph)) * 0.044 * moveFactor;
+    rig.body.rotation.z = Math.sin(ph) * 0.03 * moveFactor;
+    rig.legL.hip.rotation.x = -swL * 0.58;
+    rig.legR.hip.rotation.x = -swR * 0.58;
+    rig.legL.knee.rotation.x = Math.max(0, -Math.cos(ph)) * 0.68 * moveFactor;
+    rig.legR.knee.rotation.x = Math.max(0, -Math.cos(ph + Math.PI)) * 0.68 * moveFactor;
+    rig.torso.rotation.y = Math.sin(ph) * 0.08 * moveFactor;
+    rig.torso.rotation.x = 0.04 + 0.055 * moveFactor;
+    rig.armL.sh.rotation.x = swL * 0.36;
+    rig.armL.el.rotation.x = -0.18 * moveFactor;
+    rig.armR.sh.rotation.x = swR * 0.52 - 0.14;
+    rig.armR.el.rotation.x = -0.45 * moveFactor - 0.15;
+    rig.headGroup.rotation.y = Math.sin(time * 0.7) * 0.10;
+  }
+
+  function getState() { return { x: curPos.x, y: curPos.y, z: curPos.z, yaw: curYaw }; }
+  return { group, applySeason, update, getState, resetToHall };
+}
+
+// ---- 校园人物原型四：背书包沿理教—二教林荫路赶往二教自习的学生 ----
+function makeClassroomStudent() {
+  const group = new THREE.Group();
+  group.name = 'classroomStudent';
+
+  // 实测零穿模路线：理教西路南段（OSM #8/#38）→ 第二教学楼（李兆基楼）西主入口
+  const rawPts = [
+    [245.5, 452.0],
+    [247.5, 490.0],
+    [249.5, 515.0],
+    [251.5, 550.0],
+    [254.0, 574.0],
+    [272.5, 574.0],
+  ];
+  const curve = new THREE.CatmullRomCurve3(rawPts.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal', 0.42);
+  const SAMPLES = 280;
+  const pathPts = [], cumLen = [0];
+  let totalLen = 0;
+  for (let i = 0; i <= SAMPLES; i++) {
+    const p = curve.getPoint(i / SAMPLES);
+    pathPts.push(p);
+    if (i > 0) {
+      totalLen += Math.hypot(p.x - pathPts[i - 1].x, p.z - pathPts[i - 1].z);
+      cumLen.push(totalLen);
+    }
+  }
+  function samplePath(s) {
+    const sc = clamp(s, 0, totalLen);
+    let lo = 0, hi = SAMPLES;
+    while (lo < hi - 1) { const mid = (lo + hi) >> 1; if (cumLen[mid] <= sc) lo = mid; else hi = mid; }
+    const t = (sc - cumLen[lo]) / Math.max(1e-5, cumLen[hi] - cumLen[lo]);
+    const a = pathPts[lo], b = pathPts[hi];
+    const a0 = pathPts[Math.max(0, lo - 2)], b0 = pathPts[Math.min(SAMPLES, hi + 2)];
+    return { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), yaw: Math.atan2(b0.x - a0.x, b0.z - a0.z) };
+  }
+
+  const rig = _buildStudentRig({
+    scale: 1.03,
+    top: '#344c63',
+    pants: '#4e483e',
+    pack: '#3c5347',
+    packTrim: '#233029',
+    accent: '#8d2f28',
+    backpack: true,
+    glasses: true,
+    bookBundle: true,
+  });
+  group.add(rig.root);
+
+  function applySeason(s) {
+    const k = s.key;
+    if (k === 'spring') { rig.mats.top.color.set('#46647e'); rig.mats.pants.color.set('#5c5548'); }
+    else if (k === 'summer') { rig.mats.top.color.set('#d9e3eb'); rig.mats.pants.color.set('#384654'); }
+    else if (k === 'autumn') { rig.mats.top.color.set('#5a4638'); rig.mats.pants.color.set('#353942'); }
+    else { rig.mats.top.color.set('#283645'); rig.mats.pants.color.set('#22262e'); }
+  }
+
+  const WALK_SPEED = 1.50;
+  const PAUSE_END = 1.4;
+  const RESPAWN_GAP = 1.6;
+  let sDist = 42.0, phase = 'walk', phaseT = 0, stridePhase = 0;
+  let curYaw = samplePath(sDist).yaw;
+  const curPos = new THREE.Vector3();
+
+  function resetToHall() {
+    sDist = 12.0; phase = 'walk'; phaseT = 0; curYaw = samplePath(sDist).yaw;
+  }
+
+  function update(dt, time) {
+    let moveFactor = 1.0, alpha = 1.0;
+    if (phase === 'walk') {
+      sDist += WALK_SPEED * dt;
+      alpha = smooth(0, 3.0, sDist);
+      if (sDist >= totalLen) { sDist = totalLen; phase = 'arrive'; phaseT = 0; }
+      stridePhase += dt * 6.4;
+    } else if (phase === 'arrive') {
+      phaseT += dt;
+      moveFactor = Math.max(0, 1 - phaseT * 2.2);
+      alpha = 1 - smooth(0.35, PAUSE_END, phaseT);
+      if (phaseT >= PAUSE_END) { phase = 'respawn'; phaseT = 0; }
+    } else {
+      phaseT += dt; moveFactor = 0; alpha = 0;
+      if (phaseT >= RESPAWN_GAP) { sDist = 0; phase = 'walk'; phaseT = 0; curYaw = samplePath(0).yaw; }
+    }
+    const pt = samplePath(sDist);
+    let dyaw = pt.yaw - curYaw;
+    while (dyaw > Math.PI) dyaw -= TAU;
+    while (dyaw < -Math.PI) dyaw += TAU;
+    curYaw += dyaw * (1 - Math.exp(-dt * 8.5));
+    const gy = terrainH(pt.x, pt.z);
+    curPos.set(pt.x, gy, pt.z);
+    rig.root.position.copy(curPos);
+    rig.root.rotation.y = curYaw;
+    rig.setOpacity(alpha);
+
+    const ph = stridePhase;
+    const swL = Math.sin(ph) * moveFactor, swR = Math.sin(ph + Math.PI) * moveFactor;
+    rig.body.position.y = 0.88 + Math.abs(Math.sin(ph)) * 0.038 * moveFactor;
+    rig.body.rotation.z = Math.sin(ph) * 0.028 * moveFactor;
+    rig.legL.hip.rotation.x = -swL * 0.54;
+    rig.legR.hip.rotation.x = -swR * 0.54;
+    rig.legL.knee.rotation.x = Math.max(0, -Math.cos(ph)) * 0.62 * moveFactor;
+    rig.legR.knee.rotation.x = Math.max(0, -Math.cos(ph + Math.PI)) * 0.62 * moveFactor;
+    rig.torso.rotation.y = Math.sin(ph) * 0.07 * moveFactor;
+    rig.torso.rotation.x = 0.04 + 0.055 * moveFactor;
+    // 左臂夹书稳定，右臂自然摆动
+    rig.armL.sh.rotation.x = -0.18;
+    rig.armL.el.rotation.x = -1.28;
+    rig.armR.sh.rotation.x = swR * 0.56;
+    rig.armR.el.rotation.x = -(0.18 + Math.max(0, -swR) * 0.36) * moveFactor - 0.08;
+    rig.headGroup.rotation.y = Math.sin(time * 0.5) * 0.07;
+  }
+
+  function getState() { return { x: curPos.x, y: curPos.y, z: curPos.z, yaw: curYaw }; }
+  return { group, applySeason, update, getState, resetToHall };
+}
+
+// ---- 校园群像一：在一体体育场（东操场）绿茵场踢足球的一群学生（5v5 含守门员 + 实时传射）----
+function makeYitiSoccerPlayers() {
+  const group = new THREE.Group();
+  group.name = 'yitiSoccer';
+
+  const CX = 218, CZ = -67;
+  const Y0 = terrainH(CX, CZ);
+
+  // 10 名球员（红队 5 人 vs 蓝队 5 人，含 2 名守门员，均严格位于一体绿茵场内 x∈[192,244], z∈[-105,-29]）
+  const specs = [
+    // 红队（向南 +Z 进攻）：0 门将, 1 左后卫, 2 中场, 3 右边锋, 4 前锋
+    { team: 0, role: 'gk',  hx: 0,   hz: -35.5, top: '#e2be32', pants: '#22262c', trim: '#1a1e24' },
+    { team: 0, role: 'def', hx: -11, hz: -18,   top: '#c4322b', pants: '#f0f0ec', trim: '#f2e8d4' },
+    { team: 0, role: 'mid', hx: 4,   hz: -6,    top: '#c4322b', pants: '#f0f0ec', trim: '#f2e8d4' },
+    { team: 0, role: 'wng', hx: 15,  hz: 8,     top: '#c4322b', pants: '#f0f0ec', trim: '#f2e8d4' },
+    { team: 0, role: 'fwd', hx: -3,  hz: 18,    top: '#c4322b', pants: '#f0f0ec', trim: '#f2e8d4' },
+    // 蓝队（向北 -Z 进攻）：5 门将, 6 右后卫, 7 中场, 8 左边锋, 9 前锋
+    { team: 1, role: 'gk',  hx: 0,   hz: 35.5,  top: '#24917a', pants: '#20262c', trim: '#e8f4f0' },
+    { team: 1, role: 'def', hx: 10,  hz: 18,    top: '#24559c', pants: '#1f2836', trim: '#dce8f8' },
+    { team: 1, role: 'mid', hx: -5,  hz: 6,     top: '#24559c', pants: '#1f2836', trim: '#dce8f8' },
+    { team: 1, role: 'wng', hx: -15, hz: -9,    top: '#24559c', pants: '#1f2836', trim: '#dce8f8' },
+    { team: 1, role: 'fwd', hx: 3,   hz: -19,   top: '#24559c', pants: '#1f2836', trim: '#dce8f8' },
+  ];
+
+  const players = specs.map((sp, i) => {
+    const rig = _buildStudentRig({
+      scale: 0.98 + (i % 3) * 0.03,
+      sports: true,
+      top: sp.top,
+      pants: sp.pants,
+      trim: sp.trim,
+      sock: sp.team === 0 ? '#c4322b' : '#24559c',
+      shoe: '#1e2228',
+    });
+    group.add(rig.root);
+    return {
+      ...sp, rig,
+      x: CX + sp.hx, z: CZ + sp.hz, yaw: sp.team === 0 ? 0 : Math.PI,
+      stride: i * 1.1, kickT: 0,
+    };
+  });
+
+  // 黑白经典足球 + 地面投影
+  const ballTex = canvasTex(64, 64, (g, w, h) => {
+    g.fillStyle = '#f5f6f8'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1d2126';
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+      if ((x + y) % 2 === 0) {
+        g.beginPath(); g.arc((x + 0.5) * 16, (y + 0.5) * 16, 5.5, 0, TAU); g.fill();
+      }
+    }
+  }, false);
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(0.24, 12, 10),
+    new THREE.MeshStandardMaterial({ map: ballTex, roughness: 0.45 })
+  );
+  ball.castShadow = true;
+  group.add(ball);
+
+  const ballShadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.62, 0.62),
+    new THREE.MeshBasicMaterial({ map: _makeContactShadowTex(), transparent: true, opacity: 0.65, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
+  );
+  ballShadow.rotation.x = -Math.PI / 2;
+  ballShadow.position.y = Y0 + 0.03;
+  group.add(ballShadow);
+
+  // 编排 8 段精彩连续回合：中圈开球 → 边路转移 → 下底传中 → 抽射被扑 → 门将大脚 → 蓝队反击 → 直塞 → 兜射破门
+  const plays = [
+    { from: 2, to: 3, dur: 2.2, arc: 1.4 },
+    { from: 3, to: 4, dur: 2.0, arc: 2.6 },
+    { from: 4, to: 5, dur: 1.5, arc: 2.0 }, // 射门被蓝队门将扑住
+    { from: 5, to: 6, dur: 2.1, arc: 3.4 },
+    { from: 6, to: 7, dur: 2.0, arc: 1.2 },
+    { from: 7, to: 8, dur: 2.2, arc: 1.8 },
+    { from: 8, to: 9, dur: 2.0, arc: 2.4 },
+    { from: 9, to: 0, dur: 1.6, arc: 2.1 }, // 蓝队射门被红队门将扑出
+    { from: 0, to: 1, dur: 2.1, arc: 3.2 },
+    { from: 1, to: 2, dur: 2.0, arc: 1.3 },
+  ];
+  const totalPlayDur = plays.reduce((s, p) => s + p.dur, 0);
+  let matchT = 0;
+  let lastPlayIdx = -1;
+  const ballPos = new THREE.Vector3(CX, Y0 + 0.24, CZ);
+
+  function resetToHall() { matchT = 0; lastPlayIdx = -1; }
+  function applySeason() { /* 绿茵场球衣全年保持鲜明球队配色 */ }
+
+  function update(dt, time) {
+    matchT = (matchT + dt) % totalPlayDur;
+    let acc = 0, playIdx = 0, localT = 0;
+    for (let i = 0; i < plays.length; i++) {
+      if (matchT < acc + plays[i].dur) { playIdx = i; localT = (matchT - acc) / plays[i].dur; break; }
+      acc += plays[i].dur;
+    }
+    const pl = plays[playIdx];
+    if (playIdx !== lastPlayIdx) {
+      players[pl.from].kickT = 0.42;
+      lastPlayIdx = playIdx;
+    }
+
+    // 1. 先更新每位球员的动态跑位（随球权推进整体阵型前压/回撤 + 接球人主动迎球）
+    const pFrom = players[pl.from], pTo = players[pl.to];
+    const attackDir = pFrom.team === 0 ? 1 : -1;
+    for (let i = 0; i < players.length; i++) {
+      const p = players[i];
+      let tx = CX + p.hx + Math.sin(time * 0.75 + i * 1.3) * 3.8;
+      let tz = CZ + p.hz + attackDir * 5.2 + Math.cos(time * 0.65 + i * 0.9) * 4.2;
+      if (p.role === 'gk') {
+        tx = CX + clamp((ballPos.x - CX) * 0.22, -3.2, 3.2);
+        tz = CZ + p.hz;
+      } else {
+        tx = clamp(tx, CX - 22, CX + 22);
+        tz = clamp(tz, CZ - 34, CZ + 34);
+      }
+      const dx = tx - p.x, dz = tz - p.z;
+      const dist = Math.hypot(dx, dz);
+      const spd = Math.min(dist, (p.role === 'gk' ? 3.2 : 4.2) * dt);
+      if (dist > 0.05) { p.x += (dx / dist) * spd; p.z += (dz / dist) * spd; }
+
+      // 朝向：接球或踢球时盯紧足球，其余时候朝跑动方向
+      const lookX = (i === pl.from || i === pl.to || p.role === 'gk') ? (ballPos.x - p.x) : dx;
+      const lookZ = (i === pl.from || i === pl.to || p.role === 'gk') ? (ballPos.z - p.z) : dz;
+      if (Math.hypot(lookX, lookZ) > 0.1) {
+        const tgtYaw = Math.atan2(lookX, lookZ);
+        let dyaw = tgtYaw - p.yaw;
+        while (dyaw > Math.PI) dyaw -= TAU;
+        while (dyaw < -Math.PI) dyaw += TAU;
+        p.yaw += dyaw * (1 - Math.exp(-dt * 9.0));
+      }
+
+      const moveF = clamp(dist * 0.7, 0.15, 1.0);
+      p.stride += dt * (4.8 + moveF * 5.5);
+      if (p.kickT > 0) p.kickT = Math.max(0, p.kickT - dt);
+
+      const rig = p.rig;
+      rig.root.position.set(p.x, Y0, p.z);
+      rig.root.rotation.y = p.yaw;
+      const ph = p.stride;
+      const swL = Math.sin(ph) * moveF, swR = Math.sin(ph + Math.PI) * moveF;
+      rig.body.position.y = 0.88 + Math.abs(Math.sin(ph)) * 0.065 * moveF;
+      rig.torso.rotation.x = 0.10 * moveF;
+      rig.legL.hip.rotation.x = -swL * 0.78;
+      rig.legL.knee.rotation.x = Math.max(0, -Math.cos(ph)) * 0.95 * moveF;
+      if (p.kickT > 0) {
+        const kt = Math.sin((p.kickT / 0.42) * Math.PI);
+        rig.legR.hip.rotation.x = -1.15 * kt;
+        rig.legR.knee.rotation.x = 0.35 * (1 - kt);
+      } else {
+        rig.legR.hip.rotation.x = -swR * 0.78;
+        rig.legR.knee.rotation.x = Math.max(0, -Math.cos(ph + Math.PI)) * 0.95 * moveF;
+      }
+      rig.armL.sh.rotation.x = swL * 0.85;
+      rig.armR.sh.rotation.x = swR * 0.85;
+      rig.armL.el.rotation.x = -0.65 * moveF;
+      rig.armR.el.rotation.x = -0.65 * moveF;
+    }
+
+    // 2. 更新足球抛物线飞行与自转
+    const bx = lerp(pFrom.x, pTo.x, localT);
+    const bz = lerp(pFrom.z, pTo.z, localT);
+    const by = Y0 + 0.24 + Math.sin(localT * Math.PI) * pl.arc;
+    ballPos.set(bx, by, bz);
+    ball.position.copy(ballPos);
+    ball.rotation.x += dt * 7.5;
+    ball.rotation.z += dt * 4.2;
+    ballShadow.position.set(bx, Y0 + 0.03, bz);
+    const shScale = clamp(1.0 - (by - Y0) * 0.08, 0.45, 1.0);
+    ballShadow.scale.setScalar(shScale);
+  }
+
+  function getState() {
+    return { x: lerp(CX, ballPos.x, 0.55), y: Y0 + 0.6, z: lerp(CZ, ballPos.z, 0.55), yaw: -0.6 };
+  }
+  return { group, applySeason, update, getState, resetToHall };
+}
+
+// ---- 校园群像二：在二体篮球场打篮球的一群学生（东场 3v3 + 西场 2v2，含运球、传球、跳投进筐）----
+function makeErtiBasketballPlayers() {
+  const group = new THREE.Group();
+  group.name = 'ertiBasketball';
+
+  const CZ = 435;
+  const Y0 = terrainH(-54, CZ);
+
+  // 两片标准球场：东场 bx = -38（3v3 主战场），西场 bx = -70（2v2 半场斗牛）
+  // 篮筐精准坐标与 07_build_modern.js buildYitiField() 100% 对齐：rimZ = CZ ± 12.35, rimY = Y0 + 3.00
+  const ballMat = new THREE.MeshStandardMaterial({ color: '#d86624', roughness: 0.58 });
+  const courts = [
+    {
+      bx: -38, hoopZ: CZ - 12.35, dir: -1,
+      specs: [
+        // 白红队（进攻）
+        { team: 0, ox: 0,    oz: -4.2, top: '#f0eee8', pants: '#b8322a', trim: '#b8322a' },
+        { team: 0, ox: -4.6, oz: -6.8, top: '#f0eee8', pants: '#b8322a', trim: '#b8322a' },
+        { team: 0, ox: 4.5,  oz: -7.5, top: '#f0eee8', pants: '#b8322a', trim: '#b8322a' },
+        // 深蓝金队（防守）
+        { team: 1, ox: 0.4,  oz: -6.5, top: '#223859', pants: '#223859', trim: '#e6b84c' },
+        { team: 1, ox: -3.2, oz: -8.6, top: '#223859', pants: '#223859', trim: '#e6b84c' },
+        { team: 1, ox: 3.1,  oz: -9.0, top: '#223859', pants: '#223859', trim: '#e6b84c' },
+      ],
+    },
+    {
+      bx: -70, hoopZ: CZ + 12.35, dir: 1,
+      specs: [
+        // 翠绿队（进攻）
+        { team: 0, ox: -2.2, oz: 5.5,  top: '#2a7d56', pants: '#1f292e', trim: '#edf4f0' },
+        { team: 0, ox: 3.6,  oz: 7.4,  top: '#2a7d56', pants: '#1f292e', trim: '#edf4f0' },
+        // 灰橙队（防守）
+        { team: 1, ox: -1.4, oz: 8.2,  top: '#444c58', pants: '#262b32', trim: '#e07234' },
+        { team: 1, ox: 2.6,  oz: 9.2,  top: '#444c58', pants: '#262b32', trim: '#e07234' },
+      ],
+    },
+  ];
+
+  const simCourts = courts.map((c, ci) => {
+    const players = c.specs.map((sp, i) => {
+      const rig = _buildStudentRig({
+        scale: 1.0 + (i % 3) * 0.035,
+        sports: true,
+        top: sp.top,
+        pants: sp.pants,
+        trim: sp.trim,
+        sock: '#f2f2ee',
+        shoe: i % 2 === 0 ? '#eae8e2' : '#2b323c',
+      });
+      group.add(rig.root);
+      return { ...sp, rig, x: c.bx + sp.ox, z: CZ + sp.oz, yaw: 0, stride: i * 1.4 };
+    });
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), ballMat);
+    ball.castShadow = true;
+    group.add(ball);
+    const bShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.45, 0.45),
+      new THREE.MeshBasicMaterial({ map: _makeContactShadowTex(), transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
+    );
+    bShadow.rotation.x = -Math.PI / 2;
+    bShadow.position.y = Y0 + 0.03;
+    group.add(bShadow);
+    return { ...c, players, ball, bShadow, phaseT: ci * 3.1 };
+  });
+
+  function resetToHall() { simCourts.forEach((c, i) => { c.phaseT = i * 3.1; }); }
+  function applySeason() {}
+
+  // 每回合 7.2s：0..2.2 控卫运球 → 2.2..3.2 传给侧翼 → 3.2..4.4 侧翼运球变向 → 4.4..5.8 跳投空心入网 → 5.8..7.2 篮板回传
+  const CYCLE = 7.2;
+  function update(dt, time) {
+    for (const c of simCourts) {
+      c.phaseT = (c.phaseT + dt) % CYCLE;
+      const t = c.phaseT;
+      const p0 = c.players[0], p1 = c.players[1];
+      const offCnt = c.players.length / 2;
+
+      // 球员移动与朝向
+      for (let i = 0; i < c.players.length; i++) {
+        const p = c.players[i];
+        const wobX = Math.sin(time * 1.4 + i * 1.7) * 1.35;
+        const wobZ = Math.cos(time * 1.15 + i * 1.3) * 1.15;
+        const tx = clamp(c.bx + p.ox + wobX, c.bx - 6.6, c.bx + 6.6);
+        const tz = clamp(CZ + p.oz + wobZ, CZ - 12.2, CZ + 12.2);
+        const dx = tx - p.x, dz = tz - p.z;
+        p.x += dx * (1 - Math.exp(-dt * 3.5));
+        p.z += dz * (1 - Math.exp(-dt * 3.5));
+        // 进攻球员面朝篮筐，防守球员面朝进攻球员
+        const lookX = p.team === 0 ? (c.bx - p.x) : (c.players[i - offCnt].x - p.x);
+        const lookZ = p.team === 0 ? (c.hoopZ - p.z) : (c.players[i - offCnt].z - p.z);
+        p.yaw = Math.atan2(lookX, lookZ);
+
+        let jumpY = 0;
+        const isShooter = (i === 1 && t >= 4.2 && t <= 5.2);
+        if (isShooter) jumpY = Math.sin(((t - 4.2) / 1.0) * Math.PI) * 0.52;
+
+        const rig = p.rig;
+        rig.root.position.set(p.x, Y0 + jumpY, p.z);
+        rig.root.rotation.y = p.yaw;
+        p.stride += dt * 7.2;
+        const ph = p.stride;
+        const moveF = clamp(Math.hypot(dx, dz) * 1.4, 0.25, 1.0);
+
+        if (isShooter) {
+          rig.body.position.y = 0.88;
+          rig.legL.hip.rotation.x = 0.12; rig.legR.hip.rotation.x = 0.12;
+          rig.legL.knee.rotation.x = 0.28; rig.legR.knee.rotation.x = 0.28;
+          // 标准双手高举跳投姿势
+          rig.armL.sh.rotation.x = -2.45; rig.armR.sh.rotation.x = -2.55;
+          rig.armL.el.rotation.x = -0.35; rig.armR.el.rotation.x = -0.30;
+        } else {
+          rig.body.position.y = 0.86 + Math.abs(Math.sin(ph)) * 0.045 * moveF;
+          rig.legL.hip.rotation.x = -Math.sin(ph) * 0.52 * moveF;
+          rig.legR.hip.rotation.x = -Math.sin(ph + Math.PI) * 0.52 * moveF;
+          rig.legL.knee.rotation.x = Math.max(0.18, -Math.cos(ph) * 0.65 * moveF);
+          rig.legR.knee.rotation.x = Math.max(0.18, -Math.cos(ph + Math.PI) * 0.65 * moveF);
+          const isDribbler = (i === 0 && t < 2.2) || (i === 1 && t >= 3.2 && t < 4.2);
+          if (isDribbler) {
+            rig.torso.rotation.x = 0.22;
+            rig.armR.sh.rotation.x = -0.65 + Math.sin(time * 15) * 0.25;
+            rig.armR.el.rotation.x = -0.65;
+            rig.armL.sh.rotation.x = -0.35;
+            rig.armL.el.rotation.x = -0.75;
+          } else if (p.team === 1) {
+            // 防守张臂滑步姿态
+            rig.torso.rotation.x = 0.20;
+            rig.armL.sh.rotation.x = -0.85; rig.armR.sh.rotation.x = -0.85;
+            rig.armL.el.rotation.x = -0.55; rig.armR.el.rotation.x = -0.55;
+          } else {
+            rig.torso.rotation.x = 0.08;
+            rig.armL.sh.rotation.x = Math.sin(ph) * 0.5 * moveF;
+            rig.armR.sh.rotation.x = Math.sin(ph + Math.PI) * 0.5 * moveF;
+            rig.armL.el.rotation.x = -0.55; rig.armR.el.rotation.x = -0.55;
+          }
+        }
+      }
+
+      // 篮球运动轨迹（运球弹跳 / 传球 / 跳投抛物线穿网 / 落地回传）
+      let bx = p0.x, by = Y0 + 0.9, bz = p0.z;
+      if (t < 2.2) {
+        const bounce = Math.abs(Math.sin(t * 7.5));
+        bx = p0.x + Math.sin(p0.yaw) * 0.48 - Math.cos(p0.yaw) * 0.22;
+        bz = p0.z + Math.cos(p0.yaw) * 0.48 + Math.sin(p0.yaw) * 0.22;
+        by = Y0 + 0.16 + bounce * 0.88;
+      } else if (t < 3.2) {
+        const u = (t - 2.2) / 1.0;
+        bx = lerp(p0.x, p1.x, u); bz = lerp(p0.z, p1.z, u);
+        by = Y0 + 1.25 + Math.sin(u * Math.PI) * 0.65;
+      } else if (t < 4.2) {
+        const bounce = Math.abs(Math.sin((t - 3.2) * 7.5));
+        bx = p1.x + Math.sin(p1.yaw) * 0.48 - Math.cos(p1.yaw) * 0.22;
+        bz = p1.z + Math.cos(p1.yaw) * 0.48 + Math.sin(p1.yaw) * 0.22;
+        by = Y0 + 0.16 + bounce * 0.86;
+      } else if (t < 5.6) {
+        const u = (t - 4.2) / 1.4;
+        bx = lerp(p1.x, c.bx, u);
+        bz = lerp(p1.z, c.hoopZ, u);
+        by = lerp(Y0 + 2.15, Y0 + 3.05, u) + Math.sin(u * Math.PI) * 2.15;
+      } else if (t < 6.2) {
+        // 空心入网下落弹地
+        const u = (t - 5.6) / 0.6;
+        bx = c.bx; bz = c.hoopZ;
+        by = lerp(Y0 + 3.05, Y0 + 0.16, u * u);
+      } else {
+        // 篮板回传控卫开启下一回合
+        const u = (t - 6.2) / 1.0;
+        bx = lerp(c.bx, p0.x, u); bz = lerp(c.hoopZ, p0.z, u);
+        by = Y0 + 0.95 + Math.sin(u * Math.PI) * 0.85;
+      }
+      c.ball.position.set(bx, by, bz);
+      c.ball.rotation.x += dt * 6.0;
+      c.bShadow.position.set(bx, Y0 + 0.03, bz);
+      c.bShadow.scale.setScalar(clamp(1.0 - (by - Y0) * 0.12, 0.35, 1.0));
+    }
+  }
+
+  function getState() {
+    return { x: -38, y: Y0 + 0.8, z: CZ - 5.5, yaw: 0.45 };
+  }
+  return { group, applySeason, update, getState, resetToHall };
+}
+
 // ---- 纯 Web Audio API 零依赖燕园环境音（轻风拂柳 + 湖波 + 远钟声）----
 function makeAmbientAudio() {
   let ctx = null, gain = null, filter = null, on = false, bellTimer = 0;

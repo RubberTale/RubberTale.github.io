@@ -138,8 +138,25 @@ body.noui #interiorBar{display:none!important}
 #step{margin-top:12px;font-size:12px;letter-spacing:.2em;color:rgba(235,210,150,.8);height:16px}
 #err{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:72%;padding:16px 20px;background:rgba(60,10,10,.92);border:1px solid #c66;color:#fff;
   font:13px/1.6 monospace;white-space:pre-wrap;z-index:30;display:none;border-radius:4px}
+/* ---------- 学长语音导览栏 ---------- */
+#tourBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:11;width:min(690px,calc(100vw - 328px));
+  background:rgba(13,17,26,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(235,210,150,.46);border-radius:10px;padding:11px 16px 12px;
+  box-shadow:0 14px 40px rgba(0,0,0,.58);display:none}
+#tourBar.show{display:block}
+#tourBar .tb-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+#tourBar .tb-tag{font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(154,44,34,.85);border:1px solid rgba(235,210,150,.45);color:#fff0be;letter-spacing:1px}
+#tourBar .tb-title{font-family:var(--kai);font-size:16px;color:#f8df9c;letter-spacing:.12em;margin-right:auto}
+#tourBar .tb-prog{font-size:11.5px;color:rgba(244,236,220,.72);font-variant-numeric:tabular-nums}
+#tourBar .tb-text{font-size:12.8px;line-height:1.68;color:rgba(248,242,228,.94);margin-bottom:9px;text-align:justify}
+#tourBar .tb-ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#tourBar .tb-ctrl button{padding:5px 10px;font-size:11.5px}
+#tourBar .tb-ctrl button.hi{background:linear-gradient(180deg,rgba(154,44,34,.94),rgba(104,26,20,.94));border-color:rgba(235,210,150,.78);color:#fff4d4}
+#tourBar .tb-ctrl select{background:rgba(20,26,36,.92);color:#f5db98;border:1px solid rgba(235,210,150,.36);border-radius:4px;padding:4px 7px;font-size:11.5px;outline:none;cursor:pointer;max-width:170px}
+#tourBar .tb-status{font-size:11px;color:rgba(235,210,150,.75);margin-left:auto}
+body.noui #tourBar{display:none!important}
 body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #perf,body.noui #panelToggle,body.noui #map,body.noui #mapShow{display:none!important}
-@media (max-width:760px){#panel{width:238px}#title h1{font-size:30px}#card{width:calc(100% - 28px);left:14px}#hint{display:none}#map{left:12px;bottom:12px;width:208px}}
+@media (max-width:760px){#panel{width:238px}#title h1{font-size:30px}#card{width:calc(100% - 28px);left:14px}#hint{display:none}#map{left:12px;bottom:12px;width:208px}#tourBar{width:calc(100vw - 24px);bottom:12px;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -194,10 +211,17 @@ body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #per
       <button id="btnWalk">步入燕园</button>
       <button id="btnTour">自动巡礼</button>
       <button id="btnHome">全校鸟瞰</button>
+      <button id="btnGuide" style="grid-column:1 / -1">🎙️ 学长语音导览（南门进 → 西门出）</button>
     </div>
-    <div class="grid" style="margin-top:6px">
+    <div class="grid g3" style="margin-top:6px">
       <button id="btnStudent">自习女生</button>
       <button id="btnCyclist">骑车男生</button>
+      <button id="btnDiner">食堂干饭</button>
+    </div>
+    <div class="grid g3" style="margin-top:6px">
+      <button id="btnClassroom">二教自习</button>
+      <button id="btnSoccer">一体踢球</button>
+      <button id="btnBasketball">二体篮球</button>
     </div>
     <div class="grid g3" style="margin-top:6px">
       <button id="btnLibInterior">图书馆内景</button>
@@ -242,6 +266,25 @@ body.noui #panel,body.noui #card,body.noui #hint,body.noui #title,body.noui #per
   <div class="btns" id="cardInteriorRow" style="margin-top:6px;display:none"><button id="cardInterior" class="on">步入图书馆东楼内景</button></div>
 </div>
 <div id="interiorBar"></div>
+
+<div id="tourBar">
+  <div class="tb-head">
+    <span class="tb-tag">🎙️ 燕园学长导览</span>
+    <span class="tb-title" id="tbTitle">南校门入园</span>
+    <span class="tb-prog" id="tbProg">1 / 15</span>
+  </div>
+  <div class="tb-text" id="tbText"></div>
+  <div class="tb-ctrl">
+    <button id="tbPrev">⏮ 上一站</button>
+    <button id="tbPause">⏸ 暂停</button>
+    <button id="tbNext" class="hi">⏭ 下一站</button>
+    <select id="tbSelect" title="跳转站点"></select>
+    <button id="tbReplay">🔁 重播</button>
+    <button id="tbMute">🔊 声音开</button>
+    <button id="tbExit">✕ 退出</button>
+    <span class="tb-status" id="tbStatus"></span>
+  </div>
+</div>
 
 <div id="map" class="hidden">
   <div class="mhead">

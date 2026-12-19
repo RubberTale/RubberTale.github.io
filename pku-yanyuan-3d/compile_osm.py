@@ -151,7 +151,7 @@ def classify_building(name, tags, cx, cz, area):
     elif (
         any(k in name for k in [
             '静园', '临湖轩', '德斋', '才斋', '均斋', '备斋', '全斋', '健斋', '体斋',
-            '北阁', '南阁', '民主楼', '外文楼', '俄文楼', '第一体育馆', '第一教学楼',
+            '北阁', '南阁', '民主楼', '外文楼', '俄文楼', '第一体育馆', '第二体育馆', '第一教学楼',
             '古籍图书馆', '人文学苑', '赛克勒', '朗润', '镜春', '鸣鹤', '亭', '轩', '故居', '致福', '哲学楼', '亨利', '伟利', '方楼', '红楼',
         ])
         or (-260 <= cx <= 185 and -380 <= cz <= 220 and area < 1600 and not any(m in name for m in ['光华', '法学', '政府', '经济', '理科', '物理', '化学', '生命', '遥感', '生物']))
@@ -166,7 +166,7 @@ def classify_building(name, tags, cx, cz, area):
         if any(k in name for k in ['临湖轩', '伟利', '章桂', '亨利']):
             floors = 1
         elif not floors:
-            if '第一体育馆' in name or '第一教学楼' in name or '古籍' in name or '北阁' in name or '南阁' in name or '民主' in name or '外文' in name or '俄文' in name:
+            if '第一体育馆' in name or '第二体育馆' in name or '第一教学楼' in name or '古籍' in name or '北阁' in name or '南阁' in name or '民主' in name or '外文' in name or '俄文' in name:
                 floors = 2
             elif area > 500:
                 floors = 2
@@ -193,7 +193,7 @@ def classify_building(name, tags, cx, cz, area):
                 floors = 5
             elif any(k in name for k in ['第三教学楼', '第四教学楼', '英杰', '新太阳', '电化', '教育学院', '蒙民伟', '方李邦琴']):
                 floors = 4
-            elif any(k in name for k in ['食堂', '餐厅', '第二体育馆', '体育中心']):
+            elif any(k in name for k in ['食堂', '餐厅', '体育中心']):
                 floors = 3
             else:
                 floors = 4 if area > 900 else (3 if area > 350 else 2)

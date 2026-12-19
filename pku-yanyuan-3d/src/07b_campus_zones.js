@@ -8,20 +8,17 @@ function buildCampusDetails() {
   const A = G.arch, R = G.roof, M = G.modern, GW = G.glow, S = G.stone;
   const wallC = C('#8a857b'), capC = C(COL.greyRoof);
 
-  // 1. 真实 OpenStreetMap 北大主校区围墙（在校门开口处自动留空）
-  const gateGaps = [[-428, 6, 28], [-420, 185, 20], [512, 283, 26], [498, 507, 24], [159, 900, 24], [-169.5, 907.4, 15], [-350, 768, 20], [291, -274, 18]];
-  for (let i = 0; i < OSM_CAMPUS.length; i++) {
-    const a = OSM_CAMPUS[i], b = OSM_CAMPUS[(i + 1) % OSM_CAMPUS.length];
-    const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const steps = Math.max(2, Math.round(dist / 16));
-    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  // 1. 真实 OpenStreetMap 北大主校区围墙（精确线段-圆解析裁剪，按各校门真实门墩外缘紧贴收口，杜绝门侧大空隙！）
+  function buildWallSeg(x1, z1, x2, z2) {
+    const dist = Math.hypot(x2 - x1, z2 - z1);
+    if (dist < 0.15) return;
+    const steps = Math.max(1, Math.round(dist / 14));
+    const ang = Math.atan2(z2 - z1, x2 - x1);
     for (let s = 0; s < steps; s++) {
-      const tm = (s + 0.5) / steps;
-      const mx = lerp(a[0], b[0], tm), mz = lerp(a[1], b[1], tm);
-      let skip = false;
-      for (const [gx, gz, gr] of gateGaps) { if (Math.hypot(mx - gx, mz - gz) < gr) { skip = true; break; } }
-      if (skip) continue;
-      const segLen = dist / steps + 0.35;
+      const t0 = s / steps, t1 = (s + 1) / steps;
+      const tm = (t0 + t1) * 0.5;
+      const mx = lerp(x1, x2, tm), mz = lerp(z1, z2, tm);
+      const segLen = (dist / steps) + 0.35;
       const wy = terrainH(mx, mz);
       A.push().translate(mx, wy, mz).rotY(-ang);
       A.box(0, 1.5, 0, segLen, 3.2, 0.55, wallC);
@@ -29,6 +26,72 @@ function buildCampusDetails() {
       R.box(0, 3.2, 0, segLen + 0.1, 0.32, 0.82, capC);
       A.pop(); R.pop();
     }
+  }
+  function clipSegByGaps(ax, az, bx, bz, gaps) {
+    const dx = bx - ax, dz = bz - az;
+    const A2 = dx * dx + dz * dz;
+    if (A2 < 1e-4) return [];
+    const cuts = [];
+    for (const [gx, gz, r] of gaps) {
+      const B2 = 2 * ((ax - gx) * dx + (az - gz) * dz);
+      const C2 = (ax - gx) * (ax - gx) + (az - gz) * (az - gz) - r * r;
+      const disc = B2 * B2 - 4 * A2 * C2;
+      if (disc <= 0) continue;
+      const sd = Math.sqrt(disc);
+      const t0 = Math.max(0, (-B2 - sd) / (2 * A2));
+      const t1 = Math.min(1, (-B2 + sd) / (2 * A2));
+      if (t1 > t0 + 1e-4) cuts.push([t0, t1]);
+    }
+    if (!cuts.length) return [[0, 1]];
+    cuts.sort((p, q) => p[0] - q[0]);
+    const merged = [cuts[0]];
+    for (let i = 1; i < cuts.length; i++) {
+      const last = merged[merged.length - 1];
+      if (cuts[i][0] <= last[1]) last[1] = Math.max(last[1], cuts[i][1]);
+      else merged.push(cuts[i]);
+    }
+    const keep = [];
+    let cur = 0;
+    for (const [t0, t1] of merged) {
+      if (t0 > cur + 1e-4) keep.push([cur, t0]);
+      cur = Math.max(cur, t1);
+    }
+    if (cur < 1 - 1e-4) keep.push([cur, 1]);
+    return keep;
+  }
+
+  // 半径精确校准至各校门门墩外缘内侧约 0.5~0.8m，令围墙直接咬合门墩砖石内部
+  const gateGaps = [
+    [-428, 6, 10.4],         // 西校门（门宽 ±11.2m）
+    [-419.6, 184.5, 10.2],   // 西侧门（门墩外缘 ±10.9m）
+    [-350.0, 768.0, 8.0],    // 西南门（门墩外缘 ±8.85m）
+    [-169.5, 907.4, 6.4],    // 南一门（门墩外缘 ±6.9m）
+    [159.0, 900.0, 11.1],    // 南校门（门墩外缘 ±11.75m）
+    [498.0, 507.0, 10.5],    // 东南门（门墩外缘 ±11.2m）
+    [487.5, 283.0, 12.6],    // 东校门东墙退界口（对齐 z=270.4..295.5）
+    [293.0, -269.5, 4.5],    // 东北小门（仅留道路净宽）
+  ];
+  for (let i = 0; i < OSM_CAMPUS.length; i++) {
+    const a = OSM_CAMPUS[i], b = OSM_CAMPUS[(i + 1) % OSM_CAMPUS.length];
+    const spans = clipSegByGaps(a[0], a[1], b[0], b[1], gateGaps);
+    for (const [u0, u1] of spans) {
+      buildWallSeg(lerp(a[0], b[0], u0), lerp(a[1], b[1], u0), lerp(a[0], b[0], u1), lerp(a[1], b[1], u1));
+    }
+  }
+  // 补齐退界/转角偏移校门的衔接翼墙：
+  // (a) 东校门退界南北翼墙（把 x≈487 东墙无缝接到 x=512 东校门南北石门墩）
+  buildWallSeg(486.7, 270.4, 512.0, 270.4);
+  buildWallSeg(486.3, 295.5, 512.0, 295.5);
+  // (b) 东南门短回墙（桥接 2m 东西偏移直插南北门墩）
+  buildWallSeg(500.1, 496.7, 498.0, 497.2);
+  buildWallSeg(501.3, 517.0, 498.0, 516.6);
+  // (c) 西南门南角短接墙（衔接西墙转角与西南门南墩）
+  buildWallSeg(-345.7, 774.7, -349.3, 775.4);
+  // (d) 东北小门双侧简洁青石门墩收头
+  for (const [px, pz] of [[288.6, -269.1], [297.4, -269.9]]) {
+    const py = terrainH(px, pz);
+    A.box(px, py + 1.85, pz, 1.15, 3.7, 1.15, wallC);
+    S.box(px, py + 3.82, pz, 1.38, 0.28, 1.38, _stone);
   }
 
   // 2. 燕南园（50~66号历史建筑群、北京西郊虎皮石矮墙、乾隆花神庙碑与无大门自然坡道入口）已移至 buildYannanyuan() 实景精雕

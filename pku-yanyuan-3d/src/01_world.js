@@ -77,6 +77,7 @@ const FLATS = [
   { x: 457, z: 669, hw: 56, hd: 64, h: 1.2 },    // 邱德拔体育馆
   { x: -135, z: 745, hw: 255, hd: 145, h: 1.15 },// 南区宿舍（28~48楼）与食堂区
   { x: 214, z: -67, hw: 74, hd: 84, h: 1.2 },    // 第一体育馆与一体体育场（东操场，绝对水平）
+  { x: -138, z: 435, hw: 124, hd: 22, h: 1.15 }, // 第二体育馆、二体篮球场与西侧二体网球场（绝对水平）
   { x: 335, z: -115, hw: 85, hd: 145, h: 1.2 },  // 东北学院区（光华2号楼/法学院/政管/经院）
   { x: -342, z: 375, hw: 65, hd: 125, h: 1.2 },  // 勺园区
 ];
@@ -174,6 +175,41 @@ const LM = [
     desc: '位于北京大学图书馆正北侧、未名湖南坡的经典教学楼（紧邻西侧古籍图书馆）。始建于上世纪五十年代，红墙大屋顶古朴庄重，是无数北大人大一第一堂课的起点。',
   },
   {
+    id: 'wenshilou', name: '文史楼', major: false, college: true, x: 182, z: 273, y: 20,
+    cam: [132, 34, 318], look: [182, 8, 273], walk: [136, 273, -Math.PI / 2],
+    desc: '建于 1950 年代的经典红砖灰瓦四层大屋顶建筑，坐落于图书馆正东、理教正西，曾长期作为文史哲等基础院系教学与办公主楼，是燕园红砖建筑群的代表。',
+  },
+  {
+    id: 'dixuelou', name: '地学楼', major: false, college: true, x: 183, z: 324, y: 20,
+    cam: [134, 34, 366], look: [183, 8, 324], walk: [136, 324, -Math.PI / 2],
+    desc: '位于文史楼正南、老化学楼正北的 1950 年代红砖灰瓦四层历史院楼，长期承载北京大学地球与空间科学相关教学科研。',
+  },
+  {
+    id: 'laohuaxue', name: '老化学楼', major: false, college: true, x: 185, z: 367, y: 20,
+    cam: [134, 34, 408], look: [185, 8, 367], walk: [136, 367, -Math.PI / 2],
+    desc: '坐落于地学楼正南、光华 1 号楼正北的 1950 年代红砖灰瓦四层老化学楼，见证了北大化学学科的辉煌岁月。',
+  },
+  {
+    id: 'laoshengwu', name: '老生物楼', major: false, college: true, x: 177, z: 236, y: 20,
+    cam: [128, 34, 276], look: [177, 8, 236], walk: [132, 236, -Math.PI / 2],
+    desc: '位于文史楼正北、生物标本馆正南的 1950 年代红砖灰瓦四层建筑，与文史楼、地学楼、老化学楼南北一字排开，构成图书馆东侧经典红砖学术群落。',
+  },
+  {
+    id: 'biaobenguan', name: '生物标本馆', major: false, college: true, x: 165, z: 196, y: 18,
+    cam: [122, 30, 238], look: [165, 7, 196], walk: [130, 200, -Math.PI / 2],
+    desc: '坐落于一教正东、老生物楼正北的北京大学生物标本馆，馆藏丰富的动植物与古生物教学科研标本。',
+  },
+  {
+    id: 'yaoganlou', name: '遥感楼', major: false, college: true, x: 253, z: 168, y: 20,
+    cam: [210, 34, 212], look: [253, 8, 168], walk: [236, 186, -0.4],
+    desc: '位于老生物楼东北、吕志和楼正北的北京大学遥感与地理信息系统研究所大楼。',
+  },
+  {
+    id: 'zhexuelou', name: '哲学楼', major: false, college: true, x: 47, z: 413, y: 18,
+    cam: [8, 30, 452], look: [47, 8, 413], walk: [47, 442, Math.PI],
+    desc: '坐落于图书馆正南、燕南美食正北的经典灰瓦大屋顶老建筑，曾长期为北京大学哲学系与宗教文化研究重镇。',
+  },
+  {
     id: 'library', name: '北京大学图书馆', major: true, x: 52, z: 307, y: 31,
     cam: [164, 21, 299], look: [68, 12.5, 307], walk: [115, 307, Math.PI / 2],
     desc: '“一塔湖图”之“图”，1998年百年校庆之际落成东楼新馆（关肇邺院士主持设计），与西侧1975年三翼旧馆合璧。主楼冠宏伟浅灰筒瓦歇山大屋顶与内卷大吻兽，悬邓小平题黑底金字巨匾，弧拱门廊十级大台阶两侧蹲踞一对百年校庆青石雄狮；南北两侧以架空透空连廊衔接四角攒尖顶、空间相对独立的北阁（北配楼·科学报告厅）与南阁（南配楼·和声厅）。',
@@ -219,32 +255,47 @@ const LM = [
     desc: '光华管理学院1号楼（光华老楼），位于百周年纪念讲堂东北、图书馆东南。标志性的凹字形建筑主体，西向开口庭院（豁口）正对百周年纪念讲堂与图书馆中轴方向。',
   },
   {
-    id: 'jingji', name: '经济学院', major: true, college: true, x: 277, z: -248, y: 26,
+    id: 'jingji', name: '经济学院', major: true, era: 'modern', college: true, x: 277, z: -248, y: 26,
     cam: [188, 48, -172], look: [277, 13, -248], walk: [242, -238, -Math.PI / 2],
     desc: '北京大学经济学院大楼（孝义金晖楼），矗立于燕园东北部社科学术核心区（光华2号楼正北、李兆基人文学苑正东、校医院西侧）。溯源1912年北大经济学门，是中国高等院校中最早建立的专门经济学系科。',
   },
   {
-    id: 'guanghua', name: '光华管理学院（2号楼）', major: false, college: true, x: 312, z: -108, y: 22,
+    id: 'guanghua', name: '光华管理学院（2号楼）', major: false, era: 'modern', college: true, x: 312, z: -108, y: 22,
     cam: [222, 46, -42], look: [315, 11, -112], walk: [268, -95, -Math.PI / 2],
     desc: '坐落于燕园东北部、一体东操场东北侧的光华管理学院新楼群（含阿里巴巴报告厅与2号楼），北接经济学院，东邻政府管理学院，南连法学院。',
   },
   {
-    id: 'faxue', name: '法学院（凯原楼·陈明楼）', major: false, college: true, x: 335, z: 12, y: 23,
+    id: 'faxue', name: '法学院（凯原楼·陈明楼）', major: false, era: 'modern', college: true, x: 335, z: 12, y: 23,
     cam: [245, 44, 72], look: [338, 11, 5], walk: [298, 18, -Math.PI / 2],
     desc: '位于一体东操场正东侧的法学院建筑群，由南侧法学院凯原楼（含法学图书馆、模拟法庭）与北侧陈明楼南北呼应组成，传承自1904年京师大学堂法律学门。',
   },
   {
-    id: 'zhengguan', name: '政府管理学院（廖凯原楼）', major: false, college: true, x: 416, z: -122, y: 24,
+    id: 'yifu_law', name: '法学楼（逸夫一楼·理科五号楼）', major: false, college: true, x: 426, z: 555, y: 22,
+    cam: [345, 42, 608], look: [426, 11, 555], walk: [375, 558, -Math.PI / 2],
+    desc: '1993年4月3日由邵逸夫先生捐资落成，原称“逸夫一楼”（老法学楼），坐落于燕园东侧、东南门内西南、第四教学楼东北与邱德拔体育馆正北。1993至2009年间长期作为北京大学法律学系（法学院）教学与办公主楼；2010年法学院搬至未名湖东岸凯原楼与陈明楼后，老楼仍矗立东侧原址，现编号「理科五号楼」，由马克思主义学院、中国社会科学调查中心等院系与科研机构使用。',
+  },
+  {
+    id: 'waiwenlou', name: '外文楼（原穆楼）', major: false, college: true, x: -322, z: -44, y: 18,
+    cam: [-322, 26, 18], look: [-322, 8, -44], walk: [-322, -16, Math.PI],
+    desc: '矗立于办公楼（贝公楼）西北侧、民主楼西南侧的燕京大学古典复兴名楼（原名“穆楼”），建于1920年代。汉白玉高台基上粉墙红柱、和玺彩画斗拱、朱红格扇花窗与巍峨青灰筒瓦歇山大屋顶交相辉映，尽显中西合璧的古朴书卷气。',
+  },
+  {
+    id: 'decai', name: '德才均备斋（未名湖北岸古建群）', major: false, x: -145, z: -88, y: 16,
+    cam: [-145, 42, 16], look: [-145, 7, -92], walk: [-145, -52, Math.PI],
+    desc: '位于未名湖北岸、临湖凭风的燕京大学传统古建合院群，由德斋、才斋、均斋、备斋四座对称青砖红柱厢楼与北侧主楼及东北坡体斋、健斋组成，灰瓦飞檐倒映碧波，是燕园最具古韵的湖畔天际线。',
+  },
+  {
+    id: 'zhengguan', name: '政府管理学院（廖凯原楼）', major: false, era: 'modern', college: true, x: 416, z: -122, y: 24,
     cam: [332, 52, -45], look: [416, 12, -122], walk: [378, -115, -Math.PI / 2],
     desc: '位于光华管理学院2号楼与法学院陈明楼正东、校医院正南的宏伟现代院楼（廖凯原楼），承载政治学、公共管理与区域经济学教学科研。',
   },
   {
-    id: 'renwen', name: '人文学苑（中文·历史·哲学）', major: false, college: true, x: 162, z: -262, y: 15,
+    id: 'renwen', name: '人文学苑（中文·历史·哲学）', major: false, era: 'modern', college: true, x: 162, z: -262, y: 15,
     cam: [92, 40, -182], look: [165, 6, -268], walk: [128, -245, -Math.PI / 2],
     desc: '坐落于未名湖东北、朗润园东侧与经济学院西侧的李兆基人文学苑古典灰瓦合院群，汇聚北京大学中国语言文学系、历史学系与哲学系（宗教学系）三大文科重镇。',
   },
   {
-    id: 'waiyuan', name: '外国语学院', major: false, college: true, x: 253, z: -364, y: 19,
+    id: 'waiyuan', name: '外国语学院', major: false, era: 'modern', college: true, x: 253, z: -364, y: 19,
     cam: [178, 42, -296], look: [253, 9, -364], walk: [222, -355, -Math.PI / 2],
     desc: '位于经济学院大楼正北、人文学苑东北的外国语学院新楼，与未名湖西岸历史悠久的外文楼遥相呼应，涵盖数十种东方与西方语言文学学科。',
   },
@@ -259,17 +310,17 @@ const LM = [
     desc: '坐落于未名湖南岸、静园草坪正北端的经典大屋顶古典院楼（俄文楼），今为北京大学元培学院（博雅通识教育本科院系）办公与教学核心所在。',
   },
   {
-    id: 'xinchuan', name: '新闻与传播学院（蒙民伟楼）', major: false, college: true, x: 185, z: 843, y: 19,
+    id: 'xinchuan', name: '新闻与传播学院（蒙民伟楼）', major: false, era: 'modern', college: true, x: 185, z: 843, y: 19,
     cam: [118, 36, 895], look: [185, 9, 843], walk: [156, 843, -Math.PI / 2],
     desc: '位于校园南门东侧、五四体育场西南侧的蒙民伟楼，为北京大学新闻与传播学院院楼，北邻方李邦琴楼与教育学院，传承蔡元培先生倡导的新闻学研究会文脉。',
   },
   {
-    id: 'xinguan', name: '信管系 · 对外汉语（方李邦琴楼）', major: false, college: true, x: 179, z: 743, y: 19,
+    id: 'xinguan', name: '信管系 · 对外汉语（方李邦琴楼）', major: false, era: 'modern', college: true, x: 179, z: 743, y: 19,
     cam: [112, 36, 795], look: [179, 9, 743], walk: [150, 743, -Math.PI / 2],
     desc: '位于五四体育中心看台西侧、蒙民伟楼与教育学院之间的方李邦琴楼，为信息管理系与对外汉语教育学院共同院楼。',
   },
   {
-    id: 'jiaoyu', name: '教育学院', major: false, college: true, x: 172, z: 632, y: 21,
+    id: 'jiaoyu', name: '教育学院', major: false, era: 'modern', college: true, x: 172, z: 632, y: 21,
     cam: [108, 38, 682], look: [172, 10, 632], walk: [146, 632, -Math.PI / 2],
     desc: '位于新太阳学生中心东侧、农园食堂正西侧、五四路沿线的教育学院大楼，南接方李邦琴楼与蒙民伟楼构成五四路西侧社科院系走廊。',
   },
@@ -289,12 +340,12 @@ const LM = [
     desc: '位于英杰交流中心正东、东门南侧的理科二号楼（逸夫苑）及紧邻的理科三号/五号楼群，承载物理学院、地球与空间科学学院、城市与环境学院等核心理工院系。',
   },
   {
-    id: 'shengke', name: '生命科学学院（金光楼）', major: false, college: true, x: 417, z: 245, y: 21,
+    id: 'shengke', name: '生命科学学院（金光楼）', major: false, era: 'modern', college: true, x: 417, z: 245, y: 21,
     cam: [338, 42, 305], look: [417, 10, 245], walk: [376, 268, -1.3],
     desc: '位于东校门内北侧的生命科学学院大楼（金光生命科学大楼）与西侧吕志和楼，南临东门主干道与理教，是现代生物科学与交叉学科研究重镇。',
   },
   {
-    id: 'huanjing', name: '环境学院 · 微纳电子大厦', major: false, college: true, x: 412, z: 14, y: 22,
+    id: 'huanjing', name: '环境学院 · 微纳电子大厦', major: false, era: 'modern', college: true, x: 412, z: 14, y: 22,
     cam: [326, 46, 82], look: [408, 11, 14], walk: [348, 22, -Math.PI / 2],
     desc: '位于法学院凯原楼东侧的微纳电子大厦（集成电路学院）与环境科学与工程学院大楼（刘水楼），构成燕园东侧中段的前沿工科与环境科学集群。',
   },
@@ -389,7 +440,7 @@ const LM = [
     desc: '位于第二体育馆西侧、勺园东南的清真风味餐厅，羊肉串与面食口碑极佳。',
   },
   {
-    id: 'hospital', name: '北京大学校医院', major: true, x: 374, z: -230, y: 20,
+    id: 'hospital', name: '北京大学校医院', major: true, era: 'modern', x: 374, z: -230, y: 20,
     cam: [285, 44, -162], look: [374, 10, -230], walk: [322, -215, -1.2],
     desc: '位于燕园东北角、政府管理学院（廖凯原楼）北侧、经济学院东侧的综合校园医院（毗邻成府园食堂与小东门），守护全校师生健康。',
   },
@@ -399,9 +450,14 @@ const LM = [
     desc: '位于百周年纪念讲堂正南、新太阳学生中心门前的传奇文化广场。朱红廊柱灰瓦宣传长廊见证了数代北大学子的社团百团大战、学术海报与青春呐喊。',
   },
   {
-    id: 'erti', name: '第二体育馆（二体）', major: false, x: -132, z: 429, y: 15,
-    cam: [-192, 36, 488], look: [-132, 7, 429], walk: [-132, 456, Math.PI],
-    desc: '位于静园草坪正南、燕南园西北的经典灰瓦坡顶体育馆，东西两侧环绕二体篮球场与二体网球场，是日常羽毛球、网球与体能课的核心场馆。',
+    id: 'erti', name: '第二体育馆（二体）', major: false, x: -127, z: 431, y: 15,
+    cam: [-168, 22, 476], look: [-127, 8.5, 431], walk: [-127, 456, Math.PI],
+    desc: '建于 1927 年燕京大学时期，原称女子体育馆（鲍氏体育馆），由建筑师亨利·墨菲团队主持设计，与北侧静园草坪及六院遥相呼应、南依燕南园。青灰清水砖墙配朱红通天大柱、青绿蓝金和玺彩画额枋与巍峨灰筒瓦歇山大屋顶，是中西合璧燕园古典复兴建筑的代表；东侧为二体篮球场，西侧紧邻四片二体网球场。',
+  },
+  {
+    id: 'erti_tennis', name: '二体网球场', major: false, x: -212, z: 435, y: 10,
+    cam: [-212, 34, 488], look: [-212, 3, 435], walk: [-212, 456, 0],
+    desc: '位于第二体育馆正西侧、静园西南的室外标准网球场群，共有四片并排绿地网球场，配有球网、墨绿围网与夜场照明灯柱。',
   },
   {
     id: 'weimingshi', name: '未名湖题字石 · 蔡元培像', major: false, x: -178, z: -2, y: 8,
@@ -454,6 +510,16 @@ const LM = [
     desc: '2001 年南墙整治复建之前，位于 38/39 楼与 40/41 楼之间面向海淀路的简朴老小南门，以及门外灯火通明的 90 年代南墙商业街（风入松书店、飞宇网吧、旧书复印社与小南门小吃摊）。',
   },
   {
+    id: 'old_hospital', name: '老校医院 (90s)', major: true, era: '90s', x: -168, z: 593, y: 15,
+    cam: [-194, 22, 628], look: [-168, 6, 593], walk: [-168, 612, 0],
+    desc: '90 年代坐落于学五食堂东北角的老校医院：三层米灰抹灰红砖勒脚门诊病房楼、青灰双坡瓦顶、门厅大红十字急诊雨棚与院前车棚，陪伴了一代北大学子的感冒发烧与体检记忆。',
+  },
+  {
+    id: 'old_bathhouse', name: '大澡堂 · 老浴室 (90s)', major: true, era: '90s', x: -182, z: 636, y: 14,
+    cam: [-222, 20, 642], look: [-182, 5.5, 636], walk: [-206, 636, -Math.PI / 2],
+    desc: '正对学五食堂东门的 90 年代燕园大澡堂（老浴室）：红砖主浴厅、顶部冒着水汽的通长气楼天窗、男女分口门厅与买澡票窗口，东侧矗立着 20 米高红砖锅炉房大烟囱与打开水水台。',
+  },
+  {
     id: 'dongmen', name: '东校门', major: false, x: 512, z: 283, y: 12,
     cam: [572, 24, 308], look: [506, 6, 283], walk: [480, 283, -Math.PI / 2],
     desc: '面对中关村北大街的东校门，门外紧邻地铁4号线北京大学东门站，入校西行直通理教、文史楼与图书馆。',
@@ -467,5 +533,6 @@ const LM = [
 
 const TOUR_IDS = ['ximen', 'bangong', 'weiming', 'island', 'boya', 'yiti', 'yijiao', 'library', 'jingyuan', 'baijiang', 'yannan', 'jingji', 'erjiao', 'nongyuan', 'wusi', 'qiudeba', 'hospital', 'langrun'];
 const QUICK_VIEWS = ['ximen', 'bangong', 'weiming', 'boya', 'xiaoshiguan', 'yijiao', 'library', 'jingyuan', 'baijiang', 'sanjiaodi', 'yannan', 'erjiao', 'nongyuan', 'jiayuan', 'wusi', 'qiudeba', 'hospital', 'cervantes'];
-const ERA90S_VIEWS = ['dafanting', 'sanjiaodi', 'boshi', 'kangbosi', 'xiaonanmen', 'ximen', 'bangong', 'weiming', 'boya', 'yijiao', 'library', 'jingyuan', 'yannan', 'xueyi', 'xuewu', 'wusi', 'yiti', 'cervantes'];
+const ERA90S_VIEWS = ['dafanting', 'sanjiaodi', 'boshi', 'kangbosi', 'old_bathhouse', 'old_hospital', 'xiaonanmen', 'ximen', 'bangong', 'weiming', 'boya', 'yijiao', 'library', 'jingyuan', 'yannan', 'xueyi', 'xuewu', 'wusi'];
 const COLLEGE_VIEWS = ['jingji', 'guanghua1', 'guanghua', 'faxue', 'zhengguan', 'guoguan', 'renwen', 'yuanpei', 'waiyuan', 'langrun', 'xinchuan', 'xinguan', 'jiaoyu', 'kaogu', 'shuxue', 'wuli', 'shengke', 'huanjing'];
+const ERA90S_COLLEGE_VIEWS = ['yifu_law', 'waiwenlou', 'guanghua1', 'yuanpei', 'langrun', 'kaogu', 'guoguan', 'shuxue', 'wuli', 'wenshilou', 'dixuelou', 'laohuaxue', 'laoshengwu', 'zhexuelou'];

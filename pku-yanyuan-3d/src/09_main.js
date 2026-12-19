@@ -152,6 +152,65 @@ async function main() {
   scene.add(campusStudent.group);
   const campusCyclist = makeCampusCyclist();
   scene.add(campusCyclist.group);
+  const campusDiner = makeCampusDiner();
+  scene.add(campusDiner.group);
+  const classroomStudent = makeClassroomStudent();
+  scene.add(classroomStudent.group);
+  const yitiSoccer = makeYitiSoccerPlayers();
+  scene.add(yitiSoccer.group);
+  const ertiBasketball = makeErtiBasketballPlayers();
+  scene.add(ertiBasketball.group);
+
+  const ACTORS = {
+    student: {
+      obj: campusStudent, btn: 'btnStudent',
+      label: '自习女生（百讲 → 图书馆）',
+      name: '赶去自习的北大女生',
+      desc: '背着双肩包、怀抱教材与笔记本，正从百周年纪念讲堂外广场快步赶往北京大学图书馆东门上自习。可拖动 360° 环视或滚轮拉近细看造型与步态。',
+      flyBtn: '从百讲重新出发', enterBtn: '步入身旁同行',
+      yawOff: -1.38, dist: 5.6, pitch: 0.20, lookH: 1.02, ahead: -2.4, side: 2.0,
+    },
+    cyclist: {
+      obj: campusCyclist, btn: 'btnCyclist',
+      label: '骑车男生（百讲—图书馆—理教—二教环线）',
+      name: '骑行燕园的北大男生',
+      desc: '背着双肩包骑着校园通勤单车，沿百讲东侧—图书馆东门—文史楼—理教—二教林荫主路穿行赶课。可拖动 360° 环视或滚轮拉近细看车轮转动、踩踏联动与弯道压弯。',
+      flyBtn: '从百讲旁重新出发', enterBtn: '步入路旁观车',
+      yawOff: -1.12, dist: 6.0, pitch: 0.21, lookH: 1.12, ahead: 4.2, side: -3.0,
+    },
+    diner: {
+      obj: campusDiner, btn: 'btnDiner',
+      label: '干饭学生（三角地 → 农园食堂）',
+      name: '奔向农园食堂吃饭的学生',
+      desc: '胸前挂着校园一卡通、手拎帆布袋与保温杯，下课后从百讲南三角地沿农园北路轻快赶往农园食堂干饭。',
+      flyBtn: '从三角地重新出发', enterBtn: '步入身旁同行',
+      yawOff: -1.28, dist: 5.8, pitch: 0.20, lookH: 1.05, ahead: -2.4, side: 2.2,
+    },
+    classroom: {
+      obj: classroomStudent, btn: 'btnClassroom',
+      label: '教室自习生（理教西路 → 二教）',
+      name: '背书包去二教自习的学生',
+      desc: '背着墨绿双肩书包、戴着眼镜、臂弯夹着厚重教材，沿理教—二教林荫路稳步走向第二教学楼（李兆基楼）西主入口自习。',
+      flyBtn: '从理教南重新出发', enterBtn: '步入身旁同行',
+      yawOff: -1.25, dist: 5.8, pitch: 0.20, lookH: 1.05, ahead: -2.4, side: 2.2,
+    },
+    soccer: {
+      obj: yitiSoccer, btn: 'btnSoccer',
+      label: '一体绿茵场 5v5 足球赛',
+      name: '一体体育场踢球的同学们',
+      desc: '第一体育馆东侧绿茵场上，红蓝两队十名同学正展开激烈 5v5 足球对抗，传切配合、边路传中、门将扑救与大脚反击轮番上演。',
+      flyBtn: '重置开球视角', enterBtn: '步入场边观赛',
+      yawOff: -0.95, dist: 24.0, pitch: 0.42, lookH: 0.8, ahead: -12.0, side: 10.0,
+    },
+    basketball: {
+      obj: ertiBasketball, btn: 'btnBasketball',
+      label: '二体篮球场 3v3 & 2v2 对抗赛',
+      name: '二体篮球场打篮球的同学们',
+      desc: '第二体育馆东侧两片标准室外篮球场上，同学们正热火朝天地进行 3v3 与 2v2 斗牛对抗，运球变向、分球策应与跳投空心入网一气呵成；西侧即紧邻四片二体网球场。',
+      flyBtn: '重置观赛视角', enterBtn: '步入场边观赛',
+      yawOff: -0.75, dist: 18.5, pitch: 0.40, lookH: 1.1, ahead: -9.5, side: 8.5,
+    },
+  };
   const libInterior = makeLibraryInterior();
   scene.add(libInterior.group);
   const jiayuanInterior = makeJiayuanInterior();
@@ -179,6 +238,8 @@ async function main() {
     },
   };
   const ambientAudio = makeAmbientAudio();
+  const tourGuide = makeYanyuanTourGuide();
+  scene.add(tourGuide.group);
 
   // ---- 灯光系统 ----
   const hemi = new THREE.HemisphereLight('#b0cef0', '#6a654f', 1.1);
@@ -237,12 +298,26 @@ async function main() {
     era90sGroup.visible = (curEra === '90s');
     // 自习女生攀登 1998 图书馆东门十级台阶，90 年代模式隐藏以避免悬空
     campusStudent.group.visible = (curEra === 'modern');
+    campusDiner.group.visible = (curEra === 'modern');
+    classroomStudent.group.visible = (curEra === 'modern');
     document.querySelectorAll('[data-era]').forEach((b) => b.classList.toggle('on', b.dataset.era === curEra));
     const ts = $('titleSub');
     if (ts) ts.textContent = curEra === '90s' ? '一塔湖图 · 1990s 老燕园怀旧复原' : '一塔湖图 · 今日燕园全校 3D 盛景';
     const ed = $('eraDesc');
-    if (ed) ed.textContent = curEra === '90s' ? '1990s 怀旧 · 大饭厅/老三角地/博实/康博斯/小南门' : '今日实景 · 含百讲/校史馆/家园';
+    if (ed) ed.textContent = curEra === '90s' ? '1990s 怀旧 · 大饭厅/澡堂/老校医院/博实/康博斯' : '今日实景 · 含百讲/校史馆/家园';
     if (typeof renderQuickTab === 'function') renderQuickTab(activeTab);
+    if (typeof miniMap !== 'undefined' && miniMap.setEra) miniMap.setEra(curEra);
+    if (typeof labelNodes !== 'undefined') {
+      for (const n of labelNodes) {
+        if (n.l.id === 'sanjiaodi') {
+          const p = n.el.querySelector('.plaque');
+          if (p) p.textContent = curEra === '90s' ? '老三角地' : '三角地 · 新太阳';
+        } else if (n.l.id === 'yifu_law') {
+          const p = n.el.querySelector('.plaque');
+          if (p) p.textContent = curEra === '90s' ? '法学楼（逸夫一楼）' : '法学楼（逸夫一楼·理科五号楼）';
+        }
+      }
+    }
   }
   document.querySelectorAll('[data-era]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -268,8 +343,7 @@ async function main() {
   SEASON_U.uSnow.value = curSnow; SEASON_U.uIce.value = curIce;
   SEASON_U.uGColA.value.copy(curGA); SEASON_U.uGColB.value.copy(curGB); SEASON_U.uGColC.value.copy(curGC);
   flora.applySeason(SEASONS[seasonIdx]);
-  campusStudent.applySeason(SEASONS[seasonIdx]);
-  campusCyclist.applySeason(SEASONS[seasonIdx]);
+  for (const a of Object.values(ACTORS)) a.obj.applySeason(SEASONS[seasonIdx]);
 
   function setSeason(idx, instant) {
     seasonIdx = clamp(idx, 0, 3);
@@ -277,8 +351,7 @@ async function main() {
     targetSnow = s.snow; targetIce = s.ice;
     SEASON_U.uSeason.value = seasonIdx;
     flora.applySeason(s);
-    campusStudent.applySeason(s);
-    campusCyclist.applySeason(s);
+    for (const a of Object.values(ACTORS)) a.obj.applySeason(s);
     if (instant) {
       curSnow = targetSnow; curIce = targetIce;
       curGA.set(s.gA); curGB.set(s.gB); curGC.set(s.gC);
@@ -332,10 +405,13 @@ async function main() {
     orb.yaw = Math.atan2(dx, dz);
   }
 
-  let followTarget = null; // 'student' | 'cyclist' | null
+  let followTarget = null; // keyof ACTORS | null
   let interiorMode = null; // 'library' | 'jiayuan' | 'dorm' | null
+  function activeActorCfg() {
+    return ACTORS[followTarget] || ACTORS.student;
+  }
   function activeActor() {
-    return followTarget === 'cyclist' ? campusCyclist : campusStudent;
+    return activeActorCfg().obj;
   }
   function activeInterior() {
     return interiorMode ? INTERIORS[interiorMode] : null;
@@ -388,8 +464,9 @@ async function main() {
     $('btnOrbit').classList.remove('on');
     $('btnWalk').classList.remove('on');
     $('btnTour').classList.remove('on');
-    if ($('btnStudent')) $('btnStudent').classList.remove('on');
-    if ($('btnCyclist')) $('btnCyclist').classList.remove('on');
+    for (const a of Object.values(ACTORS)) {
+      if ($(a.btn)) $(a.btn).classList.remove('on');
+    }
 
     // 动态渲染当前内景底部切换栏
     const bar = $('interiorBar');
@@ -428,24 +505,30 @@ async function main() {
 
   function setMode(m) {
     if (interiorMode) exitInterior(false);
+    if (mode === 'guide' && m !== 'guide') tourGuide.stop();
     mode = m; fly = null;
     if (m !== 'follow') followTarget = null;
     $('btnOrbit').classList.toggle('on', m === 'orbit');
     $('btnWalk').classList.toggle('on', m === 'walk');
     $('btnTour').classList.toggle('on', m === 'tour');
-    if ($('btnStudent')) $('btnStudent').classList.toggle('on', m === 'follow' && followTarget === 'student');
-    if ($('btnCyclist')) $('btnCyclist').classList.toggle('on', m === 'follow' && followTarget === 'cyclist');
+    if ($('btnGuide')) $('btnGuide').classList.toggle('on', m === 'guide');
+    for (const [k, a] of Object.entries(ACTORS)) {
+      if ($(a.btn)) $(a.btn).classList.toggle('on', m === 'follow' && followTarget === k);
+    }
     if (m === 'walk') {
       miniMap.show(true);
       $('hint').innerHTML = '<b>W A S D</b> 漫步燕园 · <b>拖动</b>环顾 · <b>Shift</b> 疾行 · <b>冬季可踏冰未名湖</b>';
+    } else if (m === 'guide') {
+      miniMap.show(false);
+      $('hint').innerHTML = '';
     } else if (m === 'tour') {
       tourT = 0;
       $('hint').innerHTML = '正在自动巡礼燕园胜景 · <b>任意拖动</b>退出巡游';
     } else if (m === 'follow') {
-      const who = followTarget === 'cyclist' ? '骑车男生（百讲—图书馆—理教—二教环线）' : '自习女生（百讲 → 图书馆）';
+      const who = activeActorCfg().label;
       $('hint').innerHTML = `正在跟拍<b>${who}</b> · <b>拖动</b> 360° 环视 · <b>滚轮</b>拉近查看细节`;
     } else {
-      $('hint').innerHTML = '<b>左键拖动</b>旋转 · <b>右键/Shift</b> 平移 · <b>滚轮</b>缩放 · <b>双击地面</b>飞临';
+      $('hint').innerHTML = '<b>左键拖动</b>旋转 · <b>右键/中键/Shift拖动 或 WASD/方向键</b>平移 · <b>滚轮</b>缩放 · <b>双击地面</b>飞临';
     }
   }
 
@@ -481,32 +564,26 @@ async function main() {
     for (const n of labelNodes) n.el.classList.toggle('active', n.l === l);
   }
   function focusActor(kind, instant, resetStart) {
-    const actor = kind === 'cyclist' ? campusCyclist : campusStudent;
+    const cfg = ACTORS[kind] || ACTORS.student;
+    const actor = cfg.obj;
     if (resetStart) actor.resetToHall();
     const st = actor.getState();
     actorCardKind = kind;
     activeLM = null;
     for (const n of labelNodes) n.el.classList.remove('active');
-    if (kind === 'cyclist') {
-      $('cardName').textContent = '骑行燕园的北大男生';
-      $('cardDesc').textContent = '背着双肩包骑着校园通勤单车，沿百讲东侧—图书馆东门—文史楼—理教—二教林荫主路穿行赶课。可拖动 360° 环视或滚轮拉近细看车轮转动、踩踏联动与弯道压弯。';
-      $('cardFly').textContent = '从百讲旁重新出发';
-      $('cardEnter').textContent = '步入路旁观车';
-    } else {
-      $('cardName').textContent = '赶去自习的北大女生';
-      $('cardDesc').textContent = '背着双肩包、怀抱教材与笔记本，正从百周年纪念讲堂外广场快步赶往北京大学图书馆东门上自习。可拖动 360° 环视或滚轮拉近细看造型与步态。';
-      $('cardFly').textContent = '从百讲重新出发';
-      $('cardEnter').textContent = '步入身旁同行';
-    }
+    $('cardName').textContent = cfg.name;
+    $('cardDesc').textContent = cfg.desc;
+    $('cardFly').textContent = cfg.flyBtn;
+    $('cardEnter').textContent = cfg.enterBtn;
     if ($('cardInteriorRow')) $('cardInteriorRow').style.display = 'none';
     cardEl.classList.add('show');
 
     followTarget = kind;
     setMode('follow');
-    const camYaw = kind === 'cyclist' ? (st.yaw - 1.12) : (st.yaw - 1.38);
-    const dist = kind === 'cyclist' ? 6.0 : 5.6;
-    const pitch = kind === 'cyclist' ? 0.21 : 0.20;
-    const lookH = kind === 'cyclist' ? 1.12 : 1.02;
+    const camYaw = st.yaw + cfg.yawOff;
+    const dist = cfg.dist;
+    const pitch = cfg.pitch;
+    const lookH = cfg.lookH;
     const lookPos = [st.x, st.y + lookH, st.z];
     const camPos = [
       st.x + Math.sin(camYaw) * Math.cos(pitch) * dist,
@@ -547,12 +624,12 @@ async function main() {
   let activeTab = P.get('tab') === 'college' ? 'college' : 'scenic';
   function shortBtnLabel(l) {
     const map = {
-      guanghua1: '光华1号楼', guanghua: '光华2号楼', faxue: '法学院', zhengguan: '政府管理学院',
+      guanghua1: '光华1号楼', guanghua: '光华2号楼', faxue: '法学院', yifu_law: '逸夫一楼(法学楼)', waiwenlou: '外文楼', decai: '德才均备斋', zhengguan: '政府管理学院',
       renwen: '李兆基人文学苑', yuanpei: '元培·俄文楼', langrun: '国发院·朗润园',
       xinchuan: '新闻与传播', xinguan: '信管·对外汉语', kaogu: '考古·赛克勒',
       shuxue: '数学·理科一号', wuli: '物理·理科二号', shengke: '生命科学学院', huanjing: '环境·微纳大厦',
       xiaoshiguan: '校史馆', dafanting: '大饭厅(90s)', boshi: '博实商店(90s)',
-      kangbosi: '老学二·康博斯', xiaonanmen: '老小南门(90s)',
+      kangbosi: '老学二·康博斯', old_bathhouse: '大澡堂(90s)', old_hospital: '老校医院(90s)', xiaonanmen: '老小南门(90s)',
     };
     if (map[l.id]) return map[l.id];
     return l.name
@@ -568,10 +645,12 @@ async function main() {
     $('tabScenic').classList.toggle('on', tab === 'scenic');
     $('tabCollege').classList.toggle('on', tab === 'college');
     viewGrid.innerHTML = '';
-    const ids = tab === 'college' ? COLLEGE_VIEWS : (curEra === '90s' ? ERA90S_VIEWS : QUICK_VIEWS);
+    const ids = tab === 'college'
+      ? (curEra === '90s' ? ERA90S_COLLEGE_VIEWS : COLLEGE_VIEWS)
+      : (curEra === '90s' ? ERA90S_VIEWS : QUICK_VIEWS);
     for (const id of ids) {
       const l = LM.find((k) => k.id === id);
-      if (!l) continue;
+      if (!l || (l.era && l.era !== curEra)) continue;
       const btn = document.createElement('button');
       btn.textContent = shortBtnLabel(l);
       btn.addEventListener('click', () => focusLandmark(l, false));
@@ -666,15 +745,18 @@ async function main() {
   const keys = {};
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('pointerdown', (e) => {
+    if (mode === 'guide') return;
     canvas.setPointerCapture(e.pointerId);
-    drag = e.button === 2 || e.shiftKey ? 2 : 1;
+    drag = (e.button === 2 || e.button === 1 || e.shiftKey) ? 2 : 1;
     lx = e.clientX; ly = e.clientY;
-    if (mode === 'tour') setMode('orbit');
+    if (mode === 'tour' || (drag === 2 && mode === 'follow')) setMode('orbit');
     fly = null;
   });
   canvas.addEventListener('pointerup', () => { drag = 0; });
+  canvas.addEventListener('pointercancel', () => { drag = 0; });
+  window.addEventListener('blur', () => { drag = 0; for (const k of Object.keys(keys)) keys[k] = false; });
   canvas.addEventListener('pointermove', (e) => {
-    if (!drag) return;
+    if (!drag || mode === 'guide') return;
     const dx = e.clientX - lx, dy = e.clientY - ly;
     lx = e.clientX; ly = e.clientY;
     if (mode === 'walk') {
@@ -684,7 +766,8 @@ async function main() {
       if (drag === 1) {
         orb.yaw -= dx * 0.0052;
         orb.pitch = clamp(orb.pitch + dy * 0.0046, mode === 'follow' ? 0.04 : 0.06, 1.44);
-      } else if (mode !== 'follow') {
+      } else {
+        if (mode === 'follow') setMode('orbit');
         const pan = orb.dist * 0.0014;
         const cy = Math.cos(orb.yaw), sy = Math.sin(orb.yaw);
         orb.tx = clamp(orb.tx + (-cy * dx - sy * dy) * pan, WORLD.x0, WORLD.x1);
@@ -734,7 +817,11 @@ async function main() {
       $('btnPlay').classList.toggle('on', playing);
     } else if (e.code === 'Escape') {
       if (document.body.classList.contains('noui')) togglePureMode(false);
-      else if (interiorMode) exitInterior(true);
+      else if (mode === 'guide') {
+        const gp = tourGuide.pos;
+        setMode('orbit');
+        syncOrbitFromCamera(new THREE.Vector3(gp.x, terrainH(gp.x, gp.z) + 2, gp.z));
+      } else if (interiorMode) exitInterior(true);
     }
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
@@ -756,8 +843,29 @@ async function main() {
     else walkToSpot(-456, 6, -Math.PI / 2);
   });
   $('btnTour').addEventListener('click', () => setMode('tour'));
-  $('btnStudent').addEventListener('click', () => focusActor('student', false, false));
-  $('btnCyclist').addEventListener('click', () => focusActor('cyclist', false, false));
+  if ($('btnGuide')) $('btnGuide').addEventListener('click', () => {
+    cardEl.classList.remove('show');
+    activeLM = null;
+    actorCardKind = null;
+    for (const n of labelNodes) n.el.classList.remove('active');
+    if (curEra !== 'modern') setEra('modern');
+    setMode('guide');
+    tourGuide.start(0);
+  });
+  if ($('tbPrev')) $('tbPrev').addEventListener('click', () => tourGuide.prev());
+  if ($('tbPause')) $('tbPause').addEventListener('click', () => tourGuide.togglePause());
+  if ($('tbNext')) $('tbNext').addEventListener('click', () => tourGuide.next());
+  if ($('tbSelect')) $('tbSelect').addEventListener('change', (e) => tourGuide.jump(Number(e.target.value)));
+  if ($('tbReplay')) $('tbReplay').addEventListener('click', () => tourGuide.replay());
+  if ($('tbMute')) $('tbMute').addEventListener('click', () => tourGuide.toggleMute());
+  if ($('tbExit')) $('tbExit').addEventListener('click', () => {
+    const gp = tourGuide.pos;
+    setMode('orbit');
+    syncOrbitFromCamera(new THREE.Vector3(gp.x, terrainH(gp.x, gp.z) + 2, gp.z));
+  });
+  for (const [k, a] of Object.entries(ACTORS)) {
+    if ($(a.btn)) $(a.btn).addEventListener('click', () => focusActor(k, false, false));
+  }
   $('btnLibInterior').addEventListener('click', () => enterInterior('library', 'boya'));
   $('btnJiayuanInterior').addEventListener('click', () => enterInterior('jiayuan', 'piano'));
   $('btnDormInterior').addEventListener('click', () => enterInterior('dorm', 'corridor'));
@@ -807,12 +915,11 @@ async function main() {
   $('cardEnter').addEventListener('click', () => {
     if (interiorMode) {
       exitInterior(true);
-    } else if (actorCardKind) {
-      const st = (actorCardKind === 'cyclist' ? campusCyclist : campusStudent).getState();
-      const ahead = actorCardKind === 'cyclist' ? 4.2 : -2.4;
-      const side = actorCardKind === 'cyclist' ? -3.0 : 2.0;
-      const sx = st.x + Math.sin(st.yaw) * ahead + Math.cos(st.yaw) * side;
-      const sz = st.z + Math.cos(st.yaw) * ahead - Math.sin(st.yaw) * side;
+    } else if (actorCardKind && ACTORS[actorCardKind]) {
+      const cfg = ACTORS[actorCardKind];
+      const st = cfg.obj.getState();
+      const sx = st.x + Math.sin(st.yaw) * cfg.ahead + Math.cos(st.yaw) * cfg.side;
+      const sz = st.z + Math.cos(st.yaw) * cfg.ahead - Math.sin(st.yaw) * cfg.side;
       const lookYaw = Math.atan2(sx - st.x, sz - st.z);
       walkToSpot(sx, sz, lookYaw);
     } else if (activeLM && activeLM.walk) {
@@ -916,18 +1023,22 @@ async function main() {
     // 3.5 先推进校园人物，确保跟拍机位零抖动对齐
     campusStudent.update(dt, simT, wind);
     campusCyclist.update(dt, simT);
+    campusDiner.update(dt, simT);
+    classroomStudent.update(dt, simT);
+    yitiSoccer.update(dt, simT);
+    ertiBasketball.update(dt, simT);
 
     // 4. 相机更新
     if (fly) {
       fly.t += dt / fly.dur;
       const e = ease(sat(fly.t));
       if (mode === 'follow') {
-        const isCyc = followTarget === 'cyclist';
-        const st = activeActor().getState();
-        const camYaw = isCyc ? (st.yaw - 1.12) : (st.yaw - 1.38);
-        const dist = isCyc ? 6.0 : 5.6;
-        const pitch = isCyc ? 0.21 : 0.20;
-        const lookH = isCyc ? 1.12 : 1.02;
+        const cfg = activeActorCfg();
+        const st = cfg.obj.getState();
+        const camYaw = st.yaw + cfg.yawOff;
+        const dist = cfg.dist;
+        const pitch = cfg.pitch;
+        const lookH = cfg.lookH;
         fly.l1.set(st.x, st.y + lookH, st.z);
         fly.p1.set(
           st.x + Math.sin(camYaw) * Math.cos(pitch) * dist,
@@ -940,12 +1051,17 @@ async function main() {
       camera.lookAt(lk);
       if (fly.t >= 1) { syncOrbitFromCamera(fly.l1); fly = null; }
     } else if (mode === 'follow') {
-      const st = activeActor().getState();
-      const lookH = followTarget === 'cyclist' ? 1.12 : 1.02;
-      const kF = 1 - Math.exp(-dt * 14);
-      orb.tx = lerp(orb.tx, st.x, kF);
-      orb.ty = lerp(orb.ty, st.y + lookH, kF);
-      orb.tz = lerp(orb.tz, st.z, kF);
+      if (keys.KeyW || keys.KeyS || keys.KeyA || keys.KeyD || keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight) {
+        setMode('orbit');
+      } else {
+        const cfg = activeActorCfg();
+        const st = cfg.obj.getState();
+        const lookH = cfg.lookH;
+        const kF = 1 - Math.exp(-dt * 14);
+        orb.tx = lerp(orb.tx, st.x, kF);
+        orb.ty = lerp(orb.ty, st.y + lookH, kF);
+        orb.tz = lerp(orb.tz, st.z, kF);
+      }
       orbitCamPos(orb, camera.position);
       camera.lookAt(orb.tx, orb.ty, orb.tz);
     } else if (mode === 'walk') {
@@ -974,22 +1090,39 @@ async function main() {
       const cp = Math.cos(walk.pitch), sp = Math.sin(walk.pitch);
       camera.lookAt(walk.x - Math.sin(walk.yaw) * cp * 10, walk.y + sp * 10, walk.z - Math.cos(walk.yaw) * cp * 10);
       if (interiorMode) INTERIORS[interiorMode].obj.updateLights(S.night);
+    } else if (mode === 'guide' && tourGuide.active) {
+      tourGuide.update(dt, simT, camera);
     } else if (mode === 'tour') {
       tourT += dt;
-      const lm = LM.find((k) => k.id === TOUR_IDS[tourIdx % TOUR_IDS.length]);
-      if (tourT < 0.06) {
-        showCard(lm);
-        startFly(lm.cam, lm.look, 2.2);
-      } else if (tourT > 7.2) {
-        tourIdx = (tourIdx + 1) % TOUR_IDS.length;
-        tourT = 0;
-      } else {
-        // 抵达后柔和环绕
-        orb.yaw += dt * 0.085;
-        orbitCamPos(orb, camera.position);
-        camera.lookAt(orb.tx, orb.ty, orb.tz);
+      const eraTour = TOUR_IDS.map((id) => LM.find((k) => k.id === id)).filter((k) => k && (!k.era || k.era === curEra));
+      const lm = eraTour[tourIdx % Math.max(1, eraTour.length)];
+      if (lm) {
+        if (tourT < 0.06) {
+          showCard(lm);
+          startFly(lm.cam, lm.look, 2.2);
+        } else if (tourT > 7.2) {
+          tourIdx = (tourIdx + 1) % eraTour.length;
+          tourT = 0;
+        } else {
+          // 抵达后柔和环绕
+          orb.yaw += dt * 0.085;
+          orbitCamPos(orb, camera.position);
+          camera.lookAt(orb.tx, orb.ty, orb.tz);
+        }
       }
     } else {
+      let mx = 0, mz = 0;
+      if (keys.KeyW || keys.ArrowUp) mz -= 1;
+      if (keys.KeyS || keys.ArrowDown) mz += 1;
+      if (keys.KeyA || keys.ArrowLeft) mx -= 1;
+      if (keys.KeyD || keys.ArrowRight) mx += 1;
+      if (mx || mz) {
+        const l = Math.hypot(mx, mz); mx /= l; mz /= l;
+        const panSpd = clamp(orb.dist * 0.65, 22, 260) * dt;
+        const cy = Math.cos(orb.yaw), sy = Math.sin(orb.yaw);
+        orb.tx = clamp(orb.tx + (cy * mx + sy * mz) * panSpd, WORLD.x0, WORLD.x1);
+        orb.tz = clamp(orb.tz + (-sy * mx + cy * mz) * panSpd, WORLD.z0, WORLD.z1);
+      }
       orbitCamPos(orb, camera.position);
       camera.lookAt(orb.tx, orb.ty, orb.tz);
     }

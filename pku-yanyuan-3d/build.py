@@ -19,6 +19,7 @@ MODULES = [
     '07c_era90s.js',
     '08_flora.js',
     '08b_interiors.js',
+    '09c_tour_guide.js',
     '09_main.js',
     '10_map.js',
 ]

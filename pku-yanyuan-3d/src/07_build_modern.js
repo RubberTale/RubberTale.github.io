@@ -1321,14 +1321,100 @@ function buildYitiField() {
   }
   for (const b of [M, S, GW]) b.pop();
 
-  // 五四篮球场(315,666) & 二体篮球场(-61,432) 篮球架
-  for (const [cx, cz, cnt] of [[315, 666, 4], [-61, 432, 2]]) {
+  // 五四篮球场(315,666) & 二体篮球场(-54,435) 篮球架与标准球场标线
+  const cRim = C('#d95224'), cNet = C('#e8edf0'), cFence = C('#234c38'), cPost = C('#273136');
+  for (const [cx, cz, cnt, spacing, addLines] of [[315, 666, 4, 26, false], [-54, 435, 2, 32, true]]) {
     const cy = terrainH(cx, cz);
+    const ly2 = cy + 0.06;
     for (let i = 0; i < cnt; i++) {
-      const bx = cx + (i - (cnt - 1) / 2) * 26;
-      for (const sz of [-13, 13]) {
-        M.cyl(bx, cy, cz + sz, 0.1, 0.08, 3.2, 6, C('#444b52'));
-        M.box(bx, cy + 3.25, cz + sz - Math.sign(sz) * 0.7, 1.8, 1.1, 0.12, cWhite);
+      const bx = cx + (i - (cnt - 1) / 2) * spacing;
+      for (const sz of [-13.5, 13.5]) {
+        const sgn = Math.sign(sz);
+        M.cyl(bx, cy, cz + sz, 0.11, 0.09, 3.25, 6, C('#444b52'));
+        // 挑臂支架
+        M.box(bx, cy + 3.15, cz + sz - sgn * 0.42, 0.12, 0.14, 0.85, C('#444b52'));
+        // 篮板 + 红框瞄准方框
+        M.box(bx, cy + 3.28, cz + sz - sgn * 0.82, 1.82, 1.08, 0.10, cWhite);
+        M.box(bx, cy + 3.16, cz + sz - sgn * 0.88, 0.62, 0.46, 0.04, cRim);
+        // 橘红篮筐与白篮网
+        const rimZ = cz + sz - sgn * 1.15;
+        M.cyl(bx, cy + 3.00, rimZ, 0.24, 0.24, 0.05, 10, cRim);
+        M.cyl(bx, cy + 2.66, rimZ, 0.14, 0.21, 0.34, 8, cNet);
+      }
+      if (addLines) {
+        // 标准半场与全场白色边线、中线、中圈与三分线
+        M.box(bx, ly2, cz - 13.5, 15.0, 0.03, 0.14, cWhite);
+        M.box(bx, ly2, cz + 13.5, 15.0, 0.03, 0.14, cWhite);
+        M.box(bx - 7.5, ly2, cz, 0.14, 0.03, 27.0, cWhite);
+        M.box(bx + 7.5, ly2, cz, 0.14, 0.03, 27.0, cWhite);
+        M.box(bx, ly2, cz, 15.0, 0.03, 0.14, cWhite);
+        const midC = [];
+        for (let k = 0; k <= 18; k++) { const a = (k / 18) * TAU; midC.push([bx + Math.cos(a) * 1.8, ly2 + 0.02, cz + Math.sin(a) * 1.8]); }
+        M.tube(midC, 0.07, 4, cWhite);
+        // 两端油漆区与三分弧
+        for (const sz of [-13.5, 13.5]) {
+          const sgn = Math.sign(sz);
+          M.box(bx - 2.45, ly2, cz + sz - sgn * 2.9, 0.12, 0.03, 5.8, cWhite);
+          M.box(bx + 2.45, ly2, cz + sz - sgn * 2.9, 0.12, 0.03, 5.8, cWhite);
+          M.box(bx, ly2, cz + sz - sgn * 5.8, 4.9, 0.03, 0.12, cWhite);
+          const arc = [];
+          const rimZ = cz + sz - sgn * 1.15;
+          for (let k = 0; k <= 14; k++) {
+            const a = -Math.PI * 0.44 + (k / 14) * Math.PI * 0.88;
+            arc.push([bx + Math.sin(a) * 6.45, ly2 + 0.02, rimZ - sgn * Math.cos(a) * 6.45]);
+          }
+          M.tube(arc, 0.07, 4, cWhite);
+        }
+      }
+    }
+  }
+
+  // 二体西侧网球场（OSM 实测 x=-258..-165, z=416..455，紧邻第二体育馆正西，4片标准并排网球场 + 球网 + 墨绿围网 + 夜场灯柱）
+  {
+    const tx0 = -211.8, tz0 = 435.6, ty = terrainH(tx0, tz0);
+    const tly = ty + 0.06;
+    const courtXs = [-243.5, -222.5, -201.5, -180.5];
+    for (const cx of courtXs) {
+      // 标准双打外框 (10.97m × 23.77m) 与单打边线 (8.23m)
+      M.box(cx, tly, tz0 - 11.9, 11.0, 0.03, 0.12, cWhite);
+      M.box(cx, tly, tz0 + 11.9, 11.0, 0.03, 0.12, cWhite);
+      M.box(cx - 5.5, tly, tz0, 0.12, 0.03, 23.8, cWhite);
+      M.box(cx + 5.5, tly, tz0, 0.12, 0.03, 23.8, cWhite);
+      M.box(cx - 4.12, tly, tz0, 0.10, 0.03, 23.8, cWhite);
+      M.box(cx + 4.12, tly, tz0, 0.10, 0.03, 23.8, cWhite);
+      // 发球线与中发球线
+      M.box(cx, tly, tz0 - 6.4, 8.24, 0.03, 0.10, cWhite);
+      M.box(cx, tly, tz0 + 6.4, 8.24, 0.03, 0.10, cWhite);
+      M.box(cx, tly, tz0, 0.10, 0.03, 12.8, cWhite);
+      // 球网柱 + 白色网带上沿 + 深色网面
+      M.cyl(cx - 6.0, ty, tz0, 0.06, 0.06, 1.08, 6, cPost);
+      M.cyl(cx + 6.0, ty, tz0, 0.06, 0.06, 1.08, 6, cPost);
+      M.box(cx, ty + 0.96, tz0, 12.0, 0.09, 0.06, cWhite);
+      M.box(cx, ty + 0.48, tz0, 11.9, 0.86, 0.03, C('#222a2e'));
+    }
+    // 外围墨绿球场围网立柱与横杆（东西长 90m × 南北宽 36m，南侧留出入口）
+    const fx0 = -256.8, fx1 = -166.8, fz0 = 417.6, fz1 = 453.6;
+    for (let px = fx0; px <= fx1 + 0.1; px += 9.0) {
+      M.cyl(px, ty, fz0, 0.06, 0.06, 3.6, 5, cFence);
+      if (Math.abs(px - (-211.8)) > 3.5) M.cyl(px, ty, fz1, 0.06, 0.06, 3.6, 5, cFence);
+    }
+    for (let pz = fz0 + 6.0; pz < fz1 - 0.1; pz += 6.0) {
+      M.cyl(fx0, ty, pz, 0.06, 0.06, 3.6, 5, cFence);
+      M.cyl(fx1, ty, pz, 0.06, 0.06, 3.6, 5, cFence);
+    }
+    for (const fy of [1.8, 3.55]) {
+      M.box(tx0, ty + fy, fz0, fx1 - fx0, 0.08, 0.08, cFence);
+      M.box((fx0 + (-215.5)) / 2, ty + fy, fz1, -215.5 - fx0, 0.08, 0.08, cFence);
+      M.box(((-208.0) + fx1) / 2, ty + fy, fz1, fx1 - (-208.0), 0.08, 0.08, cFence);
+      M.box(fx0, ty + fy, tz0, 0.08, 0.08, fz1 - fz0, cFence);
+      M.box(fx1, ty + fy, tz0, 0.08, 0.08, fz1 - fz0, cFence);
+    }
+    // 网球场夜间照明灯杆
+    for (const lx of [-244, -212, -180]) {
+      for (const lz of [fz0 - 0.4, fz1 + 0.4]) {
+        M.cyl(lx, ty, lz, 0.12, 0.08, 8.2, 6, C('#7e858d'));
+        M.box(lx, ty + 8.35, lz, 1.35, 0.38, 0.42, C('#4a5056'));
+        GW.box(lx, ty + 8.2, lz + (lz < tz0 ? 0.25 : -0.25), 1.15, 0.28, 0.12, _coolGlow);
       }
     }
   }

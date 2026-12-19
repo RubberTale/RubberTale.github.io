@@ -240,15 +240,19 @@ function buildAllOsmBuildings() {
     y0 = Math.max(0.6, y0);
 
     const style = B.s;
-    // 燕南园 50~66 号与校史馆交由专属实景函数 1:1 精雕，此处仅注册精确轮廓供林木避让与漫步碰撞
-    if (style === 'yn' || B.n === '校史馆') {
+    // 燕南园 50~66 号、校史馆、第一/第二体育馆、外文楼、未名湖北岸古建群与静园六院交由专属实景函数 1:1 精雕，此处仅注册精确轮廓供林木避让与漫步碰撞
+    const BESPOKE_CN_NAMES = new Set([
+      '校史馆', '第一体育馆', '第二体育馆', '外文楼',
+      '民主楼', '德斋', '才斋', '审计室', '均斋', '备斋', '人事部', '体斋', '健斋',
+    ]);
+    if (style === 'yn' || BESPOKE_CN_NAMES.has(B.n || '') || /^[一二三四五六]院$/.test(B.n || '')) {
       OSM_BLDG_BOXES.push({ o: outer, h: holes, bb });
       WALK.walls.push({ cx: (bb[0] + bb[2]) * 0.5, cz: (bb[1] + bb[3]) * 0.5, hw: (bb[2] - bb[0]) * 0.5 + 0.35, hd: (bb[3] - bb[1]) * 0.5 + 0.35, rot: 0, poly: outer, holes });
       continue;
     }
     // 1998 年后兴建的现代楼宇自动归入 modern 年代层，切换至「90年代燕园」时一键退回历史天际线
     const isModernOnly = (
-      /家园食堂|新太阳|理科教学楼|第二教学楼|英杰|光华管理学院2号楼|光华管理学院$|凯原楼|陈明楼|政府管理学院|经济学院|人文学苑|历史学系|中国语言文学系|哲学系|生命科学学院|吕志和|微纳电子|环境科学|王克桢|方李邦琴|新闻与传播|教育学院|外国语学院|五四体育中心|科维理|廖凯原|农园/.test(B.n || '')
+      /家园食堂|新太阳|理科教学楼|第二教学楼|英杰|光华管理学院2号楼|光华管理学院$|凯原楼|陈明楼|政府管理学院|经济学院|人文学苑|历史学系|中国语言文学系|哲学系|生命科学学院|吕志和|微纳电子|环境科学|王克桢|方李邦琴|新闻与传播|教育学院|外国语学院|五四体育中心|科维理|廖凯原|农园|北京大学校医院/.test(B.n || '')
       || (cx > 265 && cz < 65 && cz > -390 && style === 'mod')
     );
     setBuildEra(isModernOnly ? 'modern' : 'shared');
@@ -266,7 +270,16 @@ function buildAllOsmBuildings() {
 
     const yTop = y0 + 0.65 + H;
     if (style === 'cn') {
-      buildPolyPitchedRoof(outer, holes, yTop, Math.min(3.8, 2.2 + floors * 0.5), 1.15, cRoofGrey);
+      buildPolyPitchedRoof(outer, holes, yTop, Math.min(4.8, 2.8 + floors * 0.6), 1.25, cRoofGrey);
+      // 顺带为其余古典建筑（如全斋、南阁、北阁、俄文楼、临湖轩、一教、古籍馆等）补一条深灰正脊带增强古韵轮廓
+      const bw = bb[2] - bb[0], bd = bb[3] - bb[1];
+      const rh = Math.min(4.8, 2.8 + floors * 0.6);
+      const ridgeC = mulC(cRoofGrey, 0.62);
+      if (bw >= bd && bw > 10 && !(holes && holes.length)) {
+        G.roof.box(cx, yTop + rh + 0.22, cz, Math.max(2, bw - bd * 0.7), 0.36, 0.34, ridgeC);
+      } else if (bd > bw && bd > 10 && !(holes && holes.length)) {
+        G.roof.box(cx, yTop + rh + 0.22, cz, 0.34, 0.36, Math.max(2, bd - bw * 0.7), ridgeC);
+      }
     } else if (style === 'yn') {
       // 燕南园大师小楼：青瓦斜顶 + 民国红砖壁炉烟囱
       buildPolyPitchedRoof(outer, holes, yTop, 2.8, 0.85, cRoofGrey);
@@ -336,6 +349,22 @@ function buildAllOsmBuildings() {
       mountWallPlaque('S', '法学院', yTop - 2.0, 5.2, 1.45, colStyle);
     }
     else if (B.n === '法学院（陈明楼）') mountWallPlaque('W', '法学院 · 陈明楼', yTop - 2.2, 7.0, 1.6, colStyle);
+    else if (B.n === '综合科研1号楼（逸夫楼）') {
+      // 西侧综合科研1号楼仅保留现代蓝牌（老法学楼逸夫一楼实为东侧理科五号楼）
+      setBuildEra('modern');
+      addPlaque('综合科研1号楼（逸夫楼）', -225.2, y0 + 16.0, 470.4, Math.PI, 8.6, 1.65, colStyle);
+      setBuildEra(isModernOnly ? 'modern' : 'shared');
+    }
+    else if (B.n === '理科五号楼') {
+      // 东侧理科五号楼 = 原 1993 逸夫一楼（老法学楼），按年代挂双牌匾
+      setBuildEra('modern');
+      mountWallPlaque('W', '理科五号楼（原逸夫一楼）', yTop - 2.0, 8.6, 1.65, colStyle);
+      mountWallPlaque('N', '理科五号楼（原逸夫一楼）', yTop - 2.0, 8.6, 1.65, colStyle);
+      setBuildEra('era90s');
+      mountWallPlaque('W', '法学楼 · 逸夫一楼', yTop - 2.0, 7.6, 1.65, cnColStyle);
+      mountWallPlaque('N', '法学楼 · 逸夫一楼', yTop - 2.0, 7.6, 1.65, cnColStyle);
+      setBuildEra(isModernOnly ? 'modern' : 'shared');
+    }
     else if (B.n.indexOf('政府管理学院') >= 0) {
       mountWallPlaque('W', '政府管理学院', yTop - 2.2, 7.2, 1.65, colStyle);
       mountWallPlaque('S', '廖凯原楼', yTop - 2.2, 5.6, 1.5, colStyle);
@@ -351,6 +380,10 @@ function buildAllOsmBuildings() {
     else if (B.n === '哲学楼') mountWallPlaque('S', '哲学楼', yTop - 1.1, 4.4, 1.25, cnColStyle);
     else if (B.n === '文史楼') mountWallPlaque('S', '文史楼', yTop - 1.2, 4.4, 1.25, cnColStyle);
     else if (B.n === '地学楼') mountWallPlaque('S', '地学楼', yTop - 1.2, 4.4, 1.25, cnColStyle);
+    else if (B.n === '老化学楼') mountWallPlaque('S', '老化学楼', yTop - 1.2, 4.6, 1.25, cnColStyle);
+    else if (B.n === '老生物楼') mountWallPlaque('S', '老生物楼', yTop - 1.2, 4.6, 1.25, cnColStyle);
+    else if (B.n === '生物标本馆') mountWallPlaque('S', '生物标本馆', yTop - 1.2, 5.2, 1.3, colStyle);
+    else if (B.n === '遥感楼') mountWallPlaque('S', '遥感楼', yTop - 1.2, 4.2, 1.25, colStyle);
     else if (B.n.indexOf('古籍图书馆') >= 0) mountWallPlaque('S', '古籍图书馆', yTop - 1.1, 5.0, 1.3, cnColStyle);
     else if (B.n.indexOf('新闻与传播学院') >= 0) mountWallPlaque('W', '新闻与传播学院', yTop - 1.8, 6.8, 1.55, colStyle);
     else if (B.n.indexOf('方李邦琴楼') >= 0) mountWallPlaque('W', '信管系 · 对外汉语学院', yTop - 1.8, 7.6, 1.55, colStyle);
@@ -362,7 +395,6 @@ function buildAllOsmBuildings() {
     else if (B.n === '理科一号楼') mountWallPlaque('W', '理科一号楼（数学·信科）', yTop - 2.4, 8.4, 1.7, colStyle);
     else if (B.n.indexOf('理科二号楼') >= 0) mountWallPlaque('W', '理科二号楼（物理学院）', yTop - 2.4, 8.2, 1.7, colStyle);
     else if (B.n.indexOf('理科三号楼') >= 0) mountWallPlaque('N', '理科三号楼', yTop - 2.4, 6.2, 1.55, colStyle);
-    else if (B.n === '理科五号楼') mountWallPlaque('W', '理科五号楼', yTop - 2.0, 6.2, 1.55, colStyle);
     else if (B.n === '生命科学学院大楼') {
       mountWallPlaque('S', '生命科学学院', yTop - 1.8, 6.6, 1.55, colStyle);
       mountWallPlaque('W', '金光生命科学大楼', yTop - 1.8, 7.4, 1.55, colStyle);
@@ -392,7 +424,6 @@ function buildAllOsmBuildings() {
     else if (B.n.indexOf('佟园') >= 0) mountWallPlaque('S', '佟园清真餐厅', yTop - 0.8, 4.8, 1.15, { bg: '#1e5c48', fg: '#f4f0dc', border: '#c6b478' });
     else if (B.n.indexOf('理科教学楼') >= 0) mountWallPlaque('W', '理科教学楼', yTop - 2.2, 6.2, 1.55, colStyle);
     else if (B.n.indexOf('第三教学楼') >= 0) mountWallPlaque('S', '第三教学楼', yTop - 1.8, 5.8, 1.45, colStyle);
-    else if (B.n === '第二体育馆') mountWallPlaque('S', '第二体育馆', yTop - 1.5, 5.4, 1.4, cnColStyle);
     else if (B.n.indexOf('新太阳') >= 0) mountWallPlaque('N', '新太阳学生中心', yTop - 1.6, 6.8, 1.5, cnColStyle);
     else if (B.n === '五四体育中心') mountWallPlaque('E', '五四体育中心', yTop - 1.8, 6.4, 1.5, colStyle);
     else if (B.n === '北京大学校医院') mountWallPlaque('W', '✚ 北京大学校医院', yTop - 1.8, 7.2, 1.6, { bg: '#f4f6f8', fg: '#c82424', border: '#c82424' });

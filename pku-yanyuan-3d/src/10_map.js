@@ -13,7 +13,7 @@ function makeMiniMap(onMove) {
   const base = document.createElement('canvas');
   const W_SMALL = 242, W_BIG = 436;
   let W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0;
-  let expanded = false, userHidden = false, shown = false, mapTab = 'scenic';
+  let expanded = false, userHidden = false, shown = false, mapTab = 'scenic', mapEra = 'modern';
   let clickTimer = 0, hitList = [], hoverLM = null;
 
   const aspect = (MAP_BOUNDS.z1 - MAP_BOUNDS.z0) / (MAP_BOUNDS.x1 - MAP_BOUNDS.x0);
@@ -88,9 +88,17 @@ function makeMiniMap(onMove) {
       g.stroke();
     }
 
-    // 5. 全部实测建筑真实轮廓（燕南园区分红机瓦洋楼与青砖灰瓦中式名居）+ S 级手工精雕标志建筑金色轮廓补齐
+    // 5. 全部实测建筑真实轮廓（按年代过滤现代新建楼宇；燕南园区分红机瓦洋楼与青砖灰瓦中式名居）+ S 级手工精雕标志建筑金色轮廓补齐
     const ynRedSet = new Set(['52号楼', '54号楼', '60号楼', '65号楼', '66号楼']);
+    const modernNameRe = /家园食堂|新太阳|理科教学楼|第二教学楼|英杰|光华管理学院2号楼|光华管理学院$|凯原楼|陈明楼|政府管理学院|经济学院|人文学苑|历史学系|中国语言文学系|哲学系|生命科学学院|吕志和|微纳电子|环境科学|王克桢|方李邦琴|新闻与传播|教育学院|外国语学院|五四体育中心|科维理|廖凯原|农园|北京大学校医院/;
     for (const B of OSM_BUILDINGS) {
+      if (mapEra === '90s') {
+        let sx = 0, sz = 0;
+        for (const p of B.o) { sx += p[0]; sz += p[1]; }
+        const cx = sx / B.o.length, cz = sz / B.o.length;
+        const isModOnly = modernNameRe.test(B.n || '') || (cx > 265 && cz < 65 && cz > -390 && B.s === 'mod');
+        if (isModOnly) continue;
+      }
       g.beginPath(); traceRing(g, B.o);
       for (const h of B.h) traceRing(g, h);
       if (B.s === 'yn') {
@@ -103,32 +111,40 @@ function makeMiniMap(onMove) {
     const heroRects = [
       [-431, -6, 6, 24, 'rgba(218,154,96,.88)'],     // 西校门
       [-286, -33, 28, 70, 'rgba(232,184,112,.86)'],  // 办公楼（贝公楼）及南北配翼
-      [22, 269, 52, 76, 'rgba(236,210,146,.88)'],    // 图书馆东楼中央主区
-      [72, 241, 22, 22, 'rgba(244,220,158,.92)'],    // 图书馆独立北阁（北配楼）
-      [72, 350, 22, 22, 'rgba(244,220,158,.92)'],    // 图书馆独立南阁（南配楼）
-      [70, 263, 6, 6, 'rgba(236,210,146,.55)'],      // 北阁架空连廊
-      [70, 344, 6, 6, 'rgba(236,210,146,.55)'],      // 南阁架空连廊
       [4, 263, 18, 98, 'rgba(222,198,138,.78)'],     // 图书馆西楼脊楼
       [-40, 262, 44, 14, 'rgba(222,198,138,.78)'],   // 图书馆西楼北翼
       [-40, 302, 44, 23, 'rgba(222,198,138,.78)'],   // 图书馆西楼中翼
       [-40, 348, 44, 16, 'rgba(222,198,138,.78)'],   // 图书馆西楼南翼
-      [421, 623, 72, 92, 'rgba(164,214,238,.78)'],   // 邱德拔体育馆
-      [407, 681, 24, 38, 'rgba(92,196,238,.88)'],    // 北京大学游泳馆
       [17, -9, 6, 22, 'rgba(232,214,168,.88)'],      // 未名湖石舫（湖心岛东岸南北向）
     ];
+    if (mapEra === 'modern') {
+      heroRects.push(
+        [22, 269, 52, 76, 'rgba(236,210,146,.88)'],    // 图书馆东楼中央主区
+        [72, 241, 22, 22, 'rgba(244,220,158,.92)'],    // 图书馆独立北阁（北配楼）
+        [72, 350, 22, 22, 'rgba(244,220,158,.92)'],    // 图书馆独立南阁（南配楼）
+        [70, 263, 6, 6, 'rgba(236,210,146,.55)'],      // 北阁架空连廊
+        [70, 344, 6, 6, 'rgba(236,210,146,.55)'],      // 南阁架空连廊
+        [421, 623, 72, 92, 'rgba(164,214,238,.78)'],   // 邱德拔体育馆
+        [407, 681, 24, 38, 'rgba(92,196,238,.88)'],    // 北京大学游泳馆
+      );
+    } else {
+      heroRects.push([54, 498, 44, 52, 'rgba(196,128,92,.86)']); // 90年代大饭厅 · 老大讲堂
+    }
     for (const [rx, rz, rw, rd, rc] of heroRects) {
       g.fillStyle = rc;
       g.fillRect(mx(rx), my(rz), Math.max(2, rw * sc), Math.max(2, rd * sc));
     }
-    // 百周年纪念讲堂真实两翼前伸 + 东南 45° 切角主柱廊轮廓、舞台高塔与前广场圆形喷泉
-    g.beginPath();
-    traceRing(g, [[34.7, 475.6], [115.6, 471.6], [117.9, 518.0], [104.5, 518.6], [69.2, 557.4], [69.9, 571.4], [56.5, 572.0], [56.3, 566.7], [39.3, 567.6]]);
-    g.fillStyle = 'rgba(236,204,132,.84)'; g.fill();
-    g.beginPath();
-    traceRing(g, [[65.8, 504.7], [85.4, 521.5], [69.0, 540.4], [49.5, 523.6]]);
-    g.fillStyle = 'rgba(248,224,164,.95)'; g.fill();
-    g.beginPath(); g.arc(mx(109.2), my(559.2), Math.max(1.8, 5.4 * sc), 0, TAU);
-    g.strokeStyle = 'rgba(236,214,162,.62)'; g.lineWidth = 1; g.stroke();
+    if (mapEra === 'modern') {
+      // 百周年纪念讲堂真实两翼前伸 + 东南 45° 切角主柱廊轮廓、舞台高塔与前广场圆形喷泉
+      g.beginPath();
+      traceRing(g, [[34.7, 475.6], [115.6, 471.6], [117.9, 518.0], [104.5, 518.6], [69.2, 557.4], [69.9, 571.4], [56.5, 572.0], [56.3, 566.7], [39.3, 567.6]]);
+      g.fillStyle = 'rgba(236,204,132,.84)'; g.fill();
+      g.beginPath();
+      traceRing(g, [[65.8, 504.7], [85.4, 521.5], [69.0, 540.4], [49.5, 523.6]]);
+      g.fillStyle = 'rgba(248,224,164,.95)'; g.fill();
+      g.beginPath(); g.arc(mx(109.2), my(559.2), Math.max(1.8, 5.4 * sc), 0, TAU);
+      g.strokeStyle = 'rgba(236,214,162,.62)'; g.lineWidth = 1; g.stroke();
+    }
     g.beginPath(); g.arc(mx(186), my(79), Math.max(2.6, 6.5 * sc), 0, TAU);
     g.fillStyle = 'rgba(240,198,116,.92)'; g.fill(); // 博雅塔八角塔基
 
@@ -144,7 +160,8 @@ function makeMiniMap(onMove) {
       for (const b of boxes) if (x < b[0] + b[2] && x + w2 > b[0] && y < b[1] + b[3] && y + h2 > b[1]) return false;
       boxes.push([x, y, w2, h2]); return true;
     };
-    for (const l of LM) {
+    const eraLM = LM.filter((l) => !l.era || l.era === mapEra);
+    for (const l of eraLM) {
       const x = mx(l.x), y = my(l.z);
       hitList.push({ l, x, y });
       const emph = mapTab === 'college' ? !!l.college : !!l.major;
@@ -155,7 +172,8 @@ function makeMiniMap(onMove) {
     g.font = fs + 'px "STKaiti","KaiTi","Noto Serif CJK SC","Microsoft YaHei",serif';
     g.textBaseline = 'middle';
     const putTxt = (l, col) => {
-      const label = l.name.replace(/（.*?）/, '').replace(' · 学生生活区', '').replace(' · 石舫', '').replace(' · 国家发展研究院', '').replace('北京大学', '');
+      const baseName = (mapEra === '90s' && l.id === 'sanjiaodi') ? '老三角地' : l.name;
+      const label = baseName.replace(/（.*?）/, '').replace(' · 学生生活区', '').replace(' · 石舫', '').replace(' · 国家发展研究院', '').replace('北京大学', '');
       const x = mx(l.x), y = my(l.z) - 8;
       const tw = g.measureText(label).width;
       if (!fits(x - tw / 2 - 2, y - fs / 2 - 1, tw + 4, fs + 2)) return;
@@ -164,11 +182,11 @@ function makeMiniMap(onMove) {
       g.fillStyle = col; g.fillText(label, x, y);
     };
     if (mapTab === 'college') {
-      for (const l of LM) if (l.college) putTxt(l, '#cbe6ff');
-      if (expanded) for (const l of LM) if (!l.college && l.major) putTxt(l, '#f7e4b6');
+      for (const l of eraLM) if (l.college) putTxt(l, '#cbe6ff');
+      if (expanded) for (const l of eraLM) if (!l.college && l.major) putTxt(l, '#f7e4b6');
     } else {
-      for (const l of LM) if (l.major) putTxt(l, l.water ? '#bfe8f2' : (l.college ? '#cbe6ff' : '#f7e4b6'));
-      if (expanded) for (const l of LM) if (!l.major) putTxt(l, l.college ? 'rgba(203,230,255,.85)' : 'rgba(243,234,216,.76)');
+      for (const l of eraLM) if (l.major) putTxt(l, l.water ? '#bfe8f2' : (l.college ? '#cbe6ff' : '#f7e4b6'));
+      if (expanded) for (const l of eraLM) if (!l.major) putTxt(l, l.college ? 'rgba(203,230,255,.85)' : 'rgba(243,234,216,.76)');
     }
 
     // 指北针
@@ -244,8 +262,13 @@ function makeMiniMap(onMove) {
 
   function nearestName(x, z) {
     let best = null, bd = 1e9;
-    for (const l of LM) { const d = (l.x - x) * (l.x - x) + (l.z - z) * (l.z - z); if (d < bd) { bd = d; best = l; } }
-    return best ? best.name.replace(/（.*?）/, '') : '';
+    for (const l of LM) {
+      if (l.era && l.era !== mapEra) continue;
+      const d = (l.x - x) * (l.x - x) + (l.z - z) * (l.z - z);
+      if (d < bd) { bd = d; best = l; }
+    }
+    if (!best) return '';
+    return ((mapEra === '90s' && best.id === 'sanjiaodi') ? '老三角地' : best.name).replace(/（.*?）/, '');
   }
 
   function localPoint(e) { const r = cv.getBoundingClientRect(); return { px: e.clientX - r.left, py: e.clientY - r.top }; }
@@ -309,6 +332,7 @@ function makeMiniMap(onMove) {
   return {
     show,
     setTab(t) { mapTab = t; if (shown) drawBase(); },
+    setEra(e) { mapEra = e === '90s' ? '90s' : 'modern'; if (shown) drawBase(); },
     update(pt, mode) {
       if (!shown) return;
       drawOverlay(pt, mode);
