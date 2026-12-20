@@ -1156,7 +1156,7 @@ const LM = [
   },
   {
     id: 'nanmen', name: '南校门 · 南区宿舍', major: false, x: 158, z: 895, y: 12,
-    cam: [158, 42, 955], look: [120, 8, 795], walk: [158, 860, Math.PI],
+    cam: [159, 9.2, 926], look: [159, 5.4, 900], walk: [158, 860, Math.PI],
     desc: '面向成府路的南校门，门内西侧分布28至48号学生宿舍楼与学一/学五/家园食堂，东侧紧邻五四体育场与农园食堂。',
   },
 ];
@@ -2917,50 +2917,274 @@ function buildOfficeBuilding() {
   addPlaque('未名湖', stoneX + 0.35, sy0 + 1.28, stoneZ + 0.78, 0.42, 1.92, 0.82, { bg: '#cfc8b8', fg: '#b81d13', border: '#b8b0a0' });
 }
 
-// ---- 4. 博雅塔（十三层八角密檐辽代砖塔，高 37m，实测 186, 79）----
+// ---- 4. 博雅塔（按实景照片 1:1 精雕：十三层八角密檐仿辽代砖塔，高约 37.1m，实测 186, 79）----
 function buildBoyaPagoda() {
   const x = 186, z = 79, y0 = terrainH(x, z);
   const A = G.arch, R = G.roof, S = G.stone, GL = G.glow;
-  const cBrick = C('#7f8079'), cEave = C('#4a5058'), cDark = C('#3a3e44'), cRed = C('#842b22');
+
+  const cBrick = C('#787a75');
+  const cWall = C('#655e58');
+  const cWallShadow = C('#4c4744');
+  const cTileTop = C('#545b62');
+  const cTileMid = C('#6c7379');
+  const cEaveLip = C('#a8adaa');
+  const cRidge = C('#969c9b');
+  const cDougong = C('#929693');
+  const cDougongDk = C('#6b6f6e');
+  const cStoneLt = C('#9c9d96');
+  const cStoneMid = C('#848680');
+  const cStoneDk = C('#646662');
+  const cDark = C('#2d3033');
+  const cWood = C('#6b3026');
+  const cos8 = Math.cos(Math.PI / 8);
+
+  const wallRAt = (t) => lerp(4.75, 3.45, Math.pow(t, 1.35));
 
   for (const b of [A, R, S, GL]) b.push().translate(x, y0, z);
-  S.prism(0, -2.6, 0, 7.6, 3.6, 8, _stone);
-  S.prism(0, 1.0, 0, 6.2, 1.6, 8, _stone);
-  S.prism(0, 2.6, 0, 5.4, 0.85, 8, cBrick);
 
-  A.prism(0, 3.45, 0, 4.85, 7.2, 8, cBrick, { r2: 4.65 });
+  // 1. 基础护坡与八角须弥座基座 (y = -2.8..2.70)
+  S.prism(0, -2.8, 0, 7.3, 2.8, 8, cStoneDk, { r2: 6.4 });
+  S.prism(0, 0.0, 0, 6.25, 0.72, 8, cStoneMid, { r2: 6.00 });
+  S.prism(0, 0.72, 0, 5.75, 0.30, 8, cStoneLt, { r2: 5.38 });
+  S.prism(0, 1.02, 0, 5.20, 0.92, 8, cStoneDk);
+  // 束腰转角立柱、面中立柱与壶门凹框
   for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * TAU + Math.PI / 8;
-    const fx = Math.cos(a) * 4.55, fz = Math.sin(a) * 4.55;
-    A.push().translate(fx, 5.9, fz).rotY(-a + Math.PI / 2);
-    A.box(0, 0, 0, 1.75, 3.6, 0.32, i % 2 === 0 ? cRed : cDark);
-    if (i % 2 === 0) GL.box(0, 0.4, 0.14, 0.85, 1.6, 0.08, _warmGlow);
-    A.pop();
+    const a0 = (i / 8) * TAU;
+    const am = ((i + 0.5) / 8) * TAU;
+    S.push().translate(Math.cos(a0) * 5.20, 1.48, Math.sin(a0) * 5.20).rotY(-a0 + Math.PI / 2);
+    S.box(0, 0, 0, 0.38, 0.90, 0.24, cStoneLt);
+    S.pop();
+    const apot = 5.20 * cos8;
+    S.push().translate(Math.cos(am) * (apot + 0.04), 1.48, Math.sin(am) * (apot + 0.04)).rotY(-am + Math.PI / 2);
+    S.box(0, 0, 0, 0.24, 0.88, 0.16, cStoneLt);
+    S.box(-0.78, 0, 0.02, 0.18, 0.62, 0.10, cStoneMid);
+    S.box(0.78, 0, 0.02, 0.18, 0.62, 0.10, cStoneMid);
+    S.pop();
+  }
+  // 须弥座上枋仰莲瓣台沿
+  S.prism(0, 1.94, 0, 5.30, 0.36, 8, cStoneLt, { r2: 5.65 });
+  S.prism(0, 2.30, 0, 5.65, 0.22, 8, cStoneMid);
+  S.prism(0, 2.52, 0, 5.40, 0.18, 8, cStoneLt, { r2: 5.10 });
+  for (let i = 0; i < 8; i++) {
+    const am = ((i + 0.5) / 8) * TAU;
+    const apot = 5.52 * cos8;
+    S.push().translate(Math.cos(am) * apot, 2.12, Math.sin(am) * apot).rotY(-am + Math.PI / 2);
+    for (let k = -3; k <= 3; k++) {
+      S.box(k * 0.46, 0, 0.10, 0.28, 0.22, 0.14, cStoneMid);
+    }
+    S.pop();
   }
 
-  let curY = 10.65;
-  for (let tier = 0; tier < 13; tier++) {
+  // 2. 第一层八角高耸青砖塔身 (y = 2.70..10.10)
+  A.prism(0, 2.70, 0, 4.95, 7.40, 8, cBrick, { r2: 4.82 });
+  for (let i = 0; i < 8; i++) {
+    const a0 = (i / 8) * TAU;
+    S.cyl(Math.cos(a0) * 4.90, 2.70, Math.sin(a0) * 4.90, 0.23, 0.20, 6.70, 8, cStoneLt);
+  }
+  S.prism(0, 9.25, 0, 4.92, 0.24, 8, cStoneLt);
+  // 一层檐下过渡暗带与初阶托拱
+  A.prism(0, 9.48, 0, 4.84, 0.62, 8, cWallShadow);
+  for (let i = 0; i < 8; i++) {
+    const a0 = (i / 8) * TAU;
+    const am = ((i + 0.5) / 8) * TAU;
+    const faceR = 4.88 * cos8;
+    // 四个正方向券门/券窗 (i = 0,2,4,6)，四个斜方向砖雕假窗 (i = 1,3,5,7)
+    S.push().translate(Math.cos(am) * faceR, 0, Math.sin(am) * faceR).rotY(-am + Math.PI / 2);
+    if (i % 2 === 0) {
+      const isDoor = (i === 2);
+      const baseWinY = isDoor ? 2.72 : 4.25;
+      const openH = isDoor ? 4.45 : 2.95;
+      const openW = isDoor ? 1.56 : 1.42;
+      const archR = openW / 2;
+      const archCY = baseWinY + openH - archR;
+      // 浅石外框与深邃洞口
+      S.box(-openW / 2 - 0.14, baseWinY + (openH - archR) / 2, 0.10, 0.26, openH - archR, 0.28, cStoneLt);
+      S.box(openW / 2 + 0.14, baseWinY + (openH - archR) / 2, 0.10, 0.26, openH - archR, 0.28, cStoneLt);
+      if (!isDoor) S.box(0, baseWinY - 0.08, 0.14, openW + 0.58, 0.18, 0.34, cStoneLt);
+      // 半圆拱券石块
+      for (let v = 0; v < 6; v++) {
+        const va = Math.PI * (v + 0.5) / 6;
+        const vx = Math.cos(va) * (archR + 0.14);
+        const vy = archCY + Math.sin(va) * (archR + 0.14);
+        S.push().translate(vx, vy, 0.11).rotZ(va - Math.PI / 2);
+        S.box(0, 0, 0, 0.28, 0.44, 0.28, v % 2 === 0 ? cStoneLt : cStoneMid);
+        S.pop();
+      }
+      S.box(0, baseWinY + (openH - archR) / 2, 0.02, openW, openH - archR, 0.18, cDark);
+      S.push().translate(0, archCY, 0.02).rotX(Math.PI / 2);
+      S.cyl(0, -0.08, 0, archR, archR, 0.16, 10, cDark);
+      S.pop();
+      // 夜间柔和内透暖光（紧贴深洞前、红褐木棂后）
+      GL.box(0, baseWinY + (openH - archR) * 0.54, 0.115, openW * 0.78, (openH - archR) * 0.80, 0.02, _warmGlow);
+      // 暗红褐木窗棂 / 门框
+      S.box(0, baseWinY + (openH - archR) * 0.5, 0.14, 0.08, openH - archR, 0.06, cWood);
+      S.box(0, baseWinY + (openH - archR) * 0.52, 0.14, openW * 0.94, 0.08, 0.06, cWood);
+      if (isDoor) {
+        // 南向入口四级石踏步
+        for (let st = 0; st < 4; st++) {
+          S.box(0, 2.55 - st * 0.26, 0.55 + st * 0.46, 2.15 + st * 0.18, 0.26, 0.50, st % 2 === 0 ? cStoneLt : cStoneMid);
+        }
+      }
+    } else {
+      // 斜面砖雕假窗（浅石框 + 暗底 + 十字菱格砖棂）
+      const cy = 5.65;
+      S.box(0, cy, 0.08, 1.56, 2.38, 0.18, cStoneLt);
+      S.box(0, cy, 0.15, 1.18, 1.98, 0.08, cDark);
+      S.box(0, cy, 0.19, 0.09, 1.98, 0.06, cStoneMid);
+      S.box(0, cy + 0.32, 0.19, 1.18, 0.09, 0.06, cStoneMid);
+      S.box(0, cy - 0.32, 0.19, 1.18, 0.09, 0.06, cStoneMid);
+      S.push().translate(0, cy, 0.20).rotZ(Math.PI / 4);
+      S.box(0, 0, 0, 0.62, 0.07, 0.05, cStoneLt);
+      S.box(0, 0, 0, 0.07, 0.62, 0.05, cStoneLt);
+      S.pop();
+    }
+    // 一层下托斗拱预备垫块
+    for (const u of [-0.95, 0, 0.95]) {
+      S.box(u, 9.74, 0.22, 0.46, 0.24, 0.36, cDougongDk);
+      S.box(u, 9.96, 0.32, 0.66, 0.20, 0.52, cDougong);
+    }
+    S.pop();
+    // 一层转角初阶垫拱
+    S.push().translate(Math.cos(a0) * 4.92, 9.82, Math.sin(a0) * 4.92).rotY(-a0 + Math.PI / 2);
+    S.box(0, 0, 0.24, 0.48, 0.28, 0.48, cDougongDk);
+    S.pop();
+  }
+
+  // 3. 十三层八角密檐精雕函数 (tier = 0..12)
+  function buildEaveTier(tier, baseY, wallR, eaveR, nextWallR, tierH, isTopCap) {
     const t = tier / 12;
-    const wallR = lerp(4.45, 2.15, Math.pow(t, 0.92));
-    const eaveR = wallR + lerp(1.38, 0.78, t);
-    const tierH = lerp(1.92, 1.28, t);
-    A.prism(0, curY, 0, wallR + 0.16, 0.34, 8, cDark);
-    R.prism(0, curY + 0.28, 0, eaveR, 0.56, 8, cEave, { r2: wallR + 0.12 });
-    A.prism(0, curY + 0.82, 0, wallR, tierH - 0.82, 8, cBrick, { r2: wallR * 0.96 });
-    if (tier % 3 === 0) {
-      for (let k = 0; k < 4; k++) {
-        const ka = (k / 4) * TAU;
-        GL.sphere(Math.cos(ka) * (wallR + 0.25), curY + 0.45, Math.sin(ka) * (wallR + 0.25), 0.2, 0.2, 0.2, 6, 4, _warmGlow);
+    const sc = wallR / 4.75;
+    const cornerLift = lerp(0.50, 0.36, t);
+    const eaveSlopeH = isTopCap ? 2.30 : lerp(0.84, 0.66, t);
+    const dougongH = lerp(0.58, 0.44, t);
+    const yEave = baseY + dougongH;
+    const rTop = isTopCap ? 0.68 : (wallR + 0.06);
+
+    // (a) 阴影凹带与高对比度灰色斗拱铺作（三阶出挑更贴近辽代燃灯塔与博雅塔密檐肌理）
+    A.prism(0, baseY, 0, wallR, dougongH + 0.08, 8, cWallShadow);
+    for (let i = 0; i < 8; i++) {
+      const a0 = (i / 8) * TAU;
+      const a1 = ((i + 1) / 8) * TAU;
+      const am = (a0 + a1) * 0.5;
+      const faceR = wallR * cos8;
+      const halfSpan = wallR * Math.sin(Math.PI / 8);
+
+      // 每面 3 朵补间铺作 (u = 0.25, 0.50, 0.75) + 挑出撩檐枋
+      S.push().translate(Math.cos(am) * faceR, baseY, Math.sin(am) * faceR).rotY(-am + Math.PI / 2);
+      for (const f of [-0.54, 0.0, 0.54]) {
+        const bx = f * halfSpan;
+        S.box(bx, dougongH * 0.22, 0.20 * sc, 0.48 * sc, dougongH * 0.34, 0.40 * sc, cDougongDk);
+        S.box(bx, dougongH * 0.56, 0.34 * sc, 0.76 * sc, dougongH * 0.34, 0.68 * sc, cDougong);
+        S.box(bx, dougongH * 0.86, 0.48 * sc, 0.96 * sc, dougongH * 0.28, 0.86 * sc, cEaveLip);
+      }
+      S.pop();
+
+      // 转角铺作（三阶放射出挑托住起翘飞檐）
+      S.push().translate(Math.cos(a0) * wallR, baseY, Math.sin(a0) * wallR).rotY(-a0 + Math.PI / 2);
+      S.box(0, dougongH * 0.22, 0.24 * sc, 0.52 * sc, dougongH * 0.34, 0.48 * sc, cDougongDk);
+      S.box(0, dougongH * 0.56, 0.46 * sc, 0.76 * sc, dougongH * 0.34, 0.86 * sc, cDougong);
+      S.box(0, dougongH * 0.86, 0.64 * sc, 0.90 * sc, dougongH * 0.28, 1.06 * sc, cEaveLip);
+      S.pop();
+
+      // (b) 直线边八角起翘灰筒瓦飞檐坡面
+      const c0x = Math.cos(a0), c0z = Math.sin(a0);
+      const c1x = Math.cos(a1), c1z = Math.sin(a1);
+      const uvU = lerp(5.0, 3.8, t);
+      const uvV = isTopCap ? 4.2 : 2.2;
+      R.grid(4, isTopCap ? 5 : 3, (u, s, out) => {
+        const r = lerp(eaveR, rTop, s);
+        const px = lerp(c0x, c1x, u) * r;
+        const pz = lerp(c0z, c1z, u) * r;
+        const lift = cornerLift * Math.pow(Math.abs(u * 2 - 1), 2.2) * Math.pow(1 - s, 1.8);
+        const yy = yEave + eaveSlopeH * (0.28 * s + 0.72 * s * s) + lift;
+        const col = s < 0.28 ? mixC(cEaveLip, cTileMid, s / 0.28) : mixC(cTileMid, cTileTop, (s - 0.28) / 0.72);
+        out[0] = px; out[1] = yy; out[2] = pz;
+        out[3] = col[0]; out[4] = col[1]; out[5] = col[2];
+        out[6] = u * uvU; out[7] = s * uvV;
+      }, [Math.cos(am) * 0.65, 0.75, Math.sin(am) * 0.65]);
+
+      // 檐下浅灰瓦当滴水锯齿沿（沿直线边精确贴合起翘曲线）
+      const nBeads = Math.round(lerp(9, 7, t));
+      const angEdge = -am + Math.PI / 2;
+      for (let b = 0; b < nBeads; b++) {
+        const u = (b + 0.5) / nBeads;
+        const lx = lerp(c0x, c1x, u) * (eaveR - 0.04);
+        const lz = lerp(c0z, c1z, u) * (eaveR - 0.04);
+        const lift = cornerLift * Math.pow(Math.abs(u * 2 - 1), 2.2);
+        S.push().translate(lx, yEave + lift - 0.03, lz).rotY(angEdge);
+        S.box(0, 0, 0, 0.18, 0.16, 0.18, cEaveLip);
+        S.pop();
+      }
+      // 檐底阴影封板
+      const eaveMidR = (eaveR + wallR) * 0.5 * cos8;
+      const eaveW = (eaveR + wallR) * Math.sin(Math.PI / 8);
+      S.push().translate(Math.cos(am) * eaveMidR, yEave - 0.04, Math.sin(am) * eaveMidR).rotY(angEdge);
+      S.box(0, 0, 0, eaveW, 0.08, (eaveR - wallR) * cos8 * 0.85, cWallShadow);
+      S.pop();
+
+      // (c) 八角起翘垂脊、角端戗兽与风铃
+      const ridgePts = [];
+      for (let k = 0; k <= 4; k++) {
+        const s = k / 4;
+        const r = lerp(eaveR + 0.07, rTop, s);
+        const lift = cornerLift * Math.pow(1 - s, 1.8);
+        ridgePts.push([c0x * r, yEave + eaveSlopeH * (0.28 * s + 0.72 * s * s) + lift + 0.08, c0z * r]);
+      }
+      S.tube(ridgePts, lerp(0.095, 0.075, t), 5, cRidge);
+      S.push().translate(c0x * (eaveR + 0.08), yEave + cornerLift + 0.17, c0z * (eaveR + 0.08)).rotY(-a0 + Math.PI / 2);
+      S.box(0, 0, 0, 0.13, 0.24, 0.14, cEaveLip);
+      S.pop();
+      S.cyl(c0x * (eaveR - 0.08), yEave + cornerLift - 0.20, c0z * (eaveR - 0.08), 0.06, 0.02, 0.16, 6, cDark);
+
+      // (d) 层间矮砖壁四个正方向拱形小盲窗
+      if (!isTopCap && i % 2 === 0) {
+        const neckH = Math.max(0.24, tierH - (dougongH + eaveSlopeH - 0.04));
+        const neckMidY = yEave + eaveSlopeH - 0.04 + neckH * 0.48;
+        const nR = lerp(wallR, nextWallR, 0.5) * cos8;
+        S.push().translate(Math.cos(am) * nR, neckMidY, Math.sin(am) * nR).rotY(angEdge);
+        S.box(0, 0, 0.03, 0.56 * sc, Math.min(0.42, neckH * 0.76), 0.08, cDark);
+        S.box(0, -Math.min(0.22, neckH * 0.39), 0.06, 0.68 * sc, 0.07, 0.11, cStoneLt);
+        S.box(0, Math.min(0.22, neckH * 0.39), 0.05, 0.64 * sc, 0.06, 0.09, cStoneMid);
+        S.pop();
+      }
+
+      // (e) 夜间檐下暗藏泛光灯条（tier 0, 3, 6, 9, 12）
+      if (tier % 3 === 0 && i % 2 === 0) {
+        const gx = Math.cos(am) * ((wallR + 0.36) * cos8);
+        const gz = Math.sin(am) * ((wallR + 0.36) * cos8);
+        GL.push().translate(gx, yEave - 0.06, gz).rotY(angEdge);
+        GL.box(0, 0, 0, 0.55, 0.07, 0.10, _warmGlow);
+        GL.pop();
       }
     }
-    curY += tierH;
+
+    if (!isTopCap) {
+      const neckBot = yEave + eaveSlopeH - 0.04;
+      const neckH = Math.max(0.20, (baseY + tierH) - neckBot);
+      A.prism(0, neckBot, 0, wallR, neckH + 0.02, 8, cWall, { r2: nextWallR });
+    }
+    return yEave + eaveSlopeH;
   }
 
-  octRoof(R, curY, 2.85, 2.4, 'greyRoof');
-  S.cyl(0, curY + 2.35, 0, 0.72, 0.48, 0.65, 8, _stone);
-  A.cyl(0, curY + 3.0, 0, 0.36, 0.18, 1.4, 8, _gold);
-  A.cyl(0, curY + 4.4, 0, 0.08, 0.03, 2.2, 8, _gold);
-  GL.sphere(0, curY + 5.8, 0, 0.32, 0.32, 0.32, 8, 6, _gold);
+  let curY = 10.10;
+  for (let tier = 0; tier < 13; tier++) {
+    const t = tier / 12;
+    const isTopCap = (tier === 12);
+    const wallR = wallRAt(t);
+    const nextWallR = isTopCap ? wallR : wallRAt((tier + 1) / 12);
+    const eaveR = wallR + lerp(1.38, 1.02, t);
+    const tierH = lerp(2.06, 1.66, t);
+    const endY = buildEaveTier(tier, curY, wallR, eaveR, nextWallR, tierH, isTopCap);
+    curY = isTopCap ? endY : (curY + tierH);
+  }
+
+  // 4. 塔刹宝顶（八角莲花须弥石座与素雅灰石葫芦刹，总高约 37.1m）
+  S.prism(0, curY - 0.08, 0, 0.88, 0.38, 8, cStoneLt, { r2: 0.64 });
+  S.prism(0, curY + 0.30, 0, 0.64, 0.18, 8, cStoneMid, { r2: 0.52 });
+  S.cyl(0, curY + 0.48, 0, 0.44, 0.30, 0.28, 10, cRidge);
+  S.sphere(0, curY + 0.88, 0, 0.34, 0.30, 0.34, 10, 8, cRidge);
+  S.cyl(0, curY + 1.12, 0, 0.18, 0.10, 0.24, 8, cDark);
+  S.cyl(0, curY + 1.36, 0, 0.06, 0.015, 0.32, 8, cDark);
 
   for (const b of [A, R, S, GL]) b.pop();
   WALK.walls.push({ cx: x, cz: z, hw: 7.4, hd: 7.4, rot: 0 });
@@ -5986,14 +6210,386 @@ function buildModernGates() {
   S.box(498, sey + 2.4, 516, 2.4, 4.8, 4.4, _stone);
   M.box(498, sey + 5.2, 507, 2.8, 1.2, 22, C('#6d241c'));
 
-  // 南校门（实测 159, 900）
-  const ny = terrainH(159, 900);
-  for (const b of [M, S, GW]) b.push().translate(159, ny, 900);
-  S.box(-9, 2.6, 0, 5.5, 5.2, 2.2, _stone);
-  S.box(9, 2.6, 0, 5.5, 5.2, 2.2, _stone);
-  M.box(0, 5.8, 0, 24, 1.5, 2.8, C('#7b261e'));
-  for (const b of [M, S, GW]) b.pop();
-  addPlaque('北京大学', 159, ny + 5.8, 901.5, 0, 5.0, 1.45, { bg: '#7b261e', fg: '#f8df8c', border: '#e0bc62' });
+  // 南校门（按实景照片 1:1 精雕：四柱三间花岗石门楼、阶梯挑檐齿饰平顶、九面屋顶红旗、深墨铜「北京大学」匾额与双校徽、两盏大红灯笼、左右对称门卫配房、道闸与路面标线）
+  {
+    const nx = 159.0, nz = 900.1, ny = terrainH(nx, nz), nRot = 0.0222;
+    const cosR = Math.cos(nRot), sinR = Math.sin(nRot);
+    const toWorld = (lx, ly, lz) => [nx + lx * cosR + lz * sinR, ny + ly, nz - lx * sinR + lz * cosR];
+
+    const cStone = C('#d4cfc3'), cStoneLt = C('#ded9cd'), cStoneDk = C('#b8b2a4');
+    const cJoint = C('#989286'), cCapBand = C('#45433d'), cCream = C('#eeeae0');
+    const cBronzeBg = C('#1e2520'), cLantern = C('#c81c16'), cTassel = C('#b81814');
+    const cAsphalt = C('#383b40'), cWalk = C('#b6b1a6'), cWhite = C('#eceae3');
+    const cYel = C('#d8a624'), cDark = C('#262b30'), cSteel = C('#bcc4cc');
+    const cWinGlass = C('#354f5e');
+
+    for (const b of [M, S, GL, GW]) b.push().translate(nx, ny, nz).rotY(nRot);
+
+    // 1. 中央沥青车行道与左右人行石材坪
+    S.box(0, 0.04, 2.8, 8.4, 0.08, 17.5, cAsphalt);
+    for (const sx of [-1, 1]) {
+      S.box(sx * 10.1, 0.045, 2.4, 11.8, 0.09, 11.5, cWalk);
+      S.box(sx * 4.25, 0.11, 2.4, 0.24, 0.14, 11.5, cStoneDk);
+    }
+
+    // 2. 四根花岗石方柱（两内柱宽 1.30m，两外柱宽 1.35m，纵深 1.70m）
+    const pillars = [[-8.65, 1.35], [-4.75, 1.30], [4.75, 1.30], [8.65, 1.35]];
+    const jointYs = [1.60, 2.65, 3.70, 4.75, 5.80];
+    for (const [px, pw] of pillars) {
+      S.box(px, 0.28, 0, pw + 0.16, 0.56, 1.86, cStoneDk);
+      M.box(px, 3.68, 0, pw, 6.24, 1.70, cStone);
+      for (const jy of jointYs) {
+        S.box(px, jy, 0, pw + 0.04, 0.045, 1.74, cJoint);
+      }
+      // 柱头深色收颈与挑出石帽
+      S.box(px, 6.88, 0, pw + 0.08, 0.16, 1.78, cCapBand);
+      S.box(px, 7.08, 0, pw + 0.24, 0.24, 1.94, cStoneLt);
+    }
+    // 两侧内柱底角黄黑警示防撞护墩
+    for (const sx of [-1, 1]) {
+      for (let k = 0; k < 5; k++) {
+        S.box(sx * 4.04, 0.09 + k * 0.135, 0.92, 0.26, 0.135, 0.78, k % 2 === 0 ? cYel : cDark);
+      }
+    }
+
+    // 3. 三间过梁、深墨铜匾额底框与上部额枋
+    M.box(0, 5.62, 0, 18.4, 0.34, 1.48, cStone);
+    S.box(0, 6.31, 0, 8.20, 1.06, 1.24, cBronzeBg);
+    for (const sx of [-6.69, 6.69]) {
+      S.box(sx, 6.31, 0, 2.62, 1.06, 1.24, cBronzeBg);
+    }
+    M.box(0, 7.02, 0, 19.0, 0.36, 1.66, cStoneLt);
+    // 檐下暖光筒灯（白天柔和，入夜点亮）
+    GW.box(0, 5.43, 0, 7.2, 0.06, 0.16, _warmGlow);
+    for (const sx of [-6.69, 6.69]) GW.box(sx, 5.43, 0, 1.8, 0.06, 0.14, _warmGlow);
+
+    // 4. 阶梯挑檐花岗石平顶与环周齿饰（Dentil Frieze）
+    M.box(0, 7.30, 0, 19.6, 0.22, 2.55, cStoneDk);
+    M.box(0, 7.51, 0, 20.6, 0.22, 3.45, cStone);
+    M.box(0, 7.79, 0, 20.3, 0.34, 3.30, cStoneDk);
+    for (let i = -15; i <= 15; i++) {
+      const dx = i * 0.66;
+      S.box(dx, 7.79, 1.70, 0.26, 0.30, 0.18, cStoneLt);
+      S.box(dx, 7.79, -1.70, 0.26, 0.30, 0.18, cStoneLt);
+    }
+    for (let j = -2; j <= 2; j++) {
+      const dz = j * 0.66;
+      S.box(-10.22, 7.79, dz, 0.18, 0.30, 0.26, cStoneLt);
+      S.box(10.22, 7.79, dz, 0.18, 0.30, 0.26, cStoneLt);
+    }
+    M.box(0, 8.10, 0, 21.4, 0.28, 4.00, cStoneLt);
+
+    // 5. 左右侧间两盏大红灯笼（实体大红球体置入 S 通道，确保白天鲜红饱满）
+    for (const lx of [-6.69, 6.69]) {
+      const lz = 0.16;
+      S.cyl(lx, 5.02, lz, 0.025, 0.025, 0.44, 6, cDark);
+      S.cyl(lx, 4.94, lz, 0.28, 0.24, 0.10, 12, _gold);
+      S.sphere(lx, 4.46, lz, 0.66, 0.48, 0.66, 14, 10, cLantern);
+      S.cyl(lx, 3.92, lz, 0.22, 0.26, 0.10, 12, _gold);
+      GW.cyl(lx, 3.86, lz, 0.16, 0.16, 0.06, 10, _warmGlow);
+      S.sphere(lx, 3.88, lz, 0.07, 0.06, 0.07, 8, 6, _gold);
+      S.cyl(lx, 3.42, lz, 0.06, 0.03, 0.44, 8, cTassel);
+    }
+
+    // 6. 屋顶九面红旗旗杆（中央高杆五星红旗 + 左右各四面红旗）
+    const flagBaseY = 8.24, flagZ = 0.78;
+    const poleSpecs = [
+      [-9.80, 3.35], [-7.45, 3.35], [-5.10, 3.35], [-2.75, 3.35],
+      [0.00, 4.65],
+      [2.75, 3.35], [5.10, 3.35], [7.45, 3.35], [9.80, 3.35],
+    ];
+    for (const [fx, fh] of poleSpecs) {
+      S.cyl(fx, flagBaseY, flagZ, 0.10, 0.08, 0.12, 8, cStoneDk);
+      S.cyl(fx, flagBaseY + 0.10, flagZ, 0.045, 0.03, fh - 0.10, 8, cSteel);
+      S.sphere(fx, flagBaseY + fh + 0.07, flagZ, 0.075, 0.075, 0.075, 8, 6, _gold);
+    }
+
+    // 7. 左右对称单层花岗石门卫配房
+    for (const sx of [-1, 1]) {
+      const gx = sx * 12.26, gz = -0.05;
+      M.box(gx, 1.725, gz, 5.88, 3.45, 3.20, cStone);
+      S.box(gx, 0.18, gz, 5.96, 0.36, 3.32, cStoneDk);
+      // 呼应主门楼的平顶挑檐与小齿饰
+      const rx = sx * 12.50;
+      M.box(rx, 3.53, gz, 6.18, 0.16, 3.58, cStoneDk);
+      M.box(rx, 3.69, gz, 6.36, 0.16, 3.84, cStone);
+      for (let i = -4; i <= 4; i++) {
+        const dx = rx + i * 0.68;
+        S.box(dx, 3.69, gz + 1.94, 0.22, 0.14, 0.12, cStoneLt);
+        S.box(dx, 3.69, gz - 1.94, 0.22, 0.14, 0.12, cStoneLt);
+      }
+      M.box(rx, 3.85, gz, 6.50, 0.16, 4.10, cStoneLt);
+
+      // 外跨：奶油白内凹装饰墙板 + 浅石凸框
+      const px = sx * 13.0, pz = gz + 1.61;
+      S.box(px, 2.015, pz, 2.55, 1.92, 0.10, cCream);
+      S.box(px, 3.01, pz + 0.04, 2.79, 0.14, 0.12, cStoneLt);
+      S.box(px, 1.02, pz + 0.04, 2.79, 0.14, 0.14, cStoneLt);
+      S.box(px - 1.325, 2.015, pz + 0.04, 0.14, 2.12, 0.12, cStoneLt);
+      S.box(px + 1.325, 2.015, pz + 0.04, 0.14, 2.12, 0.12, cStoneLt);
+
+      // 内跨：深框值班室观察窗（前 + 后，分层突出墙面避免 Z-fighting）
+      const wx = sx * 10.42;
+      for (const sgn of [1, -1]) {
+        const wf = gz + sgn * 1.60;
+        S.box(wx, 1.39, wf + sgn * 0.08, 1.82, 0.10, 0.20, cStoneLt);
+        GW.box(wx, 2.10, wf + sgn * 0.025, 1.48, 1.18, 0.02, _warmGlow);
+        GL.box(wx, 2.10, wf + sgn * 0.055, 1.56, 1.28, 0.03, cWinGlass);
+        S.box(wx, 2.76, wf + sgn * 0.075, 1.68, 0.09, 0.09, cDark);
+        S.box(wx, 1.44, wf + sgn * 0.075, 1.68, 0.09, 0.09, cDark);
+        S.box(wx - 0.80, 2.10, wf + sgn * 0.075, 0.09, 1.36, 0.09, cDark);
+        S.box(wx + 0.80, 2.10, wf + sgn * 0.075, 0.09, 1.36, 0.09, cDark);
+        S.box(wx, 2.10, wf + sgn * 0.08, 0.06, 1.28, 0.08, cDark);
+      }
+      // 后立面外跨辅窗
+      {
+        const bf = gz - 1.60;
+        S.box(px, 1.39, bf - 0.08, 2.18, 0.10, 0.20, cStoneLt);
+        GW.box(px, 2.10, bf - 0.025, 1.84, 1.18, 0.02, _warmGlow);
+        GL.box(px, 2.10, bf - 0.055, 1.92, 1.28, 0.03, cWinGlass);
+        S.box(px, 2.76, bf - 0.075, 2.04, 0.09, 0.09, cDark);
+        S.box(px, 1.44, bf - 0.075, 2.04, 0.09, 0.09, cDark);
+        S.box(px - 0.98, 2.10, bf - 0.075, 0.09, 1.36, 0.09, cDark);
+        S.box(px + 0.98, 2.10, bf - 0.075, 0.09, 1.36, 0.09, cDark);
+        S.box(px, 2.10, bf - 0.08, 0.06, 1.28, 0.08, cDark);
+      }
+    }
+
+    // 8. 门前路面标线、减速带、双白色栅栏式道闸、护栏与人行闸机
+    // 黄实线与白边线
+    S.box(0, 0.085, 2.8, 0.16, 0.018, 15.6, cYel);
+    S.box(-3.80, 0.085, 2.8, 0.13, 0.018, 15.6, cWhite);
+    S.box(3.80, 0.085, 2.8, 0.13, 0.018, 15.6, cWhite);
+    // 右车道直行白色箭头（指向校园内 -Z）
+    S.box(1.85, 0.086, 5.75, 0.20, 0.018, 1.30, cWhite);
+    S.tri && S.face([1.45, 0.096, 5.10], [2.25, 0.096, 5.10], [1.85, 0.096, 4.35], [1.85, 0.096, 4.35], [0, 1, 0], cWhite);
+    // 左车道左转白色箭头（主干 + 向西 -X 折箭）
+    S.box(-1.60, 0.086, 5.72, 0.20, 0.018, 1.20, cWhite);
+    S.box(-1.95, 0.086, 5.12, 0.88, 0.018, 0.20, cWhite);
+    S.face([-2.32, 0.096, 4.74], [-2.32, 0.096, 5.50], [-2.92, 0.096, 5.12], [-2.92, 0.096, 5.12], [0, 1, 0], cWhite);
+
+    // 18 节黄黑相间减速带
+    for (let i = 0; i < 18; i++) {
+      const bx = -3.485 + i * 0.41;
+      S.box(bx, 0.12, 7.40, 0.40, 0.09, 0.44, i % 2 === 0 ? cYel : cDark);
+    }
+
+    // 双白色栅栏式起落道闸
+    for (const sx of [-1, 1]) {
+      // 道闸机箱
+      M.box(sx * 3.88, 0.55, 1.15, 0.40, 1.10, 0.40, cDark);
+      S.box(sx * 3.88, 1.04, 1.36, 0.34, 0.12, 0.04, cYel);
+      S.box(sx * 3.88, 1.11, 1.15, 0.42, 0.05, 0.42, cLantern);
+      // 栏杆上下横杆与 12 根白色竖栅
+      const xMid = sx * 1.985;
+      S.box(xMid, 1.06, 1.10, 3.33, 0.065, 0.055, cWhite);
+      S.box(xMid, 0.28, 1.10, 3.33, 0.060, 0.050, cWhite);
+      for (let p = 0; p < 12; p++) {
+        const px = sx * (0.40 + p * 0.285);
+        S.box(px, 0.68, 1.10, 0.055, 0.88, 0.045, cWhite);
+      }
+    }
+    // 中心红黑警示反光锥
+    S.box(0, 0.11, 1.28, 0.32, 0.06, 0.32, cDark);
+    S.cyl(0, 0.14, 1.28, 0.11, 0.03, 0.48, 8, cLantern);
+    S.cyl(0, 0.36, 1.28, 0.078, 0.062, 0.10, 8, cWhite);
+
+    // 两侧白色人行防护栏杆（z = 1.85..6.75）
+    for (const sx of [-1, 1]) {
+      const rx = sx * 3.92;
+      S.box(rx, 0.94, 4.30, 0.075, 0.065, 4.90, cWhite);
+      S.box(rx, 0.22, 4.30, 0.070, 0.055, 4.90, cWhite);
+      for (const ez of [1.85, 4.30, 6.75]) {
+        S.box(rx, 0.56, ez, 0.09, 0.96, 0.09, cWhite);
+        S.box(rx, 0.11, ez, 0.18, 0.06, 0.18, cDark);
+      }
+      for (let z = 2.11; z < 6.65; z += 0.26) {
+        S.box(rx, 0.58, z, 0.042, 0.72, 0.042, cWhite);
+      }
+    }
+
+    // 两侧人行不锈钢刷脸闸机与外侧折叠银色伸缩门
+    for (const sx of [-1, 1]) {
+      for (const tx of [10.3, 11.7, 13.1]) {
+        const px = sx * tx;
+        M.box(px, 0.59, 2.65, 0.24, 1.00, 1.25, cSteel);
+        S.box(px, 1.26, 2.95, 0.16, 0.26, 0.10, cDark);
+        GW.box(px, 1.28, 3.01, 0.11, 0.16, 0.03, C('#46d87c'));
+        GW.box(px, 1.10, 2.65, 0.16, 0.03, 0.28, C('#46d87c'));
+      }
+      // 折叠伸缩门（镂空不锈钢竖栅）
+      const ax = sx * 14.85;
+      for (let m = 0; m < 6; m++) {
+        const az = 2.08 + m * 0.27;
+        S.box(ax - 0.18, 0.78, az, 0.045, 1.38, 0.045, cSteel);
+        S.box(ax + 0.18, 0.78, az, 0.045, 1.38, 0.045, cSteel);
+        S.box(ax, 1.46, az, 0.40, 0.055, 0.045, cSteel);
+        S.box(ax, 0.14, az, 0.40, 0.055, 0.045, cSteel);
+        if (m < 5) {
+          S.box(ax - 0.18, 0.80, az + 0.135, 0.03, 0.04, 0.27, cSteel);
+          S.box(ax + 0.18, 0.80, az + 0.135, 0.03, 0.04, 0.27, cSteel);
+        }
+      }
+    }
+
+    for (const b of [M, S, GL, GW]) b.pop();
+
+    // 9. 高清纹理匾额、双校徽、门牌与九面织物旗帜（加入 PLAQUES，避免砖石贴图叠加）
+    const mainPlaqueTex = canvasTex(1024, 160, (g, cw, ch) => {
+      g.fillStyle = '#1c231e';
+      g.fillRect(0, 0, cw, ch);
+      g.strokeStyle = '#5a5648'; g.lineWidth = 8; g.strokeRect(8, 8, cw - 16, ch - 16);
+      g.strokeStyle = '#8f7f52'; g.lineWidth = 3; g.strokeRect(18, 18, cw - 36, ch - 36);
+      g.fillStyle = '#e4c878';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = 'italic bold 88px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","SimSun",serif';
+      g.shadowColor = 'rgba(0,0,0,0.72)'; g.shadowBlur = 8;
+      const chars = ['北', '京', '大', '学'];
+      const xs = [210, 405, 615, 814];
+      chars.forEach((chStr, idx) => g.fillText(chStr, xs[idx], ch / 2 + 4));
+    }, false);
+    {
+      const [fx, fy, fz] = toWorld(0, 6.31, 0.64);
+      const [bx, by, bz] = toWorld(0, 6.31, -0.64);
+      addDecorPanel(mainPlaqueTex, fx, fy, fz, nRot, 7.95, 1.00, 0.08);
+      addDecorPanel(mainPlaqueTex, bx, by, bz, nRot + Math.PI, 7.95, 1.00, 0.08);
+    }
+
+    // 北大校徽左右对称铜底金纹面板
+    const emblemTex = canvasTex(320, 144, (g, cw, ch) => {
+      g.fillStyle = '#1c231e';
+      g.fillRect(0, 0, cw, ch);
+      g.strokeStyle = '#5a5648'; g.lineWidth = 6; g.strokeRect(6, 6, cw - 12, ch - 12);
+      g.strokeStyle = '#8f7f52'; g.lineWidth = 2; g.strokeRect(14, 14, cw - 28, ch - 28);
+      const cx = cw / 2, cy = ch / 2;
+      g.strokeStyle = '#cfb36a'; g.fillStyle = '#cfb36a';
+      g.lineWidth = 4;
+      g.beginPath(); g.arc(cx, cy, 50, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 2.5;
+      g.beginPath(); g.arc(cx, cy, 39, 0, Math.PI * 2); g.stroke();
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        g.beginPath(); g.arc(cx + Math.cos(a) * 44.5, cy + Math.sin(a) * 44.5, 1.6, 0, Math.PI * 2); g.fill();
+      }
+      // 篆书「北大」三人成众抽象轮廓
+      g.lineWidth = 4.2; g.lineCap = 'round';
+      // 上部「北」左右对称二人形
+      g.beginPath();
+      g.moveTo(cx - 22, cy - 16); g.quadraticCurveTo(cx - 6, cy - 16, cx - 6, cy + 4);
+      g.moveTo(cx - 14, cy - 2); g.lineTo(cx - 24, cy + 1);
+      g.moveTo(cx + 22, cy - 16); g.quadraticCurveTo(cx + 6, cy - 16, cx + 6, cy + 4);
+      g.moveTo(cx + 14, cy - 2); g.lineTo(cx + 24, cy + 1);
+      g.stroke();
+      // 下部「大」承托人形
+      g.beginPath();
+      g.moveTo(cx - 26, cy + 12); g.lineTo(cx + 26, cy + 12);
+      g.moveTo(cx, cy - 22); g.lineTo(cx, cy + 18);
+      g.moveTo(cx, cy + 10); g.quadraticCurveTo(cx - 10, cy + 24, cx - 22, cy + 27);
+      g.moveTo(cx, cy + 10); g.quadraticCurveTo(cx + 10, cy + 24, cx + 22, cy + 27);
+      g.stroke();
+    }, false);
+    for (const sx of [-6.69, 6.69]) {
+      const [fx, fy, fz] = toWorld(sx, 6.31, 0.64);
+      const [bx, by, bz] = toWorld(sx, 6.31, -0.64);
+      addDecorPanel(emblemTex, fx, fy, fz, nRot, 2.42, 1.00, 0.08);
+      addDecorPanel(emblemTex, bx, by, bz, nRot + Math.PI, 2.42, 1.00, 0.08);
+    }
+
+    // 左侧外柱黄色门牌「颐和园路 5」
+    const addrTex = canvasTex(128, 96, (g, cw, ch) => {
+      g.fillStyle = '#e5b832'; g.fillRect(0, 0, cw, ch);
+      g.strokeStyle = '#3c3214'; g.lineWidth = 4; g.strokeRect(4, 4, cw - 8, ch - 8);
+      g.fillStyle = '#201c12'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = 'bold 20px "Microsoft YaHei","SimHei",sans-serif';
+      g.fillText('颐和园路', cw / 2, 26);
+      g.font = 'bold 44px "Arial","SimHei",sans-serif';
+      g.fillText('5', cw / 2, 64);
+    }, false);
+    {
+      const [sx, sy, sz] = toWorld(-8.65, 3.20, 0.89);
+      addDecorPanel(addrTex, sx, sy, sz, nRot, 0.66, 0.48, 0.05);
+    }
+
+    // 中央五星红旗（Canvas 绘制标准红底金星 + 飘扬微曲面网格）
+    const cnFlagTex = canvasTex(384, 256, (g, cw, ch) => {
+      g.fillStyle = '#cc1c18'; g.fillRect(0, 0, cw, ch);
+      const drawStar = (cx, cy, R, ang) => {
+        const r = R * 0.382;
+        g.save(); g.translate(cx, cy); g.rotate(ang);
+        g.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? R : r;
+          const a = -Math.PI / 2 + i * Math.PI / 5;
+          if (i === 0) g.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else g.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        g.closePath(); g.fillStyle = '#f6d63c'; g.fill();
+        g.restore();
+      };
+      drawStar(64, 64, 38, 0);
+      drawStar(128, 26, 13, Math.atan2(64 - 26, 64 - 128) + Math.PI / 2);
+      drawStar(154, 52, 13, Math.atan2(64 - 52, 64 - 154) + Math.PI / 2);
+      drawStar(154, 90, 13, Math.atan2(64 - 90, 64 - 154) + Math.PI / 2);
+      drawStar(128, 116, 13, Math.atan2(64 - 116, 64 - 128) + Math.PI / 2);
+    }, false);
+    {
+      const fg = new THREE.PlaneGeometry(2.25, 1.50, 12, 6);
+      const fp = fg.attributes.position;
+      for (let i = 0; i < fp.count; i++) {
+        const lx = fp.getX(i) + 1.125; // 左边贴合旗杆 (u = 0)
+        const ly = fp.getY(i);
+        const u = lx / 2.25;
+        const droop = -u * u * 0.22 - (0.75 - ly) * u * 0.07;
+        const wave = Math.sin(u * Math.PI * 2.1 + ly * 0.7) * 0.15 * u;
+        fp.setXYZ(i, lx, ly + droop, wave);
+      }
+      fg.computeVertexNormals();
+      const fm = new THREE.Mesh(fg, withClip(new THREE.MeshStandardMaterial({
+        map: cnFlagTex, roughness: 0.62, metalness: 0.02, side: THREE.DoubleSide,
+      }), 0));
+      const [fx, fy, fz] = toWorld(0, 12.82 - 0.75, flagZ);
+      fm.position.set(fx, fy, fz);
+      fm.rotation.y = nRot - 0.12;
+      fm.castShadow = true;
+      PLAQUES.push(fm);
+    }
+
+    // 八面红旗（左右各四面，自然斜垂飘动）
+    const sideFlagMat = withClip(new THREE.MeshStandardMaterial({
+      color: '#d01c18', roughness: 0.65, metalness: 0.02, side: THREE.DoubleSide,
+    }), 0);
+    const sideFlagXs = [-9.80, -7.45, -5.10, -2.75, 2.75, 5.10, 7.45, 9.80];
+    sideFlagXs.forEach((px, idx) => {
+      const sg = new THREE.PlaneGeometry(1.05, 1.90, 8, 6);
+      const sp = sg.attributes.position;
+      const phase = idx * 0.85;
+      for (let i = 0; i < sp.count; i++) {
+        const u = (sp.getX(i) + 0.525) / 1.05; // 0 贴杆 -> 1 旗尾
+        const v = (0.95 - sp.getY(i)) / 1.90;  // 0 顶边 -> 1 底边
+        const reach = u * (0.34 + 0.68 * v);
+        const drop = -u * (0.38 + 0.25 * Math.sin(phase + v * 1.4));
+        const wave = Math.sin(u * Math.PI * 1.8 + v * 2.2 + phase) * 0.14 * u;
+        sp.setXYZ(i, reach, sp.getY(i) + drop, wave);
+      }
+      sg.computeVertexNormals();
+      const sm = new THREE.Mesh(sg, sideFlagMat);
+      const [fx, fy, fz] = toWorld(px, 11.52 - 0.95, flagZ);
+      sm.position.set(fx, fy, fz);
+      sm.rotation.y = nRot - 0.18 + Math.sin(phase) * 0.14;
+      sm.castShadow = true;
+      PLAQUES.push(sm);
+    });
+
+    // 10. 步行碰撞盒（留出中央机动车道与两侧人行过道）
+    for (const sx of [-1, 1]) {
+      const [wx, , wz] = toWorld(sx * 12.26, 0, -0.05);
+      WALK.walls.push({ cx: wx, cz: wz, hw: 2.95, hd: 1.65, rot: nRot });
+    }
+    for (const [px] of pillars) {
+      const [wx, , wz] = toWorld(px, 0, 0);
+      WALK.walls.push({ cx: wx, cz: wz, hw: 0.70, hd: 0.90, rot: nRot });
+    }
+  }
 
   // 西侧门（机动车专用主出入口，实测西墙 -419.6, 184.5，衔接 OSM Road 177 宽 7.2m 进校大道，直通勺园停车场！）
   // 西墙走向顺应颐和园路略偏东南 (rotY = -Math.PI/2 + 0.117 使 +Z 朝西面颐和园路，+X 朝南)
@@ -7325,7 +7921,7 @@ function buildCampusDetails() {
     [-419.6, 184.5, 10.2],   // 西侧门（门墩外缘 ±10.9m）
     [-350.0, 768.0, 8.0],    // 西南门（门墩外缘 ±8.85m）
     [-169.5, 907.4, 6.4],    // 南一门（门墩外缘 ±6.9m）
-    [159.0, 900.0, 11.1],    // 南校门（门墩外缘 ±11.75m）
+    [159.0, 900.0, 14.6],    // 南校门（含左右门卫配房外缘 ±15.2m）
     [498.0, 507.0, 10.5],    // 东南门（门墩外缘 ±11.2m）
     [487.5, 283.0, 12.6],    // 东校门东墙退界口（对齐 z=270.4..295.5）
     [481.7, 181.6, 8.6],     // 东侧门（对齐 Road[15]/Road[124]）
