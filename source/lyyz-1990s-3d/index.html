@@ -158,6 +158,10 @@ input[type=range]{flex:1;accent-color:#e2b254;height:4px;cursor:pointer}
   background:rgba(22,18,16,.88);border:1px solid rgba(242,204,108,.55);color:#fae4a8;font-size:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 #bcMini.show{display:flex}
 #bcMini button{padding:2px 8px;font-size:11px;border-radius:10px;background:rgba(166,42,32,.78);border:1px solid rgba(242,204,108,.45);color:#fff2c6;cursor:pointer}
+#mrMini{position:fixed;right:18px;top:108px;z-index:11;display:none;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;
+  background:rgba(20,34,26,.90);border:1px solid rgba(170,224,186,.58);color:#e6f7eb;font-size:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#mrMini.show{display:flex}
+#mrMini button{padding:2px 8px;font-size:11px;border-radius:10px;background:rgba(46,104,70,.85);border:1px solid rgba(170,224,186,.55);color:#effff2;cursor:pointer}
 #violinBar{position:fixed;right:18px;bottom:46px;width:min(360px,calc(100vw - 36px));z-index:11;display:none;
   background:rgba(18,20,26,.90);backdrop-filter:blur(14px);border:1px solid rgba(226,194,126,.48);
   border-radius:10px;padding:11px 13px 12px;color:#f3ebd9;box-shadow:0 16px 42px rgba(0,0,0,.62)}
@@ -264,6 +268,70 @@ input[type=range]{flex:1;accent-color:#e2b254;height:4px;cursor:pointer}
 .lib-msg{background:#222830;color:#fae4a8;border-radius:8px;padding:9px 14px;font-size:13px;line-height:1.55;border:1px solid rgba(242,204,108,.4);margin-bottom:10px;text-align:center}
 .lib-foot{display:flex;justify-content:flex-end}
 .lib-foot button{padding:7px 14px;border-radius:6px;background:#2d2a26;border:1px solid rgba(226,194,126,.4);color:#f4e6c0;cursor:pointer;font-size:12.5px}
+.lib-audio-bar{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}
+.lib-audio-bar button{padding:4px 11px;border-radius:6px;background:#5f4630;border:1px solid #c9a66b;color:#fff4d4;font-size:12px;cursor:pointer}
+.lib-audio-bar button.on{background:#2d6844;border-color:#98dca8}
+.lib-long-table{cursor:pointer;transition:transform .12s,box-shadow .12s}
+.lib-long-table:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(0,0,0,.24)}
+#labModal{position:fixed;inset:0;z-index:26;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,rgba(28,38,44,.84),rgba(8,12,18,.93));backdrop-filter:blur(10px);padding:14px}
+#labModal.show{display:flex}
+#labPanel{width:min(860px,97vw);max-height:94vh;overflow-y:auto;border-radius:14px;
+  background:linear-gradient(180deg,#f0ece2 0%,#dfd9ca 100%);border:2px solid rgba(68,94,110,.78);
+  box-shadow:0 26px 68px rgba(0,0,0,.74);color:#22282d;padding:16px 20px 18px}
+.lab-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(60,82,96,.28);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.lab-head h2{margin:0;font-size:18px;letter-spacing:1.5px;color:#1d3b4f;margin-right:auto}
+.lab-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lab-tabs button{padding:5px 12px;border-radius:6px;font-size:12.5px;cursor:pointer;font-weight:bold;
+  background:#d8dce0;border:1px solid #7d8f9c;color:#273b49}
+.lab-tabs button.on{background:#1d4a66;border-color:#d4b262;color:#fff4cc}
+.lab-stage{background:#faf8f2;border:2px solid #5f717d;border-radius:10px;padding:8px;margin-bottom:10px;box-shadow:inset 0 2px 10px rgba(0,0,0,.08)}
+.lab-stage canvas{display:block;width:100%;height:auto;border-radius:6px;background:#f5f2ea}
+.lab-ctrls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.lab-ctrls button{padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-weight:bold;
+  background:#28506b;border:1px solid rgba(218,188,112,.6);color:#fff6dc}
+.lab-ctrls button.warn{background:#8a2c22}
+.lab-ctrls button.bio{background:#2d6644}
+.lab-ctrls button.alt{background:#4f5963}
+.lab-ctrls select{padding:5px 9px;border-radius:6px;border:1px solid #6b7d8a;background:#fff;color:#1f2830;font-size:12px;font-weight:bold}
+.lab-log{background:#1e262e;color:#f7e4a8;border-radius:8px;padding:10px 14px;font-size:12.8px;line-height:1.6;border:1px solid rgba(232,198,114,.42);margin-bottom:10px}
+.lab-foot{display:flex;justify-content:flex-end}
+.lab-foot button{padding:7px 14px;border-radius:6px;background:#262d34;border:1px solid rgba(226,194,126,.4);color:#f4e6c0;cursor:pointer;font-size:12.5px}
+#newsModal{position:fixed;inset:0;z-index:27;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 38%,rgba(44,28,20,.84),rgba(8,12,18,.93));backdrop-filter:blur(10px);padding:14px}
+#newsModal.show{display:flex}
+#newsPanel{width:min(880px,97vw);max-height:94vh;overflow-y:auto;border-radius:14px;
+  background:linear-gradient(180deg,#f5efe0 0%,#e6dac2 100%);border:2px solid rgba(128,44,32,.78);
+  box-shadow:0 26px 68px rgba(0,0,0,.74);color:#262018;padding:16px 22px 18px}
+.news-head{display:flex;align-items:center;gap:10px;border-bottom:2px solid #8a281e;padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.news-head h2{margin:0;font-size:19px;letter-spacing:2px;color:#7a1c14;margin-right:auto}
+.news-badge{font-size:11px;padding:3px 9px;border-radius:12px;background:#7a1c14;color:#ffeab0;letter-spacing:.6px}
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:640px){.news-grid{grid-template-columns:1fr}}
+.news-card{background:rgba(255,252,244,.94);border:1px solid rgba(122,86,52,.32);border-left:4px solid #8a281e;border-radius:6px;padding:10px 12px}
+.news-card h4{margin:0 0 4px;font-size:13.5px;color:#6e1c14}
+.news-card .n-date{font-size:11px;color:#7a6854;margin-bottom:5px;font-family:monospace}
+.news-card p{margin:0;font-size:12px;line-height:1.58;color:#382e24}
+.cmt-wrap{background:rgba(255,252,246,.88);border:1.5px solid rgba(122,86,52,.36);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.cmt-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cmt-head h3{margin:0;font-size:15px;color:#5a2218;margin-right:auto}
+.cmt-head .oracle-tag{font-size:10.5px;color:#28506b;background:#ddebf4;border:1px solid #96bdd4;padding:2px 8px;border-radius:10px}
+.cmt-head button{padding:3px 10px;font-size:11.5px;border-radius:5px;background:#5e4732;border:1px solid #c9a66b;color:#fff4d4;cursor:pointer}
+.cmt-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:640px){.cmt-form{grid-template-columns:1fr}}
+.cmt-form input,.cmt-form select,.cmt-ta{padding:7px 10px;border-radius:6px;border:1px solid #b5a388;background:#fff;color:#241e18;font-size:12.5px;outline:none;font-family:inherit}
+.cmt-ta{width:100%;min-height:66px;resize:vertical;margin-bottom:8px;box-sizing:border-box}
+.cmt-submit-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cmt-submit-row button{padding:6px 16px;border-radius:6px;background:#8a281e;border:1px solid #d4b062;color:#fff4cc;font-weight:bold;font-size:12.5px;cursor:pointer}
+.cmt-submit-row button:disabled{opacity:.6;cursor:wait}
+.cmt-status{font-size:12px;color:#5a4632}
+.cmt-list{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.cmt-item{background:#faf6ec;border:1px solid rgba(122,86,52,.22);border-radius:7px;padding:8px 11px}
+.cmt-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;margin-bottom:4px}
+.cmt-nick{font-weight:bold;color:#7a1c14}
+.cmt-time{color:#7c6d5c;font-family:monospace;font-size:10.5px;margin-right:auto}
+.cmt-body{font-size:12.5px;line-height:1.58;color:#2a241d;white-space:pre-wrap;word-break:break-word}
+.cmt-empty{text-align:center;color:#7a6b58;font-size:12.5px;padding:18px 8px}
 #tourBar .tb-prog{font-size:11px;color:rgba(243,235,217,.7);font-family:monospace}
 #tourBar .tb-text{font-size:13px;line-height:1.68;color:rgba(248,242,228,.95);margin-bottom:9px}
 #tourBar .tb-ctrl{display:flex;gap:6px;flex-wrap:wrap}
@@ -343,7 +411,7 @@ body.pure #pureExit{display:block}
   <button class="close" id="cardClose">×</button>
   <h2 id="cardName"></h2>
   <p id="cardDesc"></p>
-  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button><button id="cardViolin" class="violin-btn" style="display:none">🎻 聆听小提琴</button><button id="cardBroadcast" class="bc-btn" style="display:none">📻 进入广播室点歌</button><button id="cardClassroom" class="bc-btn" style="display:none">🏫 进入3楼旁侧教室</button><button id="cardLibrary" class="violin-btn" style="display:none">📚 进入图书馆内景</button></div>
+  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button><button id="cardViolin" class="violin-btn" style="display:none">🎻 聆听小提琴</button><button id="cardBroadcast" class="bc-btn" style="display:none">📻 进入广播室点歌</button><button id="cardClassroom" class="bc-btn" style="display:none">🏫 进入3楼旁侧教室</button><button id="cardMorningRead" class="bc-btn" style="display:none;background:rgba(46,104,70,.88)">📖 听早读课读书声</button><button id="cardLab" class="bc-btn" style="display:none;background:rgba(29,74,102,.88)">🔬 进入实验楼做实验</button><button id="cardLibrary" class="violin-btn" style="display:none">📚 进入图书馆内景</button><button id="cardNews" class="bc-btn" style="display:none;background:rgba(138,40,30,.9)">📰 新闻栏与评论区</button></div>
 </div>
 
 <div id="map" class="hidden">
@@ -355,6 +423,7 @@ body.pure #pureExit{display:block}
 <div id="hint"></div>
 <div id="toast"></div>
 <div id="bcMini"><span id="bcMiniTitle">📻 广播中：校歌</span><button id="bcMiniOpen">打开控制台</button><button id="bcMiniStop">停止</button></div>
+<div id="mrMini"><span>📖 教学楼早读中：琅琅读书声</span><button id="mrMiniStop">停止</button></div>
 <div id="violinBar">
   <div class="vb-head">
     <span class="vb-title">🎻 柏地亭小提琴曲库</span>
@@ -400,11 +469,21 @@ body.pure #pureExit{display:block}
         <span class="t-btn">播广播操</span>
       </div>
       <div class="bc-track" data-bctrack="2">
+        <span class="t-ico">👀</span>
+        <div class="t-info"><div class="t-name">《眼保健操（1972老版）》</div><div class="t-desc">原版口令伴奏 · 课间护眼经典四节（5:15）</div></div>
+        <span class="t-btn">播眼保健操</span>
+      </div>
+      <div class="bc-track" data-bctrack="3">
+        <span class="t-ico">🏃</span>
+        <div class="t-info"><div class="t-name">《运动员进行曲》</div><div class="t-desc">中国人民解放军军乐团原版 · 校运会入场式经典（2:22）</div></div>
+        <span class="t-btn">播进行曲</span>
+      </div>
+      <div class="bc-track" data-bctrack="4">
         <span class="t-ico">🎻</span>
         <div class="t-info"><div class="t-name">《柏地亭午后小提琴独奏》</div><div class="t-desc">校园轻音乐 · D 大调舒缓独奏</div></div>
         <span class="t-btn">播放</span>
       </div>
-      <div class="bc-track" data-bctrack="3">
+      <div class="bc-track" data-bctrack="5">
         <span class="t-ico">🎙️</span>
         <div class="t-info"><div class="t-name">《1903—1997 百年校史序章》</div><div class="t-desc">女声文化广播 · 创校缘起</div></div>
         <span class="t-btn">播放</span>
@@ -421,6 +500,8 @@ body.pure #pureExit{display:block}
       <div class="bc-ticker" id="bcTicker">
         <div>💌 高三(2)班同学：点一首《携一朵朝霞走进校园》，祝大家高考顺利，前程似锦！</div>
         <div>💌 1995级校友：课间操广播响起《全国第七套广播体操》，全校涌向慈勤体育场排队啦！</div>
+        <div>💌 1994级校友：下午课间广播响起《眼保健操》，“为革命保护视力，预防近视”，全班闭眼揉天应穴！</div>
+        <div>💌 1997届校友：秋季校运会响起《运动员进行曲》，各班方阵迈着正步走过慈勤体育场主席台！</div>
         <div>💌 1996届校友：又听见广播室的大喇叭响起校歌，仿佛回到那个傍晚的慈勤体育场。</div>
       </div>
       <div class="bc-ded-form">
@@ -524,20 +605,20 @@ body.pure #pureExit{display:block}
       </div>
       <span class="lib-dir n">北 · 闭架玻璃书橱窗（外侧为露天楼梯）</span>
       <span class="lib-dir s">南 · 窗外院落</span>
-      <span class="lib-dir w">西 · 正门（四周均设4级台阶上平台）</span>
+      <span class="lib-dir w">西 · 正门（四周均设3级宽阔台阶上平台）</span>
       <span class="lib-dir e">东 · 小房间</span>
       <div class="lib-f1-grid">
         <div class="lib-glass-wall">
           <div class="lib-glass-title">🔒 闭架借书玻璃窗（不能进去自由挑选 · 看中哪本请点一下跟管理员说）</div>
           <div class="lib-books" id="libBooks">
-            <div class="lib-book" data-book="《数理化自学丛书》">📘<br>数理化自学丛书</div>
-            <div class="lib-book" data-book="《红楼梦》">📕<br>红楼梦</div>
-            <div class="lib-book" data-book="《平凡的世界》">📙<br>平凡的世界</div>
-            <div class="lib-book" data-book="《中学物理竞赛题典》">📗<br>中学物理竞赛题典</div>
-            <div class="lib-book" data-book="《古文观止》">📕<br>古文观止</div>
-            <div class="lib-book" data-book="《读者》合订本">📒<br>《读者》合订本</div>
-            <div class="lib-book" data-book="《少年科学画报》">📘<br>少年科学画报</div>
-            <div class="lib-book" data-book="《英语语法手册》">📗<br>英语语法手册</div>
+            <div class="lib-book" data-book="《西游记》" data-bkey="b0">🐒<br>西游记</div>
+            <div class="lib-book" data-book="《数理化自学丛书》" data-bkey="b1">📘<br>数理化自学丛书</div>
+            <div class="lib-book" data-book="《红楼梦》" data-bkey="b2">📕<br>红楼梦</div>
+            <div class="lib-book" data-book="《平凡的世界》" data-bkey="b3">📙<br>平凡的世界</div>
+            <div class="lib-book" data-book="《中学物理竞赛题典》" data-bkey="b4">📗<br>中学物理竞赛题典</div>
+            <div class="lib-book" data-book="《古文观止》" data-bkey="b5">📕<br>古文观止</div>
+            <div class="lib-book" data-book="《读者》合订本" data-bkey="b6">📒<br>《读者》合订本</div>
+            <div class="lib-book" data-book="《少年科学画报》" data-bkey="b7">📘<br>少年科学画报</div>
           </div>
         </div>
         <div class="lib-east-room">
@@ -546,8 +627,8 @@ body.pure #pureExit{display:block}
           <span>书库编目与管理员值班间</span>
         </div>
         <div class="lib-hall">
-          <span>⬅️ <strong>西侧大门</strong>：图书馆四周均环绕 4 级台阶，登上抬高平台即可进一楼西门</span>
-          <span>🧑‍🏫 管理员就坐在玻璃窗后帮大家取书</span>
+          <span>⬅️ <strong>西侧大门</strong>：四周环绕 3 级宽阔低缓台阶</span>
+          <button id="libXyjBtn" style="padding:5px 11px;border-radius:6px;background:#7e241b;color:#fff4cc;border:1px solid #c99c4e;cursor:pointer;font-size:12px;font-weight:bold;white-space:nowrap">🔁 重听当前借书对话</button>
         </div>
       </div>
     </div>
@@ -567,14 +648,116 @@ body.pure #pureExit{display:block}
           <div style="font-size:11px;font-weight:normal;opacity:.88">登记阅览 · 借还期刊<br>墙上挂着「静」字</div>
         </div>
         <div class="lib-tables">
+          <div class="lib-audio-bar">
+            <button id="libFlipToggle" class="on">📖 二楼翻书声：开启中</button>
+            <button id="libFlipOnce">📄 翻一页书</button>
+          </div>
           <div class="lib-long-table">北侧长阅览桌（东西走向）</div>
-          <div style="text-align:center;font-size:12px;color:#5a4632">宽敞东西过道 · 桌旁排满木凳，课余静心自习</div>
+          <div style="text-align:center;font-size:12px;color:#5a4632">宽敞东西过道 · 桌旁排满木凳，点击长桌可听翻书声</div>
           <div class="lib-long-table">南侧长阅览桌（东西走向）</div>
         </div>
       </div>
     </div>
     <div class="lib-msg" id="libMsg">欢迎来到 1994—1997 年瑞南棠图书馆！一楼北边是闭架借书玻璃窗，点击任意一本书就能向管理员借阅。</div>
     <div class="lib-foot"><button id="libClose">✕ 走出图书馆，回到校园</button></div>
+  </div>
+</div>
+<div id="labModal">
+  <div id="labPanel">
+    <div class="lab-head">
+      <h2>🔬 龙岩一中实验楼 · 1994—1997 实验室互动</h2>
+      <div class="lab-tabs">
+        <button id="labTabBio" class="on">🐸 生物 · 蛙的脊柱反射</button>
+        <button id="labTabPhy">⏱️ 物理 · 测加速度</button>
+      </div>
+    </div>
+    <div id="labBioPanel">
+      <div class="lab-stage"><canvas id="frogCanvas" width="760" height="310"></canvas></div>
+      <div class="lab-ctrls">
+        <button id="frogAcid" class="bio">🧪 1%稀硫酸刺激右趾尖</button>
+        <button id="frogWash">💧 清水冲洗</button>
+        <button id="frogSkin" class="warn">✂️ 剥除趾尖皮肤后再刺激</button>
+        <button id="frogSpine" class="warn">📌 捣毁脊髓后再刺激</button>
+        <button id="frogReset" class="alt">🔄 重置实验</button>
+      </div>
+      <div class="lab-log" id="frogLog">实验准备就绪：将已破坏脑（保留脊髓）的脊蛙悬挂于铁架台上。请点击「1%稀硫酸刺激右趾尖」观察屈腿反射！</div>
+    </div>
+    <div id="labPhyPanel" style="display:none">
+      <div class="lab-stage"><canvas id="phyCanvas" width="760" height="310"></canvas></div>
+      <div class="lab-ctrls">
+        <label style="font-size:12px;font-weight:bold;color:#1d3b4f">钩码质量：
+          <select id="phyMass">
+            <option value="50">50 g</option>
+            <option value="100" selected>100 g</option>
+            <option value="150">150 g</option>
+            <option value="200">200 g</option>
+          </select>
+        </label>
+        <button id="phyRun">▶ 接通电源并释放小车</button>
+        <button id="phyCalc" class="bio">📏 逐差法计算加速度</button>
+        <button id="phyReset" class="alt">🔄 更换新纸带</button>
+      </div>
+      <div class="lab-log" id="phyLog">实验准备就绪：电磁打点计时器频率 50 Hz，每隔 5 个点取一个计数点（相邻计数点时间间隔 T = 0.10 s）。请点击「接通电源并释放小车」打出纸带。</div>
+    </div>
+    <div class="lab-foot"><button id="labClose">✕ 离开实验室，回到校园</button></div>
+  </div>
+</div>
+<div id="newsModal">
+  <div id="newsPanel">
+    <div class="news-head">
+      <h2>📰 龙岩一中 · 校园新闻栏</h2>
+      <span class="news-badge">1994—1997 校报橱窗</span>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <h4>1994 级高一新生报到开学报导</h4>
+        <div class="n-date">1994-09-01 · 教务处 / 团委</div>
+        <p>来自西陂中学与各初中学校的新同学齐聚和平路 40 号老校区，主教学楼各班完成开学自我介绍与晨读编组，新学年正式启航。</p>
+      </div>
+      <div class="news-card">
+        <h4>纪念邓子恢同志诞辰一百周年专题展览</h4>
+        <div class="n-date">1996-08-17 · 校史陈列室</div>
+        <p>学校在邓子恢楼前隆重举行纪念活动，展出杰出校友求学事迹与历史照片，师生驻足铜像前缅怀前辈风范。</p>
+      </div>
+      <div class="news-card">
+        <h4>秋季田径校运会在慈勤体育场圆满闭幕</h4>
+        <div class="n-date">1996-11-08 · 体育教研组</div>
+        <p>伴随《运动员进行曲》激昂旋律，各班方阵迈着整齐步伐走过主席台，400 米红土跑道上刷新多项校运会纪录。</p>
+      </div>
+      <div class="news-card">
+        <h4>瑞南棠图书馆新书上架与借阅须知</h4>
+        <div class="n-date">1995-03-15 · 图书馆</div>
+        <p>一楼闭架玻璃窗新添《平凡的世界》《数理化自学丛书》《古文观止》等一批热门书目，凭借书证限借两周；二楼阅览室请保持安静。</p>
+      </div>
+    </div>
+    <div class="cmt-wrap">
+      <div class="cmt-head">
+        <h3>💬 校友留言评论区（<span id="newsCmtCount">0</span>）</h3>
+        <span class="oracle-tag">Oracle Waline 后台实时同步</span>
+        <button id="newsCmtRefresh">🔄 刷新留言</button>
+      </div>
+      <div class="cmt-form">
+        <input id="newsNick" type="text" maxlength="24" placeholder="你的昵称（必填，如：老陈）">
+        <select id="newsGrade">
+          <option value="1994级">1994级</option>
+          <option value="1995级">1995级</option>
+          <option value="1996级">1996级</option>
+          <option value="1997届">1997届</option>
+          <option value="龙岩一中校友" selected>龙岩一中校友</option>
+          <option value="校园访客">校园访客</option>
+        </select>
+        <input id="newsMail" type="email" maxlength="60" placeholder="邮箱（选填）">
+      </div>
+      <textarea id="newsText" class="cmt-ta" maxlength="500" placeholder="写下你在老一中的青春回忆、最难忘的老师或给母校的留言…"></textarea>
+      <div class="cmt-submit-row">
+        <button id="newsSubmit">✉️ 发布留言</button>
+        <span class="cmt-status" id="newsStatus">留言将按最新时间倒序展示，并同步保存至 Oracle 服务器。</span>
+      </div>
+      <div class="cmt-list" id="newsCmtList">
+        <div class="cmt-empty">正在连接 Oracle Waline 后台加载留言…</div>
+      </div>
+    </div>
+    <div class="lab-foot"><button id="newsClose">✕ 离开新闻栏，回到校园</button></div>
   </div>
 </div>
 <div id="loading"><h1>龙岩一中 · 1994—1997</h1><p>和平路40号 · 虎岭山下 3D 记忆校园营造中</p><div id="bar"><i id="barFill"></i></div><div id="step">初始化引擎…</div></div>
@@ -885,9 +1068,9 @@ const LM = [
     desc: '进大门后校道两侧高耸入云的白桦/桉树，是 1994—1997 年每天上下学最熟悉的第一道风景。午后阳光穿过细长树影，洒在水泥校道上。',
   },
   {
-    id: 'library', name: '瑞南棠图书馆', major: true, x: 92, z: 127, y: 13,
-    cam: [60, 16, 124], look: [86, 6.0, 127], walk: [69, 128, -1.55],
-    desc: '坐落在岩中大厦北侧的两层瑞南棠图书馆，建在抬高平台上，建筑四周（东、西、南、北）均环绕四级台阶可登上平台；一楼西门为主入口，北侧外墙设有一座完全露天、无顶棚遮雨的室外楼梯直通二楼。点击图书馆门口或下方按钮可进入一二楼内景！',
+    id: 'library', name: '瑞南棠图书馆', major: true, x: 90.5, z: 113.3, y: 13,
+    cam: [64, 21, 134], look: [90.5, 6, 113.3], walk: [69, 115, -1.4],
+    desc: '坐落在柏地亭南侧的两层瑞南棠图书馆，北侧与柏地亭南缘齐平，建在抬高平台上，四周（东、西、南、北）均环绕三级宽阔低缓台阶；一楼西门为主入口，北侧外墙设有一座完全露天、无顶棚遮雨的室外楼梯直通二楼。点击图书馆门口或下方按钮可进入一楼闭架借书处（含借《西游记》对话）与二楼阅览室（含翻书声）！',
   },
   {
     id: 'bikes', name: '自行车停车棚', major: false, x: 102, z: 22.5, y: 9,
@@ -897,7 +1080,7 @@ const LM = [
   {
     id: 'lab', name: '实验楼', major: true, x: 38, z: 49.5, y: 19,
     cam: [16, 26, 86], look: [41, 9, 46], walk: [38, 69.5, 0.11],
-    desc: '位于校园中部的四层实验楼，东北角向东凸出一座两层高的阶梯教室。北侧依次紧邻敞开式体操馆与生物园，当年物理、化学、生物实验课与专题讲座都在这里举行。',
+    desc: '位于校园中部的四层实验楼，南面左侧设主大门，门头上方醒目书写八个红色大字「团结 勤奋 求实 创新」；东北角向东凸出一座两层高的阶梯教室，北侧依次紧邻敞开式体操馆与生物园。',
   },
   {
     id: 'dianjiaolou', name: '邓子恢楼（电教楼）', major: true, x: 21, z: 87, y: 16,
@@ -922,7 +1105,7 @@ const LM = [
   {
     id: 'sandaomen', name: '三道门', major: true, x: 60, z: 84, y: 11,
     cam: [84, 4.8, 81.2], look: [44, 3.2, 85.6], walk: [77, 82.1, 1.46],
-    desc: '按实景复原的三座淡灰花岗岩方柱石门，自东向西依次为「奋斗之门」（蓝天题）、「智慧之门」、「成功之门」。横梁与立柱直接阴刻朱红楷书题字与楹联，柱脚簇拥陶盆绿植、两侧连以修剪绿篱；从「奋斗之门」向西望去，正好框住远处的邓子恢同志铜像。',
+    desc: '按实景复原的三座淡灰花岗岩方柱石门，自西向东依次为「奋斗之门」（蓝天题）、「智慧之门」、「成功之门」。横梁与立柱直接阴刻朱红楷书题字与楹联，柱脚簇拥陶盆绿植、两侧连以修剪绿篱；穿过三道门便通往男生宿舍楼与主教学楼。',
   },
   {
     id: 'baiditing', name: '柏地亭', major: false, x: 63, z: 102, y: 10,
@@ -950,9 +1133,9 @@ const LM = [
     desc: '五层教学楼西侧 L 形底部 3 楼的旁侧教室（1994级高一新生教室）。点击教室位置或下方按钮即可进入 1994 年秋季刚开学时的内景，重温陈仙、陈颖、蒋建平、翁彦雯等同学的自我介绍。',
   },
   {
-    id: 'old_class', name: '旧教学楼（平房）', major: false, x: 91, z: 11, y: 10,
-    cam: [64, 20, 26], look: [92, 7, 11], walk: [74, 18, -1.0],
-    desc: '教学楼北边斜坡上的一排红砖灰瓦一层老旧教学平房，沿东侧校道直通东面围墙上的东小门。',
+    id: 'old_class', name: '旧教学楼（平房）', major: false, x: 99, z: 10.3, y: 10,
+    cam: [76, 19, 32], look: [99, 7, 11], walk: [84, 21, -0.55],
+    desc: '教学楼北边斜坡上的一排红砖灰瓦一层老旧教学平房，共四间教室并排布置，每间教室前后两扇木门均朝南面向外廊敞开，沿东侧校道直通东面围墙上的东小门。',
   },
   {
     id: 'east_gate', name: '东小门（东侧围墙）', major: false, x: 145.3, z: 10.5, y: 8.5,
@@ -977,17 +1160,17 @@ const LM = [
   {
     id: 'stadium', name: '慈勤体育场', major: true, x: 18, z: -95, y: 18,
     cam: [-26, 48, 12], look: [20, 9, -95], walk: [18, -22, 0.12],
-    desc: '沿着斜坡爬上高台、穿过「慈勤体育场」大门便豁然开朗的标准 400 米红土煤渣跑道大操场。东侧主席台前矗立国旗杆、两侧延伸灰阶看台，西南角有大榕树与臂力云梯，西北角有参天老樟树。',
+    desc: '沿着斜坡爬上高台、穿过「慈勤体育场」大门便豁然开朗的标准 400 米红土煤渣跑道大操场。跑道与内场由白色混凝土分界沿严格分隔，主席台正前方操场内矗立国旗杆、两侧延伸灰阶看台，西南角有大榕树与臂力云梯，西北角有参天老樟树。',
   },
   {
     id: 'rostrum', name: '主席台', major: false, x: 68, z: -88, y: 16,
     cam: [26, 18, -76], look: [67, 11.5, -88], walk: [44, -86, -1.45],
-    desc: '矗立在慈勤体育场东侧的白墙主席台，两侧立柱竖写红字「增强人民体质 / 发展体育运动」，南北翼延伸出连续八级水泥看台与山坡绿篱；右侧（南翼）嵌入校园广播室，门前矗立国旗杆。',
+    desc: '矗立在慈勤体育场东侧的白墙主席台，两侧立柱竖写红字「增强人民体质 / 发展体育运动」，南北翼延伸出连续八级水泥看台与山坡绿篱；右侧（南翼）嵌入校园广播室，正前方操场内矗立国旗杆。',
   },
   {
     id: 'broadcast_room', name: '校园广播室', major: false, x: 69.8, z: -77.0, y: 14,
     cam: [50, 15, -72], look: [69.8, 11.0, -77.0], walk: [56, -77, -1.45],
-    desc: '嵌入主席台右侧（南翼）的校园广播室，屋顶架设双只高音大喇叭。点击门口按钮或下方按钮，即可进入播音间内景点播校歌《携一朵朝霞走进校园》与《全国第七套广播体操》。',
+    desc: '嵌入主席台右侧（南翼）的校园广播室，屋顶架设双只高音大喇叭。点击门口按钮或下方按钮，即可进入播音间内景点播校歌《携一朵朝霞走进校园》、《全国第七套广播体操》、《眼保健操（1972老版）》与《运动员进行曲》。',
   },
   {
     id: 'sw_banyan', name: '西南大榕树', major: false, x: -18, z: -16, y: 19,
@@ -1010,18 +1193,23 @@ const LM = [
     desc: '紧邻慈勤体育场西侧的龙岩市体育馆，宽阔的白色网架大屋顶十分醒目。体育馆往南是四片露天篮球场与校食堂。',
   },
   {
-    id: 'canteen', name: '校食堂', major: true, x: -66, z: 26, y: 15,
+    id: 'canteen', name: '校食堂', major: true, x: -66, z: 26, y: 11.5,
     cam: [-28, 22, 62], look: [-66, 9, 26], walk: [-42, 42, 0.9],
     desc: '位于龙岩市体育馆与篮球场以南的学生食堂。每到下课饭点，端着铝饭盒、拿着饭票排队打菜的热闹场景，是一中住校生最难忘的烟火味。',
+  },
+  {
+    id: 'news_board', name: '校园新闻栏', major: false, x: 59.0, z: 112.2, y: 8.5,
+    cam: [50, 11, 130], look: [59.0, 3.0, 112.2], walk: [56, 122, 0.25],
+    desc: '坐落在柏地亭南侧、桦树大道东侧的双面玻璃校园新闻橱窗，发布 1994—1997 年本校新闻与通告；点击即可阅读校报并在接入 Oracle Waline 后台的校友评论区留言！',
   },
 ];
 
 const TOUR_IDS = ['gate', 'birch', 'lab', 'gym_open', 'sandaomen', 'boys_dorm', 'toilet', 'teaching', 'old_class', 'girls_dorm', 'stadium', 'rostrum', 'watertower', 'city_gym', 'canteen'];
-const QUICK_VIEWS = ['gate', 'yanzhong_bldg', 'library', 'lab', 'dianjiaolou', 'dengzihui', 'gym_open', 'bio_garden', 'sandaomen', 'baiditing', 'boys_dorm', 'toilet', 'teaching', 'classroom_3f', 'bikes', 'old_class', 'east_gate', 'girls_dorm', 'small_teaching', 'staff_dorm', 'stadium', 'rostrum', 'broadcast_room', 'sw_banyan', 'old_camphor', 'watertower', 'city_gym', 'canteen', 'birch'];
+const QUICK_VIEWS = ['gate', 'yanzhong_bldg', 'news_board', 'library', 'lab', 'dianjiaolou', 'dengzihui', 'gym_open', 'bio_garden', 'sandaomen', 'baiditing', 'boys_dorm', 'toilet', 'teaching', 'classroom_3f', 'bikes', 'old_class', 'east_gate', 'girls_dorm', 'small_teaching', 'staff_dorm', 'stadium', 'rostrum', 'broadcast_room', 'sw_banyan', 'old_camphor', 'watertower', 'city_gym', 'canteen', 'birch'];
 
 // ===== 01b_osm_data.js =====
 // 实测 OSM 校园轮廓（WAY 389536156）与周边主干道
-const OSM_CAMPUS = [[-100.3,81.1],[9.6,73.4],[14.9,156.1],[131.5,143.6],[121.4,94.5],[163.5,83.5],[132.7,-40.0],[94.6,-165.2],[77.5,-183.5],[65.7,-191.3],[52.6,-190.0],[-42.8,-175.4],[-35.1,-117.2],[-118.8,-108.6],[-125.6,-103.8]];
+const OSM_CAMPUS = [[-100.3,81.1],[9.6,73.4],[14.9,156.1],[131.5,143.6],[121.4,94.5],[164.5,89.0],[163.5,83.5],[132.7,-40.0],[94.6,-165.2],[77.5,-183.5],[65.7,-191.3],[52.6,-190.0],[-42.8,-175.4],[-35.1,-117.2],[-118.8,-108.6],[-125.6,-103.8]];
 const OSM_WATERS = [];
 const OSM_ROADS = [
   // 和平路（南侧主干道）
@@ -1049,8 +1237,30 @@ const OSM_ROADS = [
   // 男生宿舍东侧通往两层圆形厕所一层入口
   {"w":3.8,"p":[[130,84],[148,84.2],[159.5,84.5]]},
 ];
-const OSM_PITCHES = [{"name": "慈勤体育场跑道", "k": "track", "p": [[65.7, -58.4], [65.9, -50.0], [64.4, -41.7], [61.4, -33.9], [56.9, -26.8], [51.0, -20.7], [44.1, -15.8], [36.4, -12.4], [28.2, -10.6], [19.7, -10.4], [11.4, -11.9], [3.6, -14.9], [-3.5, -19.5], [-9.6, -25.3], [-14.4, -32.2], [-17.8, -39.9], [-19.7, -48.2], [-29.9, -140.0], [-28.4, -148.3], [-25.4, -156.1], [-20.9, -163.2], [-15.0, -169.3], [-8.1, -174.2], [-0.4, -177.6], [7.8, -179.4], [16.3, -179.6], [24.6, -178.1], [32.4, -175.1], [39.5, -170.5], [45.6, -164.7], [50.4, -157.8], [53.8, -150.1]]}, {"name": "慈勤体育场草坪", "k": "soccer", "p": [[-14.9, -142.4], [38.7, -148.9], [50.9, -47.6], [-2.7, -41.1]]}, {"name": "", "k": "basketball", "p": [[-101.2, -34.0], [-97.6, -2.6], [-79.8, -4.5], [-83.4, -36.1]]}, {"name": "", "k": "basketball", "p": [[-79.8, -4.5], [-62.2, -6.5], [-65.9, -38.1], [-83.4, -36.1]]}, {"name": "", "k": "basketball", "p": [[-62.2, -6.5], [-44.5, -8.5], [-48.1, -40.1], [-65.9, -38.1]]}, {"name": "", "k": "basketball", "p": [[-44.5, -8.5], [-27.6, -10.4], [-31.3, -42.0], [-48.1, -40.1]]}];
-const OSM_BUILDINGS = [{"n": "瑞南棠图书馆", "s": "mod", "f": 2, "w": "#ded7c6", "o": [[76.1, 119.7], [105.9, 116.4], [107.9, 134.3], [78.1, 137.6]], "h": []}, {"n": "实验楼", "s": "mod", "f": 4, "w": "#d6cfc0", "o": [[18.5, 45.6], [56.2, 41.4], [57.5, 53.4], [19.8, 57.6]], "h": []}, {"n": "电教楼", "s": "mod", "f": 3, "w": "#d2cab9", "o": [[11.5, 78.5], [28.4, 76.6], [30.5, 95.5], [13.6, 97.4]], "h": []}, {"n": "男生宿舍楼", "s": "red", "f": 2, "w": "#a95c48", "o": [[85.3, 71.2], [129.1, 66.4], [130.7, 80.8], [86.9, 85.6]], "h": []}, {"n": "教学楼", "s": "mod", "f": 5, "w": "#dfd6c0", "o": [[77.3, 33.2], [125.0, 27.9], [126.7, 42.8], [92.9, 46.6], [94.1, 57.5], [80.2, 59.0]], "h": []}, {"n": "旧教学楼", "s": "red", "f": 1, "w": "#9c5340", "o": [[80.6, 7.9], [101.5, 5.6], [102.5, 14.4], [81.6, 16.7]], "h": []}, {"n": "教工宿舍1", "s": "mod", "f": 5, "w": "#e3e7eb", "o": [[89.5, -23.5], [125.3, -27.4], [126.5, -16.5], [90.7, -12.6]], "h": []}, {"n": "教工宿舍2", "s": "mod", "f": 5, "w": "#e5e9ed", "o": [[86.5, -45.5], [122.3, -49.4], [123.5, -38.5], [87.7, -34.6]], "h": []}, {"n": "教工宿舍3", "s": "mod", "f": 6, "w": "#e2e6ea", "o": [[84.5, -67.6], [118.3, -71.3], [119.5, -60.4], [85.7, -56.7]], "h": []}, {"n": "教工宿舍4", "s": "mod", "f": 6, "w": "#e4e8ec", "o": [[82.5, -89.5], [114.3, -93.0], [115.5, -82.5], [83.7, -79.0]], "h": []}, {"n": "女生宿舍楼", "s": "red", "f": 4, "w": "#c89b84", "o": [[9.5, 10.0], [35.4, 7.1], [36.5, 17.0], [10.6, 19.9]], "h": []}, {"n": "教学小楼", "s": "red", "f": 2, "w": "#d6ccb8", "o": [[39.5, 6.5], [57.4, 4.5], [58.5, 14.5], [40.6, 16.5]], "h": []}, {"n": "校食堂", "s": "red", "f": 2, "w": "#cfc3ad", "o": [[-83.8, 19.4], [-50.0, 15.7], [-48.2, 32.6], [-82.0, 36.3]], "h": []}];
+const STADIUM_SPEC = { cx: 18, cz: -95, y: 7.8, rot: 0.12, straightHalf: 42.0, rInner: 30.5, rOuter: 43.0 };
+const STADIUM_FLAG_POS = {
+  x: STADIUM_SPEC.cx + 27.2 * Math.cos(STADIUM_SPEC.rot) + 12.9 * Math.sin(STADIUM_SPEC.rot),
+  z: STADIUM_SPEC.cz - 27.2 * Math.sin(STADIUM_SPEC.rot) + 12.9 * Math.cos(STADIUM_SPEC.rot),
+  rot: STADIUM_SPEC.rot,
+};
+function _stadiumOvalPoly(r, arcSegs) {
+  const { cx, cz, rot, straightHalf } = STADIUM_SPEC;
+  const cosR = Math.cos(rot), sinR = Math.sin(rot);
+  const pts = [];
+  for (let i = 0; i <= arcSegs; i++) {
+    const a = (i / arcSegs) * Math.PI;
+    const lx = r * Math.cos(a), lz = straightHalf + r * Math.sin(a);
+    pts.push([+(cx + lx * cosR + lz * sinR).toFixed(2), +(cz - lx * sinR + lz * cosR).toFixed(2)]);
+  }
+  for (let i = 0; i <= arcSegs; i++) {
+    const a = Math.PI + (i / arcSegs) * Math.PI;
+    const lx = r * Math.cos(a), lz = -straightHalf + r * Math.sin(a);
+    pts.push([+(cx + lx * cosR + lz * sinR).toFixed(2), +(cz - lx * sinR + lz * cosR).toFixed(2)]);
+  }
+  return pts;
+}
+const OSM_PITCHES = [{"name": "慈勤体育场跑道", "k": "track", "p": _stadiumOvalPoly(STADIUM_SPEC.rOuter, 18)}, {"name": "慈勤体育场草坪", "k": "soccer", "p": _stadiumOvalPoly(STADIUM_SPEC.rInner, 18)}, {"name": "", "k": "basketball", "p": [[-101.2, -34.0], [-97.6, -2.6], [-79.8, -4.5], [-83.4, -36.1]]}, {"name": "", "k": "basketball", "p": [[-79.8, -4.5], [-62.2, -6.5], [-65.9, -38.1], [-83.4, -36.1]]}, {"name": "", "k": "basketball", "p": [[-62.2, -6.5], [-44.5, -8.5], [-48.1, -40.1], [-65.9, -38.1]]}, {"name": "", "k": "basketball", "p": [[-44.5, -8.5], [-27.6, -10.4], [-31.3, -42.0], [-48.1, -40.1]]}];
+const OSM_BUILDINGS = [{"n": "瑞南棠图书馆", "s": "mod", "f": 2, "w": "#ded7c6", "o": [[74.6, 106.0], [104.4, 102.7], [106.4, 120.6], [76.6, 123.9]], "h": []}, {"n": "实验楼", "s": "mod", "f": 4, "w": "#d6cfc0", "o": [[18.5, 45.6], [56.2, 41.4], [57.5, 53.4], [19.8, 57.6]], "h": []}, {"n": "电教楼", "s": "mod", "f": 3, "w": "#d2cab9", "o": [[11.5, 78.5], [28.4, 76.6], [30.5, 95.5], [13.6, 97.4]], "h": []}, {"n": "男生宿舍楼", "s": "red", "f": 2, "w": "#a95c48", "o": [[85.3, 71.2], [129.1, 66.4], [130.7, 80.8], [86.9, 85.6]], "h": []}, {"n": "教学楼", "s": "mod", "f": 5, "w": "#dfd6c0", "o": [[77.3, 33.2], [125.0, 27.9], [126.7, 42.8], [92.9, 46.6], [94.1, 57.5], [80.2, 59.0]], "h": []}, {"n": "旧教学楼", "s": "red", "f": 1, "w": "#9c5340", "o": [[80.6, 7.9], [116.4, 3.9], [117.4, 12.7], [81.6, 16.7]], "h": []}, {"n": "教工宿舍1", "s": "mod", "f": 5, "w": "#e3e7eb", "o": [[89.5, -23.5], [125.3, -27.4], [126.5, -16.5], [90.7, -12.6]], "h": []}, {"n": "教工宿舍2", "s": "mod", "f": 5, "w": "#e5e9ed", "o": [[86.5, -45.5], [122.3, -49.4], [123.5, -38.5], [87.7, -34.6]], "h": []}, {"n": "教工宿舍3", "s": "mod", "f": 6, "w": "#e2e6ea", "o": [[84.5, -67.6], [118.3, -71.3], [119.5, -60.4], [85.7, -56.7]], "h": []}, {"n": "教工宿舍4", "s": "mod", "f": 6, "w": "#e4e8ec", "o": [[82.5, -89.5], [114.3, -93.0], [115.5, -82.5], [83.7, -79.0]], "h": []}, {"n": "女生宿舍楼", "s": "red", "f": 4, "w": "#c89b84", "o": [[9.5, 10.0], [35.4, 7.1], [36.5, 17.0], [10.6, 19.9]], "h": []}, {"n": "教学小楼", "s": "red", "f": 2, "w": "#d6ccb8", "o": [[39.5, 6.5], [57.4, 4.5], [58.5, 14.5], [40.6, 16.5]], "h": []}, {"n": "校食堂", "s": "red", "f": 1, "w": "#cfc3ad", "o": [[-83.8, 19.4], [-50.0, 15.7], [-48.2, 32.6], [-82.0, 36.3]], "h": []}];
 // ===== 02_geo.js =====
 // ---------------------------------------------------------------------------
 // 02 几何构建器 MB：将数万个建筑构件合并成极少 Draw Call 的高性能大网格
@@ -1495,11 +1705,11 @@ const PADS = [
   // 南侧低区：大门、岩中大厦、桦树大道、自行车棚、实验楼、体操馆、三道门、男生宿舍
   { cx: 74, cz: 112, hw: 76, hd: 48, rot: 0.11, y: 1.2, blend: 12 },
   // 东侧临解放南路圆形厕所台地（两层：一层学校，二层公共）
-  { cx: 164.5, cz: 84.5, hw: 11, hd: 10, rot: 0.11, y: 1.2, blend: 6 },
+  { cx: 160.5, cz: 84.5, hw: 7.0, hd: 9.0, rot: 0.11, y: 1.2, blend: 3.5 },
   // 5层 L 形教学楼与南侧花坛台地
   { cx: 102, cz: 42, hw: 30, hd: 17.5, rot: 0.11, y: 1.8, blend: 8 },
-  // 旧教学楼（一层平房）半坡台地（东侧缩短一半）
-  { cx: 92, cz: 11, hw: 14, hd: 7.5, rot: 0.11, y: 5.0, blend: 6 },
+  // 旧教学楼（一层平房，扩建为四间教室并排）半坡台地
+  { cx: 99.0, cz: 10.3, hw: 20.5, hd: 7.2, rot: 0.11, y: 5.0, blend: 5.0 },
   // 实验楼台地（向南移 1.5m）
   { cx: 38, cz: 49.5, hw: 22, hd: 10.5, rot: 0.11, y: 2.0, blend: 7 },
   // 体操馆 + 生物园半坡台地（跟随向南移 1.5m）
@@ -1520,6 +1730,22 @@ const PADS = [
   // 龙岩市体育馆 + 4片篮球场高台
   { cx: -66, cz: -52, hw: 44, hd: 62, rot: 0.11, y: 7.8, blend: 10 },
 ];
+
+function jiefangCenterX(z) {
+  const pts = [[121.6, -127.5], [160.9, 6.6], [168.5, 39.6], [189.3, 128.9], [188.7, 142.4]];
+  if (z <= pts[0][1]) return pts[0][0];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (z <= b[1]) return lerp(a[0], b[0], (z - a[1]) / (b[1] - a[1]));
+  }
+  return pts[pts.length - 1][0];
+}
+function jiefangRoadY(z) {
+  if (z <= -40) return 7.8;
+  if (z <= 84.5) return lerp(7.8, 4.42, (z + 40) / 124.5);
+  if (z <= 142.4) return lerp(4.42, 1.15, (z - 84.5) / 57.9);
+  return 1.15;
+}
 
 function terrainH(x, z) {
   // 旋转坐标系（沿校园南北轴线），sZ 向南增大
@@ -1555,6 +1781,15 @@ function terrainH(x, z) {
       const k = 1 - smooth(0, p.blend, Math.max(0, d));
       h = lerp(h, p.y, k);
     }
+  }
+  // 东侧解放南路下坡纵坡：北高(7.8m) -> 圆形厕所二层齐平(4.42m) -> 和平路口(1.15m)
+  if (z > -55 && z < 165) {
+    const xJ = jiefangCenterX(z);
+    const kEast = smooth(xJ - 11.2, xJ - 6.0, x);
+    const kNorth = smooth(-55, -35, z);
+    const kSouth = 1 - smooth(142, 162, z);
+    const kRoad = kEast * kNorth * kSouth;
+    if (kRoad > 0) h = lerp(h, jiefangRoadY(z), kRoad);
   }
   return h;
 }
@@ -1895,6 +2130,46 @@ function addStoneLintelText(text, subText, x, y, z, rotY, w, h, style) {
   PLAQUES.push(mesh);
   return mesh;
 }
+function addHorizontalWallText(text, x, y, z, rotY, w, h, style) {
+  const cw = 2048, ch = 256;
+  const tex = canvasTex(cw, ch, (g) => {
+    g.clearRect(0, 0, cw, ch);
+    const fg = (style && style.fg) || '#a81c18';
+    g.fillStyle = fg;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = `bold 152px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC","SimSun",serif`;
+    g.shadowColor = 'rgba(0,0,0,0.28)';
+    g.shadowBlur = 4;
+    g.shadowOffsetX = 2;
+    g.shadowOffsetY = 3;
+    const groups = String(text).trim().split(/\s+/).filter(Boolean);
+    const slots = [];
+    groups.forEach((grp, gi) => {
+      const chars = grp.split('');
+      chars.forEach((chStr) => slots.push({ ch: chStr, w: 1.0 }));
+      if (gi < groups.length - 1) slots.push({ ch: null, w: 0.55 });
+    });
+    const totalW = slots.reduce((s, it) => s + it.w, 0);
+    const usable = cw * 0.90;
+    let cur = (cw - usable) * 0.5;
+    for (const it of slots) {
+      const step = (it.w / totalW) * usable;
+      if (it.ch) g.fillText(it.ch, cur + step * 0.5, ch * 0.52);
+      cur += step;
+    }
+  }, false);
+  const mat = withClip(new THREE.MeshStandardMaterial({
+    map: tex, transparent: true, alphaTest: 0.06, roughness: 0.68, metalness: 0.04,
+    polygonOffset: true, polygonOffsetFactor: -2,
+  }), 0);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  mesh.position.set(x, y, z);
+  mesh.rotation.order = 'YXZ';
+  mesh.rotation.y = rotY;
+  PLAQUES.push(mesh);
+  return mesh;
+}
 function addDecorPanel(tex, x, y, z, rotY, w, h, d) {
   const mat = withClip(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62, metalness: 0.08 }), 0);
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d || 0.14), mat);
@@ -2218,7 +2493,7 @@ function buildPolyPitchedRoof(outer, yBase, roofH, ov, roofCol) {
   addCapPoly(R, ridge, [], yBase + roofH - 0.02, roofCol, false);
 }
 
-function extrudeRingWalls(ring, y0, H, floors, style, wallCol, seed) {
+function extrudeRingWalls(ring, y0, H, floors, style, wallCol, seed, opts) {
   const M = style === 'red' ? G.arch : G.modern;
   const S = G.stone, GL = G.glass, GW = G.glow;
   const trimC = C('#b8b0a0');
@@ -2250,12 +2525,13 @@ function extrudeRingWalls(ring, y0, H, floors, style, wallCol, seed) {
 
     // 窗户阵列与楼层水平线脚
     if (len >= 4.2) {
+      const skipWin = !!(opts && opts.skipSouthWin && nz > 0.5);
       const cols = Math.max(1, Math.floor((len - 1.4) / 3.8));
       const pad = (len - cols * 3.8) * 0.5;
       for (let f = 0; f < floors; f++) {
         const wy0 = y0 + 0.65 + f * fh + fh * 0.24;
         const wy1 = wy0 + fh * 0.52;
-        for (let c = 0; c < cols; c++) {
+        if (!skipWin) for (let c = 0; c < cols; c++) {
           const s0 = pad + c * 3.8 + 0.72, s1 = s0 + 2.32;
           const ax = a[0] + ux * s0 + nx * 0.08, az = a[1] + uz * s0 + nz * 0.08;
           const bx = a[0] + ux * s1 + nx * 0.08, bz = a[1] + uz * s1 + nz * 0.08;
@@ -2295,7 +2571,7 @@ function buildAllOsmBuildings() {
     const y0 = terrainH(cx, cz);
     const style = B.s;
     const floors = B.f || 3;
-    const fh = style === 'red' ? 3.2 : 3.55;
+    const fh = B.n === '校食堂' ? 4.2 : (style === 'red' ? 3.2 : 3.55);
     const H = floors * fh;
     const wallCol = C(B.w || COL.cream);
     const seed = idx * 89 + Math.round(cx * 3 + cz * 7);
@@ -2315,7 +2591,7 @@ function buildAllOsmBuildings() {
       }
     }
 
-    extrudeRingWalls(outer, y0, H, floors, style, wallCol, seed);
+    extrudeRingWalls(outer, y0, H, floors, style, wallCol, seed, { skipSouthWin: B.n === '旧教学楼' });
     const yTop = y0 + 0.65 + H;
 
     if (style === 'red') {
@@ -2376,10 +2652,10 @@ function buildAllOsmBuildings() {
     else if (n === '瑞南棠图书馆') mountPlaque('S', '瑞南棠图书馆', yTop - 1.3, 6.4, 1.3, stRed);
     else if (n === '男生宿舍楼') mountPlaque('S', '男生宿舍楼', yTop - 1.1, 6.0, 1.25, stRed);
     else if (n === '教学楼') mountPlaque('S', '教  学  楼', yTop - 1.5, 6.8, 1.45, stBlue);
-    else if (n === '旧教学楼') mountPlaque('S', '旧教学楼', yTop - 0.8, 4.6, 1.0, stRed);
+    else if (n === '旧教学楼') mountPlaque('S', '旧教学楼', yTop - 0.34, 3.8, 0.72, stRed);
     else if (n === '女生宿舍楼') mountPlaque('S', '女生宿舍楼', yTop - 1.3, 5.8, 1.3, stRed);
     else if (n === '教学小楼') mountPlaque('S', '教学小楼', yTop - 1.1, 4.6, 1.1, stBlue);
-    else if (n === '校食堂') mountPlaque('E', '校食堂', yTop - 1.1, 4.8, 1.2, stRed);
+    else if (n === '校食堂') mountPlaque('E', '校食堂', yTop - 0.65, 4.8, 1.0, stRed);
 
     OSM_BLDG_BOXES.push({ o: outer, h: [], bb });
     WALK.walls.push({ cx: (bb[0] + bb[2]) * 0.5, cz: (bb[1] + bb[3]) * 0.5, hw: (bb[2] - bb[0]) * 0.5 + 0.4, hd: (bb[3] - bb[1]) * 0.5 + 0.4, rot: 0, poly: outer, holes: [] });
@@ -2426,6 +2702,19 @@ function buildAllLandmarksLYYZ() {
     GL.box(9.6, 1.65, 1.24, 2.6, 1.1, 0.1, C('#3a586b'));
     GW.box(9.6, 1.65, 1.16, 2.2, 0.92, 0.08, _warmGlow);
     R.box(9.6, 3.05, -0.4, 4.8, 0.26, 3.6, cRoof);
+    // 补齐南大门两侧及与传达室、岩中大厦之间的围墙缺口
+    const wallC = C('#8e887d');
+    const addConnWall = (lx, lz, sx, sz) => {
+      A.box(lx, 1.3, lz, sx, 2.7, sz, wallC);
+      R.box(lx, 2.72, lz, sx + 0.12, 0.24, sz + 0.22, cRoof);
+      const wx = gx + lx * Math.cos(rot) + lz * Math.sin(rot);
+      const wz = gz - lx * Math.sin(rot) + lz * Math.cos(rot);
+      WALK.walls.push({ cx: wx, cz: wz, hw: sx * 0.5, hd: sz * 0.5, rot: -rot });
+    };
+    addConnWall(-5.2, 0.9, 0.45, 2.0);
+    addConnWall(-6.3, 1.55, 2.6, 0.45);
+    addConnWall(6.45, 0.0, 2.2, 0.45);
+    addConnWall(13.1, -0.1, 3.0, 0.45);
     for (const b of [A, R, M, S, GL, GW]) b.pop();
     addPlaque('福建省龙岩第一中学', gx + Math.sin(rot) * 0.72, gy + 2.98, gz + Math.cos(rot) * 0.72, rot, 6.2, 0.78, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
   }
@@ -2537,21 +2826,21 @@ function buildAllLandmarksLYYZ() {
     WALK.walls.push({ cx, cz, hw: W * 0.5 + 0.5, hd: D * 0.5 + 0.5, rot: -rot });
   }
 
-  // 1c. 瑞南棠图书馆（两层）：建在抬高平台上，四周均环绕 4 级台阶 + 北侧两层完全露天室外楼梯
+  // 1c. 瑞南棠图书馆（两层）：北面与柏地亭南缘对齐，四周环绕 3 级宽阔低缓台阶 + 北侧完全露天室外楼梯
   {
-    const lx0 = 92.0, lz0 = 127.0, ly0 = terrainH(lx0, lz0), rot = 0.11;
+    const lx0 = 90.5, lz0 = 113.3, ly0 = terrainH(lx0, lz0), rot = 0.11;
     const cDoor = C('#6b4528'), cFrame = C('#ece8de'), cRail = C('#dcd6ca'), cStep = C('#c6c0b4');
-    const platY = 0.72;
+    const platY = 0.45;
     for (const b of [A, M, S]) b.push().translate(lx0, ly0, lz0).rotY(rot);
 
-    // ① 建筑四周（东、西、南、北）环绕 4 级同心台阶并抬高平台（顶层 y=0.72）
-    S.box(-1.0, platY * 0.5, 0, 34.4, platY, 20.8, C('#bdb7aa'));
-    S.box(-1.0, platY + 0.04, 0, 34.6, 0.08, 21.0, C('#d4cec2'));
-    const tierCols = [null, C('#c6c0b4'), C('#bab4a8'), C('#cbc5b8')];
-    for (let st = 1; st <= 3; st++) {
-      const topH = platY * (4 - st) / 4;
-      const w = 34.6 + st * 0.84;
-      const d = 21.0 + st * 0.84;
+    // ① 建筑四周（东、西、南、北）环绕 3 级宽阔低缓台阶并抬高平台（顶层 y=0.45）
+    S.box(-1.0, platY * 0.5, 0, 34.8, platY, 21.4, C('#bdb7aa'));
+    S.box(-1.0, platY + 0.03, 0, 35.0, 0.06, 21.6, C('#d4cec2'));
+    const tierCols = [null, C('#c6c0b4'), C('#cbc5b8')];
+    for (let st = 1; st <= 2; st++) {
+      const topH = platY * (3 - st) / 3;
+      const w = 35.0 + st * 2.30;
+      const d = 21.6 + st * 2.30;
       S.box(-1.0, topH * 0.5, 0, w, topH, d, tierCols[st]);
     }
 
@@ -2596,7 +2885,7 @@ function buildAllLandmarksLYYZ() {
       M.box(0, 0, 0, len, 0.10, 0.10, cRail);
       M.pop();
     };
-    addOpenFlight(sxC + 1.8, 0.10, sxC - 2.2, 2.46, -12.05);
+    addOpenFlight(sxC + 1.8, platY, sxC - 2.2, 2.46, -12.05);
     addOpenFlight(sxC - 2.2, 2.46, sxC + 1.8, 4.20, -10.35);
 
     // 北墙 2F 通往露天楼梯间的木门
@@ -2634,6 +2923,46 @@ function buildAllLandmarksLYYZ() {
     }
     for (const b of [A, R, M, S]) b.pop();
     addPlaque('自行车停车棚', bx + Math.sin(rot) * (D * 0.55), by + H + 0.1, bz + Math.cos(rot) * (D * 0.55), rot, 4.8, 0.82, { bg: '#2f4558', fg: '#f2e8cc', border: '#9fb2c2' });
+  }
+
+  // 2b. 旧教学楼南立面：4 间教室（每间前后双门均朝南开 + 教室大窗 + 门廊台阶与砖垛）
+  {
+    const ox = 99.0, oz = 10.3, oy = terrainH(ox, oz), rot = 0.11;
+    const cDoor = C('#6b4528'), cRail = C('#53341d'), cBrass = C('#c8b272');
+    const cPilaster = C('#884534'), cWalk = C('#b8b3a8'), cCurb = C('#a6a196'), cStep = C('#cbc5b8');
+    for (const b of [A, M, S, GL, GW]) b.push().translate(ox, oy, oz).rotY(rot);
+    // 南侧连续混凝土外廊台阶（深基座贴地，避免西南端坡面悬空）
+    S.box(0, -0.58, 5.25, 36.6, 2.12, 1.85, cWalk);
+    S.box(0, -0.70, 6.28, 36.8, 1.88, 0.42, cCurb);
+    // 分隔 4 间教室的 5 根红砖垛柱
+    for (const px2 of [-18.0, -9.0, 0.0, 9.0, 18.0]) {
+      A.box(px2, 2.25, 4.48, 0.34, 3.2, 0.18, cPilaster);
+    }
+    // 4 间教室：每间前门/后门均朝南开（共 8 扇门）+ 中间 2 扇大窗（共 8 扇窗）
+    for (let rm = 0; rm < 4; rm++) {
+      const x0 = -18.0 + rm * 9.0;
+      for (const dxOff of [1.15, 7.85]) {
+        const dx = x0 + dxOff;
+        M.box(dx, 1.81, 4.48, 1.18, 2.52, 0.14, cCream);
+        A.box(dx, 1.57, 4.52, 0.98, 2.04, 0.08, cDoor);
+        M.box(dx, 1.56, 4.56, 0.90, 0.06, 0.04, cRail);
+        M.box(dx + 0.34, 1.48, 4.58, 0.07, 0.14, 0.06, cBrass);
+        (rm % 2 === 0 ? GW : GL).box(dx, 2.82, 4.52, 0.96, 0.34, 0.06, rm % 2 === 0 ? _warmGlow : C(COL.glass));
+        S.box(dx, 0.56, 4.74, 1.32, 0.16, 0.52, cStep);
+      }
+      const winXs = [x0 + 3.45, x0 + 5.55];
+      for (let wi = 0; wi < winXs.length; wi++) {
+        const wx = winXs[wi];
+        const isLit = (rm + wi) % 3 !== 2;
+        S.box(wx, 2.98, 4.50, 1.88, 0.12, 0.18, cCream);
+        S.box(wx, 1.32, 4.52, 1.92, 0.12, 0.22, cGrey);
+        M.box(wx, 2.15, 4.47, 1.78, 1.56, 0.10, cCream);
+        (isLit ? GW : GL).box(wx, 2.15, 4.51, 1.66, 1.44, 0.06, isLit ? _warmGlow : C(COL.glass));
+        M.box(wx, 2.15, 4.54, 0.06, 1.44, 0.05, cCream);
+        M.box(wx, 2.48, 4.54, 1.66, 0.06, 0.05, cCream);
+      }
+    }
+    for (const b of [A, M, S, GL, GW]) b.pop();
   }
 
   // 3. 女生宿舍南侧、实验楼北面西半侧：体操馆（只有顶、四面完全敞开！跟随实验楼南移 1.5m）
@@ -2744,6 +3073,48 @@ function buildAllLandmarksLYYZ() {
     WALK.walls.push({ cx: lx, cz: lz, hw: W * 0.5 + 0.3, hd: D * 0.5 + 0.3, rot: -rot });
   }
 
+  // 3d. 实验楼南面左侧主大门 + 上方八个红色大字「团结 勤奋 求实 创新」
+  {
+    const cx = 38.0, cz = 49.5, cy = terrainH(cx, cz), rot = 0.11;
+    const lzWall = 6.03, lx0 = -11.5;
+    for (const b of [A, M, S, GL, GW]) b.push().translate(cx, cy, cz).rotY(rot);
+    // 三级宽台阶
+    S.box(lx0, 0.11, lzWall + 1.62, 8.2, 0.22, 3.2, C('#b4afa4'));
+    S.box(lx0, 0.32, lzWall + 1.32, 7.8, 0.22, 2.6, C('#beb9ae'));
+    S.box(lx0, 0.54, lzWall + 1.02, 7.4, 0.24, 2.0, C('#c8c3b8'));
+    // 实墙门洞包套（遮蔽后方一层自动窗户）
+    M.box(lx0, 2.08, lzWall + 0.14, 7.2, 2.95, 0.28, C('#dfd9cc'));
+    A.box(lx0, 1.98, lzWall + 0.24, 4.4, 2.65, 0.14, C('#3a3630'));
+    // 双扇木框玻璃大门 + 侧窗 + 顶部亮子
+    M.box(lx0, 1.98, lzWall + 0.30, 4.5, 2.68, 0.12, cWhite);
+    for (const sgn of [-1, 1]) {
+      const dx = lx0 + sgn * 0.85;
+      A.box(dx, 1.65, lzWall + 0.32, 1.52, 2.04, 0.10, C('#6b4528'));
+      GW.box(dx, 2.05, lzWall + 0.37, 1.12, 0.92, 0.04, _warmGlow);
+      M.box(lx0 + sgn * 0.18, 1.58, lzWall + 0.40, 0.07, 0.34, 0.06, C('#d0b464'));
+      GL.box(lx0 + sgn * 1.92, 1.68, lzWall + 0.34, 0.46, 1.98, 0.06, C(COL.glass));
+    }
+    GW.box(lx0, 2.98, lzWall + 0.34, 4.18, 0.44, 0.06, _warmGlow);
+    // 门廊两侧方柱
+    for (const sgn of [-1, 1]) {
+      const colX = lx0 + sgn * 3.25;
+      S.box(colX, 0.82, lzWall + 2.15, 0.62, 0.36, 0.62, cGrey);
+      M.box(colX, 2.18, lzWall + 2.15, 0.46, 2.74, 0.46, cWhite);
+    }
+    // 出挑雨棚 + 白色/米白门头眉额（干净避开二层窗户）
+    M.box(lx0, 3.56, lzWall + 1.35, 8.2, 0.24, 2.7, cWhite);
+    M.box(lx0, 4.18, lzWall + 2.58, 8.4, 1.12, 0.28, C('#f2eee4'));
+    S.box(lx0, 4.78, lzWall + 2.58, 8.6, 0.10, 0.36, cGrey);
+    for (const sgn of [-1, 1]) {
+      M.box(lx0 + sgn * 4.10, 4.18, lzWall + 1.35, 0.20, 1.12, 2.65, cCream);
+    }
+    for (const b of [A, M, S, GL, GW]) b.pop();
+    const lzText = lzWall + 2.75;
+    const tx = cx + lx0 * Math.cos(rot) + lzText * Math.sin(rot);
+    const tz = cz - lx0 * Math.sin(rot) + lzText * Math.cos(rot);
+    addHorizontalWallText('团结 勤奋 求实 创新', tx, cy + 4.18, tz, rot, 7.8, 0.96, { fg: '#a81c18' });
+  }
+
   // 4. 三道门（按实景照片重塑：淡灰花岗岩石门，横梁直刻红字与「蓝天」落款 + 立柱竖刻红字楹联 + 柱脚陶盆绿植 + 两侧绿篱与石板通道）
   {
     const rot = -Math.PI / 2 + 0.11;
@@ -2751,9 +3122,9 @@ function buildAllLandmarksLYYZ() {
     const cPot = C('#8a543c'), cLeaf1 = C('#2e682a'), cLeaf2 = C('#3e7d34');
     const cHedge1 = C('#2f662b'), cHedge2 = C('#3c7834');
     const gates = [
-      { label: '奋斗之门', sub: '蓝天', x: 70, r: '奋宏志千帆竞发谁先登', l: '斗文光百卉争荣浓淡同' },
+      { label: '奋斗之门', sub: '蓝天', x: 50, r: '奋宏志千帆竞发谁先登', l: '斗文光百卉争荣浓淡同' },
       { label: '智慧之门', sub: '',     x: 60, r: '智启群峰揽胜千重秀',   l: '慧润书田育才万木春' },
-      { label: '成功之门', sub: '',     x: 50, r: '成大器砥砺青春凌云志', l: '功千秋薪火相传报国心' },
+      { label: '成功之门', sub: '',     x: 70, r: '成大器砥砺青春凌云志', l: '功千秋薪火相传报国心' },
     ];
     // 三道门下连续花岗岩大石板大道 + 两侧修剪整齐的低矮绿篱
     {
@@ -3075,6 +3446,62 @@ function buildAllLandmarksLYYZ() {
     PLAQUES.push(vMesh);
   }
 
+  // 4f. 柏地亭南侧、桦树大道东侧：双面玻璃校园新闻栏（点击看校报并在 Oracle Waline 评论区留言）
+  {
+    const nx = 59.0, nz = 112.2, ny = terrainH(nx, nz), rot = 0.11;
+    const cFrame = C('#274734'), cPillar = C('#dcd4c2'), cRoof = C('#4c525a'), cRed = C('#8a261e');
+    for (const b of [A, R, M, S, GL]) b.push().translate(nx, ny, nz).rotY(rot);
+    // 条石底座
+    S.box(0, 0.17, 0, 10.8, 0.34, 1.1, C('#b4afa3'));
+    // 4 根方柱
+    for (const px2 of [-4.9, -1.65, 1.65, 4.9]) {
+      M.box(px2, 1.54, 0, 0.28, 2.75, 0.34, cPillar);
+      S.box(px2, 0.42, 0, 0.38, 0.18, 0.44, cGrey);
+    }
+    // 3 格双面深绿框玻璃橱窗
+    for (const cx2 of [-3.275, 0.0, 3.275]) {
+      M.box(cx2, 1.65, 0, 3.0, 1.55, 0.22, cFrame);
+      GL.box(cx2, 1.65, 0.12, 2.78, 1.34, 0.04, C('#dce8ea'));
+      GL.box(cx2, 1.65, -0.12, 2.78, 1.34, 0.04, C('#dce8ea'));
+    }
+    // 顶部红色眉梁与双坡遮雨灰瓦顶
+    M.box(0, 2.86, 0, 10.9, 0.42, 0.56, cRed);
+    R.push().translate(0, 3.28, 0.44).rotX(0.24);
+    R.box(0, 0, 0, 11.4, 0.12, 1.05, cRoof);
+    R.pop();
+    R.push().translate(0, 3.28, -0.44).rotX(-0.24);
+    R.box(0, 0, 0, 11.4, 0.12, 1.05, cRoof);
+    R.pop();
+    for (const b of [A, R, M, S, GL]) b.pop();
+
+    // 高清校报版面纹理（双面）
+    const newsTex = canvasTex(512, 256, (g, w, h) => {
+      g.fillStyle = '#f6eed9'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#8a2218'; g.fillRect(0, 0, w, 44);
+      g.fillStyle = '#ffeaa4'; g.font = 'bold 24px "STKaiti","SimSun",serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('龙岩一中报 · 校园新闻栏', w / 2, 23);
+      for (let col = 0; col < 3; col++) {
+        const x = 18 + col * 162;
+        g.fillStyle = '#9e261c'; g.fillRect(x, 60, 142, 16);
+        g.fillStyle = '#fff5da'; g.font = 'bold 11px sans-serif'; g.textAlign = 'left';
+        g.fillText(['高一新生报到','邓子恢百年展','校运会捷报'][col], x + 6, 68);
+        g.fillStyle = '#d4cab2'; g.fillRect(x, 82, 142, 58);
+        g.fillStyle = '#5a4d3c';
+        for (let ln = 0; ln < 6; ln++) g.fillRect(x, 148 + ln * 14, col === 1 && ln === 5 ? 92 : 142, 6);
+      }
+      g.fillStyle = '#7a1c14'; g.font = 'bold 12px sans-serif'; g.textAlign = 'center';
+      g.fillText('欢迎点击此处阅读详情并在校友评论区留言', w / 2, h - 14);
+    }, false);
+    for (const cx2 of [-3.275, 0.0, 3.275]) {
+      const wx = nx + cx2 * Math.cos(rot), wz = nz - cx2 * Math.sin(rot);
+      addDecorPanel(newsTex, wx, ny + 1.65, wz, rot, 2.74, 1.30, 0.25);
+    }
+    const nOff = 0.30;
+    addPlaque('龙岩一中校园新闻栏 · 校友留言板', nx + Math.sin(rot) * nOff, ny + 2.86, nz + Math.cos(rot) * nOff, rot, 8.6, 0.44, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
+    addPlaque('龙岩一中校园新闻栏 · 校友留言板', nx - Math.sin(rot) * nOff, ny + 2.86, nz - Math.cos(rot) * nOff, rot + Math.PI, 8.6, 0.44, { bg: '#742018', fg: '#f8df8c', border: '#e0bc62' });
+    WALK.walls.push({ cx: nx, cz: nz, hw: 5.5, hd: 0.9, rot: -rot });
+  }
+
   // 5. 紧靠解放南路路边：两层圆形厕所（一层朝校内供学校使用，二层临解放南路为公共厕所）
   {
     const cx = 164.5, cz = 84.5, cy = terrainH(cx, cz), rot = 0.11;
@@ -3099,22 +3526,19 @@ function buildAllLandmarksLYYZ() {
     }
     M.cyl(0, 4.25, 0, 5.32, 5.32, 0.10, 24, C('#b8b3a6'));
 
-    // 二层（公共厕所，面向东侧解放南路）
+    // 二层（公共厕所，面向东侧解放南路，与下坡马路齐平直通）
     M.cyl(0, 3.5, 0, 4.7, 4.7, 2.75, 22, cWhite);
-    // 东侧临解放南路：二层公厕入口平台 + 外部步梯下至人行道 + 影壁
-    S.box(5.9, 3.22, 0, 2.4, 0.28, 2.8, cGrey);
+    // 东侧临解放南路：二层公厕平接人行道连桥（齐平 y≈4.42m 下坡路面，取消外置楼梯）
+    S.box(7.05, 3.16, 0, 4.7, 0.28, 3.0, cGrey);
+    for (const sz of [-1.45, 1.45]) {
+      M.box(7.2, 3.75, sz, 3.2, 0.85, 0.12, C('#d6d1c6'));
+      M.box(7.2, 4.18, sz, 3.28, 0.08, 0.16, C('#b8b3a6'));
+    }
     M.box(4.72, 4.65, 0, 0.52, 2.25, 2.0, cCream);
     A.box(4.94, 4.55, 0, 0.14, 2.05, 1.32, C('#3a5c78'));
-    // 东侧外置直跑楼梯（自二层平台 y=3.36 向南下行至解放南路边 y=0.18）
-    for (let st = 0; st < 11; st++) {
-      const sy = 3.22 - st * 0.28;
-      const sz = 1.55 + st * 0.42;
-      S.box(6.15, sy * 0.5, sz, 1.55, Math.max(0.28, sy), 0.46, C('#beb8ac'));
-    }
-    // 楼梯外侧扶手斜梁
-    M.push().translate(6.88, 2.25, 3.7).rotX(0.58);
-    M.box(0, 0, 0, 0.1, 0.1, 5.5, C('#3c4a58'));
-    M.pop();
+    // 解放南路西侧毛石挡土墙（承托马路与校内 3.22m 高差）
+    S.box(8.1, 1.65, 0, 1.4, 3.3, 14.5, C('#9b968b'));
+    S.box(8.1, 3.34, 0, 1.55, 0.14, 14.6, cGrey);
     // 顶部采光百叶/气窗圈
     GL.cyl(0, 6.25, 0, 4.55, 4.55, 0.58, 22, C('#4a6878'));
     // 攒尖圆锥灰瓦顶
@@ -3247,19 +3671,95 @@ function buildAllLandmarksLYYZ() {
       WALK.walls.push({ cx: bcWx, cz: bcWz, hw: 2.8, hd: 2.8, rot: -rot });
     }
 
-    // 6c. 主席台右侧前缘（南联柱正前方）国旗杆，与照片实景位置一致
-    const flx = px - 3.6 * Math.cos(rot) + 8.4 * Math.sin(rot);
-    const flz = pz + 3.6 * Math.sin(rot) + 8.4 * Math.cos(rot);
+    // 6a2. 跑道与操场严格分界沿 + 跑道道次白线 + 足球场白线
+    {
+      const { cx: sx, cz: sz, y: sy, rot: srot, straightHalf: sh, rInner, rOuter } = STADIUM_SPEC;
+      const cCurb = C('#eceae2'), cLineW = C('#f4f2ea'), cPureW = C('#ffffff'), cDrain = C('#6b6862'), cOuterCurb = C('#c8c4b8');
+      const addOvalRing = (r, arcSegs, fn) => {
+        const pts = [];
+        for (let i = 0; i <= arcSegs; i++) {
+          const a = (i / arcSegs) * Math.PI;
+          pts.push([r * Math.cos(a), sh + r * Math.sin(a)]);
+        }
+        for (let i = 0; i <= arcSegs; i++) {
+          const a = Math.PI + (i / arcSegs) * Math.PI;
+          pts.push([r * Math.cos(a), -sh + r * Math.sin(a)]);
+        }
+        for (let i = 0; i < pts.length; i++) {
+          const p0 = pts[i], p1 = pts[(i + 1) % pts.length];
+          const dx = p1[0] - p0[0], dz = p1[1] - p0[1], len = Math.hypot(dx, dz);
+          if (len < 0.05) continue;
+          fn((p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5, len, Math.atan2(dz, dx));
+        }
+      };
+      for (const b of [M, S]) b.push().translate(sx, sy, sz).rotY(srot);
+      // 操场与跑道严格分界沿（内缘白色混凝土路缘石 + 亮白顶沿 + 跑道侧排水边槽）
+      addOvalRing(rInner, 32, (mx, mz, len, ang) => {
+        S.push().translate(mx, 0.09, mz).rotY(-ang);
+        S.box(0, 0, 0, len + 0.08, 0.18, 0.42, cCurb);
+        S.pop();
+        M.push().translate(mx, 0.20, mz).rotY(-ang);
+        M.box(0, 0, 0, len + 0.08, 0.04, 0.28, cPureW);
+        M.pop();
+      });
+      addOvalRing(rInner + 0.33, 32, (mx, mz, len, ang) => {
+        S.push().translate(mx, 0.02, mz).rotY(-ang);
+        S.box(0, 0, 0, len + 0.06, 0.04, 0.24, cDrain);
+        S.pop();
+      });
+      // 跑道外缘混凝土围边
+      addOvalRing(rOuter, 32, (mx, mz, len, ang) => {
+        S.push().translate(mx, 0.07, mz).rotY(-ang);
+        S.box(0, 0, 0, len + 0.08, 0.14, 0.32, cOuterCurb);
+        S.pop();
+      });
+      // 5 条白色跑道分道线 + 主席台前起终点白线
+      for (const lr of [32.3, 34.1, 35.9, 37.7, 39.5]) {
+        addOvalRing(lr, 28, (mx, mz, len, ang) => {
+          M.push().translate(mx, 0.03, mz).rotY(-ang);
+          M.box(0, 0, 0, len + 0.04, 0.03, 0.09, cLineW);
+          M.pop();
+        });
+      }
+      M.box(36.7, 0.035, 12.9, 11.8, 0.03, 0.16, cPureW);
+      // 操场内足球场白线（边线/底线/中线/中圈/南北禁区）
+      const lw = 0.14, lh = 0.03, ly = 0.03;
+      M.box(-24.5, ly, 0, lw, lh, 100.0, cLineW);
+      M.box(24.5, ly, 0, lw, lh, 100.0, cLineW);
+      M.box(0, ly, -50.0, 49.0, lh, lw, cLineW);
+      M.box(0, ly, 50.0, 49.0, lh, lw, cLineW);
+      M.box(0, ly, 0, 49.0, lh, lw, cLineW);
+      for (let i = 0; i < 28; i++) {
+        const a0 = (i / 28) * TAU, a1 = ((i + 1) / 28) * TAU;
+        const x0 = Math.cos(a0) * 8.5, z0 = Math.sin(a0) * 8.5;
+        const x1 = Math.cos(a1) * 8.5, z1 = Math.sin(a1) * 8.5;
+        const seg = Math.hypot(x1 - x0, z1 - z0);
+        M.push().translate((x0 + x1) * 0.5, ly, (z0 + z1) * 0.5).rotY(-Math.atan2(z1 - z0, x1 - x0));
+        M.box(0, 0, 0, seg + 0.04, lh, lw, cLineW);
+        M.pop();
+      }
+      for (const dir of [-1, 1]) {
+        M.box(-13.5, ly, dir * 44.25, lw, lh, 11.5, cLineW);
+        M.box(13.5, ly, dir * 44.25, lw, lh, 11.5, cLineW);
+        M.box(0, ly, dir * 38.5, 27.0, lh, lw, cLineW);
+      }
+      for (const b of [M, S]) b.pop();
+    }
+
+    // 6c. 国旗杆（严格位于操场分界线以内，正对主席台中央）
+    const flx = STADIUM_FLAG_POS.x;
+    const flz = STADIUM_FLAG_POS.z;
     const fly = terrainH(flx, flz);
     S.prism(flx, fly, flz, 1.4, 0.28, 8, cGrey);
     S.prism(flx, fly + 0.28, flz, 0.95, 0.26, 8, cWhite);
     M.cyl(flx, fly + 0.54, flz, 0.09, 0.048, 12.6, 10, C('#e2e6eb'));
     S.sphere(flx, fly + 13.22, flz, 0.14, 0.14, 0.14, 8, 6, C('#e2bd56'));
+    WALK.walls.push({ cx: flx, cz: flz, hw: 1.3, hd: 1.3, rot: -rot });
 
     // 6d. 足球球门（南北两端，沿 rot=0.12，带后支撑框架与球网）
     const fx = 18, fz = -95, fy = 7.8;
     for (const dir of [-1, 1]) {
-      const sz = dir * 51;
+      const sz = dir * 50;
       const gx2 = fx + sz * Math.sin(rot), gz2 = fz + sz * Math.cos(rot);
       for (const b of [M, S]) b.push().translate(gx2, fy, gz2).rotY(rot);
       // 门柱与横梁（7.32m 宽 × 2.44m 高）
@@ -3494,7 +3994,7 @@ function buildAllLandmarksLYYZ() {
     for (const b of [A, M, S]) b.pop();
 
     const sx = -81, sz = 19, sy = terrainH(sx, sz);
-    A.cyl(sx, sy, sz, 0.95, 0.58, 11.5, 10, cBrick);
+    A.cyl(sx, sy, sz, 0.95, 0.58, 9.2, 10, cBrick);
   }
 
   // 10. 主斜坡两侧石阶与护坡矮墙
@@ -3521,16 +4021,17 @@ function buildAllLandmarksLYYZ() {
 
   // 12. 校园围墙（留出和平路正门、岩中大厦、路边圆形厕所与东侧围墙东小门缺口）
   const gateGaps = [
-    [48, 151, 14],      // 和平路正门
-    [74.5, 149.7, 13.8],// 岩中大厦临街位置
-    [164.5, 84.5, 6.8], // 紧靠解放南路的两层圆形厕所
-    [145.30, 10.52, 5.5], // 东侧围墙上的东小门
+    [48.0, 152.5, 5.2],   // 和平路正门门洞
+    [57.5, 151.5, 4.5],   // 南大门右侧传达室
+    [74.5, 149.7, 12.2],  // 岩中大厦临街位置
+    [164.5, 84.5, 4.6],   // 紧靠解放南路的两层圆形厕所（嵌入0.2m无缝衔接）
+    [145.30, 10.52, 5.4], // 东侧围墙上的东小门（自带左右接墙段至 ±6.04m）
   ];
   const wallC = C('#8e887d');
   for (let i = 0; i < OSM_CAMPUS.length; i++) {
     const a = OSM_CAMPUS[i], b = OSM_CAMPUS[(i + 1) % OSM_CAMPUS.length];
     const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const steps = Math.max(2, Math.round(dist / 12));
+    const steps = Math.max(2, Math.round(dist / 2.5));
     const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
     for (let s = 0; s < steps; s++) {
       const tm = (s + 0.5) / steps;
@@ -3652,6 +4153,7 @@ function canPlantTree(x, z, allowOutside) {
   if (sdBoxRot(x, z, 89.5, -113.5, 8.5, 4.5, -0.12) < 2.0) return false;
   if (sdBoxRot(x, z, 60, 84, 14, 6.5, -0.11) < 1.5) return false;
   if (Math.hypot(x - 63, z - 102) < 8.5) return false;
+  if (Math.hypot(x - 59.0, z - 112.2) < 7.8) return false;
   if (Math.hypot(x - 34.8, z - 85.4) < 5.5) return false;
   if (sdBoxRot(x, z, 110, 53, 11, 5.5, -0.11) < 1.5) return false;
   if (sdBoxRot(x, z, 64, -13, 9.5, 4.5, -0.12) < 1.5) return false;
@@ -4015,8 +4517,14 @@ async function main() {
     if (cb) cb.style.display = (l.id === 'broadcast_room' || l.id === 'rostrum') ? '' : 'none';
     const cc = $('cardClassroom');
     if (cc) cc.style.display = (l.id === 'teaching' || l.id === 'classroom_3f') ? '' : 'none';
+    const cmr = $('cardMorningRead');
+    if (cmr) cmr.style.display = (l.id === 'teaching') ? '' : 'none';
+    const clab = $('cardLab');
+    if (clab) clab.style.display = (l.id === 'lab') ? '' : 'none';
     const cl = $('cardLibrary');
     if (cl) cl.style.display = (l.id === 'library') ? '' : 'none';
+    const cn = $('cardNews');
+    if (cn) cn.style.display = (l.id === 'news_board') ? '' : 'none';
     cardEl.classList.add('show');
     for (const n of labelNodes) n.el.classList.toggle('active', n.l === l);
   }
@@ -4167,17 +4675,28 @@ async function main() {
         if (tag === 'violinist') {
           if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
           if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+          if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
+          if (typeof stopMorningReading === 'function') stopMorningReading();
+          if (typeof stopLabAudio === 'function') stopLabAudio();
+          campusLife.stopViolin();
           const vb = $('violinBar');
           if (vb) vb.classList.add('show');
-          const playingV = campusLife.toggleViolin();
-          const tr = campusLife.getViolinState().track;
-          showToast(playingV ? `🎻 正在演奏：${tr.title} · 可在右下角切曲` : '🎻 已暂停小提琴演奏');
+          playBaidiGreet();
+          const vn = $('vbNow');
+          if (vn) vn.textContent = '“你好呀！欢迎来到柏地亭，请问你想点哪一首小提琴曲呢？”';
+          showToast('🎻 女声：“你好呀！欢迎来到柏地亭，请问你想点哪一首小提琴曲呢？”', 4600);
         } else if (tag === 'broadcast_room') {
           openBroadcastRoom();
         } else if (tag === 'classroom_3f') {
           openClassroom3F();
         } else if (tag === 'library_inside') {
           openLibraryModal();
+        } else if (tag === 'lab_inside') {
+          openLabModal();
+        } else if (tag === 'morning_reading') {
+          toggleMorningReading();
+        } else if (tag === 'news_board') {
+          openNewsModal();
         }
       }
     }
@@ -4230,8 +4749,11 @@ async function main() {
       row.className = 'vb-item' + (i === 0 ? ' active' : '');
       row.innerHTML = `<span class="v-idx">${String(i + 1).padStart(2, '0')}</span><div class="v-meta"><div class="v-name">${tr.title}</div><div class="v-sub">${tr.sub}</div></div><span class="v-dur">${tr.dur}</span>`;
       row.addEventListener('click', () => {
+        stopBaidiGreet();
         if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
         if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+        if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
+        if (typeof stopMorningReading === 'function') stopMorningReading();
         campusLife.playViolinTrack(i);
         vbEl.classList.add('show');
       });
@@ -4242,60 +4764,681 @@ async function main() {
     syncViolinUI(campusLife.getViolinState());
   }
   $('vbPrev').addEventListener('click', () => {
+    stopBaidiGreet();
     if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
+    if (typeof stopMorningReading === 'function') stopMorningReading();
     campusLife.prevViolinTrack();
   });
   $('vbNext').addEventListener('click', () => {
+    stopBaidiGreet();
     if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
+    if (typeof stopMorningReading === 'function') stopMorningReading();
     campusLife.nextViolinTrack();
   });
   $('vbPlay').addEventListener('click', () => {
+    stopBaidiGreet();
     if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
+    if (typeof stopMorningReading === 'function') stopMorningReading();
     campusLife.toggleViolin();
   });
   $('vbClose').addEventListener('click', () => {
+    stopBaidiGreet();
     campusLife.stopViolin();
     vbEl.classList.remove('show');
   });
   $('cardViolin').addEventListener('click', () => {
     if (typeof stopBroadcastForOther === 'function') stopBroadcastForOther();
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
+    if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
+    if (typeof stopMorningReading === 'function') stopMorningReading();
     vbEl.classList.add('show');
     const st = campusLife.getViolinState();
-    const playingV = st.playing ? campusLife.toggleViolin() : (campusLife.playViolinTrack(st.index), true);
-    showToast(playingV ? `🎻 正在演奏：${campusLife.getViolinState().track.title}` : '🎻 已暂停小提琴演奏');
+    if (st.playing) {
+      campusLife.stopViolin();
+      showToast('🎻 已暂停小提琴演奏');
+    } else {
+      playBaidiGreet();
+      const vn = $('vbNow');
+      if (vn) vn.textContent = '“你好呀！欢迎来到柏地亭，请问你想点哪一首小提琴曲呢？”';
+      showToast('🎻 女声：“你好呀！欢迎来到柏地亭，请问你想点哪一首小提琴曲呢？”', 4600);
+    }
   });
   $('cardBroadcast').addEventListener('click', () => openBroadcastRoom());
   $('cardClassroom').addEventListener('click', () => openClassroom3F());
+  $('cardMorningRead').addEventListener('click', () => toggleMorningReading());
+  $('cardLab').addEventListener('click', () => openLabModal());
   $('cardLibrary').addEventListener('click', () => openLibraryModal());
+  $('cardNews').addEventListener('click', () => openNewsModal());
 
-  // 瑞南棠图书馆两层内景控制器（一楼闭架玻璃窗借书 + 东侧小房间；二楼西侧服务台 + 南北各一张东西走向长阅览桌）
+  // 柏地亭女声点歌问候
+  const baidiGreetAudio = new Audio('audio/baiditing_greet.mp3');
+  baidiGreetAudio.volume = 0.92;
+  function stopBaidiGreet() {
+    baidiGreetAudio.pause();
+    baidiGreetAudio.currentTime = 0;
+  }
+  function playBaidiGreet() {
+    stopBaidiGreet();
+    baidiGreetAudio.play().catch(() => {});
+  }
+
+  // 教学楼早读课琅琅读书声控制器
+  const morningReadAudio = new Audio('audio/morning_reading.mp3');
+  morningReadAudio.loop = true;
+  morningReadAudio.volume = 0.88;
+  let mrPlaying = false;
+  function syncMrUI() {
+    const cmr = $('cardMorningRead');
+    if (cmr) cmr.textContent = mrPlaying ? '⏸ 暂停早读读书声' : '📖 听早读课读书声';
+    const mm = $('mrMini');
+    if (mm) mm.classList.toggle('show', mrPlaying);
+  }
+  function stopMorningReading() {
+    if (mrPlaying) {
+      morningReadAudio.pause();
+      mrPlaying = false;
+      syncMrUI();
+    }
+  }
+  function toggleMorningReading() {
+    if (mrPlaying) {
+      stopMorningReading();
+      showToast('📖 已暂停教学楼早读课读书声');
+      return;
+    }
+    stopBaidiGreet();
+    stopViolinIfPlaying();
+    stopBroadcastForOther();
+    stopClassroomForOther();
+    stopLibraryAudio();
+    stopLabAudio();
+    morningReadAudio.currentTime = 0;
+    morningReadAudio.play().then(() => {
+      mrPlaying = true;
+      syncMrUI();
+      showToast('📖 教学楼早读课：《岳阳楼记》《劝学》琅琅读书声正在回荡！', 4000);
+    }).catch(() => {
+      showToast('⚠️ 浏览器拦截了自动播放，请再点击一次', 3000);
+    });
+  }
+  $('mrMiniStop').addEventListener('click', () => stopMorningReading());
+
+  // 瑞南棠图书馆两层内景控制器（一楼进入自动播报 Fish Audio 老年女管理员对话，每本书独立对话 + 二楼翻书声）
+  const LIB_BOOK_DIALOGUES = {
+    b0: [
+      { src: 'audio/library/b0_1.mp3', who: '👦 同学', text: '阿姨您好！请问书库里还有《西游记》吗？我想借一本回去看。' },
+      { src: 'audio/library/b0_2.mp3', who: '👵 管理员老阿姨', text: '《西游记》呀，这书天天都有同学来借，阿姨进去帮你翻翻看……哎，运气真好，架子上正好还剩最后一本，把借书证递进来吧！' },
+      { src: 'audio/library/b0_3.mp3', who: '👦 同学', text: '太好了，谢谢阿姨！这是我高一二班的借书证。' },
+      { src: 'audio/library/b0_4.mp3', who: '👵 管理员老阿姨', text: '好啦，登记盖好章了。借期两个星期，记得爱护书页、别折角哦。', stamp: true },
+    ],
+    b1: [
+      { src: 'audio/library/b1_1.mp3', who: '👦 同学', text: '阿姨，我想借一套《数理化自学丛书》里的物理和代数分册。' },
+      { src: 'audio/library/b1_2.mp3', who: '👵 管理员老阿姨', text: '哟，用功的孩子！这套老丛书讲得最透彻了，阿姨帮你把代数和物理两本都找齐，盖好章拿去好好啃吧！', stamp: true },
+    ],
+    b2: [
+      { src: 'audio/library/b2_1.mp3', who: '👧 同学', text: '阿姨您好，请问《红楼梦》上册还在吗？语文老师让我们课外精读呢。' },
+      { src: 'audio/library/b2_2.mp3', who: '👵 管理员老阿姨', text: '在的在的，刚巧昨天有高三学姐还回来。上下册可厚了，阿姨给你挑本品相最好的，拿好咯！', stamp: true },
+    ],
+    b3: [
+      { src: 'audio/library/b3_1.mp3', who: '👦 同学', text: '阿姨，听说馆里新进了路遥的《平凡的世界》，请问还能借到第一部吗？' },
+      { src: 'audio/library/b3_2.mp3', who: '👵 管理员老阿姨', text: '可抢手啦，好几个班同学排着队等呢！幸好刚才整理书架留了一本在里头，借你两周，看完早点还让后面同学也看看呀。', stamp: true },
+    ],
+    b4: [
+      { src: 'audio/library/b4_1.mp3', who: '👦 同学', text: '阿姨您好，下个月物理竞赛选拔，我想借那本《中学物理竞赛题典》。' },
+      { src: 'audio/library/b4_2.mp3', who: '👵 管理员老阿姨', text: '这本厚题典在最上层理科架呢，阿姨踮脚给你拿下来了！里头千万别拿圆珠笔乱涂乱画，拿草稿纸算题哈。', stamp: true },
+    ],
+    b5: [
+      { src: 'audio/library/b5_1.mp3', who: '👧 同学', text: '阿姨，早读课要背文言文，我想借一本带注释的《古文观止》。' },
+      { src: 'audio/library/b5_2.mp3', who: '👵 管理员老阿姨', text: '多读古文好啊！这本老版《古文观止》注释最清楚了，阿姨已经帮你盖好借书章，早读课大声念起来！', stamp: true },
+    ],
+    b6: [
+      { src: 'audio/library/b6_1.mp3', who: '👧 同学', text: '阿姨您好，我想借一本去年的《读者》合订本，周末在宿舍翻翻。' },
+      { src: 'audio/library/b6_2.mp3', who: '👵 管理员老阿姨', text: '《读者》合订本大家最爱看了，阿姨给你拿一本一九九五年合订本，装订线有点松，翻的时候轻一点儿啊。', stamp: true },
+    ],
+    b7: [
+      { src: 'audio/library/b7_1.mp3', who: '👦 同学', text: '阿姨，请问最新一期的《少年科学画报》能外借吗？' },
+      { src: 'audio/library/b7_2.mp3', who: '👵 管理员老阿姨', text: '最新一期只能在二楼阅览室看，不过上个月的合订本可以借回去！阿姨给你取出来，盖好章拿走吧。', stamp: true },
+    ],
+  };
+  let activeLibBookKey = 'b0';
+  const libVoiceAudio = new Audio();
+  libVoiceAudio.volume = 0.92;
+  const libPageAudio = new Audio('audio/library/page_flip_loop.mp3');
+  libPageAudio.loop = true;
+  libPageAudio.volume = 0.62;
+  let libFloor = 1, libFlipEnabled = true, libGapTimer = 0, libPlayingDlg = false;
+  function playSinglePageFlip() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const len = Math.floor(ctx.sampleRate * 0.36);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        const t = i / ctx.sampleRate;
+        const env = Math.exp(-Math.pow((t - 0.14) / 0.065, 2)) + 0.32 * Math.exp(-Math.pow((t - 0.27) / 0.04, 2));
+        data[i] = (Math.random() * 2 - 1) * env * 0.42;
+      }
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 1.1;
+      const g = ctx.createGain(); g.gain.value = 0.45;
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start();
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 600);
+    } catch (e) {}
+  }
+  function playStampThump() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(145, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(52, ctx.currentTime + 0.09);
+      g.gain.setValueAtTime(0.32, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+      osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.13);
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 250);
+    } catch (e) {}
+  }
+  function stopLibraryAudio() {
+    clearTimeout(libGapTimer);
+    libPlayingDlg = false;
+    libVoiceAudio.pause();
+    libPageAudio.pause();
+  }
+  function playBookDialogue(bkey, idx = 0) {
+    const lines = LIB_BOOK_DIALOGUES[bkey];
+    if (!lines || !lines[idx]) return;
+    if (idx === 0) {
+      activeLibBookKey = bkey;
+      stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopMorningReading(); stopLabAudio();
+      libPageAudio.pause();
+      clearTimeout(libGapTimer);
+      libPlayingDlg = true;
+      document.querySelectorAll('.lib-book').forEach((b) => b.classList.toggle('picked', b.dataset.bkey === bkey));
+    }
+    if (!libPlayingDlg || !$('libraryModal').classList.contains('show') || libFloor !== 1) return;
+    const ln = lines[idx];
+    $('libMsg').textContent = `${ln.who}：“${ln.text}”`;
+    if (ln.stamp) playStampThump();
+    libVoiceAudio.pause();
+    libVoiceAudio.src = ln.src;
+    libVoiceAudio.currentTime = 0;
+    libVoiceAudio.onended = () => {
+      if (!libPlayingDlg || libFloor !== 1) return;
+      if (idx + 1 < lines.length) {
+        libGapTimer = setTimeout(() => playBookDialogue(bkey, idx + 1), 380);
+      } else {
+        libPlayingDlg = false;
+      }
+    };
+    libVoiceAudio.play().catch(() => { libPlayingDlg = false; });
+  }
   function openLibraryModal() {
+    stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopMorningReading(); stopLabAudio();
     $('libraryModal').classList.add('show');
     switchLibFloor(1);
   }
   function switchLibFloor(f) {
+    libFloor = f;
+    clearTimeout(libGapTimer);
+    libPlayingDlg = false;
+    libVoiceAudio.pause();
     $('libTab1').classList.toggle('on', f === 1);
     $('libTab2').classList.toggle('on', f === 2);
     $('libFloor1').style.display = (f === 1) ? '' : 'none';
     $('libFloor2').style.display = (f === 2) ? '' : 'none';
-    $('libMsg').textContent = (f === 1)
-      ? '一楼借书处：北边是闭架玻璃窗，不能进去自由挑选；看中哪本书请点击告诉管理员。'
-      : '二楼阅览室：西侧是服务台，南北各摆一张东西走向的长阅览桌，北门直通楼外完全露天的楼梯。';
+    if (f === 1) {
+      libPageAudio.pause();
+      playBookDialogue(activeLibBookKey || 'b0', 0);
+    } else {
+      $('libMsg').textContent = '二楼阅览室：安静的午后，纸页沙沙作响。点击长阅览桌或「翻一页书」也可听到清脆翻书声。';
+      if (libFlipEnabled) {
+        libPageAudio.currentTime = 0;
+        libPageAudio.play().catch(() => {});
+      }
+      $('libFlipToggle').textContent = libFlipEnabled ? '📖 二楼翻书声：开启中' : '🔇 二楼翻书声：已静音';
+      $('libFlipToggle').classList.toggle('on', libFlipEnabled);
+    }
   }
   $('libTab1').addEventListener('click', () => switchLibFloor(1));
   $('libTab2').addEventListener('click', () => switchLibFloor(2));
-  $('libClose').addEventListener('click', () => $('libraryModal').classList.remove('show'));
+  $('libXyjBtn').addEventListener('click', () => playBookDialogue(activeLibBookKey || 'b0', 0));
+  $('libFlipToggle').addEventListener('click', () => {
+    libFlipEnabled = !libFlipEnabled;
+    $('libFlipToggle').textContent = libFlipEnabled ? '📖 二楼翻书声：开启中' : '🔇 二楼翻书声：已静音';
+    $('libFlipToggle').classList.toggle('on', libFlipEnabled);
+    if (libFlipEnabled && libFloor === 2) libPageAudio.play().catch(() => {});
+    else libPageAudio.pause();
+  });
+  $('libFlipOnce').addEventListener('click', () => {
+    playSinglePageFlip();
+    $('libMsg').textContent = '📄 哗啦——你轻轻翻开了一页泛黄的期刊，窗外是桦树大道上的阳光。';
+  });
+  document.querySelectorAll('.lib-long-table').forEach((el) => {
+    el.addEventListener('click', () => {
+      playSinglePageFlip();
+      $('libMsg').textContent = '📄 同学坐在长阅览桌前沙沙翻动书页，笔记沙沙写在方格稿纸上。';
+    });
+  });
+  $('libClose').addEventListener('click', () => {
+    stopLibraryAudio();
+    $('libraryModal').classList.remove('show');
+  });
   document.querySelectorAll('.lib-book').forEach((el) => {
     el.addEventListener('click', () => {
-      document.querySelectorAll('.lib-book').forEach((b) => b.classList.remove('picked'));
-      el.classList.add('picked');
-      const bk = el.dataset.book;
-      $('libMsg').textContent = `“管理员老师，我想借${bk}！” —— 管理员接过你的借书证，核对编号后转身走进书架，盖好两周归还日期章从玻璃窗口递了出来。`;
+      const bkey = el.dataset.bkey;
+      if (bkey && LIB_BOOK_DIALOGUES[bkey]) playBookDialogue(bkey, 0);
     });
+  });
+
+  // 校园新闻栏 & Oracle Waline 评论区控制器
+  const WALINE_SERVER = 'https://140.245.65.111.sslip.io';
+  const WALINE_PATH = '/lyyz-1990s-3d/';
+  function htmlToPlainText(s) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = String(s || '');
+    return (tmp.textContent || tmp.innerText || '').trim();
+  }
+  async function loadNewsComments() {
+    const listEl = $('newsCmtList');
+    const countEl = $('newsCmtCount');
+    listEl.innerHTML = '<div class="cmt-empty">正在从 Oracle Waline 后台加载最新留言…</div>';
+    try {
+      const url = `${WALINE_SERVER}/api/comment?path=${encodeURIComponent(WALINE_PATH)}&page=1&pageSize=30&sortBy=insertedAt_desc`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      if (json.errno !== 0 || !json.data) throw new Error(json.errmsg || '响应异常');
+      const items = Array.isArray(json.data.data) ? json.data.data : [];
+      countEl.textContent = String(json.data.count || items.length || 0);
+      listEl.innerHTML = '';
+      if (!items.length) {
+        listEl.innerHTML = '<div class="cmt-empty">还没有校友留言，快来写下第一条回忆吧！</div>';
+        return;
+      }
+      for (const it of items) {
+        const card = document.createElement('div');
+        card.className = 'cmt-item';
+        const meta = document.createElement('div');
+        meta.className = 'cmt-meta';
+        const nick = document.createElement('span');
+        nick.className = 'cmt-nick';
+        nick.textContent = it.nick || '匿名校友';
+        const time = document.createElement('span');
+        time.className = 'cmt-time';
+        const rawT = it.time ? new Date(it.time) : (it.insertedAt ? new Date(it.insertedAt) : null);
+        time.textContent = rawT && !isNaN(rawT) ? rawT.toLocaleString('zh-CN', { hour12: false }) : '';
+        meta.appendChild(nick);
+        meta.appendChild(time);
+        const body = document.createElement('div');
+        body.className = 'cmt-body';
+        body.textContent = htmlToPlainText(it.comment);
+        card.appendChild(meta);
+        card.appendChild(body);
+        listEl.appendChild(card);
+      }
+    } catch (e) {
+      countEl.textContent = '!';
+      listEl.innerHTML = `<div class="cmt-empty">无法连接 Oracle Waline 后台（${e.message}）。请确认网络通畅或稍后再试。</div>`;
+    }
+  }
+  async function submitNewsComment() {
+    const nickRaw = $('newsNick').value.trim();
+    const grade = $('newsGrade').value;
+    const mail = $('newsMail').value.trim();
+    const text = $('newsText').value.trim();
+    const stEl = $('newsStatus');
+    const btn = $('newsSubmit');
+    if (!nickRaw) { stEl.textContent = '⚠️ 请先填写昵称！'; $('newsNick').focus(); return; }
+    if (!text) { stEl.textContent = '⚠️ 请先写下留言内容！'; $('newsText').focus(); return; }
+    const fullNick = `${nickRaw} · ${grade}`;
+    btn.disabled = true;
+    stEl.textContent = '正在提交至 Oracle Waline 后台…';
+    try {
+      const resp = await fetch(`${WALINE_SERVER}/api/comment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ comment: text, nick: fullNick, mail, link: '', url: WALINE_PATH, ua: navigator.userAgent }),
+      });
+      const json = await resp.json();
+      if (!resp.ok || json.errno !== 0) throw new Error(json.errmsg || `HTTP ${resp.status}`);
+      $('newsText').value = '';
+      stEl.textContent = '✅ 发布成功！留言已保存至 Oracle 服务器并置顶显示。';
+      showToast('📰 留言已发布到校园新闻栏评论区！');
+      await loadNewsComments();
+    } catch (e) {
+      stEl.textContent = `❌ 发布失败：${e.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  function openNewsModal() {
+    $('newsModal').classList.add('show');
+    loadNewsComments();
+  }
+  $('newsCmtRefresh').addEventListener('click', () => loadNewsComments());
+  $('newsSubmit').addEventListener('click', () => submitNewsComment());
+  $('newsClose').addEventListener('click', () => $('newsModal').classList.remove('show'));
+
+  // 实验楼互动实验室控制器（生物：蛙的脊柱反射实验；物理：打点计时器测加速度实验）
+  let labTab = 'bio', labBuzzCtx = null, labBuzzOsc = null;
+  const frogState = { skinRemoved: false, spineDestroyed: false, flexed: 0, acidDropping: 0, washDropping: 0, reflexGlow: 0 };
+  const phyState = { running: false, x: 0, t: 0, a: 0.92, massG: 100, dots: [], done: false, calcShown: false, rafId: 0 };
+  function stopLabAudio() {
+    if (labBuzzOsc) { try { labBuzzOsc.stop(); } catch (e) {} labBuzzOsc = null; }
+    if (labBuzzCtx) { try { labBuzzCtx.close(); } catch (e) {} labBuzzCtx = null; }
+    if (phyState.rafId) { cancelAnimationFrame(phyState.rafId); phyState.rafId = 0; }
+    phyState.running = false;
+  }
+  function startTickerBuzz() {
+    stopLabAudio();
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      labBuzzCtx = new AC();
+      const osc = labBuzzCtx.createOscillator();
+      const lfo = labBuzzCtx.createOscillator();
+      const lfoG = labBuzzCtx.createGain();
+      const g = labBuzzCtx.createGain();
+      osc.type = 'sawtooth'; osc.frequency.value = 100;
+      lfo.type = 'square'; lfo.frequency.value = 25;
+      lfoG.gain.value = 0.04;
+      g.gain.value = 0.03;
+      lfo.connect(lfoG); lfoG.connect(g.gain);
+      osc.connect(g); g.connect(labBuzzCtx.destination);
+      osc.start(); lfo.start();
+      labBuzzOsc = osc;
+    } catch (e) {}
+  }
+  function drawFrogLab() {
+    const cv = $('frogCanvas');
+    if (!cv) return;
+    const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#f5f2e8'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(70,96,110,0.08)'; g.lineWidth = 1;
+    for (let x = 0; x < W; x += 28) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (let y = 0; y < H; y += 28) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    // 铁架台
+    g.fillStyle = '#3b454e';
+    g.fillRect(105, 258, 250, 20);
+    g.fillRect(160, 28, 12, 232);
+    g.fillRect(160, 44, 155, 10);
+    g.fillRect(298, 44, 5, 24);
+    // 挂钩吊着脊蛙（已破坏脑、保留脊髓）
+    const fx = 300, fy = 106;
+    g.strokeStyle = '#606d78'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(300, 66); g.lineTo(fx, fy - 24); g.stroke();
+    // 蛙身
+    g.fillStyle = '#5a8f4c'; g.strokeStyle = '#2d4d24'; g.lineWidth = 2.5;
+    g.beginPath(); g.ellipse(fx, fy + 18, 30, 44, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    // 蛙头（标注脑已破坏）
+    g.fillStyle = '#6a9e58';
+    g.beginPath(); g.ellipse(fx, fy - 20, 20, 14, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = '#b6241c'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center';
+    g.fillText('脑已损毁(脊蛙)', fx, fy - 39);
+    // 脊髓线（黄色完整 / 灰色已捣毁）
+    g.strokeStyle = frogState.spineDestroyed ? '#777777' : '#ffe066';
+    g.lineWidth = 4.5;
+    g.beginPath(); g.moveTo(fx, fy - 6); g.lineTo(fx, fy + 48); g.stroke();
+    if (frogState.spineDestroyed) {
+      g.strokeStyle = '#c62828'; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(fx - 9, fy + 12); g.lineTo(fx + 9, fy + 30); g.moveTo(fx + 9, fy + 12); g.lineTo(fx - 9, fy + 30); g.stroke();
+    }
+    // 左后腿（静止垂落）
+    g.strokeStyle = '#487a3d'; g.lineWidth = 10; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(fx - 18, fy + 52); g.lineTo(fx - 34, fy + 104); g.lineTo(fx - 26, fy + 150); g.stroke();
+    // 右后腿（随 flexed 参数做屈腿反射）
+    const f = frogState.flexed;
+    const kneeX = fx + 24 + f * 38, kneeY = fy + 94 - f * 42;
+    const footX = fx + 22 + f * 52, footY = fy + 148 - f * 66;
+    g.strokeStyle = frogState.skinRemoved ? '#d4746a' : '#487a3d'; g.lineWidth = 10;
+    g.beginPath(); g.moveTo(fx + 18, fy + 52); g.lineTo(kneeX, kneeY); g.lineTo(footX, footY); g.stroke();
+    g.strokeStyle = frogState.skinRemoved ? '#c62828' : '#35602c'; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(footX, footY); g.lineTo(footX + 10, footY + 11); g.moveTo(footX, footY); g.lineTo(footX + 1, footY + 14); g.stroke();
+    if (frogState.skinRemoved) {
+      g.fillStyle = '#a81c18'; g.font = 'bold 11px sans-serif'; g.textAlign = 'left';
+      g.fillText('趾尖皮肤(感受器)已剥除', footX + 16, footY + 4);
+    }
+    if (frogState.acidDropping > 0) {
+      g.fillStyle = 'rgba(216,74,64,0.85)';
+      g.beginPath(); g.arc(footX + 4, footY - 22 + (1 - frogState.acidDropping) * 30, 6, 0, Math.PI * 2); g.fill();
+    }
+    if (frogState.washDropping > 0) {
+      g.fillStyle = 'rgba(54,152,226,0.75)';
+      for (let i = 0; i < 4; i++) {
+        g.beginPath(); g.arc(footX - 6 + i * 5, footY - 18 + ((1 - frogState.washDropping) * 36 + i * 7) % 36, 4, 0, Math.PI * 2); g.fill();
+      }
+    }
+    // 右侧反射弧示意图
+    const rx = 435, ry = 42;
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#9aa8b2'; g.lineWidth = 1.5;
+    g.fillRect(rx, ry, 300, 224); g.strokeRect(rx, ry, 300, 224);
+    g.fillStyle = '#1d3b4f'; g.font = 'bold 14px sans-serif'; g.textAlign = 'center';
+    g.fillText('脊蛙屈腿反射弧路径', rx + 150, ry + 26);
+    const nodes = [
+      ['感受器', '趾尖皮肤', !frogState.skinRemoved],
+      ['传入神经', '感觉神经纤维', !frogState.skinRemoved],
+      ['神经中枢', '脊髓灰质', !frogState.spineDestroyed],
+      ['传出神经', '运动神经纤维', !frogState.spineDestroyed],
+      ['效应器', '后肢肌肉收缩', !frogState.spineDestroyed && !frogState.skinRemoved],
+    ];
+    nodes.forEach(([t1, t2, ok], i) => {
+      const ny = ry + 56 + i * 32;
+      const lit = frogState.reflexGlow > 0 && ok;
+      g.fillStyle = !ok ? '#d9d5ce' : (lit ? '#ffe078' : '#e4f0e2');
+      g.strokeStyle = !ok ? '#999' : (lit ? '#c62828' : '#3a6e3e');
+      g.lineWidth = lit ? 2.5 : 1.5;
+      g.fillRect(rx + 28, ny - 12, 244, 24); g.strokeRect(rx + 28, ny - 12, 244, 24);
+      g.fillStyle = !ok ? '#777' : '#1f2820'; g.font = 'bold 12px sans-serif'; g.textAlign = 'left';
+      g.fillText(`${i + 1}. ${t1}`, rx + 40, ny + 4);
+      g.textAlign = 'right'; g.font = '11px sans-serif';
+      g.fillText(ok ? t2 : '已受损 / 中断', rx + 262, ny + 4);
+    });
+  }
+  function animateFrog(targetFlex, glow) {
+    const startFlex = frogState.flexed, t0 = performance.now();
+    frogState.reflexGlow = glow ? 1 : 0;
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / 420);
+      const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      frogState.flexed = startFlex + (targetFlex - startFlex) * e;
+      frogState.acidDropping = Math.max(0, frogState.acidDropping - 0.04);
+      frogState.washDropping = Math.max(0, frogState.washDropping - 0.04);
+      drawFrogLab();
+      if (u < 1 || frogState.acidDropping > 0 || frogState.washDropping > 0) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  $('frogAcid').addEventListener('click', () => {
+    frogState.acidDropping = 1;
+    if (frogState.spineDestroyed) {
+      $('frogLog').textContent = '❌ 无反应！脊髓已被捣毁，反射弧「神经中枢」中断，刺激右趾尖不再产生屈腿反射。结论：脊髓是低级反射中枢。';
+      animateFrog(0, false);
+    } else if (frogState.skinRemoved) {
+      $('frogLog').textContent = '❌ 无反应！右趾尖皮肤（感受器）已被剥除，反射弧不完整，无法产生兴奋传入脊髓。结论：完整反射弧缺一不可。';
+      animateFrog(0, false);
+    } else {
+      $('frogLog').textContent = '✅ 观察现象：脊蛙右后腿立即向上快速屈曲（屈腿反射）！兴奋路径：趾尖皮肤感受器 → 传入神经 → 脊髓 → 传出神经 → 后肢肌肉效应器。';
+      animateFrog(1, true);
+    }
+  });
+  $('frogWash').addEventListener('click', () => {
+    frogState.washDropping = 1;
+    frogState.reflexGlow = 0;
+    $('frogLog').textContent = '💧 已用清水冲洗右趾尖残留稀硫酸，蛙腿自然垂落复原，可继续下一步对照实验。';
+    animateFrog(0, false);
+  });
+  $('frogSkin').addEventListener('click', () => {
+    frogState.skinRemoved = true; frogState.acidDropping = 1;
+    $('frogLog').textContent = '✂️ 已剥除右趾尖皮肤并再次滴加 1% 稀硫酸 → 无屈腿反应！证明皮肤内存在完成反射必需的「感受器」。';
+    animateFrog(0, false);
+  });
+  $('frogSpine').addEventListener('click', () => {
+    frogState.spineDestroyed = true; frogState.acidDropping = 1;
+    $('frogLog').textContent = '📌 已用探针捣毁脊髓并再次滴加 1% 稀硫酸 → 全身松弛无任何反射！证明脊髓是该反射的神经中枢。';
+    animateFrog(0, false);
+  });
+  $('frogReset').addEventListener('click', () => {
+    frogState.skinRemoved = false; frogState.spineDestroyed = false; frogState.reflexGlow = 0; frogState.acidDropping = 0; frogState.washDropping = 0;
+    $('frogLog').textContent = '🔄 实验已重置：脊蛙脑已破坏、脊髓与趾尖皮肤完整。可重新点击「1%稀硫酸刺激右趾尖」进行观察。';
+    animateFrog(0, false);
+  });
+
+  function drawPhyLab() {
+    const cv = $('phyCanvas');
+    if (!cv) return;
+    const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#f5f2e8'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#8b643c'; g.fillRect(50, 128, 560, 16);
+    g.fillStyle = '#4e5862'; g.fillRect(58, 92, 66, 36);
+    g.fillStyle = '#fae4a8'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center';
+    g.fillText('50Hz 计时器', 91, 114);
+    g.fillStyle = '#3c4650'; g.beginPath(); g.arc(614, 124, 12, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#687682'; g.lineWidth = 2; g.beginPath(); g.arc(614, 124, 8, 0, Math.PI * 2); g.stroke();
+    const maxPx = 335;
+    const carX = 165 + Math.min(1, phyState.x) * maxPx;
+    g.fillStyle = '#fffef8'; g.fillRect(124, 108, carX - 124, 10);
+    g.strokeStyle = '#bbb'; g.strokeRect(124, 108, carX - 124, 10);
+    g.fillStyle = '#2e6b8e'; g.fillRect(carX, 94, 72, 26);
+    g.fillStyle = '#1b2228';
+    g.beginPath(); g.arc(carX + 14, 122, 7, 0, Math.PI * 2); g.arc(carX + 58, 122, 7, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fff'; g.font = 'bold 11px sans-serif'; g.fillText('小车', carX + 36, 111);
+    const dropY = 148 + Math.min(1, phyState.x) * 48;
+    g.strokeStyle = '#333'; g.lineWidth = 1.8;
+    g.beginPath(); g.moveTo(carX + 72, 112); g.lineTo(614, 112); g.arc(614, 124, 12, -Math.PI / 2, 0); g.lineTo(626, dropY); g.stroke();
+    g.fillStyle = '#5a626a'; g.fillRect(614, dropY, 24, 22);
+    g.fillStyle = '#fff'; g.font = 'bold 10px sans-serif'; g.fillText(`${phyState.massG}g`, 626, dropY + 14);
+    g.fillStyle = '#1d3b4f'; g.font = 'bold 12px sans-serif'; g.textAlign = 'left';
+    g.fillText('实验装置：电磁打点计时器测匀变速直线运动加速度', 50, 28);
+
+    const tx = 44, ty = 196, tw = 672, th = 48;
+    g.fillStyle = '#fffdf6'; g.strokeStyle = '#6c665c'; g.lineWidth = 2;
+    g.fillRect(tx, ty, tw, th); g.strokeRect(tx, ty, tw, th);
+    g.fillStyle = '#e5dac2'; g.fillRect(tx, ty + th + 6, tw, 24);
+    g.strokeStyle = '#5c4c38'; g.lineWidth = 1; g.strokeRect(tx, ty + th + 6, tw, 24);
+    const pxPerCm = tw / 32;
+    g.fillStyle = '#2d241b'; g.font = '10px monospace'; g.textAlign = 'center';
+    for (let cm = 0; cm <= 32; cm++) {
+      const rx = tx + cm * pxPerCm;
+      g.beginPath(); g.moveTo(rx, ty + th + 6); g.lineTo(rx, ty + th + (cm % 5 === 0 ? 18 : 12)); g.stroke();
+      if (cm % 5 === 0) g.fillText(`${cm}`, rx, ty + th + 27);
+    }
+    g.fillStyle = '#5a4632'; g.font = 'bold 11px sans-serif'; g.textAlign = 'left';
+    g.fillText('纸带放大图（每隔 5 个打点取一个计数点，T = 0.10 s，单位：cm）', tx, ty - 8);
+
+    const labels = ['O', 'A', 'B', 'C', 'D', 'E', 'F'];
+    for (let i = 0; i < phyState.dots.length; i++) {
+      const d = phyState.dots[i];
+      const dx = tx + 18 + d.cm * pxPerCm;
+      g.fillStyle = '#181818';
+      g.beginPath(); g.arc(dx, ty + th * 0.5, 4.2, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#a81c18'; g.font = 'bold 12px sans-serif'; g.textAlign = 'center';
+      g.fillText(labels[i] || '', dx, ty + 14);
+      if (phyState.calcShown && i > 0) {
+        const prevX = tx + 18 + phyState.dots[i - 1].cm * pxPerCm;
+        const seg = (d.cm - phyState.dots[i - 1].cm).toFixed(2);
+        g.strokeStyle = '#1d4a66'; g.lineWidth = 1.2;
+        g.beginPath(); g.moveTo(prevX, ty + 38); g.lineTo(dx, ty + 38); g.stroke();
+        g.fillStyle = '#1d4a66'; g.font = '10px monospace';
+        g.fillText(`${seg}`, (prevX + dx) * 0.5, ty + 35);
+      }
+    }
+  }
+  function calcAccelFromMass(massG) {
+    const aMap = { 50: 0.92, 100: 1.62, 150: 2.18, 200: 2.66 };
+    return (aMap[massG] || 1.62) + (Math.random() - 0.5) * 0.04;
+  }
+  $('phyMass').addEventListener('change', (e) => {
+    phyState.massG = Number(e.target.value);
+    phyState.dots = []; phyState.x = 0; phyState.done = false; phyState.calcShown = false;
+    drawPhyLab();
+  });
+  $('phyRun').addEventListener('click', () => {
+    if (phyState.running) return;
+    phyState.massG = Number($('phyMass').value);
+    phyState.a = calcAccelFromMass(phyState.massG);
+    phyState.x = 0; phyState.t = 0; phyState.dots = []; phyState.done = false; phyState.calcShown = false; phyState.running = true;
+    const v0 = 0.14;
+    const allDots = [];
+    for (let i = 0; i <= 6; i++) {
+      const ti = i * 0.10;
+      const cm = (v0 * ti + 0.5 * phyState.a * ti * ti) * 100 * 0.42;
+      allDots.push({ i, cm, realM: v0 * ti + 0.5 * phyState.a * ti * ti });
+    }
+    startTickerBuzz();
+    $('phyLog').textContent = `⏱️ 电源已接通（50Hz 哒哒打点中），悬挂 ${phyState.massG}g 钩码牵引小车匀加速运动…`;
+    const tStart = performance.now();
+    const tick = (now) => {
+      if (!phyState.running) return;
+      const el = (now - tStart) / 1000;
+      const u = Math.min(1, el / 1.35);
+      phyState.x = u * u;
+      const shownCount = Math.min(7, Math.floor(u * 7) + 1);
+      phyState.dots = allDots.slice(0, shownCount);
+      drawPhyLab();
+      if (u < 1) {
+        phyState.rafId = requestAnimationFrame(tick);
+      } else {
+        stopLabAudio();
+        phyState.done = true;
+        phyState.dots = allDots;
+        drawPhyLab();
+        $('phyLog').textContent = '✅ 纸带打出完成（共 7 个计数点 O, A, B, C, D, E, F，相邻间隔 T = 0.10 s）。请点击「逐差法计算加速度」！';
+      }
+    };
+    phyState.rafId = requestAnimationFrame(tick);
+  });
+  $('phyCalc').addEventListener('click', () => {
+    if (!phyState.done || phyState.dots.length < 7) {
+      $('phyLog').textContent = '⚠️ 请先点击「接通电源并释放小车」打出纸带！';
+      return;
+    }
+    const ds = [];
+    for (let i = 1; i <= 6; i++) ds.push(phyState.dots[i].realM - phyState.dots[i - 1].realM);
+    const s13 = ds[0] + ds[1] + ds[2];
+    const s46 = ds[3] + ds[4] + ds[5];
+    const T = 0.10;
+    const aCalc = (s46 - s13) / (9 * T * T);
+    phyState.calcShown = true;
+    drawPhyLab();
+    $('phyLog').textContent = `📏 相邻位移(cm)：${ds.map((v, i) => `s${i + 1}=${(v * 100).toFixed(2)}`).join('，')}。逐差法：a = [(s₄+s₅+s₆)-(s₁+s₂+s₃)] / (9T²) = (${(s46 * 100).toFixed(2)} - ${(s13 * 100).toFixed(2)})×10⁻² / 0.09 = ${aCalc.toFixed(2)} m/s²`;
+  });
+  $('phyReset').addEventListener('click', () => {
+    stopLabAudio();
+    phyState.dots = []; phyState.x = 0; phyState.done = false; phyState.calcShown = false;
+    drawPhyLab();
+    $('phyLog').textContent = '🔄 已更换新纸带。可更换钩码质量后重新点击「接通电源并释放小车」。';
+  });
+  function switchLabTab(tab) {
+    labTab = tab;
+    stopLabAudio();
+    $('labTabBio').classList.toggle('on', tab === 'bio');
+    $('labTabPhy').classList.toggle('on', tab === 'phy');
+    $('labBioPanel').style.display = (tab === 'bio') ? '' : 'none';
+    $('labPhyPanel').style.display = (tab === 'phy') ? '' : 'none';
+    if (tab === 'bio') drawFrogLab(); else drawPhyLab();
+  }
+  function openLabModal() {
+    stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopLibraryAudio(); stopMorningReading();
+    $('labModal').classList.add('show');
+    switchLabTab(labTab);
+  }
+  $('labTabBio').addEventListener('click', () => switchLabTab('bio'));
+  $('labTabPhy').addEventListener('click', () => switchLabTab('phy'));
+  $('labClose').addEventListener('click', () => {
+    stopLabAudio();
+    $('labModal').classList.remove('show');
   });
 
   // 1994年 5楼旁侧教室内景 · 新生自我介绍剧场控制器
@@ -4371,8 +5514,12 @@ async function main() {
     });
   }
   function openClassroom3F() {
+    stopBaidiGreet();
     stopViolinIfPlaying();
     stopBroadcastForOther();
+    stopLibraryAudio();
+    stopMorningReading();
+    stopLabAudio();
     $('classroomModal').classList.add('show');
     speakClassmate(0, true);
   }
@@ -4395,6 +5542,8 @@ async function main() {
   const BC_TRACKS = [
     { src: 'audio/school_song.mp3', name: '《携一朵朝霞走进校园》', mini: '校歌《携一朵朝霞走进校园》' },
     { src: 'audio/broadcast_exercise_7.mp3', name: '《全国第七套广播体操》', mini: '全国第七套广播体操' },
+    { src: 'audio/eye_exercise.mp3', name: '《眼保健操（1972老版）》', mini: '眼保健操（老版）' },
+    { src: 'audio/athletes_march.mp3', name: '《运动员进行曲》', mini: '运动员进行曲' },
     { src: 'audio/violin_baiditing.mp3', name: '《柏地亭午后小提琴独奏》', mini: '柏地亭小提琴独奏' },
     { src: 'audio/history/h01_gate_origin.mp3', name: '《1903—1997 百年校史序章》', mini: '百年校史序章' },
   ];
@@ -4413,7 +5562,7 @@ async function main() {
     $('bcOnAir').classList.toggle('live', bcPlaying);
     $('bcReelL').classList.toggle('spin', bcPlaying);
     $('bcReelR').classList.toggle('spin', bcPlaying);
-    $('bcPlayBtn').textContent = bcPlaying ? '⏸ 暂停广播' : (bcTrackIdx === 0 ? '▶ 播放校歌' : bcTrackIdx === 1 ? '▶ 播广播操' : '▶ 播放');
+    $('bcPlayBtn').textContent = bcPlaying ? '⏸ 暂停广播' : (bcTrackIdx === 0 ? '▶ 播放校歌' : bcTrackIdx === 1 ? '▶ 播广播操' : bcTrackIdx === 2 ? '▶ 播眼保健操' : bcTrackIdx === 3 ? '▶ 播进行曲' : '▶ 播放');
     $('bcStatus').textContent = bcPlaying
       ? `正在向全校播送：${BC_TRACKS[bcTrackIdx].name}`
       : '点击下方曲目，立即向全校播放';
@@ -4433,7 +5582,12 @@ async function main() {
   }
   function loadAndPlayBc(idx) {
     bcTrackIdx = idx;
+    stopBaidiGreet();
     stopViolinIfPlaying();
+    stopClassroomForOther();
+    stopLibraryAudio();
+    stopMorningReading();
+    stopLabAudio();
     const tr = BC_TRACKS[bcTrackIdx];
     if (!bcAudio.src.endsWith(tr.src)) bcAudio.src = tr.src;
     bcAudio.currentTime = 0;
@@ -4946,9 +6100,9 @@ function makeStadiumLife() {
     return p;
   }
 
-  // 1. 主席台右侧前缘（南联柱前）飘动五星红旗
+  // 1. 操场内（正对主席台中央）飘动五星红旗
   const px = 68, pz = -88, py = terrainH(px, pz);
-  const flx = px - 3.6 * cosR + 8.4 * sinR, flz = pz + 3.6 * sinR + 8.4 * cosR, fly = terrainH(flx, flz);
+  const flx = STADIUM_FLAG_POS.x, flz = STADIUM_FLAG_POS.z, fly = terrainH(flx, flz);
   const flagTex = canvasTex(256, 170, (g, w, h) => {
     g.fillStyle = '#de241c'; g.fillRect(0, 0, w, h);
     const drawStar = (cx, cy, r, ang) => {
@@ -5001,11 +6155,11 @@ function makeStadiumLife() {
 
   // 3. 跑道上跑步的 3 个人：两男一女（沿煤渣跑道逆时针慢跑）
   const runners = [
-    { p: makePerson({ top: '#f2f4f7', bot: '#1f3b64', stripe: '#2f65a6', scale: 1.02 }), laneR: 31.4, phase: 0.0, spd: 3.7 },
-    { p: makePerson({ top: '#e25c6b', bot: '#26364d', stripe: '#fff1f2', scale: 0.96, female: true, ponytail: true }), laneR: 32.7, phase: 0.04, spd: 3.45 },
-    { p: makePerson({ top: '#4f86c6', bot: '#252a32', stripe: '#f2f5f9', scale: 1.0 }), laneR: 34.0, phase: 0.085, spd: 3.55 },
+    { p: makePerson({ top: '#f2f4f7', bot: '#1f3b64', stripe: '#2f65a6', scale: 1.02 }), laneR: 33.2, phase: 0.0, spd: 3.7 },
+    { p: makePerson({ top: '#e25c6b', bot: '#26364d', stripe: '#fff1f2', scale: 0.96, female: true, ponytail: true }), laneR: 35.0, phase: 0.04, spd: 3.45 },
+    { p: makePerson({ top: '#4f86c6', bot: '#252a32', stripe: '#f2f5f9', scale: 1.0 }), laneR: 36.8, phase: 0.085, spd: 3.55 },
   ];
-  const straightL = 46;
+  const straightL = 42.0;
   function ovalPos(u, R) {
     const perim = 4 * straightL + TAU * R;
     let s = ((u % 1) + 1) % 1 * perim;
@@ -5309,7 +6463,7 @@ function makeCampusLife() {
   hitTargets.push(crHit);
 
   // 1d. 瑞南棠图书馆西门可点击按钮（点击进入一楼闭架借书处 & 二楼阅览室内景）
-  const libX = 92.0, libZ = 127.0, libY = terrainH(libX, libZ), libRot = 0.11;
+  const libX = 90.5, libZ = 113.3, libY = terrainH(libX, libZ), libRot = 0.11;
   const lbBtnX = libX - 16.4 * Math.cos(libRot);
   const lbBtnZ = libZ + 16.4 * Math.sin(libRot);
   const libBtnTex = canvasTex(340, 112, (g, w, h) => {
@@ -5324,7 +6478,7 @@ function makeCampusLife() {
     g.fillText('📚 瑞南棠图书馆', w / 2, h * 0.36);
     g.fillStyle = '#ffe082';
     g.font = 'bold 20px "Microsoft YaHei","PingFang SC",sans-serif';
-    g.fillText('点击进入 · 一二楼内景', w / 2, h * 0.72);
+    g.fillText('点击进入 · 借书对话/翻书声', w / 2, h * 0.72);
   }, false);
   const libBtnMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(3.2, 1.08),
@@ -5342,6 +6496,106 @@ function makeCampusLife() {
   libHit.userData.interactive = 'library_inside';
   group.add(libHit);
   hitTargets.push(libHit);
+
+  // 1e. 实验楼南大门可点击按钮（生物蛙脊柱反射 + 物理测加速度实验）
+  const labX = 27.53, labZ = 59.49, labY = terrainH(labX, labZ), labRot = 0.11;
+  const labBtnTex = canvasTex(360, 118, (g, w, h) => {
+    g.fillStyle = '#1d4a66';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f6d67a';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff5cf';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('🔬 实验楼 · 实验室', w / 2, h * 0.36);
+    g.fillStyle = '#ffe082';
+    g.font = 'bold 20px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('脊蛙反射 · 测加速度', w / 2, h * 0.72);
+  }, false);
+  const labBtnMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.0, 1.64),
+    new THREE.MeshBasicMaterial({ map: labBtnTex, side: THREE.DoubleSide })
+  );
+  labBtnMesh.position.set(labX, labY + 6.45, labZ);
+  labBtnMesh.rotation.y = labRot;
+  group.add(labBtnMesh);
+  const labHit = new THREE.Mesh(
+    new THREE.BoxGeometry(6.2, 4.0, 3.0),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  labHit.position.set(labX, labY + 5.6, labZ);
+  labHit.rotation.y = labRot;
+  labHit.userData.interactive = 'lab_inside';
+  group.add(labHit);
+  hitTargets.push(labHit);
+
+  // 1f. 五层教学楼早读课可点击按钮（琅琅读书声）
+  const mrBtnX = tbX + 6.0 * Math.cos(tbRot) + 8.8 * Math.sin(tbRot);
+  const mrBtnZ = tbZ - 6.0 * Math.sin(tbRot) + 8.8 * Math.cos(tbRot);
+  const mrBtnTex = canvasTex(360, 118, (g, w, h) => {
+    g.fillStyle = '#235238';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f6d67a';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff5cf';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('📖 教学楼早读课', w / 2, h * 0.36);
+    g.fillStyle = '#ffe082';
+    g.font = 'bold 20px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('点击听琅琅读书声', w / 2, h * 0.72);
+  }, false);
+  const mrBtnMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.6, 1.85),
+    new THREE.MeshBasicMaterial({ map: mrBtnTex, side: THREE.DoubleSide })
+  );
+  mrBtnMesh.position.set(mrBtnX, tbY + 11.2, mrBtnZ);
+  mrBtnMesh.rotation.y = tbRot;
+  group.add(mrBtnMesh);
+  const mrHit = new THREE.Mesh(
+    new THREE.BoxGeometry(10.0, 5.0, 5.0),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  mrHit.position.set(mrBtnX, tbY + 10.6, mrBtnZ);
+  mrHit.rotation.y = tbRot;
+  mrHit.userData.interactive = 'morning_reading';
+  group.add(mrHit);
+  hitTargets.push(mrHit);
+
+  // 1g. 校园新闻栏可点击按钮（点击阅读校报并在 Oracle Waline 评论区留言）
+  const nbX = 59.0, nbZ = 112.2, nbY = terrainH(nbX, nbZ), nbRot = 0.11;
+  const nbBtnTex = canvasTex(380, 118, (g, w, h) => {
+    g.fillStyle = '#7c2018';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f6d67a';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff5cf';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('📰 校园新闻栏 · 评论区', w / 2, h * 0.36);
+    g.fillStyle = '#ffe082';
+    g.font = 'bold 20px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('点击看校报并留言', w / 2, h * 0.72);
+  }, false);
+  const nbBtnMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.8, 1.80),
+    new THREE.MeshBasicMaterial({ map: nbBtnTex, side: THREE.DoubleSide })
+  );
+  nbBtnMesh.position.set(nbX, nbY + 4.35, nbZ);
+  nbBtnMesh.rotation.y = nbRot;
+  group.add(nbBtnMesh);
+  const nbHit = new THREE.Mesh(
+    new THREE.BoxGeometry(11.4, 4.8, 2.8),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  nbHit.position.set(nbX, nbY + 2.4, nbZ);
+  nbHit.rotation.y = nbRot;
+  nbHit.userData.interactive = 'news_board';
+  group.add(nbHit);
+  hitTargets.push(nbHit);
 
   // 柏地亭 7 首小提琴曲库播放器（6 首实演录音 + 1 首原创 D 大调独奏，播完自动连播下一首）
   const VIOLIN_TRACKS = [
@@ -5450,9 +6704,9 @@ function makeCampusLife() {
   addStander(67.2, 152.2, Math.PI - 0.15, 'read', 0.3, { top: '#2b4f7c', stripe: '#f0f4f8', bot: '#1f2836', book: true, bag: true });
   addStander(68.4, 152.1, Math.PI + 0.2, 'chat', 1.1, { female: true, ponytail: true, top: '#f0d8dc', bot: '#2d3b4e', skirt: 'pleated', bag: true });
 
-  // 瑞南棠图书馆门口捧书交谈的学生（退至南侧四周台阶外侧地面）
-  addStander(90.6, 139.9, 0.4, 'read', 0.7, { female: true, hairStyle: 'long', top: '#3c5a7e', stripe: '#f4f6f8', bot: '#242c38', book: true });
-  addStander(91.9, 139.7, -1.1, 'chat', 1.8, { top: '#eef2f7', stripe: '#244775', bot: '#1e2736', bag: true });
+  // 瑞南棠图书馆门口捧书交谈的学生（退至南侧三级宽阔台阶外侧地面）
+  addStander(89.1, 127.6, 0.4, 'read', 0.7, { female: true, hairStyle: 'long', top: '#3c5a7e', stripe: '#f4f6f8', bot: '#242c38', book: true });
+  addStander(90.4, 127.4, -1.1, 'chat', 1.8, { top: '#eef2f7', stripe: '#244775', bot: '#1e2736', bag: true });
 
   // 邓子恢楼前与邓子恢铜像下：戴眼镜历史老师给两名同学讲解
   addStander(37.6, 85.4, -1.6, 'teach', 0.2, { top: '#4a5562', collar: '#f2f4f7', bot: '#242830', glasses: true, dressShoe: true, book: true, scale: 1.05 });
@@ -5524,6 +6778,15 @@ function makeCampusLife() {
       libBtnMesh.position.y = libY + 4.1 + Math.sin(t * 2.2 + 0.5) * 0.14;
       const lbSc = 1.0 + Math.sin(t * 2.7) * 0.035;
       libBtnMesh.scale.set(lbSc, lbSc, 1);
+      labBtnMesh.position.y = labY + 6.45 + Math.sin(t * 2.3 + 1.4) * 0.14;
+      const labSc = 1.0 + Math.sin(t * 2.8) * 0.035;
+      labBtnMesh.scale.set(labSc, labSc, 1);
+      mrBtnMesh.position.y = tbY + 11.2 + Math.sin(t * 2.0 + 2.0) * 0.18;
+      const mrSc = 1.0 + Math.sin(t * 2.5) * 0.035;
+      mrBtnMesh.scale.set(mrSc, mrSc, 1);
+      nbBtnMesh.position.y = nbY + 4.35 + Math.sin(t * 2.2 + 0.9) * 0.12;
+      const nbSc = 1.0 + Math.sin(t * 2.6) * 0.035;
+      nbBtnMesh.scale.set(nbSc, nbSc, 1);
 
       // 校道漫步学生与老师（往返平滑转身）
       for (const w of walkers) {
@@ -5576,7 +6839,7 @@ function makeCampusLife() {
 const GUIDE_STOPS = [
   { id: '01_gate', lm: 'gate', title: '和平路正门与岩中大厦', pos: [49, 158], path: [], lookAt: [60, 6, 146], camOff: [8, 7.0, 20], text: '欢迎回到 1994 到 1997 年的龙岩一中！这里是和平路 40 号老校门，坐北朝南。当年每天清晨，大家都是推着自行车、背着书包，从这座敞开的大铁门走进校园的。' },
   { id: '02_birch', lm: 'birch', title: '桦树大道', pos: [47, 132], path: [[48, 148], [47, 132]], lookAt: [46, 5, 114], camOff: [9, 6.0, 15], text: '一进老校门，迎面就是两排笔直高耸的桦树大道。午后的阳光穿过细长的树影洒在水泥校道上，风一吹，树叶沙沙作响，是咱们每天上下学最熟悉的第一道风景。' },
-  { id: '03_library', lm: 'library', title: '瑞南棠图书馆', pos: [70, 130], path: [[54, 128], [70, 130]], lookAt: [92, 5.5, 127], camOff: [-14, 9.0, 16], text: '大道东侧这座建在台基平台上的两层小楼，就是瑞南棠图书馆。西侧走上四级台阶就能进门，北侧还有一座完全露天的室外楼梯直通二楼，满屋子都是淡淡的油墨和纸张香气。' },
+  { id: '03_library', lm: 'library', title: '瑞南棠图书馆', pos: [69, 115], path: [[54, 120], [69, 115]], lookAt: [90.5, 5.5, 113.3], camOff: [-14, 9.0, 16], text: '大道东侧这座北面与柏地亭齐平、建在三级宽阔台基上的两层小楼，就是瑞南棠图书馆。西侧走上宽缓台阶就能进门，北侧还有一座完全露天的室外楼梯直通二楼，满屋子都是淡淡的油墨和纸张香气。' },
   { id: '04_dianjiaolou', lm: 'dengzihui', title: '邓子恢楼（电教楼）与铜像', pos: [42, 88], path: [[50, 124], [46, 106], [45, 92], [42, 88]], lookAt: [28, 5.5, 86], camOff: [14, 7.5, 10], text: '往西看，正门朝东、东墙上写着「邓子恢楼」的三层小楼就是电教楼，当年语音课和电化教学都在里头。东门正前方矗立着杰出校友邓子恢同志的半身铜像，1996 年正好是老校友诞辰一百周年，大家路过时总会抬头看一眼。' },
   { id: '05_sandaomen', lm: 'sandaomen', title: '三道门与柏地亭', pos: [45, 85], path: [[45, 85]], lookAt: [62, 4.5, 84], camOff: [-10, 6.5, 12], text: '沿着横校道往东走，依次矗立着三座方方正正的平顶方柱门——奋斗之门、智慧之门、成功之门。每天从三道门下面穿过去，感觉自己离理想又近了一步。' },
   { id: '06_boys_dorm', lm: 'boys_dorm', title: '男生宿舍楼与两层圆形厕所', pos: [81, 82], path: [[55, 84.5], [65, 83.5], [75, 82.5], [81, 82]], lookAt: [120, 6, 80], camOff: [-14, 11.0, 18], text: '穿过三道门往北，这座两层红砖楼就是当年的男生宿舍楼，晚自习后的卧谈会、走廊晾的衣裳和水房里的水声都在这里。再往东靠解放南路路边，那座两层圆形老厕所也是老校友提起一中一定会心一笑的记忆坐标。' },
@@ -5587,16 +6850,16 @@ const GUIDE_STOPS = [
   { id: '11_girls_small', lm: 'girls_dorm', title: '女生宿舍楼与两层教学小楼', pos: [64, 12], path: [[64, 20], [64, 12]], lookAt: [34, 8, 10], camOff: [14, 10.0, 16], text: '再往北半坡上，实验楼西北侧是四层女生宿舍楼，它东侧紧挨着一座安静朴素的两层教学小楼。沿着楼东边这条斜坡校道继续往上爬，就快到全校最开阔的地方了。' },
   { id: '12_stadium_gate', lm: 'stadium', title: '慈勤体育场大门', pos: [64, -4], path: [[64, 4], [64, -4]], lookAt: [64, 11, -15], camOff: [8, 6.5, 14], text: '爬完大坡，抬头就能看见这座红梁金字的慈勤体育场大门。跨过这道大门，眼前瞬间豁然开朗！' },
   { id: '13_stadium', lm: 'stadium', title: '慈勤体育场', pos: [56, -42], path: [[64, -13], [63, -24], [58, -36], [56, -42]], lookAt: [18, 9, -95], camOff: [16, 16.0, 24], text: '这就是咱们的慈勤体育场！九十年代还是标志性的红土煤渣跑道，跑完步鞋面总沾着一层细红土。你看，跑道上还有同学在挥汗慢跑，绿茵场上大家正踢着热火朝天的足球赛呢。' },
-  { id: '14_rostrum', lm: 'rostrum', title: '主席台与国旗杆', pos: [55, -86], path: [[58, -62], [56, -76], [55, -86]], lookAt: [66, 11, -88], camOff: [-14, 8.5, 12], text: '体育场东侧是洁白平顶的主席台，两侧立柱竖写「增强人民体质 / 发展体育运动」，右侧嵌入广播室，门前矗立着五星红旗迎风飘扬的国旗杆。' },
+  { id: '14_rostrum', lm: 'rostrum', title: '主席台与国旗杆', pos: [55, -86], path: [[58, -62], [56, -76], [55, -86]], lookAt: [66, 11, -88], camOff: [-14, 8.5, 12], text: '体育场东侧是洁白平顶的主席台，两侧立柱竖写「增强人民体质 / 发展体育运动」，右侧嵌入广播室，正前方操场内矗立着五星红旗迎风飘扬的国旗杆。' },
   { id: '15_camphor_tower', lm: 'old_camphor', title: '西北老樟树与龙岩一中水塔', pos: [-16, -158], path: [[58, -120], [54, -152], [38, -174], [10, -182], [-16, -172], [-16, -158]], lookAt: [-32, 13, -160], camOff: [18, 12.0, 18], text: '往北眺望，体育场西北角那棵枝繁叶茂的参天老樟树，树下围着一圈石凳，是跑完步乘凉歇脚的好去处；主席台左后方高耸着竖写「龙岩一中」的白灰蘑菇状水塔，是整个老校区远远就能望见的标志性建筑。' },
   { id: '16_city_gym', lm: 'city_gym', title: '龙岩市体育馆与篮球场', pos: [-34, -56], path: [[-28, -132], [-34, -98], [-34, -56]], lookAt: [-68, 14, -76], camOff: [18, 14.0, 22], text: '体育场西侧紧邻着白色大屋顶的龙岩市体育馆，往南则是四片露天篮球场。每天下午放学后，篮球砸地的声音和喝彩声总要响到天黑。' },
-  { id: '17_canteen', lm: 'canteen', title: '校食堂', pos: [-41, 24], path: [[-26, -30], [-24, -4], [-28, 18], [-41, 24]], lookAt: [-64, 7, 25], camOff: [16, 9.0, 14], text: '最后一站，我们来到篮球场南边的两层校食堂。下课铃一响，端着铝饭盒、攥着饭票一路小跑过来打菜的烟火气，就是 1994 到 1997 年龙岩一中最温暖的青春味道。感谢你跟我一起重走母校，祝你一切安好！' },
+  { id: '17_canteen', lm: 'canteen', title: '校食堂', pos: [-41, 24], path: [[-26, -30], [-24, -4], [-28, 18], [-41, 24]], lookAt: [-64, 7, 25], camOff: [16, 9.0, 14], text: '最后一站，我们来到篮球场南边的一层校食堂。下课铃一响，端着铝饭盒、攥着饭票一路小跑过来打菜的烟火气，就是 1994 到 1997 年龙岩一中最温暖的青春味道。感谢你跟我一起重走母校，祝你一切安好！' },
 ];
 
 const HISTORY_STOPS = [
   { id: 'h01_gate_origin', title: '创校缘起 · 1903年龙岩州中学堂', dur: 36.31, path: [[51, 166], [49, 156], [48, 146]], lookAt: [62, 7.5, 146], text: '你好，欢迎跟着我，一边漫步在 1994 到 1997 年的老校园里，一边听我讲讲龙岩一中的百年历史。我们脚下是和平路 40 号老校门。龙岩一中的故事要从清光绪二十九年，也就是 1903 年说起。那一年，龙岩知州在州城创办了龙岩州中学堂，开启了闽西现代中学教育的先河。大门东侧这座七层的岩中大厦，一楼开着书店和文具小店，当年多少同学放学后都要先绕进去翻翻新书、买几支笔，再一路笑着回家。' },
   { id: 'h02_birch_early', title: '桦树大道 · 烽火初年的弦歌不辍', dur: 29.26, path: [[48, 146], [47.5, 134], [46.5, 122]], lookAt: [46, 5.5, 114], text: '跨过敞开的大铁门，我们正走在笔直的桦树大道上。民国建立后，学校几度更名，先后叫过福建省立第九中学、福建省立龙岩中学。在那个风云激荡的年代，虽然时局动荡、经费艰难，但龙岩一中的师生始终秉持严谨求实的学风，把新文化、新思想的火种悄悄播撒进闽西山水之间。午后风吹过白桦树叶，仿佛还能听见当年琅琅的书声。' },
-  { id: 'h03_library_philanthropy', title: '瑞南棠图书馆 · 侨乡兴学与书香传承', dur: 25.70, path: [[46.5, 122], [58, 126], [70, 129]], lookAt: [92, 7.0, 127], text: '往东边看，这座三层小楼就是瑞南棠图书馆。龙岩是著名的侨乡，学校发展史上留下了许多热心教育的先贤与侨胞的名字。他们慷慨捐资建校舍、添图书，希望山里的孩子能看见更广阔的世界。当年一到课余，不少同学就会抱着笔记本坐在窗边自习，泛黄的书页里藏着好几代一中人的求知梦。' },
+  { id: 'h03_library_philanthropy', title: '瑞南棠图书馆 · 侨乡兴学与书香传承', dur: 25.70, path: [[46.5, 122], [58, 120], [69, 116]], lookAt: [90.5, 7.0, 113.3], text: '往东边看，这座三层小楼就是瑞南棠图书馆。龙岩是著名的侨乡，学校发展史上留下了许多热心教育的先贤与侨胞的名字。他们慷慨捐资建校舍、添图书，希望山里的孩子能看见更广阔的世界。当年一到课余，不少同学就会抱着笔记本坐在窗边自习，泛黄的书页里藏着好几代一中人的求知梦。' },
   { id: 'h04_baiditing_culture', title: '柏地亭 · 青春弦音与校园文脉', dur: 25.42, path: [[70, 129], [60, 118], [55, 108], [56, 102]], lookAt: [63, 3.2, 102], text: '我们沿着校道慢慢往北，东边绿荫掩映着这座白瓷砖圆亭——柏地亭。它错落的白色圆柱和弧形顶盖，在九十年代的校园里格外清新雅致。平时课间总有同学坐在红褐色石凳上看书聊天，偶尔还能听见悠扬的小提琴声从亭子里飘出来。如果你在校园里停下来，点击亭子里那位穿着长裙的女生，就能听见她的琴声。' },
   { id: 'h05_dengzihui_red', title: '邓子恢楼 · 红色校友与革命火种', dur: 32.23, path: [[56, 102], [48, 94], [45, 88], [41, 86]], lookAt: [28, 6.2, 86], text: '现在往西边看，东面墙上写着邓子恢楼四个大字的三层小楼，正是当年的电教楼，楼前矗立着邓子恢同志的半身铜像。龙岩一中是一所具有光荣革命传统的学校。早在二十世纪初，邓子恢、郭滴人、张鼎丞、林海云等一批杰出校友就曾在这里求学，追寻救国救民的真理。1996 年恰逢邓子恢老校友诞辰一百周年，每次路过铜像前，大家都会放慢脚步，心里多一份敬意。' },
   { id: 'h06_sandaomen_spirit', title: '三道门 · 奋斗、智慧与成功', dur: 29.10, path: [[41, 86], [52, 85], [64, 83.6], [76, 82.2]], lookAt: [60, 4.8, 84], text: '继续沿着横校道向东走，迎面就是一中人最熟悉的三道门：奋斗之门、智慧之门、成功之门。新中国成立后，学校正式定名为福建省龙岩第一中学，并于五十年代就被确定为福建省首批重点中学。这三座平顶方柱门，就像默默伫立的校训碑，提醒着一代又一代学子：唯有踏实奋斗、涵养智慧，才能一步步走向属于自己的成功。' },
