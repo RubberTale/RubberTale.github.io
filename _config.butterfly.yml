@@ -39,7 +39,6 @@ menu:
   橡胶产业 || fas fa-tree:
     橡胶贸易商名录: /tools/rubber-traders/ || fas fa-handshake
     橡胶交割品牌: /tools/delivery-brands/ || fas fa-stamp
-    橡胶主要数据图表: /powerbi/ || fas fa-chart-pie
     产区气象与物候: /tools/rubber-weather-calendar/ || fas fa-cloud-sun-rain
     重点产区卫星云图: /rubber/weather_forecast/ || fas fa-satellite
   实用工坊 || fas fa-toolbox:

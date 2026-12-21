@@ -456,7 +456,7 @@ html {
 </div>
 
 ## 🌲 橡胶产业与现货数据
-<p class="category-intro">立足天然橡胶与合成胶全产业链，收录海内外主流贸易商名录、上期所交割品牌标准及核心宏观供需动态大屏。</p>
+<p class="category-intro">立足天然橡胶与合成胶全产业链，收录海内外主流贸易商名录及上期所交割品牌标准。</p>
 
 <div class="flink">
   <div class="flink-list">
@@ -476,15 +476,6 @@ html {
         </div>
         <div class="flink-item-name">橡胶交割品牌与升贴水标准</div>
         <div class="flink-item-desc">全面收录上期所 RU、上期能源 NR（含非洲替代品）与 BR 顺丁橡胶官方注册交割品牌与升贴水速查手册。</div>
-      </a>
-    </div>
-    <div class="flink-list-item">
-      <a href="/powerbi/" title="橡胶主要数据图表看板" target="_blank">
-        <div class="flink-item-icon">
-          <img src="https://api.iconify.design/lucide:pie-chart.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="橡胶主要数据图表看板">
-        </div>
-        <div class="flink-item-name">橡胶主要数据图表 (PowerBI)</div>
-        <div class="flink-item-desc">整合中国橡胶工业协会、海关总署及交易所数据，提供全产业链进出口、社会库存、轮胎开工率等多维动态交互看板。</div>
       </a>
     </div>
   </div>
