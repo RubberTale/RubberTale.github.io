@@ -183,6 +183,46 @@ input[type=range]{flex:1;accent-color:#e2b254;height:4px;cursor:pointer}
 .vb-item .v-name{font-size:12px;color:#fff4dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vb-item .v-sub{font-size:10px;color:rgba(242,234,216,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vb-item .v-dur{font-size:10.5px;color:rgba(246,219,150,.8);font-family:monospace}
+#lessonBar{position:fixed;right:18px;bottom:46px;width:min(395px,calc(100vw - 36px));z-index:12;display:none;
+  background:rgba(18,22,26,.92);backdrop-filter:blur(14px);border:1px solid rgba(232,194,118,.52);
+  border-radius:10px;padding:11px 13px 12px;color:#f3ebd9;box-shadow:0 16px 42px rgba(0,0,0,.64)}
+#lessonBar.show{display:block}
+.ls-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ls-title{font-size:13px;font-weight:bold;color:#f6db96;letter-spacing:1.1px;margin-right:auto}
+.ls-head button{padding:2px 7px;font-size:11px;border-radius:5px;background:rgba(38,42,52,.9);border:1px solid rgba(226,194,126,.35);color:#f3ebd9;cursor:pointer}
+.ls-now{font-size:11.5px;color:#fae4a8;background:rgba(116,66,24,.44);border:1px solid rgba(242,204,108,.34);border-radius:6px;padding:5px 8px;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-sub{min-height:62px;max-height:112px;overflow-y:auto;background:linear-gradient(160deg,#1d3d2f 0%,#173327 100%);
+  border:2px solid #8a623c;border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:12px;line-height:1.55;color:#f5f2e4;box-shadow:inset 0 1px 10px rgba(0,0,0,.38)}
+.ls-sub .ls-who{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;font-size:10.5px;font-weight:bold;color:#fff2c6;background:rgba(176,78,32,.78);vertical-align:baseline}
+.ls-ctrl{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.ls-ctrl button{flex:1;padding:5px 8px;font-size:12px;border-radius:6px;background:rgba(40,46,58,.9);border:1px solid rgba(226,194,126,.38);color:#fff2c6;cursor:pointer}
+.ls-ctrl button.play{flex:1.6;background:rgba(148,82,24,.92);border-color:rgba(246,214,124,.72);font-weight:bold}
+.ls-list{display:flex;flex-direction:column;gap:4px}
+.ls-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:background .16s,border-color .16s}
+.ls-item:hover{background:rgba(148,82,24,.30);border-color:rgba(242,204,108,.36)}
+.ls-item.active{background:rgba(148,82,24,.48);border-color:rgba(246,214,124,.74)}
+.ls-item .l-idx{font-size:13px;min-width:20px;text-align:center}
+.ls-item .l-meta{flex:1;min-width:0}
+.ls-item .l-name{font-size:12px;color:#fff4dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-item .l-sub{font-size:10px;color:rgba(242,234,216,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-item .l-dur{font-size:10.5px;color:rgba(246,219,150,.82);font-family:monospace}
+#flagBar{position:fixed;right:18px;bottom:46px;width:min(400px,calc(100vw - 36px));z-index:13;display:none;
+  background:rgba(28,16,16,.93);backdrop-filter:blur(14px);border:1px solid rgba(246,204,108,.62);
+  border-radius:10px;padding:11px 13px 12px;color:#fff4dc;box-shadow:0 16px 44px rgba(0,0,0,.68)}
+#flagBar.show{display:block}
+.fc-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.fc-title{font-size:13px;font-weight:bold;color:#ffde78;letter-spacing:1.2px;margin-right:auto}
+.fc-head button{padding:2px 7px;font-size:11px;border-radius:5px;background:rgba(56,28,28,.9);border:1px solid rgba(242,204,108,.4);color:#fff4dc;cursor:pointer}
+.fc-phase{font-size:11.5px;color:#ffe69c;background:rgba(154,32,24,.58);border:1px solid rgba(246,204,108,.42);border-radius:6px;padding:4px 8px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fc-phase .fc-time{font-family:monospace;font-size:10.5px;color:rgba(255,238,186,.9)}
+.fc-prog{height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:8px}
+.fc-prog i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#d83024,#ffd85c);transition:width .12s linear}
+.fc-sub{min-height:54px;max-height:98px;overflow-y:auto;background:rgba(16,12,12,.62);border:1px solid rgba(246,204,108,.32);border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:12px;line-height:1.55;color:#fff6e2}
+.fc-sub .fc-who{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;font-size:10.5px;font-weight:bold;color:#fff2c6;background:#a8241c}
+.fc-ctrl{display:flex;align-items:center;gap:6px}
+.fc-ctrl button{flex:1;padding:5px 7px;font-size:11.5px;border-radius:6px;background:rgba(56,30,30,.9);border:1px solid rgba(242,204,108,.4);color:#fff2c6;cursor:pointer}
+.fc-ctrl button.play{flex:1.4;background:rgba(168,36,26,.92);border-color:rgba(248,214,122,.78);font-weight:bold}
 #classroomModal{position:fixed;inset:0;z-index:26;display:none;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 38%,rgba(44,36,28,.82),rgba(10,14,20,.92));backdrop-filter:blur(10px);padding:16px}
 #classroomModal.show{display:flex}
@@ -339,7 +379,7 @@ input[type=range]{flex:1;accent-color:#e2b254;height:4px;cursor:pointer}
 #tourBar .tb-ctrl button.hi{background:rgba(166,42,32,.78);border-color:rgba(242,204,108,.65);color:#fff2c6}
 #tourBar .tb-ctrl select{background:rgba(24,30,40,.92);color:#f5db98;border:1px solid rgba(226,194,126,.38);border-radius:4px;padding:4px 8px;font-size:11.5px;outline:none;cursor:pointer}
 #tourBar .tb-status{font-size:11px;color:rgba(243,235,217,.65);margin-left:auto;align-self:center}
-body.pure #panel,body.pure #panelToggle,body.pure #card,body.pure #hint,body.pure #tourBar,body.pure #title,body.pure #perf,body.pure #map,body.pure #mapShow,body.pure #violinBar{opacity:0!important;pointer-events:none!important}
+body.pure #panel,body.pure #panelToggle,body.pure #card,body.pure #hint,body.pure #tourBar,body.pure #title,body.pure #perf,body.pure #map,body.pure #mapShow,body.pure #violinBar,body.pure #lessonBar,body.pure #flagBar{opacity:0!important;pointer-events:none!important}
 #pureExit{position:fixed;right:18px;top:18px;z-index:9;display:none;padding:7px 13px;font-size:12px;background:rgba(16,20,27,.8);border:1px solid rgba(226,194,126,.4);border-radius:6px}
 body.pure #pureExit{display:block}
 #loading{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -388,6 +428,7 @@ body.pure #pureExit{display:block}
       <button id="btnOrbit" class="on">鸟瞰环视</button><button id="btnPan">拖动平移</button>
       <button id="btnWalk">步入校园</button><button id="btnHome">全校鸟瞰</button>
       <button id="btnTour">校友导游</button><button id="btnHistoryTour">女声校史</button>
+      <button id="btnFlagCeremony" style="grid-column:span 2;background:rgba(166,34,26,.78);border-color:rgba(246,214,124,.65);color:#fff2c6">🚩 操场升旗仪式</button>
     </div>
   </div>
   <div class="sec">
@@ -411,7 +452,7 @@ body.pure #pureExit{display:block}
   <button class="close" id="cardClose">×</button>
   <h2 id="cardName"></h2>
   <p id="cardDesc"></p>
-  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button><button id="cardViolin" class="violin-btn" style="display:none">🎻 聆听小提琴</button><button id="cardBroadcast" class="bc-btn" style="display:none">📻 进入广播室点歌</button><button id="cardClassroom" class="bc-btn" style="display:none">🏫 进入3楼旁侧教室</button><button id="cardMorningRead" class="bc-btn" style="display:none;background:rgba(46,104,70,.88)">📖 听早读课读书声</button><button id="cardLab" class="bc-btn" style="display:none;background:rgba(29,74,102,.88)">🔬 进入实验楼做实验</button><button id="cardLibrary" class="violin-btn" style="display:none">📚 进入图书馆内景</button><button id="cardNews" class="bc-btn" style="display:none;background:rgba(138,40,30,.9)">📰 新闻栏与评论区</button></div>
+  <div class="btns"><button id="cardFly">飞临俯瞰</button><button id="cardEnter">步入此景</button><button id="cardViolin" class="violin-btn" style="display:none">🎻 聆听小提琴</button><button id="cardBroadcast" class="bc-btn" style="display:none">📻 进入广播室点歌</button><button id="cardClassroom" class="bc-btn" style="display:none">🏫 进入3楼旁侧教室</button><button id="cardMorningRead" class="bc-btn" style="display:none;background:rgba(46,104,70,.88)">📖 听早读课读书声</button><button id="cardLessons" class="bc-btn" style="display:none;background:rgba(148,86,28,.9)">🔔 听各科上课声</button><button id="cardFlagCeremony" class="bc-btn" style="display:none;background:rgba(166,34,26,.9)">🚩 演示升旗仪式</button><button id="cardLab" class="bc-btn" style="display:none;background:rgba(29,74,102,.88)">🔬 进入实验楼做实验</button><button id="cardLibrary" class="violin-btn" style="display:none">📚 进入图书馆内景</button><button id="cardNews" class="bc-btn" style="display:none;background:rgba(138,40,30,.9)">📰 新闻栏与评论区</button></div>
 </div>
 
 <div id="map" class="hidden">
@@ -436,6 +477,34 @@ body.pure #pureExit{display:block}
     <button id="vbNext">下一首 ⏭</button>
   </div>
   <div class="vb-list" id="vbList"></div>
+</div>
+<div id="lessonBar">
+  <div class="ls-head">
+    <span class="ls-title">🔔 教学楼 · 课堂实录 (英/语/数/理)</span>
+    <button id="lsClose" title="关闭并停止">✕</button>
+  </div>
+  <div class="ls-now" id="lsNow">选择一门课程，重听 90 年代教室里的讲课声</div>
+  <div class="ls-sub" id="lsSub"><span class="ls-who">提示</span>点击下方英语、语文、数学或物理课，实时同步黑板字幕与课堂实录。</div>
+  <div class="ls-ctrl">
+    <button id="lsPrev">⏮ 上一节</button>
+    <button id="lsPlay" class="play">▶ 播放</button>
+    <button id="lsNext">下一节 ⏭</button>
+  </div>
+  <div class="ls-list" id="lsList"></div>
+</div>
+<div id="flagBar">
+  <div class="fc-head">
+    <span class="fc-title">🚩 慈勤体育场 · 周一升旗仪式</span>
+    <button id="fcClose" title="结束升旗仪式">✕</button>
+  </div>
+  <div class="fc-phase"><span id="fcPhase">准备 · 全体肃立</span><span class="fc-time" id="fcTime">00:00 / 01:26</span></div>
+  <div class="fc-prog"><i id="fcProgFill"></i></div>
+  <div class="fc-sub" id="fcSub"><span class="fc-who">校园广播</span>全体肃立！龙岩一中周一升旗仪式即将开始……</div>
+  <div class="fc-ctrl">
+    <button id="fcPlay" class="play">⏸ 暂停</button>
+    <button id="fcReplay">🔁 重播</button>
+    <button id="fcCam">🎥 仪式视角</button>
+  </div>
 </div>
 <div id="broadcastModal">
   <div id="bcPanel">
@@ -1125,7 +1194,7 @@ const LM = [
   {
     id: 'teaching', name: '教学楼（五层）', major: true, x: 102, z: 38, y: 23,
     cam: [62, 28, 82], look: [102, 11, 42], walk: [92, 62, -0.5],
-    desc: '男生宿舍楼北面的 L 形五层主教学楼：东侧敞开式楼梯，西侧 L 形底部为内转角楼梯间与教师休息室、旁侧为教室。点击 3 楼旁侧教室（或下方按钮）可进入 1994 年高一新生报到自我介绍内景！',
+    desc: '男生宿舍楼北面的 L 形五层主教学楼：东侧敞开式楼梯（第一层从南侧拾级而上），西侧 L 形底部为内转角楼梯间与教师休息室、旁侧为教室。可进入 3 楼旁侧教室听 1994 年新生自我介绍，也可聆听早读课与英语、语文、数学、物理四科课堂实录！',
   },
   {
     id: 'classroom_3f', name: '3楼旁侧教室', major: false, x: 86, z: 54, y: 12.5,
@@ -1160,12 +1229,12 @@ const LM = [
   {
     id: 'stadium', name: '慈勤体育场', major: true, x: 18, z: -95, y: 18,
     cam: [-26, 48, 12], look: [20, 9, -95], walk: [18, -22, 0.12],
-    desc: '沿着斜坡爬上高台、穿过「慈勤体育场」大门便豁然开朗的标准 400 米红土煤渣跑道大操场。跑道与内场由白色混凝土分界沿严格分隔，主席台正前方操场内矗立国旗杆、两侧延伸灰阶看台，西南角有大榕树与臂力云梯，西北角有参天老樟树。',
+    desc: '沿着斜坡爬上高台、穿过「慈勤体育场」大门便豁然开朗的标准 400 米红土煤渣跑道大操场。跑道与内场由白色混凝土分界沿严格分隔，主席台正前方操场内矗立国旗杆、两侧延伸灰阶看台，西南角有大榕树与臂力云梯，西北角有参天老樟树。点击「演示升旗仪式」可观看周一出旗、奏国歌升旗与师生注目礼！',
   },
   {
     id: 'rostrum', name: '主席台', major: false, x: 68, z: -88, y: 16,
     cam: [26, 18, -76], look: [67, 11.5, -88], walk: [44, -86, -1.45],
-    desc: '矗立在慈勤体育场东侧的白墙主席台，两侧立柱竖写红字「增强人民体质 / 发展体育运动」，南北翼延伸出连续八级水泥看台与山坡绿篱；右侧（南翼）嵌入校园广播室，正前方操场内矗立国旗杆。',
+    desc: '矗立在慈勤体育场东侧的白墙主席台，两侧立柱竖写红字「增强人民体质 / 发展体育运动」，南北翼延伸出连续八级水泥看台与山坡绿篱；右侧（南翼）嵌入校园广播室，正前方操场内矗立国旗杆。点击下方按钮即可演示全校周一升旗仪式！',
   },
   {
     id: 'broadcast_room', name: '校园广播室', major: false, x: 69.8, z: -77.0, y: 14,
@@ -3225,7 +3294,7 @@ function buildAllLandmarksLYYZ() {
     const cDoor = C('#6e482c'), cDoorFrame = C('#f0ece2'), cRail = C('#e4dfd4');
     for (const b of [A, R, M, S, GL]) b.push().translate(tx, ty, tz).rotY(rot);
 
-    // ① 东侧入口大门（lx = +24，面朝东）：进门左手边（南侧 lz > 0）敞开式楼梯拾级而上，右手边（北侧 lz < 0）为教室与教师休息室
+    // ① 东侧入口大门（lx = +24，面朝东）：进门左手边（南侧 lz > 0）敞开式楼梯，第一层从南侧拾级而上；右手边（北侧 lz < 0）为教室与教师休息室
     S.box(25.0, 0.18, 0, 2.2, 0.36, 4.2, cGrey);
     M.box(25.2, 3.1, 0, 2.4, 0.24, 4.4, cWhite);
     M.cyl(26.1, 0.36, -1.8, 0.11, 0.11, 2.74, 8, cCream);
@@ -3235,7 +3304,7 @@ function buildAllLandmarksLYYZ() {
     A.box(24.10, 1.48, -0.55, 0.10, 2.35, 1.0, cDoor);
     A.box(24.10, 1.48, 0.55, 0.10, 2.35, 1.0, cDoor);
 
-    // 左手边（南半侧 lz = 1.6..7.2）：敞开式五层楼梯（无封闭墙，逐层折返拾级而上）
+    // 左手边（南半侧 lz = 1.6..7.2）：敞开式五层楼梯（无封闭墙，第一层从南侧拾级而上，逐层折返）
     for (const px2 of [24.3, 27.8]) {
       for (const pz2 of [1.8, 7.2]) {
         M.box(px2, 9.0, pz2, 0.32, 18.0, 0.32, cCream);
@@ -3245,19 +3314,48 @@ function buildAllLandmarksLYYZ() {
     for (let f = 0; f < 5; f++) {
       const yBase = 0.65 + f * fh;
       const yMid = yBase + fh * 0.5;
-      S.box(26.05, yBase, 2.8, 3.5, 0.22, 2.0, cGrey);
-      if (f < 4) {
-        S.box(26.05, yMid, 6.2, 3.5, 0.22, 2.0, cGrey);
-        S.push().translate(25.2, yBase + fh * 0.25, 4.5).rotX(-0.62);
-        S.box(0, 0, 0, 1.45, 0.22, 2.8, C('#cbc6ba'));
-        S.pop();
-        S.push().translate(26.9, yBase + fh * 0.75, 4.5).rotX(0.62);
-        S.box(0, 0, 0, 1.45, 0.22, 2.8, C('#cbc6ba'));
-        S.pop();
+      // 本层平台位于南侧（lz = 6.2）
+      S.box(26.05, yBase, 6.2, 3.5, 0.22, 2.0, cGrey);
+      if (f === 0) {
+        // 首层南侧外延三级宽踏步，从地面直上楼梯第一段（南侧无栏杆阻挡）
+        S.box(26.05, 0.48, 7.42, 3.5, 0.22, 0.44, cGrey);
+        S.box(26.05, 0.28, 7.82, 3.5, 0.22, 0.44, cGrey);
+        S.box(26.05, 0.10, 8.22, 3.5, 0.20, 0.44, cGrey);
+      } else {
+        // 二至五层西南角连接平台，平接南侧外廊（lz = 7.5..9.8）
+        S.box(24.95, yBase, 7.65, 1.8, 0.22, 1.1, cGrey);
       }
+      if (f < 4) {
+        // 中间折返休息平台位于北侧（lz = 2.8）
+        S.box(26.05, yMid, 2.8, 3.5, 0.22, 2.0, cGrey);
+        // 第一跑：从南侧本层平台（yBase）向北爬升至北侧中间平台（yMid），rotX(+0.62)
+        S.push().translate(25.2, yBase + fh * 0.25, 4.5).rotX(0.62);
+        S.box(0, 0, 0, 1.45, 0.22, 2.8, C('#cbc6ba'));
+        S.pop();
+        for (let st = 0; st < 7; st++) {
+          const u = (st + 0.5) / 7;
+          S.box(25.2, yBase + u * (fh * 0.5), 5.45 - u * 1.9, 1.44, 0.16, 0.30, C('#d6d1c6'));
+        }
+        // 第二跑：从北侧中间平台（yMid）向南折返爬升至上层南侧平台（yBase + fh），rotX(-0.62)
+        S.push().translate(26.9, yBase + fh * 0.75, 4.5).rotX(-0.62);
+        S.box(0, 0, 0, 1.45, 0.22, 2.8, C('#cbc6ba'));
+        S.pop();
+        for (let st = 0; st < 7; st++) {
+          const u = (st + 0.5) / 7;
+          S.box(26.9, yMid + u * (fh * 0.5), 3.55 + u * 1.9, 1.44, 0.16, 0.30, C('#d6d1c6'));
+        }
+        // 北侧中间休息平台安全栏杆
+        M.box(26.05, yMid + 0.92, 1.8, 3.5, 0.14, 0.14, cRail);
+        M.box(26.05, yMid + 0.48, 1.8, 3.5, 0.10, 0.08, cRail);
+      }
+      // 东侧外沿栏杆
       M.box(27.8, yBase + 0.92, 4.5, 0.14, 0.14, 5.4, cRail);
       M.box(27.8, yBase + 0.48, 4.5, 0.10, 0.08, 5.4, cRail);
-      M.box(26.05, yBase + 0.92, 7.2, 3.5, 0.14, 0.14, cRail);
+      // 二至五层南侧栏杆仅封东半段，西半段留口直通南侧外廊
+      if (f > 0) {
+        M.box(26.85, yBase + 0.92, 7.2, 1.9, 0.14, 0.14, cRail);
+        M.box(26.85, yBase + 0.48, 7.2, 1.9, 0.10, 0.08, cRail);
+      }
     }
 
     // 右手边（北半侧 lz = -7.2..-1.8）：东侧教室与教师休息室门窗
@@ -4519,6 +4617,10 @@ async function main() {
     if (cc) cc.style.display = (l.id === 'teaching' || l.id === 'classroom_3f') ? '' : 'none';
     const cmr = $('cardMorningRead');
     if (cmr) cmr.style.display = (l.id === 'teaching') ? '' : 'none';
+    const cls = $('cardLessons');
+    if (cls) cls.style.display = (l.id === 'teaching') ? '' : 'none';
+    const cfc = $('cardFlagCeremony');
+    if (cfc) cfc.style.display = (l.id === 'stadium' || l.id === 'rostrum') ? '' : 'none';
     const clab = $('cardLab');
     if (clab) clab.style.display = (l.id === 'lab') ? '' : 'none';
     const cl = $('cardLibrary');
@@ -4677,6 +4779,8 @@ async function main() {
           if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
           if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
           if (typeof stopMorningReading === 'function') stopMorningReading();
+          if (typeof stopTeachingLessons === 'function') stopTeachingLessons();
+          if (typeof stopFlagCeremony === 'function') stopFlagCeremony();
           if (typeof stopLabAudio === 'function') stopLabAudio();
           campusLife.stopViolin();
           const vb = $('violinBar');
@@ -4695,6 +4799,10 @@ async function main() {
           openLabModal();
         } else if (tag === 'morning_reading') {
           toggleMorningReading();
+        } else if (tag === 'teaching_lessons') {
+          openTeachingLessons(0);
+        } else if (tag === 'flag_ceremony') {
+          startFlagCeremony();
         } else if (tag === 'news_board') {
           openNewsModal();
         }
@@ -4718,8 +4826,9 @@ async function main() {
   $('btnOrbit').addEventListener('click', () => { panTool = false; setMode('orbit'); });
   $('btnPan').addEventListener('click', () => { panTool = !panTool; setMode('orbit'); if (panTool) showToast('✋ 平移模式已开启：左键拖动即可平移镜头（也可随时用 WASD / 方向键）', 3200); });
   $('btnWalk').addEventListener('click', () => { const l = activeLM || LM[0]; walkToSpot(l.walk[0], l.walk[1], l.walk[2]); });
-  $('btnTour').addEventListener('click', () => { cardEl.classList.remove('show'); fly = null; setMode('tour'); tourGuide.start('alumni', 0); });
-  $('btnHistoryTour').addEventListener('click', () => { cardEl.classList.remove('show'); fly = null; setMode('tour'); tourGuide.start('history', 0); });
+  $('btnTour').addEventListener('click', () => { stopFlagCeremony(); cardEl.classList.remove('show'); fly = null; setMode('tour'); tourGuide.start('alumni', 0); });
+  $('btnHistoryTour').addEventListener('click', () => { stopFlagCeremony(); cardEl.classList.remove('show'); fly = null; setMode('tour'); tourGuide.start('history', 0); });
+  $('btnFlagCeremony').addEventListener('click', () => startFlagCeremony());
   $('tbModeAlumni').addEventListener('click', () => tourGuide.setMode('alumni'));
   $('tbModeHistory').addEventListener('click', () => tourGuide.setMode('history'));
   $('tbPrev').addEventListener('click', () => tourGuide.prev());
@@ -4754,6 +4863,8 @@ async function main() {
         if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
         if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
         if (typeof stopMorningReading === 'function') stopMorningReading();
+        if (typeof stopTeachingLessons === 'function') stopTeachingLessons();
+        if (typeof stopFlagCeremony === 'function') stopFlagCeremony();
         campusLife.playViolinTrack(i);
         vbEl.classList.add('show');
       });
@@ -4769,6 +4880,8 @@ async function main() {
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
     if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
     if (typeof stopMorningReading === 'function') stopMorningReading();
+    if (typeof stopTeachingLessons === 'function') stopTeachingLessons();
+    if (typeof stopFlagCeremony === 'function') stopFlagCeremony();
     campusLife.prevViolinTrack();
   });
   $('vbNext').addEventListener('click', () => {
@@ -4777,6 +4890,8 @@ async function main() {
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
     if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
     if (typeof stopMorningReading === 'function') stopMorningReading();
+    if (typeof stopTeachingLessons === 'function') stopTeachingLessons();
+    if (typeof stopFlagCeremony === 'function') stopFlagCeremony();
     campusLife.nextViolinTrack();
   });
   $('vbPlay').addEventListener('click', () => {
@@ -4785,6 +4900,8 @@ async function main() {
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
     if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
     if (typeof stopMorningReading === 'function') stopMorningReading();
+    if (typeof stopTeachingLessons === 'function') stopTeachingLessons();
+    if (typeof stopFlagCeremony === 'function') stopFlagCeremony();
     campusLife.toggleViolin();
   });
   $('vbClose').addEventListener('click', () => {
@@ -4797,6 +4914,8 @@ async function main() {
     if (typeof stopClassroomForOther === 'function') stopClassroomForOther();
     if (typeof stopLibraryAudio === 'function') stopLibraryAudio();
     if (typeof stopMorningReading === 'function') stopMorningReading();
+    if (typeof stopTeachingLessons === 'function') stopTeachingLessons();
+    if (typeof stopFlagCeremony === 'function') stopFlagCeremony();
     vbEl.classList.add('show');
     const st = campusLife.getViolinState();
     if (st.playing) {
@@ -4812,6 +4931,8 @@ async function main() {
   $('cardBroadcast').addEventListener('click', () => openBroadcastRoom());
   $('cardClassroom').addEventListener('click', () => openClassroom3F());
   $('cardMorningRead').addEventListener('click', () => toggleMorningReading());
+  $('cardLessons').addEventListener('click', () => openTeachingLessons(0));
+  $('cardFlagCeremony').addEventListener('click', () => startFlagCeremony());
   $('cardLab').addEventListener('click', () => openLabModal());
   $('cardLibrary').addEventListener('click', () => openLibraryModal());
   $('cardNews').addEventListener('click', () => openNewsModal());
@@ -4857,6 +4978,8 @@ async function main() {
     stopBroadcastForOther();
     stopClassroomForOther();
     stopLibraryAudio();
+    stopTeachingLessons();
+    stopFlagCeremony();
     stopLabAudio();
     morningReadAudio.currentTime = 0;
     morningReadAudio.play().then(() => {
@@ -4868,6 +4991,325 @@ async function main() {
     });
   }
   $('mrMiniStop').addEventListener('click', () => stopMorningReading());
+
+  // 教学楼各科上课声控制器（英语 / 语文 / 数学 / 物理，实时同步黑板字幕）
+  const LESSON_TRACKS = [
+    {
+      id: 'english',
+      icon: '🇬🇧',
+      title: '英语课 · Unit 6 定语从句',
+      sub: '教师授课 + 全班齐声跟读',
+      dur: '0:47',
+      src: 'audio/lessons/01_english.mp3',
+      cues: [
+        { t: 0.0, who: '英语老师', text: 'Class begins! Sit down, please. 请大家把课本翻到第三十六页，Unit 6。今天我们重点讲定语从句里 that 和 which 的区别。' },
+        { t: 13.05, who: '英语老师', text: '注意看黑板右上角这个例句，全班跟我读一遍：This is the most exciting match that I have ever seen.' },
+        { t: 21.75, who: '全班同学（齐读）', text: 'This is the most exciting match that I have ever seen!' },
+        { t: 26.92, who: '英语老师', text: '很好，发音要饱满！注意先行词前面有最高级 the most exciting，这时候关系代词只能用 that，不能用 which。记在笔记本上，期中考试必考！好，第三排靠窗那位同学，请你用这个句型造一个句子。' },
+      ],
+    },
+    {
+      id: 'chinese',
+      icon: '📖',
+      title: '语文课 · 《岳阳楼记》赏析',
+      sub: '教师启发 + 两轮师生对答',
+      dur: '1:04',
+      src: 'audio/lessons/02_chinese.mp3',
+      cues: [
+        { t: 0.0, who: '语文老师', text: '同学们，刚才早读大家都背了《岳阳楼记》。现在合上书想一想：范仲淹写洞庭湖，先写“霪雨霏霏”，再写“春和景明”，他是不是单纯在写风景？林同学，你站起来说说。' },
+        { t: 16.07, who: '林同学', text: '老师，我觉得不是单纯写风景。他是借一阴一晴两种截然不同的景色，引出迁客骚人“以物喜，以己悲”的两种心情。' },
+        { t: 27.56, who: '语文老师', text: '说得非常准确！请坐。那老师再追问一句：范仲淹自己赞同这种“以物喜、以己悲”吗？他真正推崇的是哪两句话？后排陈同学，你来答。' },
+        { t: 41.86, who: '陈同学', text: '不赞同！他推崇的是古仁人之心——“不以物喜，不以己悲”，还有最后那句“先天下之忧而忧，后天下之乐而乐”！' },
+        { t: 52.44, who: '语文老师', text: '好！答得铿锵有力！大家把“不以物喜，不以己悲”划下来。写文章要这样层层铺垫，做人更要有这份格局和担当。' },
+      ],
+    },
+    {
+      id: 'math',
+      icon: '📐',
+      title: '数学课 · 解析几何作业讲评',
+      sub: '严师拍桌斥责不交、抄袭作业',
+      dur: '0:55',
+      src: 'audio/lessons/03_math.mp3',
+      cues: [
+        { t: 0.78, who: '数学老师', text: '把课代表刚收上来的作业本都给我看清楚！昨晚就布置了四道解析几何题，全班竟然有七个人没交，还有三个人的步骤连抄都抄错行了！' },
+        { t: 12.55, who: '数学老师', text: '高二了啊同学们，不是初一了！连椭圆的标准方程和韦达定理都不肯动笔算一遍，你指望考场上天上掉下来一个满分吗？' },
+        { t: 23.62, who: '数学老师', text: '别低着头装作找草稿纸！我点到名字的几个，别以为我不知道谁抄了谁的——连人家算错的负号你都照搬不误，你这是抄作业还是复刻文物啊？' },
+        { t: 35.74, who: '数学老师', text: '今天下午放学，没交作业的和抄作业的，统统把这四道题重新抄题、画图、一步一步算清楚，晚自习之前交到二楼数学教研组我办公桌上！少一步过程都不行！好了，打开练习册，看第三题，把辅助线给我画上！' },
+      ],
+    },
+    {
+      id: 'physics',
+      icon: '⚽',
+      title: '物理课 · 力学与国足“恐韩症”',
+      sub: '静摩擦、惯性冲量妙解足球与压轴题',
+      dur: '1:33',
+      src: 'audio/lessons/04_physics.mp3',
+      cues: [
+        { t: 0.55, who: '物理老师', text: '后排那位男生，别把《足球报》藏在物理书底下！昨晚又看国足踢韩国了吧？行，今天咱们就拿足球上的“恐韩症”来上一节力学分析课！' },
+        { t: 13.66, who: '物理老师', text: '先做受力分析！很多人说国足踢韩国腿软，其实在物理上，就是心理上凭空给自己加了一个巨大的阻力。韩国队一逼抢，拼的是高强度的冲量和加速度 a 等于 F 除以 m；咱们队员的牵引力本来不差，可脑子里先背了个“十八年不胜”的思想包袱，还没起跑，心理静摩擦力已经大于牵引力了，合力为零，加速度为零，怎么可能突破防线？' },
+        { t: 40.61, who: '物理老师', text: '再看牛顿第一定律——惯性！物体总要保持原来的运动状态，直到有足够大的外力迫使它改变。“恐韩症”就是一种巨大的历史惯性！想打破这个惯性，光靠赛前喊口号没用，必须靠扎扎实实的冲量 F 乘以 t——也就是高对抗的合力，乘以整整九十分钟不松劲的时间，才能把动量彻底扭转过来！' },
+        { t: 65.26, who: '物理老师', text: '其实你们做物理压轴题也一样！一看到“电磁复合场”就犯“恐题症”，跟国足踢韩国一模一样——还没画受力图、还没列动能定理，心理势垒先把自己吓倒了！记住：场上没有不可战胜的对手，卷子上也没有解不开的压轴题，受力分析画清楚，打破惯性，敢做功，就能破门得分！来，把黑板这道斜面木块题的受力图给我画出来！' },
+      ],
+    },
+  ];
+  const lessonAudio = new Audio();
+  lessonAudio.preload = 'metadata';
+  lessonAudio.volume = 0.90;
+  let lessonIdx = 0, lessonPlaying = false, lessonCueIdx = -1;
+  const lsBarEl = $('lessonBar');
+  const lsListEl = $('lsList');
+  let lsItems = [];
+  function renderLessonCue(cue) {
+    const subEl = $('lsSub');
+    if (!subEl) return;
+    subEl.textContent = '';
+    const who = document.createElement('span');
+    who.className = 'ls-who';
+    who.textContent = cue ? cue.who : '提示';
+    subEl.appendChild(who);
+    subEl.appendChild(document.createTextNode(cue ? cue.text : '点击下方英语、语文、数学或物理课，实时同步黑板字幕与课堂实录。'));
+  }
+  function syncLessonUI() {
+    const tr = LESSON_TRACKS[lessonIdx];
+    const nowEl = $('lsNow');
+    if (nowEl) nowEl.textContent = `${lessonPlaying ? '正在上课：' : '已暂停：'}${tr.icon} ${tr.title}`;
+    const playBtn = $('lsPlay');
+    if (playBtn) playBtn.textContent = lessonPlaying ? '⏸ 暂停' : '▶ 播放';
+    lsItems.forEach((el, i) => el.classList.toggle('active', i === lessonIdx));
+  }
+  function stopTeachingLessons() {
+    if (lessonPlaying || !lessonAudio.paused) {
+      lessonAudio.pause();
+    }
+    lessonPlaying = false;
+    syncLessonUI();
+    if (lsBarEl) lsBarEl.classList.remove('show');
+  }
+  function playLessonTrack(idx) {
+    lessonIdx = (idx + LESSON_TRACKS.length) % LESSON_TRACKS.length;
+    lessonCueIdx = -1;
+    stopBaidiGreet();
+    stopViolinIfPlaying();
+    if (vbEl) vbEl.classList.remove('show');
+    stopBroadcastForOther();
+    stopClassroomForOther();
+    stopLibraryAudio();
+    stopMorningReading();
+    stopFlagCeremony();
+    stopLabAudio();
+    if (lsBarEl) lsBarEl.classList.add('show');
+    const tr = LESSON_TRACKS[lessonIdx];
+    if (!lessonAudio.src.endsWith(tr.src)) lessonAudio.src = tr.src;
+    lessonAudio.currentTime = 0;
+    renderLessonCue(tr.cues[0]);
+    lessonPlaying = true;
+    syncLessonUI();
+    lessonAudio.play().catch(() => {
+      lessonPlaying = false;
+      syncLessonUI();
+      showToast('⚠️ 浏览器拦截了自动播放，请再点一次播放按钮', 3000);
+    });
+  }
+  function openTeachingLessons(idx = 0) {
+    playLessonTrack(idx);
+  }
+  if (lsListEl) {
+    lsListEl.innerHTML = '';
+    lsItems = LESSON_TRACKS.map((tr, i) => {
+      const row = document.createElement('div');
+      row.className = 'ls-item' + (i === 0 ? ' active' : '');
+      row.innerHTML = `<span class="l-idx">${tr.icon}</span><div class="l-meta"><div class="l-name">${tr.title}</div><div class="l-sub">${tr.sub}</div></div><span class="l-dur">${tr.dur}</span>`;
+      row.addEventListener('click', () => playLessonTrack(i));
+      lsListEl.appendChild(row);
+      return row;
+    });
+    syncLessonUI();
+  }
+  lessonAudio.addEventListener('timeupdate', () => {
+    const tr = LESSON_TRACKS[lessonIdx];
+    if (!tr || !tr.cues.length) return;
+    const t = lessonAudio.currentTime;
+    let active = 0;
+    for (let i = 0; i < tr.cues.length; i++) {
+      if (t >= tr.cues[i].t) active = i;
+    }
+    if (active !== lessonCueIdx) {
+      lessonCueIdx = active;
+      renderLessonCue(tr.cues[active]);
+    }
+  });
+  lessonAudio.addEventListener('ended', () => {
+    lessonPlaying = false;
+    syncLessonUI();
+    const nowEl = $('lsNow');
+    if (nowEl) nowEl.textContent = `下课铃响 · ${LESSON_TRACKS[lessonIdx].title}播放完毕`;
+  });
+  $('lsPrev').addEventListener('click', () => playLessonTrack(lessonIdx - 1));
+  $('lsNext').addEventListener('click', () => playLessonTrack(lessonIdx + 1));
+  $('lsPlay').addEventListener('click', () => {
+    if (lessonPlaying) {
+      lessonAudio.pause();
+      lessonPlaying = false;
+      syncLessonUI();
+    } else {
+      const tr = LESSON_TRACKS[lessonIdx];
+      if (!lessonAudio.src || !lessonAudio.src.endsWith(tr.src)) {
+        playLessonTrack(lessonIdx);
+      } else {
+        stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopLibraryAudio(); stopMorningReading(); stopLabAudio();
+        if (vbEl) vbEl.classList.remove('show');
+        lessonAudio.play().then(() => { lessonPlaying = true; syncLessonUI(); }).catch(() => {
+          showToast('⚠️ 无法播放音频，请确认通过本地服务预览', 3000);
+        });
+      }
+    }
+  });
+  $('lsClose').addEventListener('click', () => stopTeachingLessons());
+
+  // 慈勤体育场 · 周一升旗仪式演示控制器
+  const FC_TIMINGS = {
+    tMarchStart: 7.17,
+    tMarchEnd: 15.97,
+    tAnthemStart: 23.01,
+    tAnthemEnd: 67.01,
+    tSpeechStart: 67.91,
+    tApplauseStart: 83.15,
+    totalDur: 85.75,
+  };
+  const FC_CUES = [
+    { t: 0.0, phase: '准备 · 宣布开始', who: '校园广播', text: '全体肃立！龙岩一中周一升旗仪式现在开始！第一项：出旗！' },
+    { t: 7.17, phase: '第一项 · 出旗', who: '鼓乐号令', text: '国旗护卫队迈着整齐正步护送五星红旗步向旗杆……' },
+    { t: 15.97, phase: '第二项 · 准备升旗', who: '校园广播', text: '第二项：升国旗，奏唱中华人民共和国国歌！全体师生行注目礼！' },
+    { t: 23.01, phase: '第二项 · 升国旗奏国歌', who: '《义勇军进行曲》', text: '五星红旗伴随国歌冉冉升起，全体师生行注目礼！' },
+    { t: 67.91, phase: '第三项 · 国旗下讲话', who: '主席台讲话', text: '礼毕！第三项：国旗下讲话。同学们，迎着清晨的朝阳，愿大家在慈勤体育场和和平路四十号的老校园里，团结、勤奋、求实、创新，不负青春韶华！' },
+    { t: 83.15, phase: '礼毕 · 掌声响起', who: '慈勤体育场', text: '全场响起热烈掌声，龙岩一中周一升旗仪式圆满结束。' },
+  ];
+  const fcAudio = new Audio('audio/flag_ceremony.mp3');
+  fcAudio.preload = 'metadata';
+  fcAudio.volume = 0.92;
+  let fcActive = false, fcPaused = false, fcAudioLive = false, fcTime = 0, fcCueIdx = -1;
+  const fcBarEl = $('flagBar');
+  const fmtMMSS = (s) => {
+    const v = Math.max(0, Math.floor(s || 0));
+    return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+  };
+  function renderFcCue(c) {
+    const ph = $('fcPhase');
+    if (ph && c) ph.textContent = c.phase;
+    const sub = $('fcSub');
+    if (sub && c) {
+      sub.textContent = '';
+      const who = document.createElement('span');
+      who.className = 'fc-who';
+      who.textContent = c.who;
+      sub.appendChild(who);
+      sub.appendChild(document.createTextNode(c.text));
+    }
+  }
+  function frameFlagCeremonyCam() {
+    hour = 7.8;
+    const sl = $('timeSlider');
+    if (sl) sl.value = hour;
+    playing = false;
+    $('btnPlay').classList.remove('on');
+    setMode('orbit');
+    startFly([16, 20, -44], [45, 12.5, -84], 1.4);
+  }
+  function syncFcUI() {
+    const pb = $('fcPlay');
+    if (pb) pb.textContent = fcPaused ? '▶ 继续' : '⏸ 暂停';
+    const te = $('fcTime');
+    if (te) te.textContent = `${fmtMMSS(fcTime)} / ${fmtMMSS(FC_TIMINGS.totalDur)}`;
+    const fill = $('fcProgFill');
+    if (fill) fill.style.width = `${clamp((fcTime / FC_TIMINGS.totalDur) * 100, 0, 100).toFixed(1)}%`;
+  }
+  function stopFlagCeremony() {
+    if (!fcActive) return;
+    fcActive = false;
+    fcPaused = false;
+    fcAudioLive = false;
+    fcTime = 0;
+    fcCueIdx = -1;
+    fcAudio.pause();
+    fcAudio.currentTime = 0;
+    stadiumLife.stopCeremony();
+    if (typeof campusLife.setFlagSignVisible === 'function') campusLife.setFlagSignVisible(true);
+    if (fcBarEl) fcBarEl.classList.remove('show');
+  }
+  function startFlagCeremony() {
+    stopBaidiGreet();
+    stopViolinIfPlaying();
+    if (vbEl) vbEl.classList.remove('show');
+    stopBroadcastForOther();
+    stopClassroomForOther();
+    stopLibraryAudio();
+    stopMorningReading();
+    stopTeachingLessons();
+    stopLabAudio();
+    if (mode === 'tour') tourGuide.stop();
+    cardEl.classList.remove('show');
+    fcActive = true;
+    fcPaused = false;
+    fcAudioLive = false;
+    fcTime = 0;
+    fcCueIdx = 0;
+    if (typeof campusLife.setFlagSignVisible === 'function') campusLife.setFlagSignVisible(false);
+    stadiumLife.startCeremony(FC_TIMINGS);
+    if (fcBarEl) fcBarEl.classList.add('show');
+    renderFcCue(FC_CUES[0]);
+    syncFcUI();
+    frameFlagCeremonyCam();
+    fcAudio.currentTime = 0;
+    fcAudio.play().then(() => { fcAudioLive = true; }).catch(() => {
+      fcAudioLive = false;
+      showToast('🚩 浏览器拦截了自动播放，升旗仪式已按静音计时开始，点「暂停/继续」可启用音频', 4200);
+    });
+  }
+  function updateFlagCeremony(dt) {
+    if (!fcActive) return;
+    if (!fcPaused) {
+      if (fcAudioLive && !fcAudio.paused && isFinite(fcAudio.currentTime)) {
+        fcTime = fcAudio.currentTime;
+      } else if (!fcAudioLive) {
+        fcTime += dt;
+      }
+      if (fcTime >= FC_TIMINGS.totalDur || fcAudio.ended) {
+        fcTime = FC_TIMINGS.totalDur;
+        fcPaused = true;
+        stadiumLife.setCeremonyTime(fcTime, true);
+        syncFcUI();
+        renderFcCue(FC_CUES[FC_CUES.length - 1]);
+        const pb = $('fcPlay');
+        if (pb) pb.textContent = '▶ 重播';
+        return;
+      }
+    }
+    stadiumLife.setCeremonyTime(fcTime, fcPaused);
+    let active = 0;
+    for (let i = 0; i < FC_CUES.length; i++) {
+      if (fcTime >= FC_CUES[i].t) active = i;
+    }
+    if (active !== fcCueIdx) {
+      fcCueIdx = active;
+      renderFcCue(FC_CUES[active]);
+    }
+    syncFcUI();
+  }
+  $('fcPlay').addEventListener('click', () => {
+    if (!fcActive) return;
+    if (fcTime >= FC_TIMINGS.totalDur - 0.1) { startFlagCeremony(); return; }
+    fcPaused = !fcPaused;
+    if (fcPaused) {
+      fcAudio.pause();
+    } else {
+      try { fcAudio.currentTime = fcTime; } catch (e) {}
+      fcAudio.play().then(() => { fcAudioLive = true; }).catch(() => { fcAudioLive = false; });
+    }
+    syncFcUI();
+  });
+  $('fcReplay').addEventListener('click', () => startFlagCeremony());
+  $('fcCam').addEventListener('click', () => frameFlagCeremonyCam());
+  $('fcClose').addEventListener('click', () => stopFlagCeremony());
 
   // 瑞南棠图书馆两层内景控制器（一楼进入自动播报 Fish Audio 老年女管理员对话，每本书独立对话 + 二楼翻书声）
   const LIB_BOOK_DIALOGUES = {
@@ -4959,7 +5401,7 @@ async function main() {
     if (!lines || !lines[idx]) return;
     if (idx === 0) {
       activeLibBookKey = bkey;
-      stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopMorningReading(); stopLabAudio();
+      stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopMorningReading(); stopTeachingLessons(); stopFlagCeremony(); stopLabAudio();
       libPageAudio.pause();
       clearTimeout(libGapTimer);
       libPlayingDlg = true;
@@ -4983,7 +5425,7 @@ async function main() {
     libVoiceAudio.play().catch(() => { libPlayingDlg = false; });
   }
   function openLibraryModal() {
-    stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopMorningReading(); stopLabAudio();
+    stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopMorningReading(); stopTeachingLessons(); stopFlagCeremony(); stopLabAudio();
     $('libraryModal').classList.add('show');
     switchLibFloor(1);
   }
@@ -5430,7 +5872,7 @@ async function main() {
     if (tab === 'bio') drawFrogLab(); else drawPhyLab();
   }
   function openLabModal() {
-    stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopLibraryAudio(); stopMorningReading();
+    stopBaidiGreet(); stopViolinIfPlaying(); stopBroadcastForOther(); stopClassroomForOther(); stopLibraryAudio(); stopMorningReading(); stopTeachingLessons(); stopFlagCeremony();
     $('labModal').classList.add('show');
     switchLabTab(labTab);
   }
@@ -5519,6 +5961,8 @@ async function main() {
     stopBroadcastForOther();
     stopLibraryAudio();
     stopMorningReading();
+    stopTeachingLessons();
+    stopFlagCeremony();
     stopLabAudio();
     $('classroomModal').classList.add('show');
     speakClassmate(0, true);
@@ -5587,6 +6031,8 @@ async function main() {
     stopClassroomForOther();
     stopLibraryAudio();
     stopMorningReading();
+    stopTeachingLessons();
+    stopFlagCeremony();
     stopLabAudio();
     const tr = BC_TRACKS[bcTrackIdx];
     if (!bcAudio.src.endsWith(tr.src)) bcAudio.src = tr.src;
@@ -5765,6 +6211,7 @@ async function main() {
     scene.fog.color.copy(S.fog); scene.fog.density = S.fogD * sObj.fogMul;
     skyApply(sky, S, simT, sObj.cloudCover);
     flora.update(dt, simT, wind);
+    updateFlagCeremony(dt);
     stadiumLife.update(dt, simT);
     campusLife.update(dt, simT);
 
@@ -6209,9 +6656,386 @@ function makeStadiumLife() {
 
   const pitchToWorld = (lx, lz) => [stX + lx * cosR + lz * sinR, stZ - lx * sinR + lz * cosR];
 
+  // 5. 周一升旗仪式 3D 编排组（国旗护卫队 5 人 + 全校师生方阵 150 人 InstancedMesh + 升旗拉绳）
+  const ceremonyGroup = new THREE.Group();
+  ceremonyGroup.visible = false;
+  group.add(ceremonyGroup);
+
+  const yawEast = Math.PI / 2 + rot;
+  const yawNorth = Math.PI + rot;
+  const yawWest = -Math.PI / 2 + rot;
+
+  // 升旗拉绳视觉线
+  const halyardLine = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.016, 0.016, 12.2, 5),
+    new THREE.MeshBasicMaterial({ color: '#ede7d5' })
+  );
+  halyardLine.position.set(flx - 0.16 * cosR, fly + 6.4, flz + 0.16 * sinR);
+  ceremonyGroup.add(halyardLine);
+
+  // 国旗护卫队（5 名护旗手：白衬衣 + 深藏青长裤 + 红色绶带/饰条 + 黑皮鞋）
+  const guardOffsets = [
+    { dx: 0.0, dz: 0.0 },    // 0: 升旗手/主旗手
+    { dx: -1.15, dz: 0.9 },  // 1: 前左护旗手
+    { dx: 1.15, dz: 0.9 },   // 2: 前右护旗手
+    { dx: -1.15, dz: 2.3 },  // 3: 后左护旗手
+    { dx: 1.15, dz: 2.3 },   // 4: 后右护旗手
+  ];
+  const guards = guardOffsets.map(() => {
+    const g = buildDetailedPerson({ top: '#f7f8fa', bot: '#1c2638', stripe: '#c9261e', scale: 1.03, dressShoe: true });
+    ceremonyGroup.add(g.root);
+    return g;
+  });
+  // 主旗手斜扛的行进国旗（出旗阶段显示，到达旗杆挂载后隐藏）
+  const paradeFlag = new THREE.Group();
+  const pfPole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.025, 0.03, 3.1, 6),
+    new THREE.MeshStandardMaterial({ color: '#d9c48a', metalness: 0.4, roughness: 0.4 })
+  );
+  pfPole.position.set(0, 1.55, 0);
+  paradeFlag.add(pfPole);
+  const pfCloth = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.5, 1.0, 6, 3),
+    new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.58, side: THREE.DoubleSide })
+  );
+  pfCloth.position.set(0.75, 2.55, 0);
+  paradeFlag.add(pfCloth);
+  paradeFlag.position.set(0.24, 0.88, 0.14);
+  paradeFlag.rotation.set(0.42, 0.18, -0.18);
+  guards[0].body.add(paradeFlag);
+
+  // 师生方阵：6 个班（2 列 × 3 排），每班 4×6 = 24 名学生 + 1 名班主任 = 150 人
+  const crowdSlots = [];
+  const rowCentersZ = [-4.0, 12.9, 29.8];
+  const colStartsX = [8.0, -8.0];
+  for (const colX0 of colStartsX) {
+    for (const rowZc of rowCentersZ) {
+      for (let ix = 0; ix < 4; ix++) {
+        for (let iz = 0; iz < 6; iz++) {
+          const lx = colX0 + ix * 2.15;
+          const lz = rowZc + (iz - 2.5) * 1.95;
+          const [wx, wz] = pitchToWorld(lx, lz);
+          crowdSlots.push({ wx, wz, teacher: false, sc: 0.94 + ((ix * 7 + iz * 13) % 7) * 0.018, ph: (ix * 1.1 + iz * 0.7) });
+        }
+      }
+      // 班主任站在每班队列最东侧正前方 1.9m 处
+      const [twx, twz] = pitchToWorld(colX0 + 3 * 2.15 + 1.9, rowZc);
+      crowdSlots.push({ wx: twx, wz: twz, teacher: true, sc: 1.04, ph: rowZc * 0.15 });
+    }
+  }
+  const CROWD_N = crowdSlots.length;
+  const gCrowdLegs = new THREE.BoxGeometry(0.26, 0.78, 0.17);
+  const gCrowdTorso = new THREE.BoxGeometry(0.36, 0.54, 0.21);
+  const gCrowdHead = new THREE.SphereGeometry(0.145, 8, 7);
+  const gCrowdHair = new THREE.SphereGeometry(0.152, 8, 5, 0, TAU, 0, Math.PI * 0.58);
+  const gCrowdArm = new THREE.BoxGeometry(0.10, 0.50, 0.10);
+  const mCrowdBase = new THREE.MeshStandardMaterial({ roughness: 0.78 });
+  const mCrowdSkin = new THREE.MeshStandardMaterial({ color: '#e9c09c', roughness: 0.72 });
+  const mCrowdHair = new THREE.MeshStandardMaterial({ color: '#1b1715', roughness: 0.85 });
+  const imLegs = new THREE.InstancedMesh(gCrowdLegs, mCrowdBase, CROWD_N);
+  const imTorso = new THREE.InstancedMesh(gCrowdTorso, mCrowdBase, CROWD_N);
+  const imHead = new THREE.InstancedMesh(gCrowdHead, mCrowdSkin, CROWD_N);
+  const imHair = new THREE.InstancedMesh(gCrowdHair, mCrowdHair, CROWD_N);
+  const imArmL = new THREE.InstancedMesh(gCrowdArm, mCrowdBase, CROWD_N);
+  const imArmR = new THREE.InstancedMesh(gCrowdArm, mCrowdBase, CROWD_N);
+  const stuTopCols = [new THREE.Color('#244a7c'), new THREE.Color('#2d5a91'), new THREE.Color('#eef2f6'), new THREE.Color('#dce6f2')];
+  const tchTopCols = [new THREE.Color('#3b4c60'), new THREE.Color('#5c4a3e'), new THREE.Color('#d8dce2'), new THREE.Color('#2e4a42')];
+  const botDark = new THREE.Color('#1e2633');
+  const botTch = new THREE.Color('#2a2d34');
+  for (let i = 0; i < CROWD_N; i++) {
+    const sl = crowdSlots[i];
+    const tc = sl.teacher ? tchTopCols[i % tchTopCols.length] : stuTopCols[i % stuTopCols.length];
+    const bc = sl.teacher ? botTch : botDark;
+    imLegs.setColorAt(i, bc);
+    imTorso.setColorAt(i, tc);
+    imArmL.setColorAt(i, tc);
+    imArmR.setColorAt(i, tc);
+  }
+  for (const im of [imLegs, imTorso, imHead, imHair, imArmL, imArmR]) {
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    im.frustumCulled = false;
+    ceremonyGroup.add(im);
+  }
+
+  const _cd = new THREE.Object3D();
+  function updateCrowdPose(lookUpPitch, clapPhase) {
+    const clapping = clapPhase > 0;
+    for (let i = 0; i < CROWD_N; i++) {
+      const sl = crowdSlots[i];
+      const sc = sl.sc;
+      const ex = Math.cos(yawEast), ez = -Math.sin(yawEast);
+      const sx = Math.sin(yawEast), sz = Math.cos(yawEast);
+
+      _cd.position.set(sl.wx, stY + 0.39 * sc, sl.wz);
+      _cd.rotation.set(0, yawEast, 0);
+      _cd.scale.setScalar(sc);
+      _cd.updateMatrix();
+      imLegs.setMatrixAt(i, _cd.matrix);
+
+      _cd.position.set(sl.wx, stY + 1.05 * sc, sl.wz);
+      _cd.rotation.set(0, yawEast, 0);
+      _cd.updateMatrix();
+      imTorso.setMatrixAt(i, _cd.matrix);
+
+      _cd.position.set(sl.wx, stY + 1.48 * sc, sl.wz);
+      _cd.rotation.set(-lookUpPitch, yawEast, 0);
+      _cd.updateMatrix();
+      imHead.setMatrixAt(i, _cd.matrix);
+
+      _cd.position.set(sl.wx, stY + 1.50 * sc, sl.wz);
+      _cd.rotation.set(-lookUpPitch - 0.14, yawEast, 0);
+      _cd.updateMatrix();
+      imHair.setMatrixAt(i, _cd.matrix);
+
+      const clapAmp = clapping ? Math.abs(Math.sin(clapPhase * 11.5 + sl.ph)) * 0.11 : 0;
+      const armFwd = clapping ? 0.24 * sc : 0;
+      const armY = clapping ? 1.12 * sc : 1.03 * sc;
+      const armLat = clapping ? (0.09 + clapAmp) * sc : 0.23 * sc;
+      const armPitch = clapping ? -0.95 : 0;
+
+      _cd.position.set(sl.wx - ex * armLat + sx * armFwd, stY + armY, sl.wz - ez * armLat + sz * armFwd);
+      _cd.rotation.set(armPitch, yawEast, clapping ? -0.25 : 0);
+      _cd.updateMatrix();
+      imArmL.setMatrixAt(i, _cd.matrix);
+
+      _cd.position.set(sl.wx + ex * armLat + sx * armFwd, stY + armY, sl.wz + ez * armLat + sz * armFwd);
+      _cd.rotation.set(armPitch, yawEast, clapping ? 0.25 : 0);
+      _cd.updateMatrix();
+      imArmR.setMatrixAt(i, _cd.matrix);
+    }
+    for (const im of [imLegs, imTorso, imHead, imHair, imArmL, imArmR]) im.instanceMatrix.needsUpdate = true;
+  }
+  updateCrowdPose(0, 0);
+
+  // 升旗仪式状态
+  const ceremony = {
+    active: false,
+    paused: false,
+    t: 0,
+    timings: { tMarchStart: 7.17, tMarchEnd: 15.97, tAnthemStart: 23.01, tAnthemEnd: 67.01, tSpeechStart: 67.91, tApplauseStart: 83.15, totalDur: 85.75 },
+  };
+  const resetGuardPose = (g) => {
+    g.legL.rotation.set(0, 0, 0); g.legR.rotation.set(0, 0, 0);
+    g.shinL.rotation.set(0, 0, 0); g.shinR.rotation.set(0, 0, 0);
+    g.armL.rotation.set(0, 0, 0); g.armR.rotation.set(0, 0, 0);
+    g.foreL.rotation.set(0, 0, 0); g.foreR.rotation.set(0, 0, 0);
+    g.head.rotation.set(0, 0, 0);
+    g.body.rotation.set(0, 0, 0);
+  };
+  function startCeremony(timings) {
+    if (timings) ceremony.timings = timings;
+    ceremony.active = true;
+    ceremony.paused = false;
+    ceremony.t = 0;
+    ceremonyGroup.visible = true;
+    paradeFlag.visible = true;
+    flagMesh.visible = false;
+    flagMesh.position.y = fly + 1.85;
+    for (const r of runners) r.p.root.visible = false;
+    for (const pl of players) pl.p.root.visible = false;
+    ball.visible = false;
+    for (let i = 0; i < seatedLeaders.length; i++) {
+      const ld = seatedLeaders[i];
+      const lz = i === 0 ? -2.4 : 2.4;
+      const [wx, wy, wz] = rostrumLocalToWorld(1.5, 1.21, lz);
+      ld.root.position.set(wx, wy, wz);
+      ld.root.rotation.y = yawWest;
+      resetGuardPose(ld);
+    }
+    updateCrowdPose(0, 0);
+  }
+  function setCeremonyTime(t, paused) {
+    ceremony.t = t;
+    ceremony.paused = !!paused;
+  }
+  function stopCeremony() {
+    ceremony.active = false;
+    ceremony.paused = false;
+    ceremonyGroup.visible = false;
+    paradeFlag.visible = false;
+    flagMesh.visible = true;
+    flagMesh.position.y = fly + 12.1;
+    for (const r of runners) r.p.root.visible = true;
+    for (const pl of players) pl.p.root.visible = true;
+    ball.visible = true;
+    for (let i = 0; i < seatedLeaders.length; i++) {
+      const ld = seatedLeaders[i];
+      const lz = i === 0 ? -2.4 : 2.4;
+      const [wx, wy, wz] = rostrumLocalToWorld(1.5, 0.89, lz);
+      ld.root.position.set(wx, wy, wz);
+      ld.root.rotation.y = yawWest;
+      ld.legL.rotation.x = -1.25; ld.legR.rotation.x = -1.25;
+      ld.shinL.rotation.x = 1.2; ld.shinR.rotation.x = 1.2;
+      ld.armL.rotation.x = -0.65; ld.armR.rotation.x = -0.65;
+      ld.foreL.rotation.x = -0.5; ld.foreR.rotation.x = -0.5;
+      ld.head.rotation.set(0, 0, 0);
+    }
+  }
+
   return {
     group,
+    startCeremony,
+    setCeremonyTime,
+    stopCeremony,
     update(dt, t) {
+      if (ceremony.active) {
+        const tm = ceremony.timings;
+        const ct = ceremony.t;
+        let windK = 0.95;
+        let lookUp = 0;
+        let clapPhase = 0;
+
+        if (ct < tm.tMarchStart) {
+          // 阶段 0：护卫队南侧肃立待命
+          paradeFlag.visible = true;
+          flagMesh.visible = false;
+          for (let i = 0; i < guards.length; i++) {
+            const g = guards[i], off = guardOffsets[i];
+            const [gx, gz] = pitchToWorld(27.2 + off.dx, 36.0 + off.dz);
+            g.root.position.set(gx, stY, gz);
+            g.root.rotation.y = yawNorth;
+            resetGuardPose(g);
+          }
+          speaker.armR.rotation.x = -0.2; speaker.foreR.rotation.x = -0.15; speaker.armL.rotation.x = -0.15;
+        } else if (ct < tm.tMarchEnd) {
+          // 阶段 1：出旗正步走（前 86% 行进，后 14% 就位系旗）
+          const u = clamp((ct - tm.tMarchStart) / Math.max(0.1, tm.tMarchEnd - tm.tMarchStart), 0, 1);
+          const marchU = clamp(u / 0.86, 0, 1);
+          const baseLz = lerp(36.0, 15.0, marchU);
+          if (u < 0.86) {
+            paradeFlag.visible = true;
+            flagMesh.visible = false;
+            const stride = (ct - tm.tMarchStart) * (112 / 60) * Math.PI;
+            const sw = Math.sin(stride);
+            for (let i = 0; i < guards.length; i++) {
+              const g = guards[i], off = guardOffsets[i];
+              const [gx, gz] = pitchToWorld(27.2 + off.dx, baseLz + off.dz);
+              g.root.position.set(gx, stY + Math.abs(sw) * 0.04, gz);
+              g.root.rotation.y = yawNorth;
+              resetGuardPose(g);
+              g.legL.rotation.x = sw * 0.78;
+              g.legR.rotation.x = -sw * 0.78;
+              if (i === 0) {
+                g.armR.rotation.x = -0.95; g.foreR.rotation.x = -0.55;
+                g.armL.rotation.x = -sw * 0.55; g.foreL.rotation.x = -0.65;
+              } else {
+                g.armL.rotation.x = -sw * 0.62; g.foreL.rotation.x = -0.78;
+                g.armR.rotation.x = sw * 0.62; g.foreR.rotation.x = -0.78;
+              }
+            }
+          } else {
+            const su = clamp((u - 0.86) / 0.14, 0, 1);
+            paradeFlag.visible = false;
+            flagMesh.visible = true;
+            flagMesh.position.y = fly + 1.85;
+            windK = 0.55;
+            const [g0x, g0z] = pitchToWorld(lerp(27.2, 26.2, su), lerp(15.0, 13.5, su));
+            guards[0].root.position.set(g0x, stY, g0z);
+            guards[0].root.rotation.y = yawEast;
+            resetGuardPose(guards[0]);
+            guards[0].armL.rotation.x = -0.9; guards[0].armR.rotation.x = -0.9;
+            for (let i = 1; i < guards.length; i++) {
+              const g = guards[i], off = guardOffsets[i];
+              const [gx, gz] = pitchToWorld(27.2 + off.dx, 15.0 + off.dz);
+              g.root.position.set(gx, stY, gz);
+              g.root.rotation.y = yawNorth;
+              resetGuardPose(g);
+            }
+          }
+          speaker.armR.rotation.x = -0.15; speaker.foreR.rotation.x = -0.1; speaker.armL.rotation.x = -0.15;
+        } else if (ct < tm.tAnthemStart) {
+          // 准备升旗口令阶段
+          paradeFlag.visible = false;
+          flagMesh.visible = true;
+          flagMesh.position.y = fly + 1.85;
+          windK = 0.60;
+          const [g0x, g0z] = pitchToWorld(26.2, 13.5);
+          guards[0].root.position.set(g0x, stY, g0z);
+          guards[0].root.rotation.y = yawEast;
+          resetGuardPose(guards[0]);
+          guards[0].armL.rotation.x = -1.05; guards[0].foreL.rotation.x = -0.4;
+          guards[0].armR.rotation.x = -0.85; guards[0].foreR.rotation.x = -0.4;
+          for (let i = 1; i < guards.length; i++) {
+            const g = guards[i], off = guardOffsets[i];
+            const [gx, gz] = pitchToWorld(27.2 + off.dx, 15.0 + off.dz);
+            g.root.position.set(gx, stY, gz);
+            g.root.rotation.y = yawNorth;
+            resetGuardPose(g);
+          }
+        } else if (ct < tm.tAnthemEnd) {
+          // 阶段 2：升国旗、奏国歌（全曲匀速升至杆顶）
+          const p = clamp((ct - tm.tAnthemStart) / Math.max(0.1, tm.tAnthemEnd - tm.tAnthemStart), 0, 1);
+          paradeFlag.visible = false;
+          flagMesh.visible = true;
+          flagMesh.position.y = lerp(fly + 1.85, fly + 12.10, p);
+          windK = 0.65 + 0.55 * p;
+          lookUp = 0.08 + 0.32 * p;
+          const [g0x, g0z] = pitchToWorld(26.2, 13.5);
+          guards[0].root.position.set(g0x, stY, g0z);
+          guards[0].root.rotation.y = yawEast;
+          resetGuardPose(guards[0]);
+          const pull = Math.sin(ct * 2.8);
+          guards[0].armL.rotation.x = -1.15 + pull * 0.48;
+          guards[0].foreL.rotation.x = -0.45 - pull * 0.25;
+          guards[0].armR.rotation.x = -1.15 - pull * 0.48;
+          guards[0].foreR.rotation.x = -0.45 + pull * 0.25;
+          guards[0].head.rotation.x = -0.35 - 0.35 * p;
+          for (let i = 1; i < guards.length; i++) {
+            const g = guards[i], off = guardOffsets[i];
+            const [gx, gz] = pitchToWorld(27.2 + off.dx, 15.0 + off.dz);
+            g.root.position.set(gx, stY, gz);
+            g.root.rotation.y = yawNorth;
+            resetGuardPose(g);
+            g.armR.rotation.set(-2.15, -0.35, -0.22);
+            g.foreR.rotation.set(-0.95, 0.2, 0.2);
+            g.head.rotation.x = -0.22 - 0.26 * p;
+          }
+          speaker.armR.rotation.x = -0.05; speaker.foreR.rotation.x = -0.05;
+          speaker.armL.rotation.x = -0.05; speaker.foreL.rotation.x = -0.05;
+          speaker.body.rotation.y = 0;
+        } else {
+          // 阶段 3：礼毕、国旗下讲话与掌声
+          paradeFlag.visible = false;
+          flagMesh.visible = true;
+          flagMesh.position.y = fly + 12.10;
+          windK = 1.15;
+          const [g0x, g0z] = pitchToWorld(26.2, 13.5);
+          guards[0].root.position.set(g0x, stY, g0z);
+          guards[0].root.rotation.y = yawEast;
+          resetGuardPose(guards[0]);
+          for (let i = 1; i < guards.length; i++) {
+            const g = guards[i], off = guardOffsets[i];
+            const [gx, gz] = pitchToWorld(27.2 + off.dx, 15.0 + off.dz);
+            g.root.position.set(gx, stY, gz);
+            g.root.rotation.y = yawNorth;
+            resetGuardPose(g);
+          }
+          if (ct >= tm.tSpeechStart && ct < tm.tApplauseStart) {
+            speaker.armR.rotation.x = -0.75 + Math.sin(t * 3.2) * 0.28;
+            speaker.foreR.rotation.x = -0.55 + Math.sin(t * 3.2) * 0.16;
+            speaker.armL.rotation.x = -0.35 + Math.sin(t * 2.1 + 1.2) * 0.14;
+            speaker.body.rotation.y = Math.sin(t * 0.85) * 0.18;
+          } else {
+            speaker.armR.rotation.x = -0.15; speaker.foreR.rotation.x = -0.1; speaker.armL.rotation.x = -0.15;
+          }
+          if (ct >= tm.tApplauseStart) clapPhase = ct - tm.tApplauseStart + 0.1;
+        }
+
+        // 飘动五星红旗
+        const pos = flagGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x0 = flagPos0[i * 3], y0 = flagPos0[i * 3 + 1];
+          const k = clamp(x0 / 3.0, 0, 1);
+          const wave = (Math.sin(x0 * 2.6 - t * 5.2) * 0.22 * k + Math.sin(x0 * 5.1 - t * 8.1 + y0) * 0.06 * k) * windK;
+          pos.setZ(i, wave);
+        }
+        pos.needsUpdate = true;
+        flagGeo.computeVertexNormals();
+
+        updateCrowdPose(lookUp, clapPhase);
+        return;
+      }
+
       const pos = flagGeo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         const x0 = flagPos0[i * 3], y0 = flagPos0[i * 3 + 1];
@@ -6531,8 +7355,8 @@ function makeCampusLife() {
   hitTargets.push(labHit);
 
   // 1f. 五层教学楼早读课可点击按钮（琅琅读书声）
-  const mrBtnX = tbX + 6.0 * Math.cos(tbRot) + 8.8 * Math.sin(tbRot);
-  const mrBtnZ = tbZ - 6.0 * Math.sin(tbRot) + 8.8 * Math.cos(tbRot);
+  const mrBtnX = tbX + 1.5 * Math.cos(tbRot) + 9.95 * Math.sin(tbRot);
+  const mrBtnZ = tbZ - 1.5 * Math.sin(tbRot) + 9.95 * Math.cos(tbRot);
   const mrBtnTex = canvasTex(360, 118, (g, w, h) => {
     g.fillStyle = '#235238';
     g.fillRect(0, 0, w, h);
@@ -6563,6 +7387,40 @@ function makeCampusLife() {
   mrHit.userData.interactive = 'morning_reading';
   group.add(mrHit);
   hitTargets.push(mrHit);
+
+  // 1f2. 五层教学楼各科上课声可点击按钮（英语 / 语文 / 数学 / 物理）
+  const lsBtnX = tbX + 14.2 * Math.cos(tbRot) + 9.95 * Math.sin(tbRot);
+  const lsBtnZ = tbZ - 14.2 * Math.sin(tbRot) + 9.95 * Math.cos(tbRot);
+  const lsBtnTex = canvasTex(372, 118, (g, w, h) => {
+    g.fillStyle = '#5c3317';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f6d67a';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff5cf';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('🔔 教学楼课堂之声', w / 2, h * 0.36);
+    g.fillStyle = '#ffe082';
+    g.font = 'bold 20px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('英·语·数·理 实景上课', w / 2, h * 0.72);
+  }, false);
+  const lsBtnMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.8, 1.85),
+    new THREE.MeshBasicMaterial({ map: lsBtnTex, side: THREE.DoubleSide })
+  );
+  lsBtnMesh.position.set(lsBtnX, tbY + 11.2, lsBtnZ);
+  lsBtnMesh.rotation.y = tbRot;
+  group.add(lsBtnMesh);
+  const lsHit = new THREE.Mesh(
+    new THREE.BoxGeometry(10.5, 5.0, 5.0),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  lsHit.position.set(lsBtnX, tbY + 10.6, lsBtnZ);
+  lsHit.rotation.y = tbRot;
+  lsHit.userData.interactive = 'teaching_lessons';
+  group.add(lsHit);
+  hitTargets.push(lsHit);
 
   // 1g. 校园新闻栏可点击按钮（点击阅读校报并在 Oracle Waline 评论区留言）
   const nbX = 59.0, nbZ = 112.2, nbY = terrainH(nbX, nbZ), nbRot = 0.11;
@@ -6596,6 +7454,45 @@ function makeCampusLife() {
   nbHit.userData.interactive = 'news_board';
   group.add(nbHit);
   hitTargets.push(nbHit);
+
+  // 1h. 慈勤体育场升旗仪式可点击按钮（位于国旗杆南侧边缘）
+  const fcStX = 18, fcStZ = -95, fcStY = 7.8, fcRot = 0.12;
+  const fcBtnX = fcStX + 29.5 * Math.cos(fcRot) + 18.5 * Math.sin(fcRot);
+  const fcBtnZ = fcStZ - 29.5 * Math.sin(fcRot) + 18.5 * Math.cos(fcRot);
+  const fcBtnTex = canvasTex(368, 118, (g, w, h) => {
+    g.fillStyle = '#8b1e16';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f8da7a';
+    g.lineWidth = 6;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#fff5cf';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 27px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('🚩 操场升旗仪式', w / 2, h * 0.36);
+    g.fillStyle = '#ffe082';
+    g.font = 'bold 20px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('点击观看周一升旗', w / 2, h * 0.72);
+  }, false);
+  const fcBtnMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.8, 1.54),
+    new THREE.MeshBasicMaterial({ map: fcBtnTex, side: THREE.DoubleSide })
+  );
+  fcBtnMesh.position.set(fcBtnX, fcStY + 2.6, fcBtnZ);
+  fcBtnMesh.rotation.y = -Math.PI / 2 + fcRot;
+  group.add(fcBtnMesh);
+  const fcHit = new THREE.Mesh(
+    new THREE.BoxGeometry(5.6, 3.6, 2.2),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  fcHit.position.set(fcBtnX, fcStY + 2.3, fcBtnZ);
+  fcHit.rotation.y = -Math.PI / 2 + fcRot;
+  fcHit.userData.interactive = 'flag_ceremony';
+  group.add(fcHit);
+  hitTargets.push(fcHit);
+  const setFlagSignVisible = (v) => {
+    fcBtnMesh.visible = !!v;
+    fcHit.visible = !!v;
+  };
 
   // 柏地亭 7 首小提琴曲库播放器（6 首实演录音 + 1 首原创 D 大调独奏，播完自动连播下一首）
   const VIOLIN_TRACKS = [
@@ -6738,6 +7635,7 @@ function makeCampusLife() {
     getViolinState: () => ({ playing: violinPlaying, index: violinIdx, track: VIOLIN_TRACKS[violinIdx] }),
     onViolinStateChange: (fn) => { if (typeof fn === 'function') violinStateListeners.push(fn); },
     isViolinPlaying: () => violinPlaying,
+    setFlagSignVisible,
     update(dt, t) {
       // 小提琴女生演奏动作（左手按弦轻颤、右手拉弓流畅往复、长裙随微风轻摆）
       const playSpd = violinPlaying ? 2.4 : 1.05;
