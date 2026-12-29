@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28 08:30:03",
-  "trade_date": "2026-12-28",
+  "updated_at": "2026-12-29 08:30:03",
+  "trade_date": "2026-12-29",
   "source": "Local MySQL (futures_stock & rubber)",
   "varieties": {
     "RU": {
@@ -8,175 +8,175 @@
       "spotName": "上海国产全乳胶 (SCR WF)",
       "spotPrice": 20150.0,
       "nearContract": "RU2705",
-      "nearPrice": 20385.0,
-      "nearSettle": 20465.0,
+      "nearPrice": 20640.0,
+      "nearSettle": 20555.0,
       "farContract": "RU2709",
-      "farPrice": 20380.0,
+      "farPrice": 20620.0,
       "daysDiff": 120,
-      "openInterest": 198435,
-      "basis": -235.0,
-      "spread": -5.0
+      "openInterest": 204728,
+      "basis": -490.0,
+      "spread": -20.0
     },
     "NR": {
       "name": "20号胶 (NR)",
       "spotName": "青岛保税区 泰混现货",
-      "spotPrice": 19450.0,
+      "spotPrice": 19550.0,
       "nearContract": "NR2703",
-      "nearPrice": 17560.0,
-      "nearSettle": 17645.0,
+      "nearPrice": 17780.0,
+      "nearSettle": 17735.0,
       "farContract": "NR2704",
-      "farPrice": 17585.0,
+      "farPrice": 17800.0,
       "daysDiff": 60,
-      "openInterest": 70226,
-      "basis": 1890.0,
-      "spread": 25.0
+      "openInterest": 79922,
+      "basis": 1770.0,
+      "spread": 20.0
     },
     "BR": {
       "name": "合成顺丁橡胶 (BR)",
       "spotName": "华东齐鲁顺丁橡胶 (BR9000)",
       "spotPrice": 14900.0,
       "nearContract": "BR2702",
-      "nearPrice": 17770.0,
-      "nearSettle": 17705.0,
+      "nearPrice": 17730.0,
+      "nearSettle": 17725.0,
       "farContract": "BR2703",
-      "farPrice": 17360.0,
+      "farPrice": 17420.0,
       "daysDiff": 60,
-      "openInterest": 127628,
-      "basis": -2870.0,
-      "spread": -410.0
+      "openInterest": 111356,
+      "basis": -2830.0,
+      "spread": -310.0
     }
   },
   "active_contracts": {
     "RU": [
       {
         "code": "RU2705",
-        "close": 20385.0,
-        "settle": 20465.0,
-        "open_interest": 198435,
-        "volume": 497382
+        "close": 20640.0,
+        "settle": 20555.0,
+        "open_interest": 204728,
+        "volume": 380352
       },
       {
         "code": "RU2709",
-        "close": 20380.0,
-        "settle": 20435.0,
-        "open_interest": 26639,
-        "volume": 22659
+        "close": 20620.0,
+        "settle": 20545.0,
+        "open_interest": 27313,
+        "volume": 16314
       },
       {
         "code": "RU2701",
-        "close": 20225.0,
-        "settle": 20290.0,
-        "open_interest": 12380,
-        "volume": 22761
+        "close": 20455.0,
+        "settle": 20375.0,
+        "open_interest": 9768,
+        "volume": 10971
       },
       {
         "code": "RU2703",
-        "close": 20330.0,
-        "settle": 20400.0,
-        "open_interest": 4218,
-        "volume": 4793
-      },
-      {
-        "code": "RU2704",
-        "close": 20370.0,
-        "settle": 20365.0,
-        "open_interest": 362,
-        "volume": 170
+        "close": 20580.0,
+        "settle": 20515.0,
+        "open_interest": 4834,
+        "volume": 4260
       },
       {
         "code": "RU2707",
-        "close": 20370.0,
-        "settle": 20440.0,
-        "open_interest": 309,
-        "volume": 150
+        "close": 20625.0,
+        "settle": 20520.0,
+        "open_interest": 319,
+        "volume": 89
+      },
+      {
+        "code": "RU2704",
+        "close": 20560.0,
+        "settle": 20510.0,
+        "open_interest": 297,
+        "volume": 253
       }
     ],
     "NR": [
       {
         "code": "NR2703",
-        "close": 17560.0,
-        "settle": 17645.0,
-        "open_interest": 70226,
-        "volume": 58698
+        "close": 17780.0,
+        "settle": 17735.0,
+        "open_interest": 79922,
+        "volume": 54192
       },
       {
         "code": "NR2702",
-        "close": 17535.0,
-        "settle": 17620.0,
-        "open_interest": 69769,
-        "volume": 126678
+        "close": 17745.0,
+        "settle": 17695.0,
+        "open_interest": 61657,
+        "volume": 94154
       },
       {
         "code": "NR2704",
-        "close": 17585.0,
-        "settle": 17675.0,
-        "open_interest": 17846,
-        "volume": 7994
+        "close": 17800.0,
+        "settle": 17760.0,
+        "open_interest": 19194,
+        "volume": 6426
       },
       {
         "code": "NR2705",
-        "close": 17615.0,
-        "settle": 17695.0,
-        "open_interest": 7787,
-        "volume": 2581
+        "close": 17825.0,
+        "settle": 17780.0,
+        "open_interest": 8235,
+        "volume": 2997
       },
       {
         "code": "NR2706",
-        "close": 17660.0,
-        "settle": 17690.0,
-        "open_interest": 3983,
-        "volume": 375
+        "close": 17870.0,
+        "settle": 17795.0,
+        "open_interest": 4063,
+        "volume": 588
       },
       {
-        "code": "NR2701",
-        "close": 17480.0,
-        "settle": 17545.0,
-        "open_interest": 1839,
-        "volume": 1145
+        "code": "NR2707",
+        "close": 17880.0,
+        "settle": 17825.0,
+        "open_interest": 1087,
+        "volume": 1091
       }
     ],
     "BR": [
       {
         "code": "BR2702",
-        "close": 17770.0,
-        "settle": 17705.0,
-        "open_interest": 127628,
-        "volume": 455877
+        "close": 17730.0,
+        "settle": 17725.0,
+        "open_interest": 111356,
+        "volume": 327451
       },
       {
         "code": "BR2703",
-        "close": 17360.0,
-        "settle": 17280.0,
-        "open_interest": 62374,
-        "volume": 85829
-      },
-      {
-        "code": "BR2701",
-        "close": 18350.0,
-        "settle": 18110.0,
-        "open_interest": 9487,
-        "volume": 22505
+        "close": 17420.0,
+        "settle": 17350.0,
+        "open_interest": 80451,
+        "volume": 92033
       },
       {
         "code": "BR2705",
-        "close": 16660.0,
-        "settle": 16535.0,
-        "open_interest": 7333,
-        "volume": 8184
+        "close": 16785.0,
+        "settle": 16710.0,
+        "open_interest": 8364,
+        "volume": 12267
+      },
+      {
+        "code": "BR2701",
+        "close": 18290.0,
+        "settle": 18295.0,
+        "open_interest": 7057,
+        "volume": 6522
       },
       {
         "code": "BR2704",
-        "close": 16990.0,
-        "settle": 16930.0,
-        "open_interest": 2699,
-        "volume": 4603
+        "close": 17085.0,
+        "settle": 17005.0,
+        "open_interest": 2913,
+        "volume": 6485
       },
       {
         "code": "BR2709",
-        "close": 15895.0,
-        "settle": 15845.0,
-        "open_interest": 523,
-        "volume": 341
+        "close": 16000.0,
+        "settle": 15980.0,
+        "open_interest": 548,
+        "volume": 130
       }
     ]
   }
