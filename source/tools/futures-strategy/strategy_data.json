@@ -1,7 +1,7 @@
 {
   "mode": "FORWARD_PAPER_TRADING",
-  "updated_at": "2026-12-30",
-  "generated_time": "2026-12-30 07:15:03",
+  "updated_at": "2026-12-31",
+  "generated_time": "2026-12-31 07:15:03",
   "strategy_info": {
     "title": "期货公司策略建议 · 下周触发雷达与逐日盯市跟踪器",
     "source_meeting": "商品与股指策略研讨会（2026-10-18 最新研判）",
@@ -11,20 +11,20 @@
   },
   "summary": {
     "initial_capital": 1000000.0,
-    "final_equity": 997373.7,
-    "net_value": 0.9974,
-    "total_return_pct": -0.26,
+    "final_equity": 1001853.7,
+    "net_value": 1.0019,
+    "total_return_pct": 0.19,
     "max_drawdown_pct": 4.22,
     "win_rate": 50.0,
     "profit_loss_ratio": 1.84,
     "total_trades": 6,
-    "open_positions_count": 1,
-    "available_slots": 5,
-    "total_margin": 93600.0,
-    "margin_ratio_pct": 9.38,
-    "risk_ratio_pct": 9.38,
-    "available_cash": 903773.7,
-    "market_status": "正在持仓 (1个品种在持，总保证金占用 93600.0元)"
+    "open_positions_count": 2,
+    "available_slots": 4,
+    "total_margin": 155600.0,
+    "margin_ratio_pct": 15.53,
+    "risk_ratio_pct": 15.53,
+    "available_cash": 846253.7,
+    "market_status": "正在持仓 (2个品种在持，总保证金占用 155600.0元)"
   },
   "radar_signals": [
     {
@@ -309,9 +309,10 @@
       "margin_rate": 10.0,
       "estimated_margin": 62000.0,
       "risk_reward_ratio": 2.8,
-      "status": "WAITING",
-      "status_text": "待触发 (逢高做空价差)",
-      "logic": "高日产与绝对高库存压制01合约交割；供需出清与再平衡预计在2705合约解决，05强于01。"
+      "status": "TRIGGERED",
+      "status_text": "已触发进场 (2026-12-31)",
+      "logic": "高日产与绝对高库存压制01合约交割；供需出清与再平衡预计在2705合约解决，05强于01。",
+      "trigger_date": "2026-12-31"
     },
     {
       "id": "SIG-AU-COLLAR",
@@ -355,10 +356,31 @@
       "multiplier": 1000,
       "margin_rate": 12.0,
       "position_margin": 93600.0,
-      "hold_days": 64,
+      "hold_days": 65,
       "unrealized_pnl": -25000.0,
       "return_pct": -26.71,
       "logic": "美债实际利率上行与美债增速放缓压制10月贵金属，长假期间通过买Put锁死下行、卖Call覆盖成本，零成本锁定黑天鹅。"
+    },
+    {
+      "id": "POS-UR701-UR705-2026-12-31",
+      "symbol": "UR",
+      "name": "尿素跨期套利",
+      "contract": "UR701-UR705",
+      "direction": "跨期反套",
+      "lots": 8,
+      "entry_date": "2026-12-31",
+      "entry_price": -10.0,
+      "current_price": -38.0,
+      "stop_price": 40.0,
+      "tp_price_1": -100.0,
+      "tp_price_2": -150.0,
+      "multiplier": 20,
+      "margin_rate": 10.0,
+      "position_margin": 62000.0,
+      "hold_days": 2,
+      "unrealized_pnl": 4480.0,
+      "return_pct": 7.23,
+      "logic": "高日产与绝对高库存压制01合约交割；供需出清与再平衡预计在2705合约解决，05强于01。"
     }
   ],
   "closed_trades": [
@@ -1157,6 +1179,17 @@
       "margin_used": 93600.0,
       "risk_ratio": 9.38,
       "remark": "收盘盯市：新触发开仓 0 笔，平仓 0 笔"
+    },
+    {
+      "date": "2026-12-31",
+      "net_value": 1.0019,
+      "equity": 1001853.7,
+      "daily_pnl": -20520.0,
+      "drawdown": 0.4,
+      "open_positions": 2,
+      "margin_used": 155600.0,
+      "risk_ratio": 15.53,
+      "remark": "收盘盯市：新触发开仓 1 笔，平仓 0 笔"
     }
   ],
   "daily_settlement_log": [
@@ -1863,6 +1896,17 @@
       "daily_mtm_pnl": -25000.0,
       "cumulative_equity": 997373.7,
       "risk_status": "安全"
+    },
+    {
+      "date": "2026-12-31",
+      "event_type": "MARK_TO_MARKET",
+      "title": "2026-12-31 盘后逐日盯市结算",
+      "content": "当日新触发开仓 1 笔，触碰平仓 0 笔。在持仓位 2 个，浮动盈亏 -20520.0 元，账户最新净值 1.0019。",
+      "triggered_entries": 1,
+      "triggered_exits": 0,
+      "daily_mtm_pnl": -20520.0,
+      "cumulative_equity": 1001853.7,
+      "risk_status": "安全"
     }
   ],
   "accounting_ledger": [
@@ -2075,6 +2119,21 @@
       "realized_pnl": 31500.0,
       "balance": 919733.7,
       "note": "平仓：触碰第一止盈位"
+    },
+    {
+      "index": 15,
+      "date": "2026-12-31",
+      "action": "OPEN_POSITION",
+      "symbol": "UR",
+      "contract": "UR701-UR705",
+      "direction": "跨期反套",
+      "price": -10.0,
+      "lots": 8,
+      "amount": 62000.0,
+      "commission": 30.0,
+      "realized_pnl": 0.0,
+      "balance": 841773.7,
+      "note": "触发开仓条件：UR01-UR05 价差 ≥ -10.0 元/吨 (逢高做空价差)"
     }
   ]
 }
