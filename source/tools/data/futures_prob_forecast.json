@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 08:15:50",
+  "generated_at": "2027-01-01 11:00:58",
   "current_date": "2026-12-31",
   "method": "FHS + EWMA(λ=0.94) + Multi-Model Arena (Bayes Shrinkage / FHS Base / Regime Momentum)",
   "disclaimer": "基于历史波动率的条件概率分布，非方向性投资建议。",
@@ -1659,7 +1659,7 @@
     ]
   },
   "yesterday_test": {
-    "generated_at": "2026-12-31 08:15:50",
+    "generated_at": "2027-01-01 11:00:58",
     "date": "2026-12-30",
     "is_history": true,
     "evaluation": {
